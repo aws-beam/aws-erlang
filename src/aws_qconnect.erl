@@ -820,6 +820,29 @@
 
 
 %% Example:
+%% context_configuration() :: #{
+%%   <<"entries">> => list(context_configuration_entry()),
+%%   <<"maxMergedContextCharacters">> => integer()
+%% }
+-type context_configuration() :: #{binary() => any()}.
+
+
+%% Example:
+%% context_configuration_entry() :: #{
+%%   <<"dataConfiguration">> => data_configuration(),
+%%   <<"destinationConfiguration">> => destination_configuration()
+%% }
+-type context_configuration_entry() :: #{binary() => any()}.
+
+
+%% Example:
+%% context_data_destination_configuration() :: #{
+%%   <<"key">> => string()
+%% }
+-type context_data_destination_configuration() :: #{binary() => any()}.
+
+
+%% Example:
 %% conversation_context() :: #{
 %%   <<"selfServiceConversationHistory">> => list(self_service_conversation_history())
 %% }
@@ -1213,6 +1236,22 @@
 
 
 %% Example:
+%% data_configuration() :: #{
+%%   <<"contextFulfillmentConfiguration">> => list(),
+%%   <<"contextFulfillmentTiming">> => string()
+%% }
+-type data_configuration() :: #{binary() => any()}.
+
+
+%% Example:
+%% data_request_fulfillment_configuration() :: #{
+%%   <<"dataRequestType">> => string(),
+%%   <<"maxSingleContextCharacters">> => integer()
+%% }
+-type data_request_fulfillment_configuration() :: #{binary() => any()}.
+
+
+%% Example:
 %% data_summary() :: #{
 %%   <<"details">> => list(),
 %%   <<"reference">> => list()
@@ -1369,6 +1408,14 @@
 %%   <<"message">> => [string()]
 %% }
 -type dependency_failed_exception() :: #{binary() => any()}.
+
+
+%% Example:
+%% destination_configuration() :: #{
+%%   <<"destination">> => list(),
+%%   <<"destinationType">> => string()
+%% }
+-type destination_configuration() :: #{binary() => any()}.
 
 
 %% Example:
@@ -2528,6 +2575,7 @@
 %% Example:
 %% orchestration_a_i_agent_configuration() :: #{
 %%   <<"connectInstanceArn">> => string(),
+%%   <<"contextConfiguration">> => context_configuration(),
 %%   <<"inputSchemas">> => list(any()),
 %%   <<"locale">> => string(),
 %%   <<"multiAgentConfigurations">> => list(list()),

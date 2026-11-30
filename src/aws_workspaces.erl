@@ -39,18 +39,50 @@
 
 -export([accept_account_link_invitation/2,
          accept_account_link_invitation/3,
+         associate_account_models/2,
+         associate_account_models/3,
+         associate_agent_enforced_policy/2,
+         associate_agent_enforced_policy/3,
          associate_connection_alias/2,
          associate_connection_alias/3,
          associate_ip_groups/2,
          associate_ip_groups/3,
+         associate_workspace_agentic_connectors/2,
+         associate_workspace_agentic_connectors/3,
+         associate_workspace_agentic_contexts/2,
+         associate_workspace_agentic_contexts/3,
          associate_workspace_application/2,
          associate_workspace_application/3,
+         associate_workspace_enforced_policy/2,
+         associate_workspace_enforced_policy/3,
+         associate_workspace_models/2,
+         associate_workspace_models/3,
          authorize_ip_rules/2,
          authorize_ip_rules/3,
+         batch_get_agent_enforced_policy/2,
+         batch_get_agent_enforced_policy/3,
+         batch_get_agent_runtime/2,
+         batch_get_agent_runtime/3,
+         batch_get_agentic_connector/2,
+         batch_get_agentic_connector/3,
+         batch_get_agentic_context_metadata/2,
+         batch_get_agentic_context_metadata/3,
+         batch_get_agentic_persona_configuration/2,
+         batch_get_agentic_persona_configuration/3,
+         batch_get_model/2,
+         batch_get_model/3,
+         batch_get_workspace_enforced_policy/2,
+         batch_get_workspace_enforced_policy/3,
          copy_workspace_image/2,
          copy_workspace_image/3,
          create_account_link_invitation/2,
          create_account_link_invitation/3,
+         create_agent_enforced_policy/2,
+         create_agent_enforced_policy/3,
+         create_agentic_context/2,
+         create_agentic_context/3,
+         create_agentic_persona_configuration/2,
+         create_agentic_persona_configuration/3,
          create_connect_client_add_in/2,
          create_connect_client_add_in/3,
          create_connection_alias/2,
@@ -65,6 +97,8 @@
          create_updated_workspace_image/3,
          create_workspace_bundle/2,
          create_workspace_bundle/3,
+         create_workspace_enforced_policy/2,
+         create_workspace_enforced_policy/3,
          create_workspace_image/2,
          create_workspace_image/3,
          create_workspaces/2,
@@ -73,6 +107,12 @@
          create_workspaces_pool/3,
          delete_account_link_invitation/2,
          delete_account_link_invitation/3,
+         delete_agent_enforced_policy/2,
+         delete_agent_enforced_policy/3,
+         delete_agentic_context/2,
+         delete_agentic_context/3,
+         delete_agentic_persona_configuration/2,
+         delete_agentic_persona_configuration/3,
          delete_client_branding/2,
          delete_client_branding/3,
          delete_connect_client_add_in/2,
@@ -85,6 +125,8 @@
          delete_tags/3,
          delete_workspace_bundle/2,
          delete_workspace_bundle/3,
+         delete_workspace_enforced_policy/2,
+         delete_workspace_enforced_policy/3,
          delete_workspace_image/2,
          delete_workspace_image/3,
          deploy_workspace_applications/2,
@@ -139,14 +181,28 @@
          describe_workspaces_pool_sessions/3,
          describe_workspaces_pools/2,
          describe_workspaces_pools/3,
+         disassociate_account_models/2,
+         disassociate_account_models/3,
          disassociate_connection_alias/2,
          disassociate_connection_alias/3,
          disassociate_ip_groups/2,
          disassociate_ip_groups/3,
+         disassociate_workspace_agentic_connectors/2,
+         disassociate_workspace_agentic_connectors/3,
+         disassociate_workspace_agentic_contexts/2,
+         disassociate_workspace_agentic_contexts/3,
          disassociate_workspace_application/2,
          disassociate_workspace_application/3,
+         disassociate_workspace_models/2,
+         disassociate_workspace_models/3,
          get_account_link/2,
          get_account_link/3,
+         get_agentic_account_setup/2,
+         get_agentic_account_setup/3,
+         get_agentic_context/2,
+         get_agentic_context/3,
+         get_agentic_workspace_configuration/2,
+         get_agentic_workspace_configuration/3,
          import_client_branding/2,
          import_client_branding/3,
          import_custom_workspace_image/2,
@@ -155,8 +211,22 @@
          import_workspace_image/3,
          list_account_links/2,
          list_account_links/3,
+         list_account_models/2,
+         list_account_models/3,
+         list_agent_enforced_policies/2,
+         list_agent_enforced_policies/3,
+         list_agentic_connectors/2,
+         list_agentic_connectors/3,
+         list_agentic_contexts/2,
+         list_agentic_contexts/3,
+         list_agentic_persona_configurations/2,
+         list_agentic_persona_configurations/3,
          list_available_management_cidr_ranges/2,
          list_available_management_cidr_ranges/3,
+         list_supported_models/2,
+         list_supported_models/3,
+         list_workspace_enforced_policies/2,
+         list_workspace_enforced_policies/3,
          migrate_workspace/2,
          migrate_workspace/3,
          modify_account/2,
@@ -193,6 +263,8 @@
          restore_workspace/3,
          revoke_ip_rules/2,
          revoke_ip_rules/3,
+         start_agentic_account_setup/2,
+         start_agentic_account_setup/3,
          start_workspaces/2,
          start_workspaces/3,
          start_workspaces_pool/2,
@@ -207,6 +279,8 @@
          terminate_workspaces_pool/3,
          terminate_workspaces_pool_session/2,
          terminate_workspaces_pool_session/3,
+         update_agentic_connector_activation_status/2,
+         update_agentic_connector_activation_status/3,
          update_connect_client_add_in/2,
          update_connect_client_add_in/3,
          update_connection_alias_permission/2,
@@ -269,6 +343,14 @@
 -type account_link() :: #{binary() => any()}.
 
 %% Example:
+%% account_model() :: #{
+%%   <<"ModelId">> => string(),
+%%   <<"Name">> => string(),
+%%   <<"Status">> => list(any())
+%% }
+-type account_model() :: #{binary() => any()}.
+
+%% Example:
 %% account_modification() :: #{
 %%   <<"DedicatedTenancyManagementCidrRange">> => string(),
 %%   <<"DedicatedTenancySupport">> => list(any()),
@@ -285,6 +367,217 @@
 %%   <<"ServiceAccountSecretArn">> => string()
 %% }
 -type active_directory_config() :: #{binary() => any()}.
+
+%% Example:
+%% agent_enforced_policy() :: #{
+%%   <<"CreatedAt">> => non_neg_integer(),
+%%   <<"Id">> => string(),
+%%   <<"Name">> => string(),
+%%   <<"Owner">> => list(any()),
+%%   <<"PolicyBody">> => string()
+%% }
+-type agent_enforced_policy() :: #{binary() => any()}.
+
+%% Example:
+%% agent_enforced_policy_association() :: #{
+%%   <<"ErrorCode">> => list(any()),
+%%   <<"ErrorMessage">> => string(),
+%%   <<"PolicyId">> => string(),
+%%   <<"SyncStatus">> => list(any())
+%% }
+-type agent_enforced_policy_association() :: #{binary() => any()}.
+
+%% Example:
+%% agent_enforced_policy_error() :: #{
+%%   <<"ErrorCode">> => list(any()),
+%%   <<"Message">> => string(),
+%%   <<"PolicyId">> => string()
+%% }
+-type agent_enforced_policy_error() :: #{binary() => any()}.
+
+%% Example:
+%% agent_enforced_policy_list_summary() :: #{
+%%   <<"Id">> => string(),
+%%   <<"Name">> => string(),
+%%   <<"Owner">> => list(any())
+%% }
+-type agent_enforced_policy_list_summary() :: #{binary() => any()}.
+
+%% Example:
+%% agent_enforced_policy_summary() :: #{
+%%   <<"CreatedAt">> => non_neg_integer(),
+%%   <<"Id">> => string(),
+%%   <<"Name">> => string(),
+%%   <<"Owner">> => list(any())
+%% }
+-type agent_enforced_policy_summary() :: #{binary() => any()}.
+
+%% Example:
+%% agent_runtime() :: #{
+%%   <<"Id">> => string(),
+%%   <<"Name">> => string()
+%% }
+-type agent_runtime() :: #{binary() => any()}.
+
+%% Example:
+%% agent_runtime_error() :: #{
+%%   <<"AgentRuntimeId">> => string(),
+%%   <<"ErrorCode">> => list(any()),
+%%   <<"Message">> => string()
+%% }
+-type agent_runtime_error() :: #{binary() => any()}.
+
+%% Example:
+%% agentic_account_setup() :: #{
+%%   <<"ErrorCode">> => list(any()),
+%%   <<"ErrorMessage">> => string(),
+%%   <<"Status">> => list(any())
+%% }
+-type agentic_account_setup() :: #{binary() => any()}.
+
+%% Example:
+%% agentic_connector() :: #{
+%%   <<"ActivationStatus">> => list(any()),
+%%   <<"AllowedTools">> => list(string()),
+%%   <<"ApiKeySecretArn">> => string(),
+%%   <<"Args">> => list(string()),
+%%   <<"AuthType">> => list(any()),
+%%   <<"BlockedTools">> => list(string()),
+%%   <<"Command">> => string(),
+%%   <<"CreatedAt">> => non_neg_integer(),
+%%   <<"Description">> => string(),
+%%   <<"Id">> => string(),
+%%   <<"Name">> => string(),
+%%   <<"OAuthConfig">> => agentic_connector_o_auth_config(),
+%%   <<"ServerType">> => list(any()),
+%%   <<"UpdatedAt">> => non_neg_integer(),
+%%   <<"Url">> => string()
+%% }
+-type agentic_connector() :: #{binary() => any()}.
+
+%% Example:
+%% agentic_connector_error() :: #{
+%%   <<"AgenticConnectorId">> => string(),
+%%   <<"ErrorCode">> => list(any()),
+%%   <<"Message">> => string()
+%% }
+-type agentic_connector_error() :: #{binary() => any()}.
+
+%% Example:
+%% agentic_connector_o_auth_config() :: #{
+%%   <<"AuthorizationUrl">> => string(),
+%%   <<"ClientId">> => string(),
+%%   <<"ClientSecretArn">> => string(),
+%%   <<"Scopes">> => list(string()),
+%%   <<"TokenUrl">> => string()
+%% }
+-type agentic_connector_o_auth_config() :: #{binary() => any()}.
+
+%% Example:
+%% agentic_connector_summary() :: #{
+%%   <<"ActivationStatus">> => list(any()),
+%%   <<"AuthType">> => list(any()),
+%%   <<"Description">> => string(),
+%%   <<"Id">> => string(),
+%%   <<"Name">> => string(),
+%%   <<"ServerType">> => list(any())
+%% }
+-type agentic_connector_summary() :: #{binary() => any()}.
+
+%% Example:
+%% agentic_context() :: #{
+%%   <<"ContextBody">> => string(),
+%%   <<"ContextBodySizeBytes">> => integer(),
+%%   <<"ContextType">> => list(any()),
+%%   <<"CreatedAt">> => non_neg_integer(),
+%%   <<"Description">> => string(),
+%%   <<"Id">> => string(),
+%%   <<"Name">> => string(),
+%%   <<"TargetFilePath">> => string(),
+%%   <<"UpdatedAt">> => non_neg_integer()
+%% }
+-type agentic_context() :: #{binary() => any()}.
+
+%% Example:
+%% agentic_context_error() :: #{
+%%   <<"AgenticContextId">> => string(),
+%%   <<"ErrorCode">> => list(any()),
+%%   <<"Message">> => string()
+%% }
+-type agentic_context_error() :: #{binary() => any()}.
+
+%% Example:
+%% agentic_context_metadata() :: #{
+%%   <<"ContextBodySizeBytes">> => integer(),
+%%   <<"ContextType">> => list(any()),
+%%   <<"CreatedAt">> => non_neg_integer(),
+%%   <<"Description">> => string(),
+%%   <<"Id">> => string(),
+%%   <<"Name">> => string(),
+%%   <<"TargetFilePath">> => string(),
+%%   <<"UpdatedAt">> => non_neg_integer()
+%% }
+-type agentic_context_metadata() :: #{binary() => any()}.
+
+%% Example:
+%% agentic_context_summary() :: #{
+%%   <<"ContextType">> => list(any()),
+%%   <<"Description">> => string(),
+%%   <<"Id">> => string(),
+%%   <<"Name">> => string()
+%% }
+-type agentic_context_summary() :: #{binary() => any()}.
+
+%% Example:
+%% agentic_persona_configuration() :: #{
+%%   <<"AgentEnforcedPolicyId">> => string(),
+%%   <<"AgentRuntimeId">> => string(),
+%%   <<"AgenticConnectorIds">> => list(string()),
+%%   <<"AgenticContextIds">> => list(string()),
+%%   <<"CreatedAt">> => non_neg_integer(),
+%%   <<"Description">> => string(),
+%%   <<"Id">> => string(),
+%%   <<"ModelIds">> => list(string()),
+%%   <<"Name">> => string(),
+%%   <<"WorkspaceEnforcedPolicyId">> => string()
+%% }
+-type agentic_persona_configuration() :: #{binary() => any()}.
+
+%% Example:
+%% agentic_persona_configuration_error() :: #{
+%%   <<"AgenticPersonaConfigurationId">> => string(),
+%%   <<"ErrorCode">> => list(any()),
+%%   <<"Message">> => string()
+%% }
+-type agentic_persona_configuration_error() :: #{binary() => any()}.
+
+%% Example:
+%% agentic_persona_configuration_summary() :: #{
+%%   <<"Description">> => string(),
+%%   <<"Id">> => string(),
+%%   <<"Name">> => string()
+%% }
+-type agentic_persona_configuration_summary() :: #{binary() => any()}.
+
+%% Example:
+%% agentic_runtime_state() :: #{
+%%   <<"ErrorCode">> => list(any()),
+%%   <<"ErrorMessage">> => string(),
+%%   <<"Status">> => list(any())
+%% }
+-type agentic_runtime_state() :: #{binary() => any()}.
+
+%% Example:
+%% agentic_workspace_configuration() :: #{
+%%   <<"AgentEnforcedPolicy">> => agent_enforced_policy_association(),
+%%   <<"AgentRuntime">> => workspace_agent_runtime(),
+%%   <<"AgenticRuntimeState">> => agentic_runtime_state(),
+%%   <<"Connectors">> => list(workspace_agentic_connector()),
+%%   <<"Contexts">> => list(workspace_agentic_context()),
+%%   <<"Models">> => list(workspace_model()),
+%%   <<"WorkspaceEnforcedPolicy">> => workspace_enforced_policy_association()
+%% }
+-type agentic_workspace_configuration() :: #{binary() => any()}.
 
 %% Example:
 %% application_not_supported_exception() :: #{
@@ -320,6 +613,31 @@
 -type application_settings_response() :: #{binary() => any()}.
 
 %% Example:
+%% associate_account_models_request() :: #{
+%%   <<"ModelIds">> := list(string())
+%% }
+-type associate_account_models_request() :: #{binary() => any()}.
+
+%% Example:
+%% associate_account_models_result() :: #{
+
+%% }
+-type associate_account_models_result() :: #{binary() => any()}.
+
+%% Example:
+%% associate_agent_enforced_policy_request() :: #{
+%%   <<"PolicyId">> := string(),
+%%   <<"WorkspaceId">> := string()
+%% }
+-type associate_agent_enforced_policy_request() :: #{binary() => any()}.
+
+%% Example:
+%% associate_agent_enforced_policy_result() :: #{
+
+%% }
+-type associate_agent_enforced_policy_result() :: #{binary() => any()}.
+
+%% Example:
 %% associate_connection_alias_request() :: #{
 %%   <<"AliasId">> := string(),
 %%   <<"ResourceId">> := string()
@@ -346,6 +664,32 @@
 -type associate_ip_groups_result() :: #{binary() => any()}.
 
 %% Example:
+%% associate_workspace_agentic_connectors_request() :: #{
+%%   <<"AgenticConnectorIds">> := list(string()),
+%%   <<"WorkspaceId">> := string()
+%% }
+-type associate_workspace_agentic_connectors_request() :: #{binary() => any()}.
+
+%% Example:
+%% associate_workspace_agentic_connectors_result() :: #{
+
+%% }
+-type associate_workspace_agentic_connectors_result() :: #{binary() => any()}.
+
+%% Example:
+%% associate_workspace_agentic_contexts_request() :: #{
+%%   <<"AgenticContextIds">> := list(string()),
+%%   <<"WorkspaceId">> := string()
+%% }
+-type associate_workspace_agentic_contexts_request() :: #{binary() => any()}.
+
+%% Example:
+%% associate_workspace_agentic_contexts_result() :: #{
+
+%% }
+-type associate_workspace_agentic_contexts_result() :: #{binary() => any()}.
+
+%% Example:
 %% associate_workspace_application_request() :: #{
 %%   <<"ApplicationId">> := string(),
 %%   <<"WorkspaceId">> := string()
@@ -357,6 +701,32 @@
 %%   <<"Association">> => workspace_resource_association()
 %% }
 -type associate_workspace_application_result() :: #{binary() => any()}.
+
+%% Example:
+%% associate_workspace_enforced_policy_request() :: #{
+%%   <<"PolicyId">> := string(),
+%%   <<"WorkspaceId">> := string()
+%% }
+-type associate_workspace_enforced_policy_request() :: #{binary() => any()}.
+
+%% Example:
+%% associate_workspace_enforced_policy_result() :: #{
+
+%% }
+-type associate_workspace_enforced_policy_result() :: #{binary() => any()}.
+
+%% Example:
+%% associate_workspace_models_request() :: #{
+%%   <<"ModelIds">> := list(string()),
+%%   <<"WorkspaceId">> := string()
+%% }
+-type associate_workspace_models_request() :: #{binary() => any()}.
+
+%% Example:
+%% associate_workspace_models_result() :: #{
+
+%% }
+-type associate_workspace_models_result() :: #{binary() => any()}.
 
 %% Example:
 %% association_state_reason() :: #{
@@ -377,6 +747,97 @@
 
 %% }
 -type authorize_ip_rules_result() :: #{binary() => any()}.
+
+%% Example:
+%% batch_get_agent_enforced_policy_request() :: #{
+%%   <<"PolicyIds">> := list(string())
+%% }
+-type batch_get_agent_enforced_policy_request() :: #{binary() => any()}.
+
+%% Example:
+%% batch_get_agent_enforced_policy_result() :: #{
+%%   <<"Errors">> => list(agent_enforced_policy_error()),
+%%   <<"Policies">> => list(agent_enforced_policy())
+%% }
+-type batch_get_agent_enforced_policy_result() :: #{binary() => any()}.
+
+%% Example:
+%% batch_get_agent_runtime_request() :: #{
+%%   <<"AgentRuntimeIds">> := list(string())
+%% }
+-type batch_get_agent_runtime_request() :: #{binary() => any()}.
+
+%% Example:
+%% batch_get_agent_runtime_result() :: #{
+%%   <<"AgentRuntimes">> => list(agent_runtime()),
+%%   <<"Errors">> => list(agent_runtime_error())
+%% }
+-type batch_get_agent_runtime_result() :: #{binary() => any()}.
+
+%% Example:
+%% batch_get_agentic_connector_request() :: #{
+%%   <<"AgenticConnectorIds">> := list(string())
+%% }
+-type batch_get_agentic_connector_request() :: #{binary() => any()}.
+
+%% Example:
+%% batch_get_agentic_connector_result() :: #{
+%%   <<"Connectors">> => list(agentic_connector()),
+%%   <<"Errors">> => list(agentic_connector_error())
+%% }
+-type batch_get_agentic_connector_result() :: #{binary() => any()}.
+
+%% Example:
+%% batch_get_agentic_context_metadata_request() :: #{
+%%   <<"AgenticContextIds">> := list(string())
+%% }
+-type batch_get_agentic_context_metadata_request() :: #{binary() => any()}.
+
+%% Example:
+%% batch_get_agentic_context_metadata_result() :: #{
+%%   <<"AgenticContextMetadata">> => list(agentic_context_metadata()),
+%%   <<"Errors">> => list(agentic_context_error())
+%% }
+-type batch_get_agentic_context_metadata_result() :: #{binary() => any()}.
+
+%% Example:
+%% batch_get_agentic_persona_configuration_request() :: #{
+%%   <<"AgenticPersonaConfigurationIds">> := list(string())
+%% }
+-type batch_get_agentic_persona_configuration_request() :: #{binary() => any()}.
+
+%% Example:
+%% batch_get_agentic_persona_configuration_result() :: #{
+%%   <<"AgenticPersonaConfigurations">> => list(agentic_persona_configuration()),
+%%   <<"Errors">> => list(agentic_persona_configuration_error())
+%% }
+-type batch_get_agentic_persona_configuration_result() :: #{binary() => any()}.
+
+%% Example:
+%% batch_get_model_request() :: #{
+%%   <<"ModelIds">> := list(string())
+%% }
+-type batch_get_model_request() :: #{binary() => any()}.
+
+%% Example:
+%% batch_get_model_result() :: #{
+%%   <<"Errors">> => list(model_error()),
+%%   <<"Models">> => list(model())
+%% }
+-type batch_get_model_result() :: #{binary() => any()}.
+
+%% Example:
+%% batch_get_workspace_enforced_policy_request() :: #{
+%%   <<"PolicyIds">> := list(string())
+%% }
+-type batch_get_workspace_enforced_policy_request() :: #{binary() => any()}.
+
+%% Example:
+%% batch_get_workspace_enforced_policy_result() :: #{
+%%   <<"Errors">> => list(workspace_enforced_policy_error()),
+%%   <<"Policies">> => list(workspace_enforced_policy())
+%% }
+-type batch_get_workspace_enforced_policy_result() :: #{binary() => any()}.
 
 %% Example:
 %% bundle_resource_association() :: #{
@@ -441,6 +902,7 @@
 
 %% Example:
 %% conflict_exception() :: #{
+%%   <<"ResourceId">> => string(),
 %%   <<"message">> => string()
 %% }
 -type conflict_exception() :: #{binary() => any()}.
@@ -508,6 +970,59 @@
 %%   <<"AccountLink">> => account_link()
 %% }
 -type create_account_link_invitation_result() :: #{binary() => any()}.
+
+%% Example:
+%% create_agent_enforced_policy_request() :: #{
+%%   <<"ClientToken">> => string(),
+%%   <<"Name">> := string(),
+%%   <<"PolicyBody">> := string(),
+%%   <<"Tags">> => list(tag())
+%% }
+-type create_agent_enforced_policy_request() :: #{binary() => any()}.
+
+%% Example:
+%% create_agent_enforced_policy_result() :: #{
+%%   <<"PolicySummary">> => agent_enforced_policy_summary()
+%% }
+-type create_agent_enforced_policy_result() :: #{binary() => any()}.
+
+%% Example:
+%% create_agentic_context_request() :: #{
+%%   <<"ClientToken">> => string(),
+%%   <<"ContextBody">> => string(),
+%%   <<"ContextType">> := list(any()),
+%%   <<"Description">> => string(),
+%%   <<"Name">> := string(),
+%%   <<"Tags">> => list(tag()),
+%%   <<"TargetFilePath">> := string()
+%% }
+-type create_agentic_context_request() :: #{binary() => any()}.
+
+%% Example:
+%% create_agentic_context_result() :: #{
+%%   <<"AgenticContextId">> => string()
+%% }
+-type create_agentic_context_result() :: #{binary() => any()}.
+
+%% Example:
+%% create_agentic_persona_configuration_request() :: #{
+%%   <<"AgentEnforcedPolicyId">> => string(),
+%%   <<"AgenticConnectorIds">> => list(string()),
+%%   <<"AgenticContextIds">> => list(string()),
+%%   <<"ClientToken">> => string(),
+%%   <<"Description">> => string(),
+%%   <<"ModelIds">> := list(string()),
+%%   <<"Name">> := string(),
+%%   <<"Tags">> => list(tag()),
+%%   <<"WorkspaceEnforcedPolicyId">> => string()
+%% }
+-type create_agentic_persona_configuration_request() :: #{binary() => any()}.
+
+%% Example:
+%% create_agentic_persona_configuration_result() :: #{
+%%   <<"AgenticPersonaConfigurationId">> => string()
+%% }
+-type create_agentic_persona_configuration_result() :: #{binary() => any()}.
 
 %% Example:
 %% create_connect_client_add_in_request() :: #{
@@ -610,6 +1125,21 @@
 %%   <<"WorkspaceBundle">> => workspace_bundle()
 %% }
 -type create_workspace_bundle_result() :: #{binary() => any()}.
+
+%% Example:
+%% create_workspace_enforced_policy_request() :: #{
+%%   <<"ClientToken">> => string(),
+%%   <<"Name">> := string(),
+%%   <<"PolicyBody">> := string(),
+%%   <<"Tags">> => list(tag())
+%% }
+-type create_workspace_enforced_policy_request() :: #{binary() => any()}.
+
+%% Example:
+%% create_workspace_enforced_policy_result() :: #{
+%%   <<"PolicySummary">> => workspace_enforced_policy_summary()
+%% }
+-type create_workspace_enforced_policy_result() :: #{binary() => any()}.
 
 %% Example:
 %% create_workspace_image_request() :: #{
@@ -725,6 +1255,42 @@
 -type delete_account_link_invitation_result() :: #{binary() => any()}.
 
 %% Example:
+%% delete_agent_enforced_policy_request() :: #{
+%%   <<"PolicyId">> := string()
+%% }
+-type delete_agent_enforced_policy_request() :: #{binary() => any()}.
+
+%% Example:
+%% delete_agent_enforced_policy_result() :: #{
+
+%% }
+-type delete_agent_enforced_policy_result() :: #{binary() => any()}.
+
+%% Example:
+%% delete_agentic_context_request() :: #{
+%%   <<"AgenticContextId">> := string()
+%% }
+-type delete_agentic_context_request() :: #{binary() => any()}.
+
+%% Example:
+%% delete_agentic_context_result() :: #{
+
+%% }
+-type delete_agentic_context_result() :: #{binary() => any()}.
+
+%% Example:
+%% delete_agentic_persona_configuration_request() :: #{
+%%   <<"AgenticPersonaConfigurationId">> := string()
+%% }
+-type delete_agentic_persona_configuration_request() :: #{binary() => any()}.
+
+%% Example:
+%% delete_agentic_persona_configuration_result() :: #{
+
+%% }
+-type delete_agentic_persona_configuration_result() :: #{binary() => any()}.
+
+%% Example:
 %% delete_client_branding_request() :: #{
 %%   <<"Platforms">> := list(list(any())()),
 %%   <<"ResourceId">> := string()
@@ -798,6 +1364,18 @@
 
 %% }
 -type delete_workspace_bundle_result() :: #{binary() => any()}.
+
+%% Example:
+%% delete_workspace_enforced_policy_request() :: #{
+%%   <<"PolicyId">> := string()
+%% }
+-type delete_workspace_enforced_policy_request() :: #{binary() => any()}.
+
+%% Example:
+%% delete_workspace_enforced_policy_result() :: #{
+
+%% }
+-type delete_workspace_enforced_policy_result() :: #{binary() => any()}.
 
 %% Example:
 %% delete_workspace_image_request() :: #{
@@ -1220,6 +1798,18 @@
 -type describe_workspaces_result() :: #{binary() => any()}.
 
 %% Example:
+%% disassociate_account_models_request() :: #{
+%%   <<"ModelIds">> := list(string())
+%% }
+-type disassociate_account_models_request() :: #{binary() => any()}.
+
+%% Example:
+%% disassociate_account_models_result() :: #{
+
+%% }
+-type disassociate_account_models_result() :: #{binary() => any()}.
+
+%% Example:
 %% disassociate_connection_alias_request() :: #{
 %%   <<"AliasId">> := string()
 %% }
@@ -1245,6 +1835,32 @@
 -type disassociate_ip_groups_result() :: #{binary() => any()}.
 
 %% Example:
+%% disassociate_workspace_agentic_connectors_request() :: #{
+%%   <<"AgenticConnectorIds">> := list(string()),
+%%   <<"WorkspaceId">> := string()
+%% }
+-type disassociate_workspace_agentic_connectors_request() :: #{binary() => any()}.
+
+%% Example:
+%% disassociate_workspace_agentic_connectors_result() :: #{
+
+%% }
+-type disassociate_workspace_agentic_connectors_result() :: #{binary() => any()}.
+
+%% Example:
+%% disassociate_workspace_agentic_contexts_request() :: #{
+%%   <<"AgenticContextIds">> := list(string()),
+%%   <<"WorkspaceId">> := string()
+%% }
+-type disassociate_workspace_agentic_contexts_request() :: #{binary() => any()}.
+
+%% Example:
+%% disassociate_workspace_agentic_contexts_result() :: #{
+
+%% }
+-type disassociate_workspace_agentic_contexts_result() :: #{binary() => any()}.
+
+%% Example:
 %% disassociate_workspace_application_request() :: #{
 %%   <<"ApplicationId">> := string(),
 %%   <<"WorkspaceId">> := string()
@@ -1256,6 +1872,19 @@
 %%   <<"Association">> => workspace_resource_association()
 %% }
 -type disassociate_workspace_application_result() :: #{binary() => any()}.
+
+%% Example:
+%% disassociate_workspace_models_request() :: #{
+%%   <<"ModelIds">> := list(string()),
+%%   <<"WorkspaceId">> := string()
+%% }
+-type disassociate_workspace_models_request() :: #{binary() => any()}.
+
+%% Example:
+%% disassociate_workspace_models_result() :: #{
+
+%% }
+-type disassociate_workspace_models_result() :: #{binary() => any()}.
 
 %% Example:
 %% error_details() :: #{
@@ -1300,6 +1929,42 @@
 %%   <<"AccountLink">> => account_link()
 %% }
 -type get_account_link_result() :: #{binary() => any()}.
+
+%% Example:
+%% get_agentic_account_setup_request() :: #{
+
+%% }
+-type get_agentic_account_setup_request() :: #{binary() => any()}.
+
+%% Example:
+%% get_agentic_account_setup_result() :: #{
+%%   <<"AgenticAccountSetup">> => agentic_account_setup()
+%% }
+-type get_agentic_account_setup_result() :: #{binary() => any()}.
+
+%% Example:
+%% get_agentic_context_request() :: #{
+%%   <<"AgenticContextId">> := string()
+%% }
+-type get_agentic_context_request() :: #{binary() => any()}.
+
+%% Example:
+%% get_agentic_context_result() :: #{
+%%   <<"AgenticContext">> => agentic_context()
+%% }
+-type get_agentic_context_result() :: #{binary() => any()}.
+
+%% Example:
+%% get_agentic_workspace_configuration_request() :: #{
+%%   <<"WorkspaceId">> := string()
+%% }
+-type get_agentic_workspace_configuration_request() :: #{binary() => any()}.
+
+%% Example:
+%% get_agentic_workspace_configuration_result() :: #{
+%%   <<"AgenticWorkspaceConfiguration">> => agentic_workspace_configuration()
+%% }
+-type get_agentic_workspace_configuration_result() :: #{binary() => any()}.
 
 %% Example:
 %% global_accelerator_for_directory() :: #{
@@ -1479,6 +2144,79 @@
 -type list_account_links_result() :: #{binary() => any()}.
 
 %% Example:
+%% list_account_models_request() :: #{
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string()
+%% }
+-type list_account_models_request() :: #{binary() => any()}.
+
+%% Example:
+%% list_account_models_result() :: #{
+%%   <<"Models">> => list(account_model()),
+%%   <<"NextToken">> => string()
+%% }
+-type list_account_models_result() :: #{binary() => any()}.
+
+%% Example:
+%% list_agent_enforced_policies_request() :: #{
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string(),
+%%   <<"Owner">> => list(any())
+%% }
+-type list_agent_enforced_policies_request() :: #{binary() => any()}.
+
+%% Example:
+%% list_agent_enforced_policies_result() :: #{
+%%   <<"NextToken">> => string(),
+%%   <<"PolicySummaries">> => list(agent_enforced_policy_list_summary())
+%% }
+-type list_agent_enforced_policies_result() :: #{binary() => any()}.
+
+%% Example:
+%% list_agentic_connectors_request() :: #{
+%%   <<"ActivationStatus">> => list(any()),
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string()
+%% }
+-type list_agentic_connectors_request() :: #{binary() => any()}.
+
+%% Example:
+%% list_agentic_connectors_result() :: #{
+%%   <<"AgenticConnectorSummaries">> => list(agentic_connector_summary()),
+%%   <<"NextToken">> => string()
+%% }
+-type list_agentic_connectors_result() :: #{binary() => any()}.
+
+%% Example:
+%% list_agentic_contexts_request() :: #{
+%%   <<"ContextType">> => list(any()),
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string()
+%% }
+-type list_agentic_contexts_request() :: #{binary() => any()}.
+
+%% Example:
+%% list_agentic_contexts_result() :: #{
+%%   <<"AgenticContextSummaries">> => list(agentic_context_summary()),
+%%   <<"NextToken">> => string()
+%% }
+-type list_agentic_contexts_result() :: #{binary() => any()}.
+
+%% Example:
+%% list_agentic_persona_configurations_request() :: #{
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string()
+%% }
+-type list_agentic_persona_configurations_request() :: #{binary() => any()}.
+
+%% Example:
+%% list_agentic_persona_configurations_result() :: #{
+%%   <<"AgenticPersonaConfigurationSummaries">> => list(agentic_persona_configuration_summary()),
+%%   <<"NextToken">> => string()
+%% }
+-type list_agentic_persona_configurations_result() :: #{binary() => any()}.
+
+%% Example:
 %% list_available_management_cidr_ranges_request() :: #{
 %%   <<"ManagementCidrRangeConstraint">> := string(),
 %%   <<"MaxResults">> => integer(),
@@ -1492,6 +2230,35 @@
 %%   <<"NextToken">> => string()
 %% }
 -type list_available_management_cidr_ranges_result() :: #{binary() => any()}.
+
+%% Example:
+%% list_supported_models_request() :: #{
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string()
+%% }
+-type list_supported_models_request() :: #{binary() => any()}.
+
+%% Example:
+%% list_supported_models_result() :: #{
+%%   <<"ModelSummaries">> => list(model_summary()),
+%%   <<"NextToken">> => string()
+%% }
+-type list_supported_models_result() :: #{binary() => any()}.
+
+%% Example:
+%% list_workspace_enforced_policies_request() :: #{
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string(),
+%%   <<"Owner">> => list(any())
+%% }
+-type list_workspace_enforced_policies_request() :: #{binary() => any()}.
+
+%% Example:
+%% list_workspace_enforced_policies_result() :: #{
+%%   <<"NextToken">> => string(),
+%%   <<"PolicySummaries">> => list(workspace_enforced_policy_list_summary())
+%% }
+-type list_workspace_enforced_policies_result() :: #{binary() => any()}.
 
 %% Example:
 %% microsoft_entra_config() :: #{
@@ -1513,6 +2280,28 @@
 %%   <<"TargetWorkspaceId">> => string()
 %% }
 -type migrate_workspace_result() :: #{binary() => any()}.
+
+%% Example:
+%% model() :: #{
+%%   <<"ModelId">> => string(),
+%%   <<"Name">> => string()
+%% }
+-type model() :: #{binary() => any()}.
+
+%% Example:
+%% model_error() :: #{
+%%   <<"ErrorCode">> => list(any()),
+%%   <<"Message">> => string(),
+%%   <<"ModelId">> => string()
+%% }
+-type model_error() :: #{binary() => any()}.
+
+%% Example:
+%% model_summary() :: #{
+%%   <<"ModelId">> => string(),
+%%   <<"Name">> => string()
+%% }
+-type model_summary() :: #{binary() => any()}.
 
 %% Example:
 %% modification_state() :: #{
@@ -1709,6 +2498,12 @@
 -type pending_create_standby_workspaces_request() :: #{binary() => any()}.
 
 %% Example:
+%% policy_apply_failed_exception() :: #{
+%%   <<"message">> => string()
+%% }
+-type policy_apply_failed_exception() :: #{binary() => any()}.
+
+%% Example:
 %% reboot_request() :: #{
 %%   <<"WorkspaceId">> => string()
 %% }
@@ -1825,6 +2620,7 @@
 %% Example:
 %% resource_not_found_exception() :: #{
 %%   <<"ResourceId">> => string(),
+%%   <<"ResourceType">> => string(),
 %%   <<"message">> => string()
 %% }
 -type resource_not_found_exception() :: #{binary() => any()}.
@@ -1888,6 +2684,16 @@
 -type selfservice_permissions() :: #{binary() => any()}.
 
 %% Example:
+%% service_quota_exceeded_exception() :: #{
+%%   <<"QuotaCode">> => string(),
+%%   <<"ResourceId">> => string(),
+%%   <<"ResourceType">> => string(),
+%%   <<"ServiceCode">> => string(),
+%%   <<"message">> => string()
+%% }
+-type service_quota_exceeded_exception() :: #{binary() => any()}.
+
+%% Example:
 %% snapshot() :: #{
 %%   <<"SnapshotTime">> => non_neg_integer()
 %% }
@@ -1910,6 +2716,18 @@
 %%   <<"StandbyWorkspaceId">> => string()
 %% }
 -type standby_workspaces_properties() :: #{binary() => any()}.
+
+%% Example:
+%% start_agentic_account_setup_request() :: #{
+%%   <<"ClientToken">> => string()
+%% }
+-type start_agentic_account_setup_request() :: #{binary() => any()}.
+
+%% Example:
+%% start_agentic_account_setup_result() :: #{
+%%   <<"AgenticAccountSetup">> => agentic_account_setup()
+%% }
+-type start_agentic_account_setup_result() :: #{binary() => any()}.
 
 %% Example:
 %% start_request() :: #{
@@ -2037,6 +2855,12 @@
 -type terminate_workspaces_result() :: #{binary() => any()}.
 
 %% Example:
+%% throttling_exception() :: #{
+%%   <<"message">> => string()
+%% }
+-type throttling_exception() :: #{binary() => any()}.
+
+%% Example:
 %% timeout_settings() :: #{
 %%   <<"DisconnectTimeoutInSeconds">> => integer(),
 %%   <<"IdleDisconnectTimeoutInSeconds">> => integer(),
@@ -2055,6 +2879,19 @@
 %%   <<"message">> => string()
 %% }
 -type unsupported_workspace_configuration_exception() :: #{binary() => any()}.
+
+%% Example:
+%% update_agentic_connector_activation_status_request() :: #{
+%%   <<"ActivationStatus">> := list(any()),
+%%   <<"AgenticConnectorId">> := string()
+%% }
+-type update_agentic_connector_activation_status_request() :: #{binary() => any()}.
+
+%% Example:
+%% update_agentic_connector_activation_status_result() :: #{
+%%   <<"AgenticConnector">> => agentic_connector()
+%% }
+-type update_agentic_connector_activation_status_result() :: #{binary() => any()}.
 
 %% Example:
 %% update_connect_client_add_in_request() :: #{
@@ -2209,6 +3046,7 @@
 %%   <<"UserName">> => string(),
 %%   <<"UserVolumeEncryptionEnabled">> => boolean(),
 %%   <<"VolumeEncryptionKey">> => string(),
+%%   <<"WorkspaceCategory">> => list(any()),
 %%   <<"WorkspaceId">> => string(),
 %%   <<"WorkspaceName">> => string(),
 %%   <<"WorkspaceProperties">> => workspace_properties()
@@ -2229,6 +3067,29 @@
 %%   <<"DeviceTypeZeroClient">> => list(any())
 %% }
 -type workspace_access_properties() :: #{binary() => any()}.
+
+%% Example:
+%% workspace_agent_runtime() :: #{
+%%   <<"Id">> => string(),
+%%   <<"Name">> => string()
+%% }
+-type workspace_agent_runtime() :: #{binary() => any()}.
+
+%% Example:
+%% workspace_agentic_connector() :: #{
+%%   <<"Id">> => string(),
+%%   <<"Name">> => string()
+%% }
+-type workspace_agentic_connector() :: #{binary() => any()}.
+
+%% Example:
+%% workspace_agentic_context() :: #{
+%%   <<"ContextType">> => list(any()),
+%%   <<"FileName">> => string(),
+%%   <<"Id">> => string(),
+%%   <<"Name">> => string()
+%% }
+-type workspace_agentic_context() :: #{binary() => any()}.
 
 %% Example:
 %% workspace_bundle() :: #{
@@ -2303,6 +3164,50 @@
 -type workspace_directory() :: #{binary() => any()}.
 
 %% Example:
+%% workspace_enforced_policy() :: #{
+%%   <<"CreatedAt">> => non_neg_integer(),
+%%   <<"Id">> => string(),
+%%   <<"Name">> => string(),
+%%   <<"Owner">> => list(any()),
+%%   <<"PolicyBody">> => string()
+%% }
+-type workspace_enforced_policy() :: #{binary() => any()}.
+
+%% Example:
+%% workspace_enforced_policy_association() :: #{
+%%   <<"ErrorCode">> => list(any()),
+%%   <<"ErrorMessage">> => string(),
+%%   <<"PolicyId">> => string(),
+%%   <<"SyncStatus">> => list(any())
+%% }
+-type workspace_enforced_policy_association() :: #{binary() => any()}.
+
+%% Example:
+%% workspace_enforced_policy_error() :: #{
+%%   <<"ErrorCode">> => list(any()),
+%%   <<"Message">> => string(),
+%%   <<"PolicyId">> => string()
+%% }
+-type workspace_enforced_policy_error() :: #{binary() => any()}.
+
+%% Example:
+%% workspace_enforced_policy_list_summary() :: #{
+%%   <<"Id">> => string(),
+%%   <<"Name">> => string(),
+%%   <<"Owner">> => list(any())
+%% }
+-type workspace_enforced_policy_list_summary() :: #{binary() => any()}.
+
+%% Example:
+%% workspace_enforced_policy_summary() :: #{
+%%   <<"CreatedAt">> => non_neg_integer(),
+%%   <<"Id">> => string(),
+%%   <<"Name">> => string(),
+%%   <<"Owner">> => list(any())
+%% }
+-type workspace_enforced_policy_summary() :: #{binary() => any()}.
+
+%% Example:
 %% workspace_image() :: #{
 %%   <<"Created">> => non_neg_integer(),
 %%   <<"Description">> => string(),
@@ -2320,6 +3225,13 @@
 -type workspace_image() :: #{binary() => any()}.
 
 %% Example:
+%% workspace_model() :: #{
+%%   <<"Id">> => string(),
+%%   <<"Name">> => string()
+%% }
+-type workspace_model() :: #{binary() => any()}.
+
+%% Example:
 %% workspace_properties() :: #{
 %%   <<"ComputeTypeName">> => list(any()),
 %%   <<"GlobalAccelerator">> => global_accelerator_for_work_space(),
@@ -2335,6 +3247,7 @@
 
 %% Example:
 %% workspace_request() :: #{
+%%   <<"AgenticPersonaConfigurationId">> => string(),
 %%   <<"BundleId">> => string(),
 %%   <<"DirectoryId">> => string(),
 %%   <<"Ipv6Address">> => string(),
@@ -2421,6 +3334,22 @@
     conflict_exception() | 
     access_denied_exception().
 
+-type associate_account_models_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    service_quota_exceeded_exception() | 
+    resource_not_found_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type associate_agent_enforced_policy_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    policy_apply_failed_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
 -type associate_connection_alias_errors() ::
     resource_not_found_exception() | 
     resource_associated_exception() | 
@@ -2437,6 +3366,22 @@
     invalid_parameter_values_exception() | 
     access_denied_exception().
 
+-type associate_workspace_agentic_connectors_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    service_quota_exceeded_exception() | 
+    resource_not_found_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type associate_workspace_agentic_contexts_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    service_quota_exceeded_exception() | 
+    resource_not_found_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
 -type associate_workspace_application_errors() ::
     resource_not_found_exception() | 
     resource_in_use_exception() | 
@@ -2449,11 +3394,62 @@
     application_not_supported_exception() | 
     access_denied_exception().
 
+-type associate_workspace_enforced_policy_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    policy_apply_failed_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type associate_workspace_models_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    service_quota_exceeded_exception() | 
+    resource_not_found_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
 -type authorize_ip_rules_errors() ::
     resource_not_found_exception() | 
     resource_limit_exceeded_exception() | 
     invalid_resource_state_exception() | 
     invalid_parameter_values_exception() | 
+    access_denied_exception().
+
+-type batch_get_agent_enforced_policy_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    access_denied_exception().
+
+-type batch_get_agent_runtime_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    access_denied_exception().
+
+-type batch_get_agentic_connector_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    access_denied_exception().
+
+-type batch_get_agentic_context_metadata_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    access_denied_exception().
+
+-type batch_get_agentic_persona_configuration_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    access_denied_exception().
+
+-type batch_get_model_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    access_denied_exception().
+
+-type batch_get_workspace_enforced_policy_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
     access_denied_exception().
 
 -type copy_workspace_image_errors() ::
@@ -2468,6 +3464,29 @@
 -type create_account_link_invitation_errors() ::
     validation_exception() | 
     internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type create_agent_enforced_policy_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    service_quota_exceeded_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type create_agentic_context_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    service_quota_exceeded_exception() | 
+    resource_not_found_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type create_agentic_persona_configuration_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    service_quota_exceeded_exception() | 
+    resource_not_found_exception() | 
     conflict_exception() | 
     access_denied_exception().
 
@@ -2522,6 +3541,13 @@
     invalid_parameter_values_exception() | 
     access_denied_exception().
 
+-type create_workspace_enforced_policy_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    service_quota_exceeded_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
 -type create_workspace_image_errors() ::
     resource_not_found_exception() | 
     resource_limit_exceeded_exception() | 
@@ -2547,6 +3573,27 @@
     validation_exception() | 
     resource_not_found_exception() | 
     internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type delete_agent_enforced_policy_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type delete_agentic_context_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type delete_agentic_persona_configuration_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
     conflict_exception() | 
     access_denied_exception().
 
@@ -2582,6 +3629,13 @@
     resource_not_found_exception() | 
     resource_associated_exception() | 
     invalid_parameter_values_exception() | 
+    access_denied_exception().
+
+-type delete_workspace_enforced_policy_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    conflict_exception() | 
     access_denied_exception().
 
 -type delete_workspace_image_errors() ::
@@ -2713,6 +3767,12 @@
     invalid_parameter_values_exception() | 
     access_denied_exception().
 
+-type disassociate_account_models_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
 -type disassociate_connection_alias_errors() ::
     resource_not_found_exception() | 
     operation_not_supported_exception() | 
@@ -2727,6 +3787,20 @@
     invalid_parameter_values_exception() | 
     access_denied_exception().
 
+-type disassociate_workspace_agentic_connectors_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type disassociate_workspace_agentic_contexts_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
 -type disassociate_workspace_application_errors() ::
     resource_not_found_exception() | 
     resource_in_use_exception() | 
@@ -2734,10 +3808,33 @@
     invalid_parameter_values_exception() | 
     access_denied_exception().
 
+-type disassociate_workspace_models_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
 -type get_account_link_errors() ::
     validation_exception() | 
     resource_not_found_exception() | 
     internal_server_exception() | 
+    access_denied_exception().
+
+-type get_agentic_account_setup_errors() ::
+    throttling_exception() | 
+    access_denied_exception().
+
+-type get_agentic_context_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    access_denied_exception().
+
+-type get_agentic_workspace_configuration_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
     access_denied_exception().
 
 -type import_client_branding_errors() ::
@@ -2767,8 +3864,43 @@
     internal_server_exception() | 
     access_denied_exception().
 
+-type list_account_models_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    access_denied_exception().
+
+-type list_agent_enforced_policies_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    access_denied_exception().
+
+-type list_agentic_connectors_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    access_denied_exception().
+
+-type list_agentic_contexts_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    access_denied_exception().
+
+-type list_agentic_persona_configurations_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    access_denied_exception().
+
 -type list_available_management_cidr_ranges_errors() ::
     invalid_parameter_values_exception() | 
+    access_denied_exception().
+
+-type list_supported_models_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    access_denied_exception().
+
+-type list_workspace_enforced_policies_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
     access_denied_exception().
 
 -type migrate_workspace_errors() ::
@@ -2885,6 +4017,11 @@
     invalid_parameter_values_exception() | 
     access_denied_exception().
 
+-type start_agentic_account_setup_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    access_denied_exception().
+
 -type start_workspaces_pool_errors() ::
     resource_not_found_exception() | 
     resource_limit_exceeded_exception() | 
@@ -2913,6 +4050,14 @@
     operation_not_supported_exception() | 
     operation_in_progress_exception() | 
     invalid_parameter_values_exception() | 
+    access_denied_exception().
+
+-type update_agentic_connector_activation_status_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    service_quota_exceeded_exception() | 
+    resource_not_found_exception() | 
+    conflict_exception() | 
     access_denied_exception().
 
 -type update_connect_client_add_in_errors() ::
@@ -2983,6 +4128,55 @@ accept_account_link_invitation(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"AcceptAccountLinkInvitation">>, Input, Options).
 
+%% @doc Adds models from the supported model catalog to your account's
+%% model list.
+%%
+%% The operation ignores models that are already on the list. You can specify
+%% up to 25 models in a request. If a model isn't in the supported model
+%% catalog, the operation returns an error. If the request would exceed the
+%% maximum number of models on your account's model list, the operation
+%% returns `ServiceQuotaExceededException'.
+-spec associate_account_models(aws_client:aws_client(), associate_account_models_request()) ->
+    {ok, associate_account_models_result(), tuple()} |
+    {error, any()} |
+    {error, associate_account_models_errors(), tuple()}.
+associate_account_models(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    associate_account_models(Client, Input, []).
+
+-spec associate_account_models(aws_client:aws_client(), associate_account_models_request(), proplists:proplist()) ->
+    {ok, associate_account_models_result(), tuple()} |
+    {error, any()} |
+    {error, associate_account_models_errors(), tuple()}.
+associate_account_models(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"AssociateAccountModels">>, Input, Options).
+
+%% @doc Associates an agent-enforced policy with the specified WorkSpace,
+%% replacing its current agent-enforced policy.
+%%
+%% If the WorkSpace can't apply the policy, the policy stays associated
+%% and the operation returns `PolicyApplyFailedException'. If the
+%% WorkSpace is in a state that doesn't allow the change, the policy is
+%% being deleted, or another request changed the WorkSpace's
+%% agent-enforced policy at the same time, the operation returns
+%% `ConflictException'.
+-spec associate_agent_enforced_policy(aws_client:aws_client(), associate_agent_enforced_policy_request()) ->
+    {ok, associate_agent_enforced_policy_result(), tuple()} |
+    {error, any()} |
+    {error, associate_agent_enforced_policy_errors(), tuple()}.
+associate_agent_enforced_policy(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    associate_agent_enforced_policy(Client, Input, []).
+
+-spec associate_agent_enforced_policy(aws_client:aws_client(), associate_agent_enforced_policy_request(), proplists:proplist()) ->
+    {ok, associate_agent_enforced_policy_result(), tuple()} |
+    {error, any()} |
+    {error, associate_agent_enforced_policy_errors(), tuple()}.
+associate_agent_enforced_policy(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"AssociateAgentEnforcedPolicy">>, Input, Options).
+
 %% @doc Associates the specified connection alias with the specified
 %% directory to enable
 %% cross-Region redirection.
@@ -3030,6 +4224,51 @@ associate_ip_groups(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"AssociateIpGroups">>, Input, Options).
 
+%% @doc Associates agentic connectors with the specified WorkSpace.
+%%
+%% The operation ignores connectors that are already associated with the
+%% WorkSpace. The connectors must be activated for your account. To activate
+%% a connector, call `UpdateAgenticConnectorActivationStatus'. A
+%% WorkSpace can have up to 25 connectors. If the request would exceed this
+%% limit, the operation returns `ServiceQuotaExceededException'.
+-spec associate_workspace_agentic_connectors(aws_client:aws_client(), associate_workspace_agentic_connectors_request()) ->
+    {ok, associate_workspace_agentic_connectors_result(), tuple()} |
+    {error, any()} |
+    {error, associate_workspace_agentic_connectors_errors(), tuple()}.
+associate_workspace_agentic_connectors(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    associate_workspace_agentic_connectors(Client, Input, []).
+
+-spec associate_workspace_agentic_connectors(aws_client:aws_client(), associate_workspace_agentic_connectors_request(), proplists:proplist()) ->
+    {ok, associate_workspace_agentic_connectors_result(), tuple()} |
+    {error, any()} |
+    {error, associate_workspace_agentic_connectors_errors(), tuple()}.
+associate_workspace_agentic_connectors(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"AssociateWorkspaceAgenticConnectors">>, Input, Options).
+
+%% @doc Associates agentic contexts with the specified WorkSpace.
+%%
+%% The operation ignores contexts that are already associated with the
+%% WorkSpace. A WorkSpace can have up to 50 contexts. If the request would
+%% exceed this limit, the operation returns
+%% `ServiceQuotaExceededException'.
+-spec associate_workspace_agentic_contexts(aws_client:aws_client(), associate_workspace_agentic_contexts_request()) ->
+    {ok, associate_workspace_agentic_contexts_result(), tuple()} |
+    {error, any()} |
+    {error, associate_workspace_agentic_contexts_errors(), tuple()}.
+associate_workspace_agentic_contexts(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    associate_workspace_agentic_contexts(Client, Input, []).
+
+-spec associate_workspace_agentic_contexts(aws_client:aws_client(), associate_workspace_agentic_contexts_request(), proplists:proplist()) ->
+    {ok, associate_workspace_agentic_contexts_result(), tuple()} |
+    {error, any()} |
+    {error, associate_workspace_agentic_contexts_errors(), tuple()}.
+associate_workspace_agentic_contexts(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"AssociateWorkspaceAgenticContexts">>, Input, Options).
+
 %% @doc Associates the specified application to the specified WorkSpace.
 -spec associate_workspace_application(aws_client:aws_client(), associate_workspace_application_request()) ->
     {ok, associate_workspace_application_result(), tuple()} |
@@ -3046,6 +4285,53 @@ associate_workspace_application(Client, Input)
 associate_workspace_application(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"AssociateWorkspaceApplication">>, Input, Options).
+
+%% @doc Associates a WorkSpace-enforced policy with the specified WorkSpace,
+%% replacing its current WorkSpace-enforced policy.
+%%
+%% If the WorkSpace can't apply the policy, the policy stays associated
+%% and the operation returns `PolicyApplyFailedException'. If the
+%% WorkSpace is in a state that doesn't allow the change, the policy is
+%% being deleted, or another request changed the WorkSpace's
+%% WorkSpace-enforced policy at the same time, the operation returns
+%% `ConflictException'.
+-spec associate_workspace_enforced_policy(aws_client:aws_client(), associate_workspace_enforced_policy_request()) ->
+    {ok, associate_workspace_enforced_policy_result(), tuple()} |
+    {error, any()} |
+    {error, associate_workspace_enforced_policy_errors(), tuple()}.
+associate_workspace_enforced_policy(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    associate_workspace_enforced_policy(Client, Input, []).
+
+-spec associate_workspace_enforced_policy(aws_client:aws_client(), associate_workspace_enforced_policy_request(), proplists:proplist()) ->
+    {ok, associate_workspace_enforced_policy_result(), tuple()} |
+    {error, any()} |
+    {error, associate_workspace_enforced_policy_errors(), tuple()}.
+associate_workspace_enforced_policy(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"AssociateWorkspaceEnforcedPolicy">>, Input, Options).
+
+%% @doc Associates models with the specified WorkSpace.
+%%
+%% The models must be on your account's model list. The operation ignores
+%% models that are already associated with the WorkSpace. A WorkSpace can
+%% have up to 25 models. If the request would exceed this limit, the
+%% operation returns `ServiceQuotaExceededException'.
+-spec associate_workspace_models(aws_client:aws_client(), associate_workspace_models_request()) ->
+    {ok, associate_workspace_models_result(), tuple()} |
+    {error, any()} |
+    {error, associate_workspace_models_errors(), tuple()}.
+associate_workspace_models(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    associate_workspace_models(Client, Input, []).
+
+-spec associate_workspace_models(aws_client:aws_client(), associate_workspace_models_request(), proplists:proplist()) ->
+    {ok, associate_workspace_models_result(), tuple()} |
+    {error, any()} |
+    {error, associate_workspace_models_errors(), tuple()}.
+associate_workspace_models(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"AssociateWorkspaceModels">>, Input, Options).
 
 %% @doc Adds one or more rules to the specified IP access control group.
 %%
@@ -3067,6 +4353,133 @@ authorize_ip_rules(Client, Input)
 authorize_ip_rules(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"AuthorizeIpRules">>, Input, Options).
+
+%% @doc Describes the specified agent-enforced policies.
+-spec batch_get_agent_enforced_policy(aws_client:aws_client(), batch_get_agent_enforced_policy_request()) ->
+    {ok, batch_get_agent_enforced_policy_result(), tuple()} |
+    {error, any()} |
+    {error, batch_get_agent_enforced_policy_errors(), tuple()}.
+batch_get_agent_enforced_policy(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    batch_get_agent_enforced_policy(Client, Input, []).
+
+-spec batch_get_agent_enforced_policy(aws_client:aws_client(), batch_get_agent_enforced_policy_request(), proplists:proplist()) ->
+    {ok, batch_get_agent_enforced_policy_result(), tuple()} |
+    {error, any()} |
+    {error, batch_get_agent_enforced_policy_errors(), tuple()}.
+batch_get_agent_enforced_policy(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"BatchGetAgentEnforcedPolicy">>, Input, Options).
+
+%% @doc Describes the specified agent runtimes.
+-spec batch_get_agent_runtime(aws_client:aws_client(), batch_get_agent_runtime_request()) ->
+    {ok, batch_get_agent_runtime_result(), tuple()} |
+    {error, any()} |
+    {error, batch_get_agent_runtime_errors(), tuple()}.
+batch_get_agent_runtime(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    batch_get_agent_runtime(Client, Input, []).
+
+-spec batch_get_agent_runtime(aws_client:aws_client(), batch_get_agent_runtime_request(), proplists:proplist()) ->
+    {ok, batch_get_agent_runtime_result(), tuple()} |
+    {error, any()} |
+    {error, batch_get_agent_runtime_errors(), tuple()}.
+batch_get_agent_runtime(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"BatchGetAgentRuntime">>, Input, Options).
+
+%% @doc Describes the specified agentic connectors.
+-spec batch_get_agentic_connector(aws_client:aws_client(), batch_get_agentic_connector_request()) ->
+    {ok, batch_get_agentic_connector_result(), tuple()} |
+    {error, any()} |
+    {error, batch_get_agentic_connector_errors(), tuple()}.
+batch_get_agentic_connector(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    batch_get_agentic_connector(Client, Input, []).
+
+-spec batch_get_agentic_connector(aws_client:aws_client(), batch_get_agentic_connector_request(), proplists:proplist()) ->
+    {ok, batch_get_agentic_connector_result(), tuple()} |
+    {error, any()} |
+    {error, batch_get_agentic_connector_errors(), tuple()}.
+batch_get_agentic_connector(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"BatchGetAgenticConnector">>, Input, Options).
+
+%% @doc Describes the specified agentic contexts, without their bodies.
+%%
+%% To get the body of a context, call `GetAgenticContext'. If you
+%% don't have permission to describe any one of the specified contexts,
+%% the operation returns `AccessDeniedException' and no results.
+-spec batch_get_agentic_context_metadata(aws_client:aws_client(), batch_get_agentic_context_metadata_request()) ->
+    {ok, batch_get_agentic_context_metadata_result(), tuple()} |
+    {error, any()} |
+    {error, batch_get_agentic_context_metadata_errors(), tuple()}.
+batch_get_agentic_context_metadata(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    batch_get_agentic_context_metadata(Client, Input, []).
+
+-spec batch_get_agentic_context_metadata(aws_client:aws_client(), batch_get_agentic_context_metadata_request(), proplists:proplist()) ->
+    {ok, batch_get_agentic_context_metadata_result(), tuple()} |
+    {error, any()} |
+    {error, batch_get_agentic_context_metadata_errors(), tuple()}.
+batch_get_agentic_context_metadata(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"BatchGetAgenticContextMetadata">>, Input, Options).
+
+%% @doc Describes the specified agentic persona configurations.
+%%
+%% If you don't have permission to describe any one of the specified
+%% persona configurations, the operation returns `AccessDeniedException'
+%% and no results.
+-spec batch_get_agentic_persona_configuration(aws_client:aws_client(), batch_get_agentic_persona_configuration_request()) ->
+    {ok, batch_get_agentic_persona_configuration_result(), tuple()} |
+    {error, any()} |
+    {error, batch_get_agentic_persona_configuration_errors(), tuple()}.
+batch_get_agentic_persona_configuration(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    batch_get_agentic_persona_configuration(Client, Input, []).
+
+-spec batch_get_agentic_persona_configuration(aws_client:aws_client(), batch_get_agentic_persona_configuration_request(), proplists:proplist()) ->
+    {ok, batch_get_agentic_persona_configuration_result(), tuple()} |
+    {error, any()} |
+    {error, batch_get_agentic_persona_configuration_errors(), tuple()}.
+batch_get_agentic_persona_configuration(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"BatchGetAgenticPersonaConfiguration">>, Input, Options).
+
+%% @doc Describes the specified models from the supported model catalog.
+-spec batch_get_model(aws_client:aws_client(), batch_get_model_request()) ->
+    {ok, batch_get_model_result(), tuple()} |
+    {error, any()} |
+    {error, batch_get_model_errors(), tuple()}.
+batch_get_model(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    batch_get_model(Client, Input, []).
+
+-spec batch_get_model(aws_client:aws_client(), batch_get_model_request(), proplists:proplist()) ->
+    {ok, batch_get_model_result(), tuple()} |
+    {error, any()} |
+    {error, batch_get_model_errors(), tuple()}.
+batch_get_model(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"BatchGetModel">>, Input, Options).
+
+%% @doc Describes the specified WorkSpace-enforced policies.
+-spec batch_get_workspace_enforced_policy(aws_client:aws_client(), batch_get_workspace_enforced_policy_request()) ->
+    {ok, batch_get_workspace_enforced_policy_result(), tuple()} |
+    {error, any()} |
+    {error, batch_get_workspace_enforced_policy_errors(), tuple()}.
+batch_get_workspace_enforced_policy(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    batch_get_workspace_enforced_policy(Client, Input, []).
+
+-spec batch_get_workspace_enforced_policy(aws_client:aws_client(), batch_get_workspace_enforced_policy_request(), proplists:proplist()) ->
+    {ok, batch_get_workspace_enforced_policy_result(), tuple()} |
+    {error, any()} |
+    {error, batch_get_workspace_enforced_policy_errors(), tuple()}.
+batch_get_workspace_enforced_policy(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"BatchGetWorkspaceEnforcedPolicy">>, Input, Options).
 
 %% @doc Copies the specified image from the specified Region to the current
 %% Region.
@@ -3124,6 +4537,79 @@ create_account_link_invitation(Client, Input)
 create_account_link_invitation(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"CreateAccountLinkInvitation">>, Input, Options).
+
+%% @doc Creates an agent-enforced policy, which the agent on the WorkSpace
+%% applies.
+%%
+%% The name must be unique among the agent-enforced policies in your account.
+%% If it isn't, the operation returns `ConflictException', and its
+%% `ResourceId' identifies the existing policy. If your account would
+%% exceed its maximum number of agent-enforced policies, the operation
+%% returns `ServiceQuotaExceededException'.
+-spec create_agent_enforced_policy(aws_client:aws_client(), create_agent_enforced_policy_request()) ->
+    {ok, create_agent_enforced_policy_result(), tuple()} |
+    {error, any()} |
+    {error, create_agent_enforced_policy_errors(), tuple()}.
+create_agent_enforced_policy(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    create_agent_enforced_policy(Client, Input, []).
+
+-spec create_agent_enforced_policy(aws_client:aws_client(), create_agent_enforced_policy_request(), proplists:proplist()) ->
+    {ok, create_agent_enforced_policy_result(), tuple()} |
+    {error, any()} |
+    {error, create_agent_enforced_policy_errors(), tuple()}.
+create_agent_enforced_policy(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"CreateAgentEnforcedPolicy">>, Input, Options).
+
+%% @doc Creates an agentic context, which is Markdown content that the
+%% service writes to a file on the WorkSpace for the agent to use.
+%%
+%% The name must be unique among the contexts in your account. If it
+%% isn't, the operation returns `ConflictException', and its
+%% `ResourceId' identifies the existing context. If the tags would exceed
+%% the limit of 50 tags per resource, the operation returns
+%% `ServiceQuotaExceededException'.
+-spec create_agentic_context(aws_client:aws_client(), create_agentic_context_request()) ->
+    {ok, create_agentic_context_result(), tuple()} |
+    {error, any()} |
+    {error, create_agentic_context_errors(), tuple()}.
+create_agentic_context(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    create_agentic_context(Client, Input, []).
+
+-spec create_agentic_context(aws_client:aws_client(), create_agentic_context_request(), proplists:proplist()) ->
+    {ok, create_agentic_context_result(), tuple()} |
+    {error, any()} |
+    {error, create_agentic_context_errors(), tuple()}.
+create_agentic_context(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"CreateAgenticContext">>, Input, Options).
+
+%% @doc Creates an Amazon WorkSpaces agentic persona configuration with the
+%% specified models, connectors, contexts, and enforced policies.
+%%
+%% The name must be unique among the persona configurations in your account.
+%%
+%% If the name is in use, the operation returns `ConflictException', and
+%% its `ResourceId' identifies the existing persona configuration. If you
+%% exceed the persona or tag limit, it returns
+%% `ServiceQuotaExceededException'.
+-spec create_agentic_persona_configuration(aws_client:aws_client(), create_agentic_persona_configuration_request()) ->
+    {ok, create_agentic_persona_configuration_result(), tuple()} |
+    {error, any()} |
+    {error, create_agentic_persona_configuration_errors(), tuple()}.
+create_agentic_persona_configuration(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    create_agentic_persona_configuration(Client, Input, []).
+
+-spec create_agentic_persona_configuration(aws_client:aws_client(), create_agentic_persona_configuration_request(), proplists:proplist()) ->
+    {ok, create_agentic_persona_configuration_result(), tuple()} |
+    {error, any()} |
+    {error, create_agentic_persona_configuration_errors(), tuple()}.
+create_agentic_persona_configuration(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"CreateAgenticPersonaConfiguration">>, Input, Options).
 
 %% @doc Creates a client-add-in for Connect Customer within a directory.
 %%
@@ -3302,6 +4788,29 @@ create_workspace_bundle(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"CreateWorkspaceBundle">>, Input, Options).
 
+%% @doc Creates a WorkSpace-enforced policy, which the WorkSpace applies.
+%%
+%% The name must be unique among the WorkSpace-enforced policies in your
+%% account. If it isn't, the operation returns `ConflictException',
+%% and its `ResourceId' identifies the existing policy. If your account
+%% would exceed its maximum number of WorkSpace-enforced policies, the
+%% operation returns `ServiceQuotaExceededException'.
+-spec create_workspace_enforced_policy(aws_client:aws_client(), create_workspace_enforced_policy_request()) ->
+    {ok, create_workspace_enforced_policy_result(), tuple()} |
+    {error, any()} |
+    {error, create_workspace_enforced_policy_errors(), tuple()}.
+create_workspace_enforced_policy(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    create_workspace_enforced_policy(Client, Input, []).
+
+-spec create_workspace_enforced_policy(aws_client:aws_client(), create_workspace_enforced_policy_request(), proplists:proplist()) ->
+    {ok, create_workspace_enforced_policy_result(), tuple()} |
+    {error, any()} |
+    {error, create_workspace_enforced_policy_errors(), tuple()}.
+create_workspace_enforced_policy(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"CreateWorkspaceEnforcedPolicy">>, Input, Options).
+
 %% @doc Creates a new WorkSpace image from an existing WorkSpace.
 -spec create_workspace_image(aws_client:aws_client(), create_workspace_image_request()) ->
     {ok, create_workspace_image_result(), tuple()} |
@@ -3401,6 +4910,74 @@ delete_account_link_invitation(Client, Input)
 delete_account_link_invitation(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"DeleteAccountLinkInvitation">>, Input, Options).
+
+%% @doc Deletes an agent-enforced policy that you created.
+%%
+%% You can't undo this action. You can't delete a policy that Amazon
+%% owns. If you try, the operation returns `ValidationException'. You
+%% can't delete a policy that a persona configuration or a WorkSpace
+%% uses. If you try, the operation returns `ConflictException', and its
+%% `ResourceId' identifies a persona configuration or WorkSpace that uses
+%% the policy.
+-spec delete_agent_enforced_policy(aws_client:aws_client(), delete_agent_enforced_policy_request()) ->
+    {ok, delete_agent_enforced_policy_result(), tuple()} |
+    {error, any()} |
+    {error, delete_agent_enforced_policy_errors(), tuple()}.
+delete_agent_enforced_policy(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    delete_agent_enforced_policy(Client, Input, []).
+
+-spec delete_agent_enforced_policy(aws_client:aws_client(), delete_agent_enforced_policy_request(), proplists:proplist()) ->
+    {ok, delete_agent_enforced_policy_result(), tuple()} |
+    {error, any()} |
+    {error, delete_agent_enforced_policy_errors(), tuple()}.
+delete_agent_enforced_policy(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DeleteAgentEnforcedPolicy">>, Input, Options).
+
+%% @doc Deletes an agentic context.
+%%
+%% You can't undo this action. You can't delete a context that a
+%% persona configuration or WorkSpace uses. If you try, the operation returns
+%% `ConflictException', and its `ResourceId' identifies a persona
+%% configuration or WorkSpace that uses the context.
+-spec delete_agentic_context(aws_client:aws_client(), delete_agentic_context_request()) ->
+    {ok, delete_agentic_context_result(), tuple()} |
+    {error, any()} |
+    {error, delete_agentic_context_errors(), tuple()}.
+delete_agentic_context(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    delete_agentic_context(Client, Input, []).
+
+-spec delete_agentic_context(aws_client:aws_client(), delete_agentic_context_request(), proplists:proplist()) ->
+    {ok, delete_agentic_context_result(), tuple()} |
+    {error, any()} |
+    {error, delete_agentic_context_errors(), tuple()}.
+delete_agentic_context(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DeleteAgenticContext">>, Input, Options).
+
+%% @doc Deletes an agentic persona configuration.
+%%
+%% You can't undo this action. Deleting a persona configuration
+%% doesn't affect WorkSpaces that you already created with it. If another
+%% request is already deleting the persona configuration, the operation
+%% returns `ConflictException'.
+-spec delete_agentic_persona_configuration(aws_client:aws_client(), delete_agentic_persona_configuration_request()) ->
+    {ok, delete_agentic_persona_configuration_result(), tuple()} |
+    {error, any()} |
+    {error, delete_agentic_persona_configuration_errors(), tuple()}.
+delete_agentic_persona_configuration(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    delete_agentic_persona_configuration(Client, Input, []).
+
+-spec delete_agentic_persona_configuration(aws_client:aws_client(), delete_agentic_persona_configuration_request(), proplists:proplist()) ->
+    {ok, delete_agentic_persona_configuration_result(), tuple()} |
+    {error, any()} |
+    {error, delete_agentic_persona_configuration_errors(), tuple()}.
+delete_agentic_persona_configuration(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DeleteAgenticPersonaConfiguration">>, Input, Options).
 
 %% @doc Deletes customized client branding.
 %%
@@ -3545,6 +5122,30 @@ delete_workspace_bundle(Client, Input)
 delete_workspace_bundle(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"DeleteWorkspaceBundle">>, Input, Options).
+
+%% @doc Deletes a WorkSpace-enforced policy that you created.
+%%
+%% You can't undo this action. You can't delete a policy that Amazon
+%% owns. If you try, the operation returns `ValidationException'. You
+%% can't delete a policy that a persona configuration or a WorkSpace
+%% uses. If you try, the operation returns `ConflictException', and its
+%% `ResourceId' identifies a persona configuration or WorkSpace that uses
+%% the policy.
+-spec delete_workspace_enforced_policy(aws_client:aws_client(), delete_workspace_enforced_policy_request()) ->
+    {ok, delete_workspace_enforced_policy_result(), tuple()} |
+    {error, any()} |
+    {error, delete_workspace_enforced_policy_errors(), tuple()}.
+delete_workspace_enforced_policy(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    delete_workspace_enforced_policy(Client, Input, []).
+
+-spec delete_workspace_enforced_policy(aws_client:aws_client(), delete_workspace_enforced_policy_request(), proplists:proplist()) ->
+    {ok, delete_workspace_enforced_policy_result(), tuple()} |
+    {error, any()} |
+    {error, delete_workspace_enforced_policy_errors(), tuple()}.
+delete_workspace_enforced_policy(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DeleteWorkspaceEnforcedPolicy">>, Input, Options).
 
 %% @doc Deletes the specified image from your account.
 %%
@@ -4102,6 +5703,29 @@ describe_workspaces_pools(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"DescribeWorkspacesPools">>, Input, Options).
 
+%% @doc Removes models from your account's model list.
+%%
+%% The operation ignores models that aren't on the list. WorkSpaces and
+%% persona configurations that use a removed model continue to reference it
+%% in their configuration, but the service blocks requests to the model. Your
+%% account must keep at least one model. If the request would remove the last
+%% model, the operation returns `ValidationException'.
+-spec disassociate_account_models(aws_client:aws_client(), disassociate_account_models_request()) ->
+    {ok, disassociate_account_models_result(), tuple()} |
+    {error, any()} |
+    {error, disassociate_account_models_errors(), tuple()}.
+disassociate_account_models(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    disassociate_account_models(Client, Input, []).
+
+-spec disassociate_account_models(aws_client:aws_client(), disassociate_account_models_request(), proplists:proplist()) ->
+    {ok, disassociate_account_models_result(), tuple()} |
+    {error, any()} |
+    {error, disassociate_account_models_errors(), tuple()}.
+disassociate_account_models(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DisassociateAccountModels">>, Input, Options).
+
 %% @doc Disassociates a connection alias from a directory.
 %%
 %% Disassociating a connection alias
@@ -4150,6 +5774,48 @@ disassociate_ip_groups(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"DisassociateIpGroups">>, Input, Options).
 
+%% @doc Disassociates agentic connectors from the specified WorkSpace.
+%%
+%% The operation ignores connectors that aren't associated with the
+%% WorkSpace. If the WorkSpace is in a state that doesn't allow the
+%% change, the operation returns `ConflictException'.
+-spec disassociate_workspace_agentic_connectors(aws_client:aws_client(), disassociate_workspace_agentic_connectors_request()) ->
+    {ok, disassociate_workspace_agentic_connectors_result(), tuple()} |
+    {error, any()} |
+    {error, disassociate_workspace_agentic_connectors_errors(), tuple()}.
+disassociate_workspace_agentic_connectors(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    disassociate_workspace_agentic_connectors(Client, Input, []).
+
+-spec disassociate_workspace_agentic_connectors(aws_client:aws_client(), disassociate_workspace_agentic_connectors_request(), proplists:proplist()) ->
+    {ok, disassociate_workspace_agentic_connectors_result(), tuple()} |
+    {error, any()} |
+    {error, disassociate_workspace_agentic_connectors_errors(), tuple()}.
+disassociate_workspace_agentic_connectors(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DisassociateWorkspaceAgenticConnectors">>, Input, Options).
+
+%% @doc Disassociates agentic contexts from the specified WorkSpace.
+%%
+%% The operation ignores contexts that aren't associated with the
+%% WorkSpace. If the WorkSpace is in a state that doesn't allow the
+%% change, the operation returns `ConflictException'.
+-spec disassociate_workspace_agentic_contexts(aws_client:aws_client(), disassociate_workspace_agentic_contexts_request()) ->
+    {ok, disassociate_workspace_agentic_contexts_result(), tuple()} |
+    {error, any()} |
+    {error, disassociate_workspace_agentic_contexts_errors(), tuple()}.
+disassociate_workspace_agentic_contexts(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    disassociate_workspace_agentic_contexts(Client, Input, []).
+
+-spec disassociate_workspace_agentic_contexts(aws_client:aws_client(), disassociate_workspace_agentic_contexts_request(), proplists:proplist()) ->
+    {ok, disassociate_workspace_agentic_contexts_result(), tuple()} |
+    {error, any()} |
+    {error, disassociate_workspace_agentic_contexts_errors(), tuple()}.
+disassociate_workspace_agentic_contexts(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DisassociateWorkspaceAgenticContexts">>, Input, Options).
+
 %% @doc Disassociates the specified application from a WorkSpace.
 -spec disassociate_workspace_application(aws_client:aws_client(), disassociate_workspace_application_request()) ->
     {ok, disassociate_workspace_application_result(), tuple()} |
@@ -4167,6 +5833,29 @@ disassociate_workspace_application(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"DisassociateWorkspaceApplication">>, Input, Options).
 
+%% @doc Disassociates models from the specified WorkSpace.
+%%
+%% The operation ignores models that aren't associated with the
+%% WorkSpace. A WorkSpace must keep at least one model. If the request would
+%% remove the last model, the operation returns `ValidationException'. If
+%% the WorkSpace is in a state that doesn't allow the change, the
+%% operation returns `ConflictException'.
+-spec disassociate_workspace_models(aws_client:aws_client(), disassociate_workspace_models_request()) ->
+    {ok, disassociate_workspace_models_result(), tuple()} |
+    {error, any()} |
+    {error, disassociate_workspace_models_errors(), tuple()}.
+disassociate_workspace_models(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    disassociate_workspace_models(Client, Input, []).
+
+-spec disassociate_workspace_models(aws_client:aws_client(), disassociate_workspace_models_request(), proplists:proplist()) ->
+    {ok, disassociate_workspace_models_result(), tuple()} |
+    {error, any()} |
+    {error, disassociate_workspace_models_errors(), tuple()}.
+disassociate_workspace_models(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DisassociateWorkspaceModels">>, Input, Options).
+
 %% @doc Retrieves account link information.
 -spec get_account_link(aws_client:aws_client(), get_account_link_request()) ->
     {ok, get_account_link_result(), tuple()} |
@@ -4183,6 +5872,61 @@ get_account_link(Client, Input)
 get_account_link(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"GetAccountLink">>, Input, Options).
+
+%% @doc Describes the agentic setup of your account in the current Region.
+%%
+%% If you haven't set up your account, the status is `NOT_SET_UP'.
+-spec get_agentic_account_setup(aws_client:aws_client(), get_agentic_account_setup_request()) ->
+    {ok, get_agentic_account_setup_result(), tuple()} |
+    {error, any()} |
+    {error, get_agentic_account_setup_errors(), tuple()}.
+get_agentic_account_setup(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    get_agentic_account_setup(Client, Input, []).
+
+-spec get_agentic_account_setup(aws_client:aws_client(), get_agentic_account_setup_request(), proplists:proplist()) ->
+    {ok, get_agentic_account_setup_result(), tuple()} |
+    {error, any()} |
+    {error, get_agentic_account_setup_errors(), tuple()}.
+get_agentic_account_setup(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"GetAgenticAccountSetup">>, Input, Options).
+
+%% @doc Describes an agentic context, including its body.
+-spec get_agentic_context(aws_client:aws_client(), get_agentic_context_request()) ->
+    {ok, get_agentic_context_result(), tuple()} |
+    {error, any()} |
+    {error, get_agentic_context_errors(), tuple()}.
+get_agentic_context(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    get_agentic_context(Client, Input, []).
+
+-spec get_agentic_context(aws_client:aws_client(), get_agentic_context_request(), proplists:proplist()) ->
+    {ok, get_agentic_context_result(), tuple()} |
+    {error, any()} |
+    {error, get_agentic_context_errors(), tuple()}.
+get_agentic_context(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"GetAgenticContext">>, Input, Options).
+
+%% @doc Describes the agentic configuration of the specified WorkSpace,
+%% including its models, agent runtime, connectors, contexts, enforced
+%% policies, and agent health.
+-spec get_agentic_workspace_configuration(aws_client:aws_client(), get_agentic_workspace_configuration_request()) ->
+    {ok, get_agentic_workspace_configuration_result(), tuple()} |
+    {error, any()} |
+    {error, get_agentic_workspace_configuration_errors(), tuple()}.
+get_agentic_workspace_configuration(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    get_agentic_workspace_configuration(Client, Input, []).
+
+-spec get_agentic_workspace_configuration(aws_client:aws_client(), get_agentic_workspace_configuration_request(), proplists:proplist()) ->
+    {ok, get_agentic_workspace_configuration_result(), tuple()} |
+    {error, any()} |
+    {error, get_agentic_workspace_configuration_errors(), tuple()}.
+get_agentic_workspace_configuration(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"GetAgenticWorkspaceConfiguration">>, Input, Options).
 
 %% @doc Imports client branding.
 %%
@@ -4295,6 +6039,109 @@ list_account_links(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"ListAccountLinks">>, Input, Options).
 
+%% @doc Lists the models on your account's model list, sorted by model
+%% ID.
+%%
+%% This operation is paginated. To get the next page, pass the
+%% `NextToken' from the previous response.
+-spec list_account_models(aws_client:aws_client(), list_account_models_request()) ->
+    {ok, list_account_models_result(), tuple()} |
+    {error, any()} |
+    {error, list_account_models_errors(), tuple()}.
+list_account_models(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    list_account_models(Client, Input, []).
+
+-spec list_account_models(aws_client:aws_client(), list_account_models_request(), proplists:proplist()) ->
+    {ok, list_account_models_result(), tuple()} |
+    {error, any()} |
+    {error, list_account_models_errors(), tuple()}.
+list_account_models(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"ListAccountModels">>, Input, Options).
+
+%% @doc Lists the agent-enforced policies that you can use, including
+%% policies that Amazon owns.
+%%
+%% This operation is paginated. To get the next page, pass the
+%% `NextToken' from the previous response.
+-spec list_agent_enforced_policies(aws_client:aws_client(), list_agent_enforced_policies_request()) ->
+    {ok, list_agent_enforced_policies_result(), tuple()} |
+    {error, any()} |
+    {error, list_agent_enforced_policies_errors(), tuple()}.
+list_agent_enforced_policies(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    list_agent_enforced_policies(Client, Input, []).
+
+-spec list_agent_enforced_policies(aws_client:aws_client(), list_agent_enforced_policies_request(), proplists:proplist()) ->
+    {ok, list_agent_enforced_policies_result(), tuple()} |
+    {error, any()} |
+    {error, list_agent_enforced_policies_errors(), tuple()}.
+list_agent_enforced_policies(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"ListAgentEnforcedPolicies">>, Input, Options).
+
+%% @doc Lists the agentic connectors available to your account, with their
+%% activation status.
+%%
+%% This operation is paginated. To get the next page, pass the
+%% `NextToken' from the previous response.
+-spec list_agentic_connectors(aws_client:aws_client(), list_agentic_connectors_request()) ->
+    {ok, list_agentic_connectors_result(), tuple()} |
+    {error, any()} |
+    {error, list_agentic_connectors_errors(), tuple()}.
+list_agentic_connectors(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    list_agentic_connectors(Client, Input, []).
+
+-spec list_agentic_connectors(aws_client:aws_client(), list_agentic_connectors_request(), proplists:proplist()) ->
+    {ok, list_agentic_connectors_result(), tuple()} |
+    {error, any()} |
+    {error, list_agentic_connectors_errors(), tuple()}.
+list_agentic_connectors(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"ListAgenticConnectors">>, Input, Options).
+
+%% @doc Lists the agentic contexts in your account.
+%%
+%% This operation is paginated. To get the next page, pass the
+%% `NextToken' from the previous response.
+-spec list_agentic_contexts(aws_client:aws_client(), list_agentic_contexts_request()) ->
+    {ok, list_agentic_contexts_result(), tuple()} |
+    {error, any()} |
+    {error, list_agentic_contexts_errors(), tuple()}.
+list_agentic_contexts(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    list_agentic_contexts(Client, Input, []).
+
+-spec list_agentic_contexts(aws_client:aws_client(), list_agentic_contexts_request(), proplists:proplist()) ->
+    {ok, list_agentic_contexts_result(), tuple()} |
+    {error, any()} |
+    {error, list_agentic_contexts_errors(), tuple()}.
+list_agentic_contexts(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"ListAgenticContexts">>, Input, Options).
+
+%% @doc Lists the agentic persona configurations in your account.
+%%
+%% This operation is paginated. To get the next page, pass the
+%% `NextToken' from the previous response.
+-spec list_agentic_persona_configurations(aws_client:aws_client(), list_agentic_persona_configurations_request()) ->
+    {ok, list_agentic_persona_configurations_result(), tuple()} |
+    {error, any()} |
+    {error, list_agentic_persona_configurations_errors(), tuple()}.
+list_agentic_persona_configurations(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    list_agentic_persona_configurations(Client, Input, []).
+
+-spec list_agentic_persona_configurations(aws_client:aws_client(), list_agentic_persona_configurations_request(), proplists:proplist()) ->
+    {ok, list_agentic_persona_configurations_result(), tuple()} |
+    {error, any()} |
+    {error, list_agentic_persona_configurations_errors(), tuple()}.
+list_agentic_persona_configurations(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"ListAgenticPersonaConfigurations">>, Input, Options).
+
 %% @doc Retrieves a list of IP address ranges, specified as IPv4 CIDR blocks,
 %% that you can use
 %% for the network management interface when you enable Bring Your Own
@@ -4325,6 +6172,48 @@ list_available_management_cidr_ranges(Client, Input)
 list_available_management_cidr_ranges(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"ListAvailableManagementCidrRanges">>, Input, Options).
+
+%% @doc Lists the models that you can add to your account's model list,
+%% sorted by model ID.
+%%
+%% This operation is paginated. To get the next page, pass the
+%% `NextToken' from the previous response.
+-spec list_supported_models(aws_client:aws_client(), list_supported_models_request()) ->
+    {ok, list_supported_models_result(), tuple()} |
+    {error, any()} |
+    {error, list_supported_models_errors(), tuple()}.
+list_supported_models(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    list_supported_models(Client, Input, []).
+
+-spec list_supported_models(aws_client:aws_client(), list_supported_models_request(), proplists:proplist()) ->
+    {ok, list_supported_models_result(), tuple()} |
+    {error, any()} |
+    {error, list_supported_models_errors(), tuple()}.
+list_supported_models(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"ListSupportedModels">>, Input, Options).
+
+%% @doc Lists the WorkSpace-enforced policies that you can use, including
+%% policies that Amazon owns.
+%%
+%% This operation is paginated. To get the next page, pass the
+%% `NextToken' from the previous response.
+-spec list_workspace_enforced_policies(aws_client:aws_client(), list_workspace_enforced_policies_request()) ->
+    {ok, list_workspace_enforced_policies_result(), tuple()} |
+    {error, any()} |
+    {error, list_workspace_enforced_policies_errors(), tuple()}.
+list_workspace_enforced_policies(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    list_workspace_enforced_policies(Client, Input, []).
+
+-spec list_workspace_enforced_policies(aws_client:aws_client(), list_workspace_enforced_policies_request(), proplists:proplist()) ->
+    {ok, list_workspace_enforced_policies_result(), tuple()} |
+    {error, any()} |
+    {error, list_workspace_enforced_policies_errors(), tuple()}.
+list_workspace_enforced_policies(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"ListWorkspaceEnforcedPolicies">>, Input, Options).
 
 %% @doc Migrates a WorkSpace from one operating system or bundle type to
 %% another, while
@@ -4741,6 +6630,29 @@ revoke_ip_rules(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"RevokeIpRules">>, Input, Options).
 
+%% @doc Starts setting up Agentic WorkSpaces for your account in the current
+%% Region.
+%%
+%% Setup is asynchronous. To track its progress, call
+%% `GetAgenticAccountSetup'. If setup fails, this operation doesn't
+%% return an error. Instead, `GetAgenticAccountSetup' returns the
+%% `SETUP_FAILED' status.
+-spec start_agentic_account_setup(aws_client:aws_client(), start_agentic_account_setup_request()) ->
+    {ok, start_agentic_account_setup_result(), tuple()} |
+    {error, any()} |
+    {error, start_agentic_account_setup_errors(), tuple()}.
+start_agentic_account_setup(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    start_agentic_account_setup(Client, Input, []).
+
+-spec start_agentic_account_setup(aws_client:aws_client(), start_agentic_account_setup_request(), proplists:proplist()) ->
+    {ok, start_agentic_account_setup_result(), tuple()} |
+    {error, any()} |
+    {error, start_agentic_account_setup_errors(), tuple()}.
+start_agentic_account_setup(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"StartAgenticAccountSetup">>, Input, Options).
+
 %% @doc Starts the specified WorkSpaces.
 %%
 %% You cannot start a WorkSpace unless it has a running mode of
@@ -4950,6 +6862,29 @@ terminate_workspaces_pool_session(Client, Input)
 terminate_workspaces_pool_session(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"TerminateWorkspacesPoolSession">>, Input, Options).
+
+%% @doc Activates or deactivates an agentic connector for your account.
+%%
+%% Your account setup must be `READY' first. The change is asynchronous.
+%% To track it, check the connector's `ActivationStatus'. You can
+%% repeat the same change safely. An account can have up to 25 activated
+%% connectors. If activating a connector would exceed this limit, the
+%% operation returns `ServiceQuotaExceededException'.
+-spec update_agentic_connector_activation_status(aws_client:aws_client(), update_agentic_connector_activation_status_request()) ->
+    {ok, update_agentic_connector_activation_status_result(), tuple()} |
+    {error, any()} |
+    {error, update_agentic_connector_activation_status_errors(), tuple()}.
+update_agentic_connector_activation_status(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    update_agentic_connector_activation_status(Client, Input, []).
+
+-spec update_agentic_connector_activation_status(aws_client:aws_client(), update_agentic_connector_activation_status_request(), proplists:proplist()) ->
+    {ok, update_agentic_connector_activation_status_result(), tuple()} |
+    {error, any()} |
+    {error, update_agentic_connector_activation_status_errors(), tuple()}.
+update_agentic_connector_activation_status(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"UpdateAgenticConnectorActivationStatus">>, Input, Options).
 
 %% @doc Updates a Connect Customer client add-in.
 %%

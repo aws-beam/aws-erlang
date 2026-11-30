@@ -31,6 +31,8 @@
          associate_stream_for_segments/4,
          batch_get_calculated_attribute_for_profile/4,
          batch_get_calculated_attribute_for_profile/5,
+         batch_get_intent_for_profile/4,
+         batch_get_intent_for_profile/5,
          batch_get_profile/3,
          batch_get_profile/4,
          batch_put_profile_object/3,
@@ -77,6 +79,8 @@
          delete_event_trigger/5,
          delete_integration/3,
          delete_integration/4,
+         delete_intent_definition/4,
+         delete_intent_definition/5,
          delete_profile/3,
          delete_profile/4,
          delete_profile_key/3,
@@ -129,6 +133,9 @@
          get_identity_resolution_job/6,
          get_integration/3,
          get_integration/4,
+         get_intent_definition/3,
+         get_intent_definition/5,
+         get_intent_definition/6,
          get_matches/2,
          get_matches/4,
          get_matches/5,
@@ -214,6 +221,9 @@
          list_integrations/2,
          list_integrations/4,
          list_integrations/5,
+         list_intent_types/1,
+         list_intent_types/3,
+         list_intent_types/4,
          list_object_type_attribute_values/4,
          list_object_type_attribute_values/6,
          list_object_type_attribute_values/7,
@@ -268,6 +278,8 @@
          put_domain_object_type/5,
          put_integration/3,
          put_integration/4,
+         put_intent_definition/4,
+         put_intent_definition/5,
          put_profile_object/3,
          put_profile_object/4,
          put_profile_object_type/4,
@@ -520,6 +532,23 @@
 %%   <<"Errors">> => list(batch_get_calculated_attribute_for_profile_error())
 %% }
 -type batch_get_calculated_attribute_for_profile_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% batch_get_intent_for_profile_request() :: #{
+%%   <<"Intents">> := list(list(any())()),
+%%   <<"KeyName">> := string(),
+%%   <<"KeyValues">> := list(string())
+%% }
+-type batch_get_intent_for_profile_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% batch_get_intent_for_profile_response() :: #{
+%%   <<"Errors">> => list(intent_error()),
+%%   <<"Intents">> => list(intent_result())
+%% }
+-type batch_get_intent_for_profile_response() :: #{binary() => any()}.
 
 
 %% Example:
@@ -790,6 +819,7 @@
 %%   <<"Description">> => string(),
 %%   <<"EventTriggerConditions">> := list(event_trigger_condition()),
 %%   <<"EventTriggerLimits">> => event_trigger_limits(),
+%%   <<"IntentFilterDefinition">> => intent_filter_definition(),
 %%   <<"ObjectTypeName">> := string(),
 %%   <<"SegmentFilter">> => string(),
 %%   <<"Tags">> => map()
@@ -804,6 +834,7 @@
 %%   <<"EventTriggerConditions">> => list(event_trigger_condition()),
 %%   <<"EventTriggerLimits">> => event_trigger_limits(),
 %%   <<"EventTriggerName">> => string(),
+%%   <<"IntentFilterDefinition">> => intent_filter_definition(),
 %%   <<"LastUpdatedAt">> => non_neg_integer(),
 %%   <<"ObjectTypeName">> => string(),
 %%   <<"SegmentFilter">> => string(),
@@ -1093,6 +1124,14 @@
 %%   <<"Message">> => string()
 %% }
 -type delete_integration_response() :: #{binary() => any()}.
+
+%% Example:
+%% delete_intent_definition_request() :: #{}
+-type delete_intent_definition_request() :: #{}.
+
+%% Example:
+%% delete_intent_definition_response() :: #{}
+-type delete_intent_definition_response() :: #{}.
 
 
 %% Example:
@@ -1626,6 +1665,7 @@
 %%   <<"EventTriggerConditions">> => list(event_trigger_condition()),
 %%   <<"EventTriggerLimits">> => event_trigger_limits(),
 %%   <<"EventTriggerName">> => string(),
+%%   <<"IntentFilterDefinition">> => intent_filter_definition(),
 %%   <<"LastUpdatedAt">> => non_neg_integer(),
 %%   <<"ObjectTypeName">> => string(),
 %%   <<"SegmentFilter">> => string(),
@@ -1678,6 +1718,21 @@
 %%   <<"WorkflowId">> => string()
 %% }
 -type get_integration_response() :: #{binary() => any()}.
+
+%% Example:
+%% get_intent_definition_request() :: #{}
+-type get_intent_definition_request() :: #{}.
+
+
+%% Example:
+%% get_intent_definition_response() :: #{
+%%   <<"CreatedAt">> => non_neg_integer(),
+%%   <<"DomainName">> => string(),
+%%   <<"IntentDomain">> => list(any()),
+%%   <<"Intents">> => list(list()),
+%%   <<"LastUpdatedAt">> => non_neg_integer()
+%% }
+-type get_intent_definition_response() :: #{binary() => any()}.
 
 
 %% Example:
@@ -2116,6 +2171,73 @@
 
 
 %% Example:
+%% intent() :: #{
+%%   <<"IntentDomain">> => list(any()),
+%%   <<"Type">> => list(any())
+%% }
+-type intent() :: #{binary() => any()}.
+
+
+%% Example:
+%% intent_error() :: #{
+%%   <<"Code">> => list(any()),
+%%   <<"IntentType">> => list(any()),
+%%   <<"Message">> => string()
+%% }
+-type intent_error() :: #{binary() => any()}.
+
+
+%% Example:
+%% intent_filter_condition() :: #{
+%%   <<"ComparisonOperator">> => list(any()),
+%%   <<"Intent">> => intent(),
+%%   <<"Values">> => list(string())
+%% }
+-type intent_filter_condition() :: #{binary() => any()}.
+
+
+%% Example:
+%% intent_filter_definition() :: #{
+%%   <<"Groups">> => list(intent_filter_group()),
+%%   <<"LogicalOperator">> => list(any())
+%% }
+-type intent_filter_definition() :: #{binary() => any()}.
+
+
+%% Example:
+%% intent_filter_group() :: #{
+%%   <<"Conditions">> => list(intent_filter_condition()),
+%%   <<"LogicalOperator">> => list(any())
+%% }
+-type intent_filter_group() :: #{binary() => any()}.
+
+
+%% Example:
+%% intent_result() :: #{
+%%   <<"IntentType">> => list(any()),
+%%   <<"Summary">> => string(),
+%%   <<"Value">> => string()
+%% }
+-type intent_result() :: #{binary() => any()}.
+
+
+%% Example:
+%% intent_type_group() :: #{
+%%   <<"IntentDomain">> => list(any()),
+%%   <<"Types">> => list(intent_type_info())
+%% }
+-type intent_type_group() :: #{binary() => any()}.
+
+
+%% Example:
+%% intent_type_info() :: #{
+%%   <<"Description">> => string(),
+%%   <<"IntentType">> => list(any())
+%% }
+-type intent_type_info() :: #{binary() => any()}.
+
+
+%% Example:
 %% internal_server_exception() :: #{
 %%   <<"Message">> => string()
 %% }
@@ -2137,6 +2259,13 @@
 %%   <<"NumberOfProfilesReviewed">> => float()
 %% }
 -type job_stats() :: #{binary() => any()}.
+
+
+%% Example:
+%% last_search_intent_config() :: #{
+%%   <<"Enabled">> => boolean()
+%% }
+-type last_search_intent_config() :: #{binary() => any()}.
 
 
 %% Example:
@@ -2367,6 +2496,23 @@
 %%   <<"NextToken">> => string()
 %% }
 -type list_integrations_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_intent_types_request() :: #{
+%%   <<"IntentDomain">> => list(any()),
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string()
+%% }
+-type list_intent_types_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_intent_types_response() :: #{
+%%   <<"Items">> => list(intent_type_group()),
+%%   <<"NextToken">> => string()
+%% }
+-type list_intent_types_response() :: #{binary() => any()}.
 
 
 %% Example:
@@ -2803,6 +2949,13 @@
 
 
 %% Example:
+%% price_sensitivity_config() :: #{
+%%   <<"Enabled">> => boolean()
+%% }
+-type price_sensitivity_config() :: #{binary() => any()}.
+
+
+%% Example:
 %% profile() :: #{
 %%   <<"AccountNumber">> => string(),
 %%   <<"AdditionalInformation">> => string(),
@@ -2977,6 +3130,27 @@
 %%   <<"WorkflowId">> => string()
 %% }
 -type put_integration_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% put_intent_definition_request() :: #{
+%%   <<"Intents">> := list(list()),
+%%   <<"Tags">> => map()
+%% }
+-type put_intent_definition_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% put_intent_definition_response() :: #{
+%%   <<"CreatedAt">> => non_neg_integer(),
+%%   <<"DomainName">> => string(),
+%%   <<"IntentDefinitionArn">> => string(),
+%%   <<"IntentDomain">> => list(any()),
+%%   <<"Intents">> => list(list()),
+%%   <<"LastUpdatedAt">> => non_neg_integer(),
+%%   <<"Tags">> => map()
+%% }
+-type put_intent_definition_response() :: #{binary() => any()}.
 
 
 %% Example:
@@ -3654,6 +3828,7 @@
 %%   <<"Description">> => string(),
 %%   <<"EventTriggerConditions">> => list(event_trigger_condition()),
 %%   <<"EventTriggerLimits">> => event_trigger_limits(),
+%%   <<"IntentFilterDefinition">> => intent_filter_definition(),
 %%   <<"ObjectTypeName">> => string(),
 %%   <<"SegmentFilter">> => string()
 %% }
@@ -3667,6 +3842,7 @@
 %%   <<"EventTriggerConditions">> => list(event_trigger_condition()),
 %%   <<"EventTriggerLimits">> => event_trigger_limits(),
 %%   <<"EventTriggerName">> => string(),
+%%   <<"IntentFilterDefinition">> => intent_filter_definition(),
 %%   <<"LastUpdatedAt">> => non_neg_integer(),
 %%   <<"ObjectTypeName">> => string(),
 %%   <<"SegmentFilter">> => string(),
@@ -3731,6 +3907,13 @@
 
 
 %% Example:
+%% upgrade_upsell_propensity_config() :: #{
+%%   <<"Enabled">> => boolean()
+%% }
+-type upgrade_upsell_propensity_config() :: #{binary() => any()}.
+
+
+%% Example:
 %% upload_job_item() :: #{
 %%   <<"CompletedAt">> => non_neg_integer(),
 %%   <<"CreatedAt">> => non_neg_integer(),
@@ -3749,6 +3932,13 @@
 %%   <<"Start">> => integer()
 %% }
 -type value_range() :: #{binary() => any()}.
+
+
+%% Example:
+%% web_session_summary_config() :: #{
+%%   <<"Enabled">> => boolean()
+%% }
+-type web_session_summary_config() :: #{binary() => any()}.
 
 
 %% Example:
@@ -3793,6 +3983,13 @@
     access_denied_exception().
 
 -type batch_get_calculated_attribute_for_profile_errors() ::
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    bad_request_exception() | 
+    access_denied_exception().
+
+-type batch_get_intent_for_profile_errors() ::
     throttling_exception() | 
     resource_not_found_exception() | 
     internal_server_exception() | 
@@ -3960,6 +4157,13 @@
     bad_request_exception() | 
     access_denied_exception().
 
+-type delete_intent_definition_errors() ::
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    bad_request_exception() | 
+    access_denied_exception().
+
 -type delete_profile_errors() ::
     throttling_exception() | 
     resource_not_found_exception() | 
@@ -4108,6 +4312,13 @@
     access_denied_exception().
 
 -type get_integration_errors() ::
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    bad_request_exception() | 
+    access_denied_exception().
+
+-type get_intent_definition_errors() ::
     throttling_exception() | 
     resource_not_found_exception() | 
     internal_server_exception() | 
@@ -4324,6 +4535,12 @@
     bad_request_exception() | 
     access_denied_exception().
 
+-type list_intent_types_errors() ::
+    throttling_exception() | 
+    internal_server_exception() | 
+    bad_request_exception() | 
+    access_denied_exception().
+
 -type list_object_type_attribute_values_errors() ::
     throttling_exception() | 
     resource_not_found_exception() | 
@@ -4454,6 +4671,13 @@
     access_denied_exception().
 
 -type put_integration_errors() ::
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    bad_request_exception() | 
+    access_denied_exception().
+
+-type put_intent_definition_errors() ::
     throttling_exception() | 
     resource_not_found_exception() | 
     internal_server_exception() | 
@@ -4674,6 +4898,55 @@ batch_get_calculated_attribute_for_profile(Client, CalculatedAttributeName, Doma
 batch_get_calculated_attribute_for_profile(Client, CalculatedAttributeName, DomainName, Input0, Options0) ->
     Method = post,
     Path = ["/domains/", aws_util:encode_uri(DomainName), "/calculated-attributes/", aws_util:encode_uri(CalculatedAttributeName), "/batch-get-for-profiles"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Returns intents for a profile.
+%%
+%% Predictive Intent analyzes the recent web clickstream activity of the
+%% profile to generate the requested intents. The profile is identified using
+%% a search key, which consists of a `KeyName' and a `KeyValues'
+%% list.
+%%
+%% The search key must match exactly one profile. If no profile matches the
+%% search key, the operation returns a `ResourceNotFoundException'. If
+%% more than one profile matches the search key, the operation returns a
+%% `BadRequestException'.
+%%
+%% The operation supports partial success. Intents that can't be
+%% generated, for example because the intent type isn't enabled in the
+%% intent definition or the profile doesn't have enough recent activity,
+%% are returned in `Errors'.
+-spec batch_get_intent_for_profile(aws_client:aws_client(), binary() | list(), binary() | list(), batch_get_intent_for_profile_request()) ->
+    {ok, batch_get_intent_for_profile_response(), tuple()} |
+    {error, any()} |
+    {error, batch_get_intent_for_profile_errors(), tuple()}.
+batch_get_intent_for_profile(Client, DomainName, IntentDomain, Input) ->
+    batch_get_intent_for_profile(Client, DomainName, IntentDomain, Input, []).
+
+-spec batch_get_intent_for_profile(aws_client:aws_client(), binary() | list(), binary() | list(), batch_get_intent_for_profile_request(), proplists:proplist()) ->
+    {ok, batch_get_intent_for_profile_response(), tuple()} |
+    {error, any()} |
+    {error, batch_get_intent_for_profile_errors(), tuple()}.
+batch_get_intent_for_profile(Client, DomainName, IntentDomain, Input0, Options0) ->
+    Method = post,
+    Path = ["/domains/", aws_util:encode_uri(DomainName), "/intents/", aws_util:encode_uri(IntentDomain), "/batch-get-for-profile"],
     SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
@@ -5584,6 +5857,40 @@ delete_integration(Client, DomainName, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
+%% @doc Deletes the intent definition for an intent domain in a domain.
+-spec delete_intent_definition(aws_client:aws_client(), binary() | list(), binary() | list(), delete_intent_definition_request()) ->
+    {ok, delete_intent_definition_response(), tuple()} |
+    {error, any()} |
+    {error, delete_intent_definition_errors(), tuple()}.
+delete_intent_definition(Client, DomainName, IntentDomain, Input) ->
+    delete_intent_definition(Client, DomainName, IntentDomain, Input, []).
+
+-spec delete_intent_definition(aws_client:aws_client(), binary() | list(), binary() | list(), delete_intent_definition_request(), proplists:proplist()) ->
+    {ok, delete_intent_definition_response(), tuple()} |
+    {error, any()} |
+    {error, delete_intent_definition_errors(), tuple()}.
+delete_intent_definition(Client, DomainName, IntentDomain, Input0, Options0) ->
+    Method = delete,
+    Path = ["/domains/", aws_util:encode_uri(DomainName), "/intents/", aws_util:encode_uri(IntentDomain), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
 %% @doc Deletes the standard customer profile and all data pertaining to the
 %% profile.
 -spec delete_profile(aws_client:aws_client(), binary() | list(), delete_profile_request()) ->
@@ -6409,6 +6716,43 @@ get_integration(Client, DomainName, Input0, Options0) ->
     Input = Input2,
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Returns the intent definition for an intent domain in a domain.
+-spec get_intent_definition(aws_client:aws_client(), binary() | list(), binary() | list()) ->
+    {ok, get_intent_definition_response(), tuple()} |
+    {error, any()} |
+    {error, get_intent_definition_errors(), tuple()}.
+get_intent_definition(Client, DomainName, IntentDomain)
+  when is_map(Client) ->
+    get_intent_definition(Client, DomainName, IntentDomain, #{}, #{}).
+
+-spec get_intent_definition(aws_client:aws_client(), binary() | list(), binary() | list(), map(), map()) ->
+    {ok, get_intent_definition_response(), tuple()} |
+    {error, any()} |
+    {error, get_intent_definition_errors(), tuple()}.
+get_intent_definition(Client, DomainName, IntentDomain, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    get_intent_definition(Client, DomainName, IntentDomain, QueryMap, HeadersMap, []).
+
+-spec get_intent_definition(aws_client:aws_client(), binary() | list(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, get_intent_definition_response(), tuple()} |
+    {error, any()} |
+    {error, get_intent_definition_errors(), tuple()}.
+get_intent_definition(Client, DomainName, IntentDomain, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/domains/", aws_util:encode_uri(DomainName), "/intents/", aws_util:encode_uri(IntentDomain), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query_ = [],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
 
 %% @doc Before calling this API, use CreateDomain:
 %% https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_CreateDomain.html
@@ -7668,6 +8012,50 @@ list_integrations(Client, DomainName, QueryMap, HeadersMap, Options0)
 
     request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
 
+%% @doc Returns the Predictive Intent types that you can enable in an intent
+%% definition, grouped by intent domain.
+-spec list_intent_types(aws_client:aws_client()) ->
+    {ok, list_intent_types_response(), tuple()} |
+    {error, any()} |
+    {error, list_intent_types_errors(), tuple()}.
+list_intent_types(Client)
+  when is_map(Client) ->
+    list_intent_types(Client, #{}, #{}).
+
+-spec list_intent_types(aws_client:aws_client(), map(), map()) ->
+    {ok, list_intent_types_response(), tuple()} |
+    {error, any()} |
+    {error, list_intent_types_errors(), tuple()}.
+list_intent_types(Client, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    list_intent_types(Client, QueryMap, HeadersMap, []).
+
+-spec list_intent_types(aws_client:aws_client(), map(), map(), proplists:proplist()) ->
+    {ok, list_intent_types_response(), tuple()} |
+    {error, any()} |
+    {error, list_intent_types_errors(), tuple()}.
+list_intent_types(Client, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/intent-types"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query0_ =
+      [
+        {<<"intent-domain">>, maps:get(<<"intent-domain">>, QueryMap, undefined)},
+        {<<"max-results">>, maps:get(<<"max-results">>, QueryMap, undefined)},
+        {<<"next-token">>, maps:get(<<"next-token">>, QueryMap, undefined)}
+      ],
+    Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
 %% @doc The ListObjectTypeAttributeValues API provides access to the most
 %% recent distinct values for any specified attribute, making it valuable for
 %% real-time data validation and consistency checks within your object types.
@@ -8503,6 +8891,49 @@ put_integration(Client, DomainName, Input) ->
 put_integration(Client, DomainName, Input0, Options0) ->
     Method = put,
     Path = ["/domains/", aws_util:encode_uri(DomainName), "/integrations"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Creates or updates the intent definition for an intent domain in a
+%% domain.
+%%
+%% The intent definition specifies which Predictive Intent types are enabled.
+%% Each request replaces the full set of intent configurations, so include
+%% every intent type that you want to keep.
+%%
+%% To add or remove tags on an existing intent definition, see TagResource:
+%% https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_TagResource.html/UntagResource:
+%% https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_UntagResource.html.
+-spec put_intent_definition(aws_client:aws_client(), binary() | list(), binary() | list(), put_intent_definition_request()) ->
+    {ok, put_intent_definition_response(), tuple()} |
+    {error, any()} |
+    {error, put_intent_definition_errors(), tuple()}.
+put_intent_definition(Client, DomainName, IntentDomain, Input) ->
+    put_intent_definition(Client, DomainName, IntentDomain, Input, []).
+
+-spec put_intent_definition(aws_client:aws_client(), binary() | list(), binary() | list(), put_intent_definition_request(), proplists:proplist()) ->
+    {ok, put_intent_definition_response(), tuple()} |
+    {error, any()} |
+    {error, put_intent_definition_errors(), tuple()}.
+put_intent_definition(Client, DomainName, IntentDomain, Input0, Options0) ->
+    Method = put,
+    Path = ["/domains/", aws_util:encode_uri(DomainName), "/intents/", aws_util:encode_uri(IntentDomain), ""],
     SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),

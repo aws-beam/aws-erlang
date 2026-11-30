@@ -226,6 +226,8 @@
          get_blueprint_runs/3,
          get_catalog/2,
          get_catalog/3,
+         get_catalog_discovery/2,
+         get_catalog_discovery/3,
          get_catalog_import_status/2,
          get_catalog_import_status/3,
          get_catalogs/2,
@@ -314,6 +316,8 @@
          get_job_upgrade_analysis/3,
          get_jobs/2,
          get_jobs/3,
+         get_lineage_node/2,
+         get_lineage_node/3,
          get_mapping/2,
          get_mapping/3,
          get_materialized_view_refresh_task_run/2,
@@ -362,6 +366,8 @@
          get_system_logs_for_job_run/3,
          get_system_logs_for_session/2,
          get_system_logs_for_session/3,
+         get_system_table/2,
+         get_system_table/3,
          get_table/2,
          get_table/3,
          get_table_optimizer/2,
@@ -472,12 +478,16 @@
          list_workflows/3,
          modify_integration/2,
          modify_integration/3,
+         post_lineage_event/2,
+         post_lineage_event/3,
          publish_data_quality_result_v2/2,
          publish_data_quality_result_v2/3,
          put_asset/2,
          put_asset/3,
          put_attachment/2,
          put_attachment/3,
+         put_catalog_discovery/2,
+         put_catalog_discovery/3,
          put_data_catalog_encryption_settings/2,
          put_data_catalog_encryption_settings/3,
          put_data_catalog_export_configuration/2,
@@ -618,6 +628,8 @@
          update_schema/3,
          update_source_control_from_job/2,
          update_source_control_from_job/3,
+         update_system_table/2,
+         update_system_table/3,
          update_table/2,
          update_table/3,
          update_table_optimizer/2,
@@ -793,6 +805,14 @@
 -type assets_export_result() :: #{binary() => any()}.
 
 %% Example:
+%% assets_sync_configuration() :: #{
+%%   <<"ManagedCrawlerDetails">> => managed_crawler_details(),
+%%   <<"RefreshIntervalMinutes">> => integer(),
+%%   <<"Status">> => list(any())
+%% }
+-type assets_sync_configuration() :: #{binary() => any()}.
+
+%% Example:
 %% associate_glossary_terms_request() :: #{
 %%   <<"ClientToken">> => string(),
 %%   <<"GlossaryTermIdentifiers">> := list(string()),
@@ -843,6 +863,7 @@
 %% Example:
 %% authentication_configuration() :: #{
 %%   <<"AuthenticationType">> => list(any()),
+%%   <<"CredentialBrokerProperties">> => credential_broker_properties(),
 %%   <<"KmsKeyArn">> => string(),
 %%   <<"OAuth2Properties">> => o_auth2_properties(),
 %%   <<"SecretArn">> => string()
@@ -853,6 +874,7 @@
 %% authentication_configuration_input() :: #{
 %%   <<"AuthenticationType">> => list(any()),
 %%   <<"BasicAuthenticationCredentials">> => basic_authentication_credentials(),
+%%   <<"CredentialBrokerProperties">> => credential_broker_properties(),
 %%   <<"CustomAuthenticationCredentials">> => map(),
 %%   <<"KmsKeyArn">> => string(),
 %%   <<"OAuth2Properties">> => o_auth2_properties_input(),
@@ -1413,6 +1435,13 @@
 %%   <<"Table">> => string()
 %% }
 -type catalog_delta_source() :: #{binary() => any()}.
+
+%% Example:
+%% catalog_discovery_error() :: #{
+%%   <<"ErrorCode">> => string(),
+%%   <<"ErrorMessage">> => string()
+%% }
+-type catalog_discovery_error() :: #{binary() => any()}.
 
 %% Example:
 %% catalog_entry() :: #{
@@ -2094,6 +2123,9 @@
 
 %% Example:
 %% crawler_metrics() :: #{
+%%   <<"AssetsCreated">> => integer(),
+%%   <<"AssetsDeleted">> => integer(),
+%%   <<"AssetsUpdated">> => integer(),
 %%   <<"CrawlerName">> => string(),
 %%   <<"LastRuntimeSeconds">> => float(),
 %%   <<"MedianRuntimeSeconds">> => float(),
@@ -2137,6 +2169,7 @@
 %%   <<"HudiTargets">> => list(hudi_target()),
 %%   <<"IcebergTargets">> => list(iceberg_target()),
 %%   <<"JdbcTargets">> => list(jdbc_target()),
+%%   <<"LineageTargets">> => list(lineage_target()),
 %%   <<"MongoDBTargets">> => list(mongo_db_target()),
 %%   <<"S3Targets">> => list(s3_target())
 %% }
@@ -2833,6 +2866,14 @@
 -type create_x_ml_classifier_request() :: #{binary() => any()}.
 
 %% Example:
+%% credential_broker_properties() :: #{
+%%   <<"CredentialProviderArn">> => string(),
+%%   <<"OAuth2GrantType">> => list(any()),
+%%   <<"Scopes">> => list(string())
+%% }
+-type credential_broker_properties() :: #{binary() => any()}.
+
+%% Example:
 %% csv_classifier() :: #{
 %%   <<"AllowSingleColumn">> => boolean(),
 %%   <<"ContainsHeader">> => list(any()),
@@ -3059,6 +3100,19 @@
 %%   <<"RowLevelResults">> => row_level_results_options()
 %% }
 -type data_quality_evaluation_run_additional_run_options() :: #{binary() => any()}.
+
+%% Example:
+%% data_quality_export() :: #{
+%%   <<"S3TablesExport">> => list(any())
+%% }
+-type data_quality_export() :: #{binary() => any()}.
+
+%% Example:
+%% data_quality_export_result() :: #{
+%%   <<"S3TablesExport">> => list(any()),
+%%   <<"S3TablesExportState">> => s3_tables_export_state()
+%% }
+-type data_quality_export_result() :: #{binary() => any()}.
 
 %% Example:
 %% data_quality_glue_table() :: #{
@@ -3409,6 +3463,7 @@
 %% Example:
 %% delete_attachment_response() :: #{
 %%   <<"AssetId">> => string(),
+%%   <<"AttachmentName">> => string(),
 %%   <<"ItemId">> => string(),
 %%   <<"IterableFormName">> => string()
 %% }
@@ -4323,7 +4378,8 @@
 %% federated_catalog() :: #{
 %%   <<"ConnectionName">> => string(),
 %%   <<"ConnectionType">> => string(),
-%%   <<"Identifier">> => string()
+%%   <<"Identifier">> => string(),
+%%   <<"SyncConfiguration">> => sync_configuration()
 %% }
 -type federated_catalog() :: #{binary() => any()}.
 
@@ -4492,7 +4548,8 @@
 %% Example:
 %% form_type_item() :: #{
 %%   <<"Id">> => string(),
-%%   <<"Name">> => string()
+%%   <<"Name">> => string(),
+%%   <<"UpdatedAt">> => non_neg_integer()
 %% }
 -type form_type_item() :: #{binary() => any()}.
 
@@ -4572,6 +4629,19 @@
 %%   <<"NextToken">> => string()
 %% }
 -type get_blueprint_runs_response() :: #{binary() => any()}.
+
+%% Example:
+%% get_catalog_discovery_input() :: #{
+
+%% }
+-type get_catalog_discovery_input() :: #{binary() => any()}.
+
+%% Example:
+%% get_catalog_discovery_output() :: #{
+%%   <<"Errors">> => list(catalog_discovery_error()),
+%%   <<"Mode">> => list(any())
+%% }
+-type get_catalog_discovery_output() :: #{binary() => any()}.
 
 %% Example:
 %% get_catalog_import_status_request() :: #{
@@ -4848,6 +4918,8 @@
 %% get_data_catalog_export_configuration_output() :: #{
 %%   <<"Assets">> => assets_export_result(),
 %%   <<"CreatedAt">> => non_neg_integer(),
+%%   <<"DataQuality">> => data_quality_export_result(),
+%%   <<"Lineage">> => lineage_export_result(),
 %%   <<"S3TablesConfiguration">> => s3_tables_configuration_result(),
 %%   <<"UpdatedAt">> => non_neg_integer()
 %% }
@@ -5142,7 +5214,8 @@
 %% get_form_type_response() :: #{
 %%   <<"Id">> => string(),
 %%   <<"Name">> => string(),
-%%   <<"Schema">> => string()
+%%   <<"Schema">> => string(),
+%%   <<"UpdatedAt">> => non_neg_integer()
 %% }
 -type get_form_type_response() :: #{binary() => any()}.
 
@@ -5154,9 +5227,11 @@
 
 %% Example:
 %% get_glossary_response() :: #{
+%%   <<"CreatedAt">> => non_neg_integer(),
 %%   <<"Description">> => string(),
 %%   <<"Id">> => string(),
-%%   <<"Name">> => string()
+%%   <<"Name">> => string(),
+%%   <<"UpdatedAt">> => non_neg_integer()
 %% }
 -type get_glossary_response() :: #{binary() => any()}.
 
@@ -5168,11 +5243,13 @@
 
 %% Example:
 %% get_glossary_term_response() :: #{
+%%   <<"CreatedAt">> => non_neg_integer(),
 %%   <<"GlossaryId">> => string(),
 %%   <<"Id">> => string(),
 %%   <<"LongDescription">> => string(),
 %%   <<"Name">> => string(),
-%%   <<"ShortDescription">> => string()
+%%   <<"ShortDescription">> => string(),
+%%   <<"UpdatedAt">> => non_neg_integer()
 %% }
 -type get_glossary_term_response() :: #{binary() => any()}.
 
@@ -5310,6 +5387,26 @@
 %%   <<"NextToken">> => string()
 %% }
 -type get_jobs_response() :: #{binary() => any()}.
+
+%% Example:
+%% get_lineage_node_request() :: #{
+
+%% }
+-type get_lineage_node_request() :: #{binary() => any()}.
+
+%% Example:
+%% get_lineage_node_response() :: #{
+%%   <<"Description">> => string(),
+%%   <<"DownstreamNodes">> => list(lineage_node_reference()),
+%%   <<"EventTimestamp">> => non_neg_integer(),
+%%   <<"FormsOutput">> => list(lineage_form()),
+%%   <<"Id">> => string(),
+%%   <<"Name">> => string(),
+%%   <<"SourceIdentifier">> => string(),
+%%   <<"TypeName">> => string(),
+%%   <<"UpstreamNodes">> => list(lineage_node_reference())
+%% }
+-type get_lineage_node_response() :: #{binary() => any()}.
 
 %% Example:
 %% get_mapping_request() :: #{
@@ -5709,6 +5806,23 @@
 -type get_system_logs_for_session_response() :: #{binary() => any()}.
 
 %% Example:
+%% get_system_table_request() :: #{
+%%   <<"SystemTableType">> := string()
+%% }
+-type get_system_table_request() :: #{binary() => any()}.
+
+%% Example:
+%% get_system_table_response() :: #{
+%%   <<"AdditionalConfiguration">> => map(),
+%%   <<"EncryptionConfiguration">> => system_table_encryption_configuration(),
+%%   <<"Status">> => string(),
+%%   <<"StatusDetails">> => string(),
+%%   <<"SystemTableType">> => string(),
+%%   <<"TableArn">> => string()
+%% }
+-type get_system_table_response() :: #{binary() => any()}.
+
+%% Example:
 %% get_table_optimizer_request() :: #{
 %%   <<"CatalogId">> := string(),
 %%   <<"DatabaseName">> := string(),
@@ -6023,17 +6137,21 @@
 
 %% Example:
 %% glossary_item() :: #{
+%%   <<"CreatedAt">> => non_neg_integer(),
 %%   <<"Description">> => string(),
 %%   <<"Id">> => string(),
-%%   <<"Name">> => string()
+%%   <<"Name">> => string(),
+%%   <<"UpdatedAt">> => non_neg_integer()
 %% }
 -type glossary_item() :: #{binary() => any()}.
 
 %% Example:
 %% glossary_term_item() :: #{
+%%   <<"CreatedAt">> => non_neg_integer(),
 %%   <<"Id">> => string(),
 %%   <<"Name">> => string(),
-%%   <<"ShortDescription">> => string()
+%%   <<"ShortDescription">> => string(),
+%%   <<"UpdatedAt">> => non_neg_integer()
 %% }
 -type glossary_term_item() :: #{binary() => any()}.
 
@@ -6857,6 +6975,46 @@
 -type lineage_configuration() :: #{binary() => any()}.
 
 %% Example:
+%% lineage_export() :: #{
+%%   <<"S3TablesExport">> => list(any())
+%% }
+-type lineage_export() :: #{binary() => any()}.
+
+%% Example:
+%% lineage_export_result() :: #{
+%%   <<"S3TablesExport">> => list(any()),
+%%   <<"S3TablesExportState">> => s3_tables_export_state()
+%% }
+-type lineage_export_result() :: #{binary() => any()}.
+
+%% Example:
+%% lineage_form() :: #{
+%%   <<"Content">> => string(),
+%%   <<"TypeName">> => string()
+%% }
+-type lineage_form() :: #{binary() => any()}.
+
+%% Example:
+%% lineage_node_reference() :: #{
+%%   <<"Id">> => string()
+%% }
+-type lineage_node_reference() :: #{binary() => any()}.
+
+%% Example:
+%% lineage_sync_configuration() :: #{
+%%   <<"ManagedCrawlerDetails">> => managed_crawler_details(),
+%%   <<"RefreshIntervalMinutes">> => integer(),
+%%   <<"Status">> => list(any())
+%% }
+-type lineage_sync_configuration() :: #{binary() => any()}.
+
+%% Example:
+%% lineage_target() :: #{
+%%   <<"ConnectionName">> => string()
+%% }
+-type lineage_target() :: #{binary() => any()}.
+
+%% Example:
 %% list_asset_types_request() :: #{
 %%   <<"MaxResults">> => integer(),
 %%   <<"NextToken">> => string()
@@ -7412,6 +7570,14 @@
 -type long_column_statistics_data() :: #{binary() => any()}.
 
 %% Example:
+%% managed_crawler_details() :: #{
+%%   <<"CrawlerArn">> => string(),
+%%   <<"Error">> => error_detail(),
+%%   <<"Status">> => list(any())
+%% }
+-type managed_crawler_details() :: #{binary() => any()}.
+
+%% Example:
 %% mapping() :: #{
 %%   <<"Children">> => list(mapping()),
 %%   <<"Dropped">> => boolean(),
@@ -7852,6 +8018,18 @@
 -type physical_connection_requirements() :: #{binary() => any()}.
 
 %% Example:
+%% post_lineage_event_request() :: #{
+%%   <<"Event">> := string()
+%% }
+-type post_lineage_event_request() :: #{binary() => any()}.
+
+%% Example:
+%% post_lineage_event_response() :: #{
+
+%% }
+-type post_lineage_event_response() :: #{binary() => any()}.
+
+%% Example:
 %% postgre_s_q_l_catalog_source() :: #{
 %%   <<"Database">> => string(),
 %%   <<"Name">> => string(),
@@ -7991,11 +8169,25 @@
 %% put_attachment_response() :: #{
 %%   <<"AssetId">> => string(),
 %%   <<"AttachmentName">> => string(),
+%%   <<"Content">> => string(),
 %%   <<"FormTypeId">> => string(),
 %%   <<"ItemId">> => string(),
 %%   <<"IterableFormName">> => string()
 %% }
 -type put_attachment_response() :: #{binary() => any()}.
+
+%% Example:
+%% put_catalog_discovery_input() :: #{
+%%   <<"Mode">> => list(any())
+%% }
+-type put_catalog_discovery_input() :: #{binary() => any()}.
+
+%% Example:
+%% put_catalog_discovery_output() :: #{
+%%   <<"Errors">> => list(catalog_discovery_error()),
+%%   <<"Mode">> => list(any())
+%% }
+-type put_catalog_discovery_output() :: #{binary() => any()}.
 
 %% Example:
 %% put_data_catalog_encryption_settings_request() :: #{
@@ -8014,6 +8206,8 @@
 %% put_data_catalog_export_configuration_input() :: #{
 %%   <<"Assets">> => assets_export(),
 %%   <<"ClientToken">> => string(),
+%%   <<"DataQuality">> => data_quality_export(),
+%%   <<"Lineage">> => lineage_export(),
 %%   <<"S3TablesConfiguration">> => s3_tables_configuration()
 %% }
 -type put_data_catalog_export_configuration_input() :: #{binary() => any()}.
@@ -8021,6 +8215,8 @@
 %% Example:
 %% put_data_catalog_export_configuration_output() :: #{
 %%   <<"Assets">> => assets_export(),
+%%   <<"DataQuality">> => data_quality_export(),
+%%   <<"Lineage">> => lineage_export(),
 %%   <<"S3TablesConfiguration">> => s3_tables_configuration()
 %% }
 -type put_data_catalog_export_configuration_output() :: #{binary() => any()}.
@@ -9645,6 +9841,21 @@
 -type supported_dialect() :: #{binary() => any()}.
 
 %% Example:
+%% sync_configuration() :: #{
+%%   <<"AssetsSyncConfiguration">> => assets_sync_configuration(),
+%%   <<"LineageSyncConfiguration">> => lineage_sync_configuration(),
+%%   <<"RoleArn">> => string()
+%% }
+-type sync_configuration() :: #{binary() => any()}.
+
+%% Example:
+%% system_table_encryption_configuration() :: #{
+%%   <<"EncryptionType">> => string(),
+%%   <<"KmsKeyArn">> => string()
+%% }
+-type system_table_encryption_configuration() :: #{binary() => any()}.
+
+%% Example:
 %% table() :: #{
 %%   <<"CatalogId">> => string(),
 %%   <<"CreateTime">> => non_neg_integer(),
@@ -10520,6 +10731,21 @@
 -type update_source_control_from_job_response() :: #{binary() => any()}.
 
 %% Example:
+%% update_system_table_request() :: #{
+%%   <<"Action">> := string(),
+%%   <<"AdditionalConfiguration">> => map(),
+%%   <<"EncryptionConfiguration">> => system_table_encryption_configuration(),
+%%   <<"SystemTableType">> := string()
+%% }
+-type update_system_table_request() :: #{binary() => any()}.
+
+%% Example:
+%% update_system_table_response() :: #{
+
+%% }
+-type update_system_table_response() :: #{binary() => any()}.
+
+%% Example:
 %% update_table_optimizer_request() :: #{
 %%   <<"CatalogId">> := string(),
 %%   <<"DatabaseName">> := string(),
@@ -11386,6 +11612,7 @@
     throttling_exception() | 
     invalid_input_exception() | 
     internal_service_exception() | 
+    conflict_exception() | 
     concurrent_modification_exception() | 
     access_denied_exception().
 
@@ -11621,6 +11848,11 @@
     federation_source_retryable_exception() | 
     federation_source_exception() | 
     entity_not_found_exception() | 
+    access_denied_exception().
+
+-type get_catalog_discovery_errors() ::
+    throttling_exception() | 
+    internal_service_exception() | 
     access_denied_exception().
 
 -type get_catalog_import_status_errors() ::
@@ -11897,6 +12129,13 @@
     internal_service_exception() | 
     entity_not_found_exception().
 
+-type get_lineage_node_errors() ::
+    throttling_exception() | 
+    invalid_input_exception() | 
+    internal_service_exception() | 
+    entity_not_found_exception() | 
+    access_denied_exception().
+
 -type get_mapping_errors() ::
     operation_timeout_exception() | 
     invalid_input_exception() | 
@@ -12054,6 +12293,13 @@
     invalid_input_exception() | 
     internal_service_exception() | 
     entity_not_found_exception() | 
+    access_denied_exception().
+
+-type get_system_table_errors() ::
+    operation_timeout_exception() | 
+    operation_not_supported_exception() | 
+    invalid_input_exception() | 
+    internal_service_exception() | 
     access_denied_exception().
 
 -type get_table_errors() ::
@@ -12409,6 +12655,14 @@
     conflict_exception() | 
     access_denied_exception().
 
+-type post_lineage_event_errors() ::
+    throttling_exception() | 
+    resource_number_limit_exceeded_exception() | 
+    invalid_input_exception() | 
+    internal_service_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
 -type publish_data_quality_result_v2_errors() ::
     resource_number_limit_exceeded_exception() | 
     operation_timeout_exception() | 
@@ -12430,6 +12684,13 @@
     internal_service_exception() | 
     entity_not_found_exception() | 
     concurrent_modification_exception() | 
+    access_denied_exception().
+
+-type put_catalog_discovery_errors() ::
+    throttling_exception() | 
+    invalid_input_exception() | 
+    internal_service_exception() | 
+    conflict_exception() | 
     access_denied_exception().
 
 -type put_data_catalog_encryption_settings_errors() ::
@@ -12944,6 +13205,16 @@
     internal_service_exception() | 
     entity_not_found_exception() | 
     already_exists_exception() | 
+    access_denied_exception().
+
+-type update_system_table_errors() ::
+    throttling_exception() | 
+    resource_number_limit_exceeded_exception() | 
+    operation_timeout_exception() | 
+    operation_not_supported_exception() | 
+    invalid_input_exception() | 
+    internal_service_exception() | 
+    concurrent_modification_exception() | 
     access_denied_exception().
 
 -type update_table_errors() ::
@@ -14715,6 +14986,14 @@ delete_registry(Client, Input, Options)
     request(Client, <<"DeleteRegistry">>, Input, Options).
 
 %% @doc Deletes a specified policy.
+%%
+%% To restrict who can delete the Data Catalog resource policy, use a
+%% `Deny'
+%% statement for `glue:DeleteResourcePolicy' in an identity-based policy
+%% or a service
+%% control policy (SCP), not in the Data Catalog resource policy. This
+%% prevents a resource policy
+%% from blocking its own removal.
 -spec delete_resource_policy(aws_client:aws_client(), delete_resource_policy_request()) ->
     {ok, delete_resource_policy_response(), tuple()} |
     {error, any()} |
@@ -15163,6 +15442,24 @@ get_catalog(Client, Input)
 get_catalog(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"GetCatalog">>, Input, Options).
+
+%% @doc Retrieves the catalog discovery mode for the Glue Data Catalog in
+%% your account, and any problems with the last change to it.
+-spec get_catalog_discovery(aws_client:aws_client(), get_catalog_discovery_input()) ->
+    {ok, get_catalog_discovery_output(), tuple()} |
+    {error, any()} |
+    {error, get_catalog_discovery_errors(), tuple()}.
+get_catalog_discovery(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    get_catalog_discovery(Client, Input, []).
+
+-spec get_catalog_discovery(aws_client:aws_client(), get_catalog_discovery_input(), proplists:proplist()) ->
+    {ok, get_catalog_discovery_output(), tuple()} |
+    {error, any()} |
+    {error, get_catalog_discovery_errors(), tuple()}.
+get_catalog_discovery(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"GetCatalogDiscovery">>, Input, Options).
 
 %% @doc Retrieves the status of a migration operation.
 -spec get_catalog_import_status(aws_client:aws_client(), get_catalog_import_status_request()) ->
@@ -15978,6 +16275,26 @@ get_jobs(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"GetJobs">>, Input, Options).
 
+%% @doc Retrieves a lineage node from the Glue Data Catalog, with the nodes
+%% immediately upstream and downstream of it.
+%%
+%% A node represents one dataset or one run in the lineage graph.
+-spec get_lineage_node(aws_client:aws_client(), get_lineage_node_request()) ->
+    {ok, get_lineage_node_response(), tuple()} |
+    {error, any()} |
+    {error, get_lineage_node_errors(), tuple()}.
+get_lineage_node(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    get_lineage_node(Client, Input, []).
+
+-spec get_lineage_node(aws_client:aws_client(), get_lineage_node_request(), proplists:proplist()) ->
+    {ok, get_lineage_node_response(), tuple()} |
+    {error, any()} |
+    {error, get_lineage_node_errors(), tuple()}.
+get_lineage_node(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"GetLineageNode">>, Input, Options).
+
 %% @doc Creates mappings.
 -spec get_mapping(aws_client:aws_client(), get_mapping_request()) ->
     {ok, get_mapping_response(), tuple()} |
@@ -16448,6 +16765,24 @@ get_system_logs_for_session(Client, Input)
 get_system_logs_for_session(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"GetSystemLogsForSession">>, Input, Options).
+
+%% @doc Retrieves the status and configuration of a single Glue system table
+%% for the account in the current Region.
+-spec get_system_table(aws_client:aws_client(), get_system_table_request()) ->
+    {ok, get_system_table_response(), tuple()} |
+    {error, any()} |
+    {error, get_system_table_errors(), tuple()}.
+get_system_table(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    get_system_table(Client, Input, []).
+
+-spec get_system_table(aws_client:aws_client(), get_system_table_request(), proplists:proplist()) ->
+    {ok, get_system_table_response(), tuple()} |
+    {error, any()} |
+    {error, get_system_table_errors(), tuple()}.
+get_system_table(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"GetSystemTable">>, Input, Options).
 
 %% @doc Retrieves the `Table' definition in a Data Catalog for
 %% a specified table.
@@ -17506,6 +17841,27 @@ modify_integration(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"ModifyIntegration">>, Input, Options).
 
+%% @doc Publishes a lineage event to the Glue Data Catalog.
+%%
+%% The event describes a run and the datasets that it reads and writes. Glue
+%% uses the event to build the lineage graph that you retrieve with
+%% `GetLineageNode'.
+-spec post_lineage_event(aws_client:aws_client(), post_lineage_event_request()) ->
+    {ok, post_lineage_event_response(), tuple()} |
+    {error, any()} |
+    {error, post_lineage_event_errors(), tuple()}.
+post_lineage_event(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    post_lineage_event(Client, Input, []).
+
+-spec post_lineage_event(aws_client:aws_client(), post_lineage_event_request(), proplists:proplist()) ->
+    {ok, post_lineage_event_response(), tuple()} |
+    {error, any()} |
+    {error, post_lineage_event_errors(), tuple()}.
+post_lineage_event(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"PostLineageEvent">>, Input, Options).
+
 %% @doc
 %% This operation is intended for internal use.
 %%
@@ -17568,6 +17924,32 @@ put_attachment(Client, Input)
 put_attachment(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"PutAttachment">>, Input, Options).
+
+%% @doc Turns business context and search on or off for the Glue Data Catalog
+%% in your account.
+%%
+%% Set `Mode' to `OPTED_IN' to turn it on, or to `OPTED_OUT' to
+%% turn it off.
+%%
+%% A call with the mode that is already set has no effect, unless the last
+%% change failed. In that case the call runs the change again. If an earlier
+%% change is still in progress, the call fails with a
+%% `ConflictException'.
+-spec put_catalog_discovery(aws_client:aws_client(), put_catalog_discovery_input()) ->
+    {ok, put_catalog_discovery_output(), tuple()} |
+    {error, any()} |
+    {error, put_catalog_discovery_errors(), tuple()}.
+put_catalog_discovery(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    put_catalog_discovery(Client, Input, []).
+
+-spec put_catalog_discovery(aws_client:aws_client(), put_catalog_discovery_input(), proplists:proplist()) ->
+    {ok, put_catalog_discovery_output(), tuple()} |
+    {error, any()} |
+    {error, put_catalog_discovery_errors(), tuple()}.
+put_catalog_discovery(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"PutCatalogDiscovery">>, Input, Options).
 
 %% @doc Sets the security configuration for a specified catalog.
 %%
@@ -19048,6 +19430,27 @@ update_source_control_from_job(Client, Input)
 update_source_control_from_job(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"UpdateSourceControlFromJob">>, Input, Options).
+
+%% @doc Updates the status of a single Glue system table for the account in
+%% the current Region.
+%%
+%% Provisioning happens asynchronously; use `GetSystemTable' to retrieve
+%% the resulting state of the table.
+-spec update_system_table(aws_client:aws_client(), update_system_table_request()) ->
+    {ok, update_system_table_response(), tuple()} |
+    {error, any()} |
+    {error, update_system_table_errors(), tuple()}.
+update_system_table(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    update_system_table(Client, Input, []).
+
+-spec update_system_table(aws_client:aws_client(), update_system_table_request(), proplists:proplist()) ->
+    {ok, update_system_table_response(), tuple()} |
+    {error, any()} |
+    {error, update_system_table_errors(), tuple()}.
+update_system_table(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"UpdateSystemTable">>, Input, Options).
 
 %% @doc Updates a metadata table in the Data Catalog.
 -spec update_table(aws_client:aws_client(), update_table_request()) ->

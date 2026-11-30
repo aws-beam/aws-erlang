@@ -275,7 +275,8 @@
 %%   <<"registryId">> => string(),
 %%   <<"upstreamRegistry">> => list(any()),
 %%   <<"upstreamRegistryUrl">> := string(),
-%%   <<"upstreamRepositoryPrefix">> => string()
+%%   <<"upstreamRepositoryPrefix">> => string(),
+%%   <<"upstreamRoleArn">> => string()
 %% }
 -type create_pull_through_cache_rule_request() :: #{binary() => any()}.
 
@@ -288,7 +289,8 @@
 %%   <<"registryId">> => string(),
 %%   <<"upstreamRegistry">> => list(any()),
 %%   <<"upstreamRegistryUrl">> => string(),
-%%   <<"upstreamRepositoryPrefix">> => string()
+%%   <<"upstreamRepositoryPrefix">> => string(),
+%%   <<"upstreamRoleArn">> => string()
 %% }
 -type create_pull_through_cache_rule_response() :: #{binary() => any()}.
 
@@ -389,7 +391,8 @@
 %%   <<"ecrRepositoryPrefix">> => string(),
 %%   <<"registryId">> => string(),
 %%   <<"upstreamRegistryUrl">> => string(),
-%%   <<"upstreamRepositoryPrefix">> => string()
+%%   <<"upstreamRepositoryPrefix">> => string(),
+%%   <<"upstreamRoleArn">> => string()
 %% }
 -type delete_pull_through_cache_rule_response() :: #{binary() => any()}.
 
@@ -1250,7 +1253,8 @@
 %%   <<"updatedAt">> => non_neg_integer(),
 %%   <<"upstreamRegistry">> => list(any()),
 %%   <<"upstreamRegistryUrl">> => string(),
-%%   <<"upstreamRepositoryPrefix">> => string()
+%%   <<"upstreamRepositoryPrefix">> => string(),
+%%   <<"upstreamRoleArn">> => string()
 %% }
 -type pull_through_cache_rule() :: #{binary() => any()}.
 
@@ -1885,7 +1889,8 @@
 %%   <<"credentialArn">> => string(),
 %%   <<"customRoleArn">> => string(),
 %%   <<"ecrRepositoryPrefix">> := string(),
-%%   <<"registryId">> => string()
+%%   <<"registryId">> => string(),
+%%   <<"upstreamRoleArn">> => string()
 %% }
 -type update_pull_through_cache_rule_request() :: #{binary() => any()}.
 
@@ -1896,7 +1901,8 @@
 %%   <<"ecrRepositoryPrefix">> => string(),
 %%   <<"registryId">> => string(),
 %%   <<"updatedAt">> => non_neg_integer(),
-%%   <<"upstreamRepositoryPrefix">> => string()
+%%   <<"upstreamRepositoryPrefix">> => string(),
+%%   <<"upstreamRoleArn">> => string()
 %% }
 -type update_pull_through_cache_rule_response() :: #{binary() => any()}.
 
@@ -1964,7 +1970,8 @@
 %%   <<"isValid">> => boolean(),
 %%   <<"registryId">> => string(),
 %%   <<"upstreamRegistryUrl">> => string(),
-%%   <<"upstreamRepositoryPrefix">> => string()
+%%   <<"upstreamRepositoryPrefix">> => string(),
+%%   <<"upstreamRoleArn">> => string()
 %% }
 -type validate_pull_through_cache_rule_response() :: #{binary() => any()}.
 

@@ -14,6 +14,8 @@
          create_access_point/3,
          create_file_system/2,
          create_file_system/3,
+         create_mount_session/3,
+         create_mount_session/4,
          create_mount_target/2,
          create_mount_target/3,
          delete_access_point/3,
@@ -136,6 +138,23 @@
 %%   <<"tags">> => list(tag())
 %% }
 -type create_file_system_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_mount_session_request() :: #{
+%%   <<"networkOrigin">> => list(any()),
+%%   <<"preferredAvailabilityZoneId">> => string()
+%% }
+-type create_mount_session_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_mount_session_response() :: #{
+%%   <<"endpoints">> => list(mount_session_endpoint()),
+%%   <<"fileSystemId">> => string(),
+%%   <<"preferredAvailabilityZoneId">> => string()
+%% }
+-type create_mount_session_response() :: #{binary() => any()}.
 
 
 %% Example:
@@ -425,6 +444,18 @@
 
 
 %% Example:
+%% mount_session_endpoint() :: #{
+%%   <<"availabilityZoneId">> => string(),
+%%   <<"ipv4Address">> => string(),
+%%   <<"ipv6Address">> => string(),
+%%   <<"issuedAt">> => [non_neg_integer()],
+%%   <<"mountToken">> => string(),
+%%   <<"port">> => [integer()]
+%% }
+-type mount_session_endpoint() :: #{binary() => any()}.
+
+
+%% Example:
 %% posix_user() :: #{
 %%   <<"gid">> => float(),
 %%   <<"secondaryGids">> => list(float()),
@@ -553,6 +584,12 @@
 -type create_file_system_errors() ::
     validation_exception() | 
     service_quota_exceeded_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception().
+
+-type create_mount_session_errors() ::
+    validation_exception() | 
     resource_not_found_exception() | 
     internal_server_exception() | 
     conflict_exception().
@@ -719,6 +756,44 @@ create_file_system(Client, Input0, Options0) ->
     Method = put,
     Path = ["/file-systems"],
     SuccessStatusCode = 201,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Creates a mount session for an S3 File System and returns a set of
+%% endpoints that you can use to mount the file system.
+%%
+%% Each endpoint includes an IP address, a port, and a mount token that a
+%% client presents when it connects to the endpoint.
+-spec create_mount_session(aws_client:aws_client(), binary() | list(), create_mount_session_request()) ->
+    {ok, create_mount_session_response(), tuple()} |
+    {error, any()} |
+    {error, create_mount_session_errors(), tuple()}.
+create_mount_session(Client, FileSystemId, Input) ->
+    create_mount_session(Client, FileSystemId, Input, []).
+
+-spec create_mount_session(aws_client:aws_client(), binary() | list(), create_mount_session_request(), proplists:proplist()) ->
+    {ok, create_mount_session_response(), tuple()} |
+    {error, any()} |
+    {error, create_mount_session_errors(), tuple()}.
+create_mount_session(Client, FileSystemId, Input0, Options0) ->
+    Method = post,
+    Path = ["/file-systems/", aws_util:encode_uri(FileSystemId), "/mount-sessions"],
+    SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
     Options = [{send_body_as_binary, SendBodyAsBinary},

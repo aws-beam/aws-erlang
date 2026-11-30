@@ -95,6 +95,7 @@
 %%   <<"LoggingConfiguration">> => logging_configuration(),
 %%   <<"Name">> := string(),
 %%   <<"NetworkConfiguration">> => network_configuration(),
+%%   <<"OnBehalfOf">> => list(any()),
 %%   <<"RoleArn">> := string(),
 %%   <<"Tags">> => map(),
 %%   <<"TriggerMode">> => string()
@@ -189,10 +190,12 @@
 %%   <<"EncryptionConfiguration">> => encryption_configuration(),
 %%   <<"EngineVersion">> => list(integer()),
 %%   <<"Environment">> => environment(),
+%%   <<"IdentityContextStatus">> => identity_context_status(),
 %%   <<"LoggingConfiguration">> => logging_configuration(),
 %%   <<"ModifiedAt">> => non_neg_integer(),
 %%   <<"Name">> => string(),
 %%   <<"NetworkConfiguration">> => network_configuration(),
+%%   <<"OnBehalfOf">> => on_behalf_of_details(),
 %%   <<"RoleArn">> => string(),
 %%   <<"ScheduleConfiguration">> => schedule_configuration(),
 %%   <<"TriggerMode">> => string(),
@@ -211,6 +214,7 @@
 
 %% Example:
 %% get_workflow_run_response() :: #{
+%%   <<"OnBehalfOf">> => on_behalf_of_details(),
 %%   <<"OverrideParameters">> => map(),
 %%   <<"RunDetail">> => workflow_run_detail(),
 %%   <<"RunId">> => string(),
@@ -219,6 +223,14 @@
 %%   <<"WorkflowVersion">> => string()
 %% }
 -type get_workflow_run_response() :: #{binary() => any()}.
+
+%% Example:
+%% identity_context_status() :: #{
+%%   <<"ExpiresAt">> => non_neg_integer(),
+%%   <<"Reason">> => [string()],
+%%   <<"Status">> => list(any())
+%% }
+-type identity_context_status() :: #{binary() => any()}.
 
 %% Example:
 %% internal_server_exception() :: #{
@@ -308,6 +320,12 @@
 %%   <<"SubnetIds">> => list(string())
 %% }
 -type network_configuration() :: #{binary() => any()}.
+
+%% Example:
+%% on_behalf_of_details() :: #{
+%%   <<"Subject">> => string()
+%% }
+-type on_behalf_of_details() :: #{binary() => any()}.
 
 %% Example:
 %% operation_timeout_exception() :: #{
@@ -441,6 +459,7 @@
 %%   <<"Environment">> => environment(),
 %%   <<"LoggingConfiguration">> => logging_configuration(),
 %%   <<"NetworkConfiguration">> => network_configuration(),
+%%   <<"OnBehalfOf">> => list(any()),
 %%   <<"RoleArn">> := string(),
 %%   <<"TriggerMode">> => string()
 %% }
@@ -713,15 +732,11 @@ create_workflow(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"CreateWorkflow">>, Input, Options).
 
-%% @doc Deletes a workflow and all its versions.
+%% @doc Deletes a workflow.
 %%
-%% This operation permanently removes the workflow and cannot be undone.
-%% Amazon Managed Workflows for Apache Airflow Serverless ensures that all
-%% associated resources are properly cleaned up, including stopping any
-%% running executions, removing scheduled triggers, and cleaning up execution
-%% history. The deletion process respects the multi-tenant isolation
-%% boundaries and ensures that no residual data or configurations remain that
-%% could affect other customers or workflows.
+%% By default, this operation deletes the workflow and all of its versions.
+%% To delete only a specific version, provide the `WorkflowVersion'
+%% parameter. This operation is permanent and can't be undone.
 -spec delete_workflow(aws_client:aws_client(), delete_workflow_request()) ->
     {ok, delete_workflow_response(), tuple()} |
     {error, any()} |

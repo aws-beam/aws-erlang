@@ -69,6 +69,8 @@
          get_session_endpoint/3,
          get_studio_session_mapping/2,
          get_studio_session_mapping/3,
+         get_system_tables_configuration/2,
+         get_system_tables_configuration/3,
          list_bootstrap_actions/2,
          list_bootstrap_actions/3,
          list_clusters/2,
@@ -109,6 +111,8 @@
          put_block_public_access_configuration/3,
          put_managed_scaling_policy/2,
          put_managed_scaling_policy/3,
+         put_system_tables_configuration/2,
+         put_system_tables_configuration/3,
          remove_auto_scaling_policy/2,
          remove_auto_scaling_policy/3,
          remove_auto_termination_policy/2,
@@ -147,6 +151,12 @@
 %% hackney:body/1 is only called with hackney versions that still export it.
 -ignore_xref([{hackney, body, 1}]).
 
+
+%% Example:
+%% access_denied_exception() :: #{
+%%   <<"Message">> => string()
+%% }
+-type access_denied_exception() :: #{binary() => any()}.
 
 %% Example:
 %% add_instance_fleet_input() :: #{
@@ -428,6 +438,12 @@
 %%   <<"Properties">> => map()
 %% }
 -type configuration() :: #{binary() => any()}.
+
+%% Example:
+%% conflict_exception() :: #{
+%%   <<"Message">> => string()
+%% }
+-type conflict_exception() :: #{binary() => any()}.
 
 %% Example:
 %% create_persistent_app_ui_input() :: #{
@@ -836,6 +852,18 @@
 %%   <<"SessionMapping">> => session_mapping_detail()
 %% }
 -type get_studio_session_mapping_output() :: #{binary() => any()}.
+
+%% Example:
+%% get_system_tables_configuration_input() :: #{
+%%   <<"Platform">> => list(any())
+%% }
+-type get_system_tables_configuration_input() :: #{binary() => any()}.
+
+%% Example:
+%% get_system_tables_configuration_output() :: #{
+%%   <<"Configurations">> => list(system_tables_configuration_summary())
+%% }
+-type get_system_tables_configuration_output() :: #{binary() => any()}.
 
 %% Example:
 %% hadoop_jar_step_config() :: #{
@@ -1639,6 +1667,18 @@
 -type put_managed_scaling_policy_output() :: #{binary() => any()}.
 
 %% Example:
+%% put_system_tables_configuration_input() :: #{
+%%   <<"Platforms">> := list(system_tables_configuration())
+%% }
+-type put_system_tables_configuration_input() :: #{binary() => any()}.
+
+%% Example:
+%% put_system_tables_configuration_output() :: #{
+%%   <<"Configurations">> => list(system_tables_configuration_summary())
+%% }
+-type put_system_tables_configuration_output() :: #{binary() => any()}.
+
+%% Example:
 %% release_label_filter() :: #{
 %%   <<"Application">> => string(),
 %%   <<"Prefix">> => string()
@@ -2150,6 +2190,43 @@
 -type supported_product_config() :: #{binary() => any()}.
 
 %% Example:
+%% system_table() :: #{
+%%   <<"Status">> => list(any()),
+%%   <<"StatusReason">> => string(),
+%%   <<"TableType">> => list(any())
+%% }
+-type system_table() :: #{binary() => any()}.
+
+%% Example:
+%% system_tables_configuration() :: #{
+%%   <<"EncryptionConfiguration">> => system_tables_encryption_configuration(),
+%%   <<"Platform">> => list(any()),
+%%   <<"SystemTables">> => system_tables_selection()
+%% }
+-type system_tables_configuration() :: #{binary() => any()}.
+
+%% Example:
+%% system_tables_configuration_summary() :: #{
+%%   <<"EncryptionConfiguration">> => system_tables_encryption_configuration(),
+%%   <<"Platform">> => list(any()),
+%%   <<"SystemTables">> => system_tables_selection(),
+%%   <<"Tables">> => list(system_table())
+%% }
+-type system_tables_configuration_summary() :: #{binary() => any()}.
+
+%% Example:
+%% system_tables_encryption_configuration() :: #{
+%%   <<"KmsKeyArn">> => string()
+%% }
+-type system_tables_encryption_configuration() :: #{binary() => any()}.
+
+%% Example:
+%% system_tables_selection() :: #{
+%%   <<"Mode">> => list(any())
+%% }
+-type system_tables_selection() :: #{binary() => any()}.
+
+%% Example:
 %% tag() :: #{
 %%   <<"Key">> => string(),
 %%   <<"Value">> => string()
@@ -2178,6 +2255,12 @@
 -type terminate_session_output() :: #{binary() => any()}.
 
 %% Example:
+%% throttling_exception() :: #{
+%%   <<"Message">> => string()
+%% }
+-type throttling_exception() :: #{binary() => any()}.
+
+%% Example:
 %% update_studio_input() :: #{
 %%   <<"DefaultS3Location">> => string(),
 %%   <<"Description">> => string(),
@@ -2204,6 +2287,12 @@
 %%   <<"Username">> => string()
 %% }
 -type username_password() :: #{binary() => any()}.
+
+%% Example:
+%% validation_exception() :: #{
+%%   <<"Message">> => string()
+%% }
+-type validation_exception() :: #{binary() => any()}.
 
 %% Example:
 %% volume_specification() :: #{
@@ -2319,6 +2408,12 @@
     invalid_request_exception() | 
     internal_server_error().
 
+-type get_system_tables_configuration_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
 -type list_bootstrap_actions_errors() ::
     invalid_request_exception() | 
     internal_server_exception().
@@ -2385,6 +2480,13 @@
 -type put_block_public_access_configuration_errors() ::
     invalid_request_exception() | 
     internal_server_exception().
+
+-type put_system_tables_configuration_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
 
 -type remove_tags_errors() ::
     invalid_request_exception() | 
@@ -3055,6 +3157,28 @@ get_studio_session_mapping(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"GetStudioSessionMapping">>, Input, Options).
 
+%% @doc Returns the system tables configuration of your account in the
+%% current Region.
+%%
+%% For each Amazon EMR platform, the response shows which system tables are
+%% enabled, how they are encrypted, and the status of each table. You can
+%% request a single platform.
+-spec get_system_tables_configuration(aws_client:aws_client(), get_system_tables_configuration_input()) ->
+    {ok, get_system_tables_configuration_output(), tuple()} |
+    {error, any()} |
+    {error, get_system_tables_configuration_errors(), tuple()}.
+get_system_tables_configuration(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    get_system_tables_configuration(Client, Input, []).
+
+-spec get_system_tables_configuration(aws_client:aws_client(), get_system_tables_configuration_input(), proplists:proplist()) ->
+    {ok, get_system_tables_configuration_output(), tuple()} |
+    {error, any()} |
+    {error, get_system_tables_configuration_errors(), tuple()}.
+get_system_tables_configuration(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"GetSystemTablesConfiguration">>, Input, Options).
+
 %% @doc Provides information about the bootstrap actions associated with a
 %% cluster.
 -spec list_bootstrap_actions(aws_client:aws_client(), list_bootstrap_actions_input()) ->
@@ -3501,6 +3625,37 @@ put_managed_scaling_policy(Client, Input)
 put_managed_scaling_policy(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"PutManagedScalingPolicy">>, Input, Options).
+
+%% @doc Enables or disables system tables for one or more Amazon EMR
+%% platforms in your account in the current Region.
+%%
+%% System tables store Amazon EMR operational data as Apache Iceberg tables
+%% in Amazon S3 Tables in your account. For each platform in the request, the
+%% operation replaces that platform's system tables configuration;
+%% platforms that you don't specify are unchanged. The operation
+%% isn't atomic across platforms: if it returns an error, some of the
+%% platforms in the request might already be updated. Call
+%% `GetSystemTablesConfiguration' to see the current configuration of
+%% each platform before you retry. Tables are set up asynchronously: a table
+%% that you enable reports `PROVISIONING' until it is ready. Use
+%% `GetSystemTablesConfiguration' to check its status. If the storage for
+%% your system tables is still transitioning after a recent deletion, the
+%% operation returns a `ConflictException'. Wait a few minutes and retry.
+-spec put_system_tables_configuration(aws_client:aws_client(), put_system_tables_configuration_input()) ->
+    {ok, put_system_tables_configuration_output(), tuple()} |
+    {error, any()} |
+    {error, put_system_tables_configuration_errors(), tuple()}.
+put_system_tables_configuration(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    put_system_tables_configuration(Client, Input, []).
+
+-spec put_system_tables_configuration(aws_client:aws_client(), put_system_tables_configuration_input(), proplists:proplist()) ->
+    {ok, put_system_tables_configuration_output(), tuple()} |
+    {error, any()} |
+    {error, put_system_tables_configuration_errors(), tuple()}.
+put_system_tables_configuration(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"PutSystemTablesConfiguration">>, Input, Options).
 
 %% @doc Removes an automatic scaling policy from a specified instance group
 %% within an Amazon EMR cluster.

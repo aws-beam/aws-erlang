@@ -26,6 +26,10 @@
          delete_acme_external_account_binding/3,
          delete_certificate/2,
          delete_certificate/3,
+         delete_member_certificate/2,
+         delete_member_certificate/3,
+         delete_member_certificate_authority/2,
+         delete_member_certificate_authority/3,
          describe_acme_account/2,
          describe_acme_account/3,
          describe_acme_domain_validation/2,
@@ -44,6 +48,10 @@
          get_acme_external_account_binding_credentials/3,
          get_certificate/2,
          get_certificate/3,
+         get_inventory_configuration/2,
+         get_inventory_configuration/3,
+         get_inventory_insights/2,
+         get_inventory_insights/3,
          import_certificate/2,
          import_certificate/3,
          list_acme_accounts/2,
@@ -58,28 +66,46 @@
          list_certificate_domain_validations/3,
          list_certificates/2,
          list_certificates/3,
+         list_inventory_findings/2,
+         list_inventory_findings/3,
+         list_inventory_related_resources/2,
+         list_inventory_related_resources/3,
+         list_inventory_usages/2,
+         list_inventory_usages/3,
          list_tags_for_certificate/2,
          list_tags_for_certificate/3,
          list_tags_for_resource/2,
          list_tags_for_resource/3,
          put_account_configuration/2,
          put_account_configuration/3,
+         put_inventory_configuration/2,
+         put_inventory_configuration/3,
          remove_tags_from_certificate/2,
          remove_tags_from_certificate/3,
          renew_certificate/2,
          renew_certificate/3,
+         renew_member_certificate/2,
+         renew_member_certificate/3,
          request_certificate/2,
          request_certificate/3,
          resend_validation_email/2,
          resend_validation_email/3,
+         restore_member_certificate_authority/2,
+         restore_member_certificate_authority/3,
          revoke_acme_account/2,
          revoke_acme_account/3,
          revoke_acme_external_account_binding/2,
          revoke_acme_external_account_binding/3,
          revoke_certificate/2,
          revoke_certificate/3,
+         revoke_member_certificate/2,
+         revoke_member_certificate/3,
+         revoke_member_issued_certificate/2,
+         revoke_member_issued_certificate/3,
          search_certificates/2,
          search_certificates/3,
+         search_inventory/2,
+         search_inventory/3,
          tag_resource/2,
          tag_resource/3,
          untag_resource/2,
@@ -89,7 +115,11 @@
          update_acme_endpoint/2,
          update_acme_endpoint/3,
          update_certificate_options/2,
-         update_certificate_options/3]).
+         update_certificate_options/3,
+         update_member_certificate_authority/2,
+         update_member_certificate_authority/3,
+         update_member_certificate_options/2,
+         update_member_certificate_options/3]).
 
 -include_lib("hackney/include/hackney_lib.hrl").
 
@@ -102,6 +132,21 @@
 %%   <<"Message">> => string()
 %% }
 -type access_denied_exception() :: #{binary() => any()}.
+
+%% Example:
+%% account_scope() :: #{
+%%   <<"AccountIds">> => list(string()),
+%%   <<"Mode">> => list(any()),
+%%   <<"OrganizationalUnitIds">> => list(string())
+%% }
+-type account_scope() :: #{binary() => any()}.
+
+%% Example:
+%% acm_certificate_arn_predicate() :: #{
+%%   <<"Match">> => list(any()),
+%%   <<"Value">> => string()
+%% }
+-type acm_certificate_arn_predicate() :: #{binary() => any()}.
 
 %% Example:
 %% acm_certificate_metadata() :: #{
@@ -125,6 +170,63 @@
 %%   <<"ValidationMethod">> => list(any())
 %% }
 -type acm_certificate_metadata() :: #{binary() => any()}.
+
+%% Example:
+%% acm_certificate_options() :: #{
+%%   <<"Export">> => list(any()),
+%%   <<"ValidationMethod">> => list(any())
+%% }
+-type acm_certificate_options() :: #{binary() => any()}.
+
+%% Example:
+%% acm_metadata_certificate() :: #{
+%%   <<"AcmeAccountId">> => string(),
+%%   <<"AcmeEndpointArn">> => string(),
+%%   <<"CertificateAuthorityArn">> => string(),
+%%   <<"CertificateKeyPairOrigin">> => list(any()),
+%%   <<"CreatedAt">> => [non_neg_integer()],
+%%   <<"DomainName">> => string(),
+%%   <<"ImportedAt">> => [non_neg_integer()],
+%%   <<"InUseByCount">> => [float()],
+%%   <<"IssuedAt">> => [non_neg_integer()],
+%%   <<"ManagedBy">> => list(any()),
+%%   <<"NotAfter">> => [non_neg_integer()],
+%%   <<"Options">> => acm_metadata_certificate_options(),
+%%   <<"RenewalEligibility">> => list(any()),
+%%   <<"RenewalSummary">> => acm_renewal_summary(),
+%%   <<"RevocationReason">> => list(any()),
+%%   <<"RevokedAt">> => [non_neg_integer()],
+%%   <<"Serial">> => string(),
+%%   <<"Status">> => list(any()),
+%%   <<"Type">> => list(any()),
+%%   <<"UpdateSummary">> => acm_update_summary(),
+%%   <<"UpdatedAt">> => [non_neg_integer()]
+%% }
+-type acm_metadata_certificate() :: #{binary() => any()}.
+
+%% Example:
+%% acm_metadata_certificate_options() :: #{
+%%   <<"Export">> => list(any()),
+%%   <<"ValidationMethod">> => list(any())
+%% }
+-type acm_metadata_certificate_options() :: #{binary() => any()}.
+
+%% Example:
+%% acm_renewal_summary() :: #{
+%%   <<"RenewalStatus">> => list(any()),
+%%   <<"RenewalStatusReason">> => list(any()),
+%%   <<"UpdatedAt">> => [non_neg_integer()]
+%% }
+-type acm_renewal_summary() :: #{binary() => any()}.
+
+%% Example:
+%% acm_update_summary() :: #{
+%%   <<"RequestedAt">> => [non_neg_integer()],
+%%   <<"Status">> => list(any()),
+%%   <<"Type">> => list(any()),
+%%   <<"UpdatedAt">> => [non_neg_integer()]
+%% }
+-type acm_update_summary() :: #{binary() => any()}.
 
 %% Example:
 %% acme_account() :: #{
@@ -238,6 +340,19 @@
 %%   <<"Tags">> := list(tag())
 %% }
 -type add_tags_to_certificate_request() :: #{binary() => any()}.
+
+%% Example:
+%% agent_automation_detail() :: #{
+%%   <<"CertificateArn">> => string()
+%% }
+-type agent_automation_detail() :: #{binary() => any()}.
+
+%% Example:
+%% agent_discovery_detail() :: #{
+%%   <<"Port">> => [integer()],
+%%   <<"ServerName">> => [string()]
+%% }
+-type agent_discovery_detail() :: #{binary() => any()}.
 
 %% Example:
 %% certificate_detail() :: #{
@@ -415,6 +530,31 @@
 -type delete_certificate_request() :: #{binary() => any()}.
 
 %% Example:
+%% delete_member_certificate_authority_input() :: #{
+%%   <<"CertificateAuthorityArn">> := string(),
+%%   <<"PermanentDeletionTimeInDays">> => [integer()]
+%% }
+-type delete_member_certificate_authority_input() :: #{binary() => any()}.
+
+%% Example:
+%% delete_member_certificate_authority_output() :: #{
+
+%% }
+-type delete_member_certificate_authority_output() :: #{binary() => any()}.
+
+%% Example:
+%% delete_member_certificate_input() :: #{
+%%   <<"CertificateArn">> := string()
+%% }
+-type delete_member_certificate_input() :: #{binary() => any()}.
+
+%% Example:
+%% delete_member_certificate_output() :: #{
+
+%% }
+-type delete_member_certificate_output() :: #{binary() => any()}.
+
+%% Example:
 %% describe_acme_account_request() :: #{
 %%   <<"AccountUrl">> := [string()],
 %%   <<"AcmeEndpointArn">> := string()
@@ -525,6 +665,13 @@
 -type dns_validation_challenge() :: #{binary() => any()}.
 
 %% Example:
+%% domain_predicate() :: #{
+%%   <<"Match">> => list(any()),
+%%   <<"Value">> => string()
+%% }
+-type domain_predicate() :: #{binary() => any()}.
+
+%% Example:
 %% domain_scope() :: #{
 %%   <<"ExactDomain">> => list(any()),
 %%   <<"Subdomains">> => list(any()),
@@ -626,6 +773,16 @@
 -type filters() :: #{binary() => any()}.
 
 %% Example:
+%% finding_counts() :: #{
+%%   <<"Critical">> => float(),
+%%   <<"High">> => float(),
+%%   <<"Informational">> => float(),
+%%   <<"Low">> => float(),
+%%   <<"Medium">> => float()
+%% }
+-type finding_counts() :: #{binary() => any()}.
+
+%% Example:
 %% get_account_configuration_response() :: #{
 %%   <<"ExpiryEvents">> => expiry_events_configuration()
 %% }
@@ -656,6 +813,32 @@
 %%   <<"CertificateChain">> => string()
 %% }
 -type get_certificate_response() :: #{binary() => any()}.
+
+%% Example:
+%% get_inventory_configuration_input() :: #{
+
+%% }
+-type get_inventory_configuration_input() :: #{binary() => any()}.
+
+%% Example:
+%% get_inventory_configuration_output() :: #{
+%%   <<"Configuration">> => inventory_configuration()
+%% }
+-type get_inventory_configuration_output() :: #{binary() => any()}.
+
+%% Example:
+%% get_inventory_insights_input() :: #{
+%%   <<"RequestedAggregates">> := list(list())
+%% }
+-type get_inventory_insights_input() :: #{binary() => any()}.
+
+%% Example:
+%% get_inventory_insights_output() :: #{
+%%   <<"Aggregates">> => list(inventory_aggregate_result()),
+%%   <<"CertificateCount">> => [float()],
+%%   <<"UpdatedAt">> => [non_neg_integer()]
+%% }
+-type get_inventory_insights_output() :: #{binary() => any()}.
 
 %% Example:
 %% http_redirect() :: #{
@@ -723,10 +906,216 @@
 -type invalid_tag_exception() :: #{binary() => any()}.
 
 %% Example:
+%% inventory_aggregate_group() :: #{
+%%   <<"Count">> => [float()],
+%%   <<"MaxDays">> => [integer()],
+%%   <<"MinDays">> => [integer()],
+%%   <<"Value">> => [string()]
+%% }
+-type inventory_aggregate_group() :: #{binary() => any()}.
+
+%% Example:
+%% inventory_aggregate_result() :: #{
+%%   <<"Aggregate">> => list(any()),
+%%   <<"CertificateTypeGroups">> => list(inventory_certificate_type_group()),
+%%   <<"Groups">> => list(inventory_aggregate_group()),
+%%   <<"OtherCount">> => [float()],
+%%   <<"Status">> => list(any()),
+%%   <<"UpdatedAt">> => [non_neg_integer()]
+%% }
+-type inventory_aggregate_result() :: #{binary() => any()}.
+
+%% Example:
+%% inventory_certificate() :: #{
+%%   <<"FindingCounts">> => finding_counts(),
+%%   <<"HighestFindingSeverity">> => list(any()),
+%%   <<"Identifier">> => string(),
+%%   <<"Identity">> => inventory_certificate_identity(),
+%%   <<"MaterialType">> => list(any()),
+%%   <<"RelatedResourceCount">> => [float()],
+%%   <<"UsageCount">> => [float()],
+%%   <<"Validity">> => validity_window(),
+%%   <<"X509Details">> => inventory_x509_details()
+%% }
+-type inventory_certificate() :: #{binary() => any()}.
+
+%% Example:
+%% inventory_certificate_identity() :: #{
+%%   <<"HasAdditionalIdentifiers">> => boolean(),
+%%   <<"Identifiers">> => list([string()]()),
+%%   <<"Subject">> => [string()]
+%% }
+-type inventory_certificate_identity() :: #{binary() => any()}.
+
+%% Example:
+%% inventory_certificate_type_group() :: #{
+%%   <<"CertificateCount">> => [float()],
+%%   <<"CertificateType">> => list(any()),
+%%   <<"Groups">> => list(inventory_aggregate_group())
+%% }
+-type inventory_certificate_type_group() :: #{binary() => any()}.
+
+%% Example:
+%% inventory_configuration() :: #{
+%%   <<"AccountScope">> => account_scope(),
+%%   <<"DataRetentionDays">> => [integer()],
+%%   <<"ExpiryNotification">> => inventory_expiry_notification(),
+%%   <<"HomeRegion">> => string(),
+%%   <<"InventoryTierConfiguration">> => inventory_tier_configuration(),
+%%   <<"LastDeliveryStatus">> => inventory_notification_delivery_status(),
+%%   <<"LifecycleManagement">> => lifecycle_management_configuration(),
+%%   <<"ProvisioningStatus">> => list(any()),
+%%   <<"ProvisioningStatusReason">> => provisioning_status_reason(),
+%%   <<"RegionalScope">> => regional_scope(),
+%%   <<"Status">> => list(any())
+%% }
+-type inventory_configuration() :: #{binary() => any()}.
+
+%% Example:
+%% inventory_expiry_notification() :: #{
+%%   <<"Channel">> => list(any()),
+%%   <<"Enabled">> => boolean(),
+%%   <<"Frequency">> => list(any()),
+%%   <<"LeadTimeDays">> => [integer()],
+%%   <<"TopicArn">> => string()
+%% }
+-type inventory_expiry_notification() :: #{binary() => any()}.
+
+%% Example:
+%% inventory_expiry_window_options() :: #{
+
+%% }
+-type inventory_expiry_window_options() :: #{binary() => any()}.
+
+%% Example:
+%% inventory_finding() :: #{
+%%   <<"Actual">> => [string()],
+%%   <<"CertificateIdentifier">> => string(),
+%%   <<"EvaluatedAt">> => [non_neg_integer()],
+%%   <<"Expected">> => [string()],
+%%   <<"FindingId">> => string(),
+%%   <<"Reason">> => list(any()),
+%%   <<"Remediation">> => [string()],
+%%   <<"RuleId">> => list(any()),
+%%   <<"Scope">> => list(),
+%%   <<"Severity">> => list(any())
+%% }
+-type inventory_finding() :: #{binary() => any()}.
+
+%% Example:
+%% inventory_highest_finding_severity_options() :: #{
+%%   <<"GroupBy">> => list(any())
+%% }
+-type inventory_highest_finding_severity_options() :: #{binary() => any()}.
+
+%% Example:
+%% inventory_in_use_options() :: #{
+
+%% }
+-type inventory_in_use_options() :: #{binary() => any()}.
+
+%% Example:
+%% inventory_issuance_type_options() :: #{
+
+%% }
+-type inventory_issuance_type_options() :: #{binary() => any()}.
+
+%% Example:
+%% inventory_key_algorithm_options() :: #{
+
+%% }
+-type inventory_key_algorithm_options() :: #{binary() => any()}.
+
+%% Example:
+%% inventory_notification_delivery_status() :: #{
+%%   <<"Message">> => [string()],
+%%   <<"Status">> => list(any()),
+%%   <<"UpdatedAt">> => [non_neg_integer()]
+%% }
+-type inventory_notification_delivery_status() :: #{binary() => any()}.
+
+%% Example:
+%% inventory_region_options() :: #{
+
+%% }
+-type inventory_region_options() :: #{binary() => any()}.
+
+%% Example:
+%% inventory_related_resource() :: #{
+%%   <<"AssociationStatus">> => list(any()),
+%%   <<"IssuanceType">> => list(any()),
+%%   <<"Metadata">> => list(),
+%%   <<"ResourceArn">> => string(),
+%%   <<"ResourceType">> => list(any())
+%% }
+-type inventory_related_resource() :: #{binary() => any()}.
+
+%% Example:
+%% inventory_tier_configuration() :: #{
+%%   <<"ScheduledChange">> => inventory_tier_scheduled_change(),
+%%   <<"Status">> => list(any()),
+%%   <<"Tier">> => list(any())
+%% }
+-type inventory_tier_configuration() :: #{binary() => any()}.
+
+%% Example:
+%% inventory_tier_scheduled_change() :: #{
+%%   <<"EffectiveAt">> => [non_neg_integer()],
+%%   <<"Tier">> => list(any())
+%% }
+-type inventory_tier_scheduled_change() :: #{binary() => any()}.
+
+%% Example:
+%% inventory_time_range() :: #{
+%%   <<"After">> => [non_neg_integer()],
+%%   <<"Before">> => [non_neg_integer()]
+%% }
+-type inventory_time_range() :: #{binary() => any()}.
+
+%% Example:
+%% inventory_usage() :: #{
+%%   <<"AccountId">> => string(),
+%%   <<"AgentReported">> => list(),
+%%   <<"CertificateIdentifier">> => string(),
+%%   <<"LastObservedAt">> => [non_neg_integer()],
+%%   <<"Region">> => string(),
+%%   <<"Target">> => list()
+%% }
+-type inventory_usage() :: #{binary() => any()}.
+
+%% Example:
+%% inventory_x509_details() :: #{
+%%   <<"IssuanceType">> => list(any()),
+%%   <<"Issuer">> => [string()],
+%%   <<"KeyAlgorithm">> => list(any()),
+%%   <<"KeySizeBits">> => integer(),
+%%   <<"NotAfter">> => [non_neg_integer()],
+%%   <<"NotBefore">> => [non_neg_integer()],
+%%   <<"SerialNumber">> => [string()],
+%%   <<"SignatureAlgorithm">> => [string()],
+%%   <<"SubjectAlternativeNames">> => list([string()]())
+%% }
+-type inventory_x509_details() :: #{binary() => any()}.
+
+%% Example:
 %% key_usage() :: #{
 %%   <<"Name">> => list(any())
 %% }
 -type key_usage() :: #{binary() => any()}.
+
+%% Example:
+%% lifecycle_management() :: #{
+%%   <<"Status">> => list(any())
+%% }
+-type lifecycle_management() :: #{binary() => any()}.
+
+%% Example:
+%% lifecycle_management_configuration() :: #{
+%%   <<"ProvisioningStatus">> => list(any()),
+%%   <<"ProvisioningStatusReason">> => provisioning_status_reason(),
+%%   <<"Status">> => list(any())
+%% }
+-type lifecycle_management_configuration() :: #{binary() => any()}.
 
 %% Example:
 %% limit_exceeded_exception() :: #{
@@ -829,6 +1218,59 @@
 -type list_certificates_response() :: #{binary() => any()}.
 
 %% Example:
+%% list_inventory_findings_input() :: #{
+%%   <<"CertificateIdentifier">> := string(),
+%%   <<"MaxResults">> => [integer()],
+%%   <<"NextToken">> => [string()],
+%%   <<"Severity">> => list(any())
+%% }
+-type list_inventory_findings_input() :: #{binary() => any()}.
+
+%% Example:
+%% list_inventory_findings_output() :: #{
+%%   <<"Findings">> => list(inventory_finding()),
+%%   <<"HighestFindingSeverity">> => list(any()),
+%%   <<"NextToken">> => [string()],
+%%   <<"TotalCount">> => [float()],
+%%   <<"TotalCountRelation">> => list(any())
+%% }
+-type list_inventory_findings_output() :: #{binary() => any()}.
+
+%% Example:
+%% list_inventory_related_resources_input() :: #{
+%%   <<"CertificateIdentifier">> := string(),
+%%   <<"MaxResults">> => [integer()],
+%%   <<"NextToken">> => [string()]
+%% }
+-type list_inventory_related_resources_input() :: #{binary() => any()}.
+
+%% Example:
+%% list_inventory_related_resources_output() :: #{
+%%   <<"NextToken">> => [string()],
+%%   <<"RelatedResources">> => list(inventory_related_resource()),
+%%   <<"TotalCount">> => [float()],
+%%   <<"TotalCountRelation">> => list(any())
+%% }
+-type list_inventory_related_resources_output() :: #{binary() => any()}.
+
+%% Example:
+%% list_inventory_usages_input() :: #{
+%%   <<"CertificateIdentifier">> := string(),
+%%   <<"MaxResults">> => [integer()],
+%%   <<"NextToken">> => [string()]
+%% }
+-type list_inventory_usages_input() :: #{binary() => any()}.
+
+%% Example:
+%% list_inventory_usages_output() :: #{
+%%   <<"NextToken">> => [string()],
+%%   <<"TotalCount">> => [float()],
+%%   <<"TotalCountRelation">> => list(any()),
+%%   <<"Usages">> => list(inventory_usage())
+%% }
+-type list_inventory_usages_output() :: #{binary() => any()}.
+
+%% Example:
 %% list_tags_for_certificate_request() :: #{
 %%   <<"CertificateArn">> := string()
 %% }
@@ -860,6 +1302,68 @@
 -type other_name() :: #{binary() => any()}.
 
 %% Example:
+%% private_ca_certificate_authority_arn_predicate() :: #{
+%%   <<"Relationship">> => list(any()),
+%%   <<"Value">> => string()
+%% }
+-type private_ca_certificate_authority_arn_predicate() :: #{binary() => any()}.
+
+%% Example:
+%% private_ca_crl_configuration() :: #{
+%%   <<"CrlDistributionPointExtensionConfiguration">> => private_ca_crl_distribution_point_extension_configuration(),
+%%   <<"CrlType">> => list(any()),
+%%   <<"CustomCname">> => [string()],
+%%   <<"CustomPath">> => [string()],
+%%   <<"Enabled">> => boolean(),
+%%   <<"ExpirationInDays">> => [integer()],
+%%   <<"S3ObjectAcl">> => list(any())
+%% }
+-type private_ca_crl_configuration() :: #{binary() => any()}.
+
+%% Example:
+%% private_ca_crl_distribution_point_extension_configuration() :: #{
+%%   <<"OmitExtension">> => boolean()
+%% }
+-type private_ca_crl_distribution_point_extension_configuration() :: #{binary() => any()}.
+
+%% Example:
+%% private_ca_metadata_certificate_authority() :: #{
+%%   <<"CreatedAt">> => [non_neg_integer()],
+%%   <<"KeyStorageSecurityStandard">> => list(any()),
+%%   <<"LastStateChangeAt">> => [non_neg_integer()],
+%%   <<"NotAfter">> => [non_neg_integer()],
+%%   <<"NotBefore">> => [non_neg_integer()],
+%%   <<"RestorableUntil">> => [non_neg_integer()],
+%%   <<"Serial">> => [string()],
+%%   <<"Status">> => list(any()),
+%%   <<"Type">> => list(any()),
+%%   <<"UpdatedAt">> => [non_neg_integer()],
+%%   <<"UsageMode">> => list(any())
+%% }
+-type private_ca_metadata_certificate_authority() :: #{binary() => any()}.
+
+%% Example:
+%% private_ca_ocsp_configuration() :: #{
+%%   <<"Enabled">> => boolean(),
+%%   <<"OcspCustomCname">> => [string()]
+%% }
+-type private_ca_ocsp_configuration() :: #{binary() => any()}.
+
+%% Example:
+%% private_ca_revocation_configuration() :: #{
+%%   <<"CrlConfiguration">> => private_ca_crl_configuration(),
+%%   <<"OcspConfiguration">> => private_ca_ocsp_configuration()
+%% }
+-type private_ca_revocation_configuration() :: #{binary() => any()}.
+
+%% Example:
+%% provisioning_status_reason() :: #{
+%%   <<"Code">> => list(any()),
+%%   <<"Message">> => [string()]
+%% }
+-type provisioning_status_reason() :: #{binary() => any()}.
+
+%% Example:
 %% public_certificate_authority() :: #{
 %%   <<"AllowedKeyAlgorithms">> => list(list(any())())
 %% }
@@ -873,6 +1377,31 @@
 -type put_account_configuration_request() :: #{binary() => any()}.
 
 %% Example:
+%% put_inventory_configuration_input() :: #{
+%%   <<"AccountScope">> := account_scope(),
+%%   <<"DataRetentionDays">> => [integer()],
+%%   <<"ExpiryNotification">> => inventory_expiry_notification(),
+%%   <<"InventoryTier">> => list(any()),
+%%   <<"LifecycleManagement">> => lifecycle_management(),
+%%   <<"RegionalScope">> := regional_scope(),
+%%   <<"Status">> := list(any())
+%% }
+-type put_inventory_configuration_input() :: #{binary() => any()}.
+
+%% Example:
+%% put_inventory_configuration_output() :: #{
+%%   <<"Configuration">> => inventory_configuration()
+%% }
+-type put_inventory_configuration_output() :: #{binary() => any()}.
+
+%% Example:
+%% regional_scope() :: #{
+%%   <<"Mode">> => list(any()),
+%%   <<"Regions">> => list(string())
+%% }
+-type regional_scope() :: #{binary() => any()}.
+
+%% Example:
 %% remove_tags_from_certificate_request() :: #{
 %%   <<"CertificateArn">> := string(),
 %%   <<"Tags">> := list(tag())
@@ -884,6 +1413,18 @@
 %%   <<"CertificateArn">> := string()
 %% }
 -type renew_certificate_request() :: #{binary() => any()}.
+
+%% Example:
+%% renew_member_certificate_input() :: #{
+%%   <<"CertificateArn">> := string()
+%% }
+-type renew_member_certificate_input() :: #{binary() => any()}.
+
+%% Example:
+%% renew_member_certificate_output() :: #{
+
+%% }
+-type renew_member_certificate_output() :: #{binary() => any()}.
 
 %% Example:
 %% renewal_summary() :: #{
@@ -932,6 +1473,13 @@
 -type resend_validation_email_request() :: #{binary() => any()}.
 
 %% Example:
+%% resource_identifier() :: #{
+%%   <<"ResourceType">> => list(any()),
+%%   <<"Value">> => [string()]
+%% }
+-type resource_identifier() :: #{binary() => any()}.
+
+%% Example:
 %% resource_in_use_exception() :: #{
 %%   <<"message">> => string()
 %% }
@@ -950,6 +1498,18 @@
 %%   <<"Value">> => string()
 %% }
 -type resource_record() :: #{binary() => any()}.
+
+%% Example:
+%% restore_member_certificate_authority_input() :: #{
+%%   <<"CertificateAuthorityArn">> := string()
+%% }
+-type restore_member_certificate_authority_input() :: #{binary() => any()}.
+
+%% Example:
+%% restore_member_certificate_authority_output() :: #{
+
+%% }
+-type restore_member_certificate_authority_output() :: #{binary() => any()}.
 
 %% Example:
 %% revoke_acme_account_request() :: #{
@@ -978,6 +1538,33 @@
 -type revoke_certificate_response() :: #{binary() => any()}.
 
 %% Example:
+%% revoke_member_certificate_input() :: #{
+%%   <<"CertificateArn">> := string(),
+%%   <<"RevocationReason">> := list(any())
+%% }
+-type revoke_member_certificate_input() :: #{binary() => any()}.
+
+%% Example:
+%% revoke_member_certificate_output() :: #{
+%%   <<"CertificateArn">> => string()
+%% }
+-type revoke_member_certificate_output() :: #{binary() => any()}.
+
+%% Example:
+%% revoke_member_issued_certificate_input() :: #{
+%%   <<"CertificateAuthorityArn">> := string(),
+%%   <<"CertificateSerial">> := string(),
+%%   <<"RevocationReason">> := list(any())
+%% }
+-type revoke_member_issued_certificate_input() :: #{binary() => any()}.
+
+%% Example:
+%% revoke_member_issued_certificate_output() :: #{
+
+%% }
+-type revoke_member_issued_certificate_output() :: #{binary() => any()}.
+
+%% Example:
 %% search_certificates_request() :: #{
 %%   <<"FilterStatement">> => list(),
 %%   <<"MaxResults">> => integer(),
@@ -993,6 +1580,33 @@
 %%   <<"Results">> => list(certificate_search_result())
 %% }
 -type search_certificates_response() :: #{binary() => any()}.
+
+%% Example:
+%% search_inventory_input() :: #{
+%%   <<"Filter">> => list(),
+%%   <<"MaxResults">> => [integer()],
+%%   <<"NextToken">> => [string()],
+%%   <<"SortBy">> => list(any()),
+%%   <<"SortOrder">> => list(any())
+%% }
+-type search_inventory_input() :: #{binary() => any()}.
+
+%% Example:
+%% search_inventory_output() :: #{
+%%   <<"Certificates">> => list(inventory_certificate()),
+%%   <<"NextToken">> => [string()],
+%%   <<"TotalCount">> => [float()],
+%%   <<"TotalCountRelation">> => list(any())
+%% }
+-type search_inventory_output() :: #{binary() => any()}.
+
+%% Example:
+%% series_finding_context() :: #{
+%%   <<"AccountId">> => string(),
+%%   <<"CertificateArn">> => string(),
+%%   <<"Region">> => string()
+%% }
+-type series_finding_context() :: #{binary() => any()}.
 
 %% Example:
 %% service_quota_exceeded_exception() :: #{
@@ -1078,6 +1692,33 @@
 -type update_certificate_options_request() :: #{binary() => any()}.
 
 %% Example:
+%% update_member_certificate_authority_input() :: #{
+%%   <<"CertificateAuthorityArn">> := string(),
+%%   <<"RevocationConfiguration">> => private_ca_revocation_configuration(),
+%%   <<"Status">> => list(any())
+%% }
+-type update_member_certificate_authority_input() :: #{binary() => any()}.
+
+%% Example:
+%% update_member_certificate_authority_output() :: #{
+
+%% }
+-type update_member_certificate_authority_output() :: #{binary() => any()}.
+
+%% Example:
+%% update_member_certificate_options_input() :: #{
+%%   <<"CertificateArn">> := string(),
+%%   <<"Options">> := acm_certificate_options()
+%% }
+-type update_member_certificate_options_input() :: #{binary() => any()}.
+
+%% Example:
+%% update_member_certificate_options_output() :: #{
+
+%% }
+-type update_member_certificate_options_output() :: #{binary() => any()}.
+
+%% Example:
 %% update_summary() :: #{
 %%   <<"DomainValidationMethodUpdateSummary">> => domain_validation_method_update_summary(),
 %%   <<"RequestedAt">> => non_neg_integer(),
@@ -1100,6 +1741,13 @@
 %%   <<"message">> => string()
 %% }
 -type validation_exception() :: #{binary() => any()}.
+
+%% Example:
+%% validity_window() :: #{
+%%   <<"NotAfter">> => [non_neg_integer()],
+%%   <<"NotBefore">> => [non_neg_integer()]
+%% }
+-type validity_window() :: #{binary() => any()}.
 
 %% Example:
 %% x509_attributes() :: #{
@@ -1180,6 +1828,22 @@
     conflict_exception() | 
     access_denied_exception().
 
+-type delete_member_certificate_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type delete_member_certificate_authority_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
 -type describe_acme_account_errors() ::
     validation_exception() | 
     throttling_exception() | 
@@ -1237,6 +1901,18 @@
     request_in_progress_exception() | 
     invalid_arn_exception().
 
+-type get_inventory_configuration_errors() ::
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type get_inventory_insights_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
 -type import_certificate_errors() ::
     validation_exception() | 
     too_many_tags_exception() | 
@@ -1285,6 +1961,27 @@
     validation_exception() | 
     invalid_args_exception().
 
+-type list_inventory_findings_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type list_inventory_related_resources_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type list_inventory_usages_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
 -type list_tags_for_certificate_errors() ::
     validation_exception() | 
     resource_not_found_exception() | 
@@ -1297,6 +1994,13 @@
 -type put_account_configuration_errors() ::
     validation_exception() | 
     throttling_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type put_inventory_configuration_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    internal_server_exception() | 
     conflict_exception() | 
     access_denied_exception().
 
@@ -1315,6 +2019,14 @@
     request_in_progress_exception() | 
     invalid_arn_exception().
 
+-type renew_member_certificate_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
 -type request_certificate_errors() ::
     too_many_tags_exception() | 
     tag_policy_exception() | 
@@ -1330,6 +2042,14 @@
     invalid_state_exception() | 
     invalid_domain_validation_options_exception() | 
     invalid_arn_exception().
+
+-type restore_member_certificate_authority_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
 
 -type revoke_acme_account_errors() ::
     validation_exception() | 
@@ -1356,9 +2076,32 @@
     conflict_exception() | 
     access_denied_exception().
 
+-type revoke_member_certificate_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type revoke_member_issued_certificate_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
 -type search_certificates_errors() ::
     validation_exception() | 
     throttling_exception() | 
+    access_denied_exception().
+
+-type search_inventory_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
     access_denied_exception().
 
 -type tag_resource_errors() ::
@@ -1393,6 +2136,22 @@
     invalid_state_exception() | 
     invalid_arn_exception() | 
     conflict_exception().
+
+-type update_member_certificate_authority_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type update_member_certificate_options_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
 
 %%====================================================================
 %% API
@@ -1607,6 +2366,66 @@ delete_certificate(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"DeleteCertificate">>, Input, Options).
 
+%% @doc Deletes an AWS Certificate Manager (ACM) certificate in a member
+%% account of the caller's organization.
+%%
+%% ACM applies
+%% the rules of its DeleteCertificate operation, including when it cannot
+%% delete a certificate. For details, see
+%% DeleteCertificate in the AWS Certificate Manager API Reference.
+%%
+%% The caller must be the organization's management account or its
+%% delegated administrator, Certificate actions for
+%% organizations must be on, and the call must be made in the
+%% organization's home Region. For every check and error,
+%% see RenewMemberCertificate.
+-spec delete_member_certificate(aws_client:aws_client(), delete_member_certificate_input()) ->
+    {ok, delete_member_certificate_output(), tuple()} |
+    {error, any()} |
+    {error, delete_member_certificate_errors(), tuple()}.
+delete_member_certificate(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    delete_member_certificate(Client, Input, []).
+
+-spec delete_member_certificate(aws_client:aws_client(), delete_member_certificate_input(), proplists:proplist()) ->
+    {ok, delete_member_certificate_output(), tuple()} |
+    {error, any()} |
+    {error, delete_member_certificate_errors(), tuple()}.
+delete_member_certificate(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DeleteMemberCertificate">>, Input, Options).
+
+%% @doc Deletes a private certificate authority (CA) in a member account of
+%% the caller's organization.
+%%
+%% AWS Private
+%% Certificate Authority (AWS Private CA) applies the rules of its
+%% DeleteCertificateAuthority operation, including
+%% which CA states can be deleted and how long a deleted CA can be restored.
+%% For details, see
+%% DeleteCertificateAuthority in the AWS Private CA API Reference.
+%%
+%% The caller must be the organization's management account or its
+%% delegated administrator, Certificate actions for
+%% organizations must be on, and the call must be made in the
+%% organization's home Region. For every check and error,
+%% see UpdateMemberCertificateAuthority.
+-spec delete_member_certificate_authority(aws_client:aws_client(), delete_member_certificate_authority_input()) ->
+    {ok, delete_member_certificate_authority_output(), tuple()} |
+    {error, any()} |
+    {error, delete_member_certificate_authority_errors(), tuple()}.
+delete_member_certificate_authority(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    delete_member_certificate_authority(Client, Input, []).
+
+-spec delete_member_certificate_authority(aws_client:aws_client(), delete_member_certificate_authority_input(), proplists:proplist()) ->
+    {ok, delete_member_certificate_authority_output(), tuple()} |
+    {error, any()} |
+    {error, delete_member_certificate_authority_errors(), tuple()}.
+delete_member_certificate_authority(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DeleteMemberCertificateAuthority">>, Input, Options).
+
 %% @doc Returns detailed metadata about the specified ACME account, including
 %% its status, public key thumbprint, and associated external account
 %% binding.
@@ -1798,6 +2617,98 @@ get_certificate(Client, Input)
 get_certificate(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"GetCertificate">>, Input, Options).
+
+%% @doc Returns the organization's configuration for Certificate
+%% inventory for organizations.
+%%
+%% The certificate inventory is
+%% the set of certificates observed in the organization's accounts. The
+%% configuration says which Regions and accounts
+%% are collected, how long data is kept, and whether collection is on. It
+%% also shows how far setup has progressed, the
+%% organization's AWS Certificate Manager (ACM) plan (Essentials or Pro),
+%% and whether Certificate actions for
+%% organizations are on. Certificate actions are the operations that act on
+%% certificates and certificate
+%% authorities in the organization's member accounts.
+%%
+%% The caller must be the organization's management account or its
+%% delegated administrator. If the caller's account is
+%% not in an organization, or the caller is neither of these accounts, the
+%% operation returns AccessDeniedException. The
+%% message names the unmet condition. Before the first
+%% PutInventoryConfiguration call, the operation returns
+%% ResourceNotFoundException.
+-spec get_inventory_configuration(aws_client:aws_client(), get_inventory_configuration_input()) ->
+    {ok, get_inventory_configuration_output(), tuple()} |
+    {error, any()} |
+    {error, get_inventory_configuration_errors(), tuple()}.
+get_inventory_configuration(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    get_inventory_configuration(Client, Input, []).
+
+-spec get_inventory_configuration(aws_client:aws_client(), get_inventory_configuration_input(), proplists:proplist()) ->
+    {ok, get_inventory_configuration_output(), tuple()} |
+    {error, any()} |
+    {error, get_inventory_configuration_errors(), tuple()}.
+get_inventory_configuration(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"GetInventoryConfiguration">>, Input, Options).
+
+%% @doc Returns certificate counts from Certificate inventory for
+%% organizations, broken down by the requested aggregates.
+%%
+%% The
+%% certificate inventory is the set of certificates observed in the
+%% organization's accounts. An aggregate groups the
+%% count by one property, such as Region or key algorithm. Every aggregate
+%% except EXPIRY_WINDOW is
+%% ranked: it lists groups largest first and omits empty groups.
+%%
+%% The counts are precomputed, so the response and each aggregate result
+%% carry their own UpdatedAt, which can be
+%% earlier than the request. For a count under any other filter, use
+%% SearchInventory, whose TotalCount is computed at
+%% query time.
+%%
+%% Each aggregate is computed on its own, so one aggregate can be FAILED
+%% while the others are COMPLETE. Before the
+%% first PutInventoryConfiguration call, and while ProvisioningStatus is
+%% ENABLING, the counts might not be computed
+%% yet. Until they are, CertificateCount is 0 and UpdatedAt is absent. Ranked
+%% aggregates are COMPLETE with an empty
+%% Groups list. EXPIRY_WINDOW is FAILED until the first daily EXPIRY_WINDOW
+%% computation has run. While Status is
+%% DISABLED, retained data is served until retention removes it.
+%%
+%% The caller must be the organization's management account or its
+%% delegated administrator. If the caller's account is
+%% not in an organization, or the caller is neither of these accounts, the
+%% operation returns AccessDeniedException. The
+%% message names the unmet condition. GetInventoryInsights does not return
+%% ResourceNotFoundException. Before the first
+%% PutInventoryConfiguration call, only the management account can call it; a
+%% delegated administrator receives
+%% AccessDeniedException.
+%%
+%% A repeated aggregate returns ValidationException. An entry that selects no
+%% aggregate, or more than one, also returns
+%% ValidationException.
+-spec get_inventory_insights(aws_client:aws_client(), get_inventory_insights_input()) ->
+    {ok, get_inventory_insights_output(), tuple()} |
+    {error, any()} |
+    {error, get_inventory_insights_errors(), tuple()}.
+get_inventory_insights(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    get_inventory_insights(Client, Input, []).
+
+-spec get_inventory_insights(aws_client:aws_client(), get_inventory_insights_input(), proplists:proplist()) ->
+    {ok, get_inventory_insights_output(), tuple()} |
+    {error, any()} |
+    {error, get_inventory_insights_errors(), tuple()}.
+get_inventory_insights(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"GetInventoryInsights">>, Input, Options).
 
 %% @doc Imports a certificate into Certificate Manager (ACM) to use with
 %% services that are integrated with ACM.
@@ -2005,6 +2916,154 @@ list_certificates(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"ListCertificates">>, Input, Options).
 
+%% @doc Lists the open findings for one certificate.
+%%
+%% Returns one page of findings and the total number of findings.
+%%
+%% A finding says that a certificate series has a problem you can fix, and
+%% how severe it is. A series is the set of
+%% certificates that one AWS Certificate Manager (ACM) certificate holds
+%% across renewals and reimports. A certificate's
+%% findings are the open findings of every series in which it is a current
+%% certificate. A rule that passes or does not apply produces no
+%% finding, so a certificate with no problems returns an empty list.
+%%
+%% Findings are sorted by severity, highest first, and then by RuleId in
+%% alphabetical order. Ties are broken in a fixed
+%% order that is unique to each finding, so paging returns every finding at
+%% least once. A finding can change while you
+%% page, for example when its severity rises. Then it is returned again, with
+%% its new values, at the top of a later
+%% page. Its FindingId does not change, so you can replace the copy you
+%% already have.
+%%
+%% To read the next page, repeat the request with the NextToken from the
+%% previous response. Keep the same
+%% CertificateIdentifier and Severity. A NextToken from a request with a
+%% different CertificateIdentifier or Severity
+%% returns ValidationException.
+%%
+%% Every response also reports the certificate's HighestFindingSeverity.
+%% It is NOT_EVALUATED until the certificate's
+%% findings have been evaluated.
+%%
+%% The caller must be the organization's management account or its
+%% delegated administrator. If the caller's account is
+%% not in an organization, or the caller is neither of these accounts, the
+%% operation returns AccessDeniedException. The
+%% message names the unmet condition.
+%%
+%% The operation returns ResourceNotFoundException in two cases, each with
+%% its own message:
+%% - The inventory is not configured: no PutInventoryConfiguration call has
+%% run.
+%% - The inventory has no certificate with the identifier.
+%%
+%% Do not match on the message to tell the cases apart.
+%% GetInventoryConfiguration says whether the inventory is
+%% configured.
+%%
+%% Before the first PutInventoryConfiguration call, only the management
+%% account can call it; a delegated administrator
+%% receives AccessDeniedException.
+-spec list_inventory_findings(aws_client:aws_client(), list_inventory_findings_input()) ->
+    {ok, list_inventory_findings_output(), tuple()} |
+    {error, any()} |
+    {error, list_inventory_findings_errors(), tuple()}.
+list_inventory_findings(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    list_inventory_findings(Client, Input, []).
+
+-spec list_inventory_findings(aws_client:aws_client(), list_inventory_findings_input(), proplists:proplist()) ->
+    {ok, list_inventory_findings_output(), tuple()} |
+    {error, any()} |
+    {error, list_inventory_findings_errors(), tuple()}.
+list_inventory_findings(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"ListInventoryFindings">>, Input, Options).
+
+%% @doc Lists the resources that one certificate maps to: AWS Certificate
+%% Manager certificates, AWS Private Certificate
+%% Authority (AWS Private CA) certificates, and AWS Private CA certificate
+%% authorities.
+%%
+%% Returns one page of related
+%% resources and the total number of related resources.
+%%
+%% Related resources are sorted by ResourceArn, in ascending order. To read
+%% the next page, repeat the request with the
+%% NextToken from the previous response and the same CertificateIdentifier. A
+%% NextToken from a request for a different
+%% certificate returns ValidationException.
+%%
+%% The caller must be the organization's management account or its
+%% delegated administrator. If the caller's account is
+%% not in an organization, or the caller is neither of these accounts, the
+%% operation returns AccessDeniedException. The
+%% message names the unmet condition.
+%%
+%% The operation returns ResourceNotFoundException before the first
+%% PutInventoryConfiguration call. Until then, only
+%% the management account can call it; a delegated administrator receives
+%% AccessDeniedException. It also returns
+%% ResourceNotFoundException when the inventory has no certificate with the
+%% identifier.
+-spec list_inventory_related_resources(aws_client:aws_client(), list_inventory_related_resources_input()) ->
+    {ok, list_inventory_related_resources_output(), tuple()} |
+    {error, any()} |
+    {error, list_inventory_related_resources_errors(), tuple()}.
+list_inventory_related_resources(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    list_inventory_related_resources(Client, Input, []).
+
+-spec list_inventory_related_resources(aws_client:aws_client(), list_inventory_related_resources_input(), proplists:proplist()) ->
+    {ok, list_inventory_related_resources_output(), tuple()} |
+    {error, any()} |
+    {error, list_inventory_related_resources_errors(), tuple()}.
+list_inventory_related_resources(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"ListInventoryRelatedResources">>, Input, Options).
+
+%% @doc Lists the places where one certificate was observed in use, such as
+%% load balancers and Amazon CloudFront
+%% distributions.
+%%
+%% Returns one page of usages and the total number of usages.
+%%
+%% Usages are sorted by target, in ascending order. To read the next page,
+%% repeat the request with the NextToken from
+%% the previous response and the same CertificateIdentifier. A NextToken from
+%% a request for a different certificate
+%% returns ValidationException.
+%%
+%% The caller must be the organization's management account or its
+%% delegated administrator. If the caller's account is
+%% not in an organization, or the caller is neither of these accounts, the
+%% operation returns AccessDeniedException. The
+%% message names the unmet condition.
+%%
+%% The operation returns ResourceNotFoundException before the first
+%% PutInventoryConfiguration call. Until then, only
+%% the management account can call it; a delegated administrator receives
+%% AccessDeniedException. It also returns
+%% ResourceNotFoundException when the inventory has no certificate with the
+%% identifier.
+-spec list_inventory_usages(aws_client:aws_client(), list_inventory_usages_input()) ->
+    {ok, list_inventory_usages_output(), tuple()} |
+    {error, any()} |
+    {error, list_inventory_usages_errors(), tuple()}.
+list_inventory_usages(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    list_inventory_usages(Client, Input, []).
+
+-spec list_inventory_usages(aws_client:aws_client(), list_inventory_usages_input(), proplists:proplist()) ->
+    {ok, list_inventory_usages_output(), tuple()} |
+    {error, any()} |
+    {error, list_inventory_usages_errors(), tuple()}.
+list_inventory_usages(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"ListInventoryUsages">>, Input, Options).
+
 %% @doc Lists the tags that have been applied to the ACM certificate.
 %%
 %% Use the certificate's Amazon Resource Name (ARN) to specify the
@@ -2077,6 +3136,126 @@ put_account_configuration(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"PutAccountConfiguration">>, Input, Options).
 
+%% @doc Sets the organization's configuration for Certificate inventory
+%% for organizations, and returns it.
+%%
+%% The certificate
+%% inventory is the set of certificates observed in the organization's
+%% accounts.
+%%
+%% The first call with Status ENABLED creates the configuration. The Region
+%% of that call becomes the home Region, and
+%% later calls must be made there. Setup in the organization's accounts
+%% continues after the call returns. To follow it,
+%% read ProvisioningStatus with GetInventoryConfiguration.
+%%
+%% The caller must be the organization's management account or its
+%% delegated administrator in AWS Organizations.
+%% Otherwise, the operation returns AccessDeniedException. The first call
+%% starts the organization's AWS Certificate
+%% Manager (ACM) plan (Essentials or Pro), so only the management account can
+%% make it. A delegated administrator can
+%% make later calls as soon as it is registered.
+%%
+%% The call does not require that AWS Organizations trusted access is on,
+%% that all features are enabled in the
+%% organization, or that a delegated administrator is registered. Setup
+%% requires them. If a requirement is not met,
+%% GetInventoryConfiguration shows ProvisioningStatus FAILED, with a reason
+%% code and a message.
+%%
+%% The operation returns ConflictException for these calls:
+%% - A first call with Status DISABLED.
+%% - A call from a Region other than the home Region.
+%% - A call while a previous change is still being set up, unless it repeats
+%% the stored configuration.
+%%
+%% DataRetentionDays is not kept when you omit it. A call without it sets
+%% retention to 90 days, even if a different
+%% value is stored.
+%%
+%% LifecycleManagement turns Certificate actions for organizations on or off.
+%% Certificate actions are the operations
+%% that act on certificates and certificate authorities in the
+%% organization's member accounts. Omit LifecycleManagement
+%% to keep the stored value. The first call can turn certificate actions on,
+%% and no registered delegated administrator
+%% is needed. Status DISABLED also turns certificate actions off. Turning
+%% them on while Status is DISABLED returns
+%% ValidationException. To follow setup in the member accounts, read
+%% LifecycleManagement.ProvisioningStatus with
+%% GetInventoryConfiguration.
+%%
+%% ExpiryNotification sets certificate expiry notifications. Omit it to keep
+%% the stored setting, or set Enabled to
+%% false to turn notifications off. With Enabled true, Channel and TopicArn
+%% are required. The topic must be a standard
+%% (non-FIFO) Amazon SNS topic in the management account and the home Region.
+%% It must also be in the partition of the
+%% endpoint you call. Otherwise, the operation returns ValidationException.
+%% Each save with Enabled true verifies the
+%% topic again after the call returns. To follow it, read LastDeliveryStatus
+%% with GetInventoryConfiguration.
+%%
+%% A call that repeats the stored configuration returns it, even while a
+%% previous change is still being set up. To
+%% retry a failed setup, repeat the call with Status ENABLED after
+%% ProvisioningStatus is FAILED. With
+%% ExpiryNotification Enabled true, a repeated call also verifies the topic
+%% again.
+%%
+%% InventoryTier names the organization's ACM plan: Essentials or Pro. It
+%% is optional. Omit it to keep the current
+%% plan. While the organization has no plan, such as on the first call, a
+%% call with Status ENABLED must name one.
+%% Otherwise, it returns ValidationException. With Status ENABLED, the named
+%% plan is the plan to subscribe to. The
+%% first plan and a higher plan take effect immediately. A lower plan takes
+%% effect at the end of the billing period.
+%%
+%% With Status DISABLED, InventoryTier is ignored. Certificate actions turn
+%% off immediately. The plan ends at the end
+%% of the billing period, and collection stays on until then. Repeating the
+%% DISABLED call before then does not change
+%% the plan again. If the organization has no plan, a DISABLED call turns
+%% collection off immediately.
+%%
+%% Until the plan ends, a Status ENABLED call that omits InventoryTier leaves
+%% the end in place. To read the scheduled
+%% end, use InventoryTierConfiguration.ScheduledChange in
+%% GetInventoryConfiguration. A call that names the ending plan
+%% returns ConflictException. A call that names the other plan replaces the
+%% scheduled end with that plan. A scheduled
+%% downgrade cannot be taken back either. While one is scheduled, a call that
+%% names the plan in effect returns
+%% ConflictException.
+%%
+%% Only the management account can start, change, or end the plan. A
+%% delegated administrator call that would do so
+%% returns AccessDeniedException. A delegated administrator call succeeds
+%% when it omits InventoryTier or names the plan
+%% last requested. While the plan is scheduled to end, there is no requested
+%% plan, so a delegated administrator call
+%% that names any plan returns AccessDeniedException. The response does not
+%% include the plan. Read
+%% InventoryTierConfiguration with GetInventoryConfiguration, which can take
+%% a few seconds to show a change.
+-spec put_inventory_configuration(aws_client:aws_client(), put_inventory_configuration_input()) ->
+    {ok, put_inventory_configuration_output(), tuple()} |
+    {error, any()} |
+    {error, put_inventory_configuration_errors(), tuple()}.
+put_inventory_configuration(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    put_inventory_configuration(Client, Input, []).
+
+-spec put_inventory_configuration(aws_client:aws_client(), put_inventory_configuration_input(), proplists:proplist()) ->
+    {ok, put_inventory_configuration_output(), tuple()} |
+    {error, any()} |
+    {error, put_inventory_configuration_errors(), tuple()}.
+put_inventory_configuration(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"PutInventoryConfiguration">>, Input, Options).
+
 %% @doc Remove one or more tags from an ACM certificate.
 %%
 %% A tag consists of a key-value pair. If you do not specify the value
@@ -2130,6 +3309,82 @@ renew_certificate(Client, Input)
 renew_certificate(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"RenewCertificate">>, Input, Options).
+
+%% @doc Renews an AWS Certificate Manager (ACM) certificate in a member
+%% account of the caller's organization.
+%%
+%% ACM applies
+%% the rules of its RenewCertificate operation, including which certificates
+%% it can renew. For details, see
+%% RenewCertificate in the AWS Certificate Manager API Reference.
+%%
+%% The caller must be the organization's management account or its
+%% delegated administrator. The operation acts in the
+%% member account and Region that the certificate ARN names. It returns
+%% AccessDeniedException in these cases, and,
+%% except where noted, the message names the unmet condition:
+%% - The caller's account is not in an organization, or the organization
+%% is not active in AWS Certificate Manager.
+%% - The caller is neither the management account nor the delegated
+%% administrator.
+%% - The certificate is in the caller's own account. Call the ACM
+%% operation in that account instead.
+%% - The organization has no certificate inventory configuration.
+%% - Certificate actions for organizations are turned off. Certificate
+%% actions are the operations that act on
+%% certificates and certificate authorities in member accounts. Turn them on
+%% with LifecycleManagement in
+%% PutInventoryConfiguration.
+%% - The certificate's Region is outside the RegionalScope of the
+%% configuration.
+%% - The certificate's account is not an active member of the
+%% organization, or is outside the AccountScope of the
+%% configuration.
+%% - The Regions enabled for the certificate's account are not recorded
+%% yet.
+%% - AWS Certificate Manager is not authorized to act in the
+%% certificate's account, because the account is not in the
+%% organization or access setup there has not finished.
+%%
+%% If member operations are not available in the Region you call, the
+%% operation returns AccessDeniedException with the
+%% message Unauthorized, before any of the checks above. An ARN that is
+%% malformed, does not name an ACM certificate, is
+%% in another partition, or names an unknown Region also returns
+%% AccessDeniedException with the message Unauthorized. A
+%% call outside the organization's home Region returns
+%% ResourceNotFoundException, and the message names the home
+%% Region. A certificate ARN whose Region is not enabled for its account, or
+%% where ACM is not available, returns
+%% ValidationException. A certificate ARN that is too long for the operation
+%% to act on, even within the length limit of
+%% CertificateArn, also returns ValidationException.
+%%
+%% Errors that ACM returns in the member account are returned as these
+%% errors:
+%% - ResourceNotFoundException: ACM did not find the certificate.
+%% - ConflictException: ACM reports a conflict, such as a certificate state
+%% that does not allow the change.
+%% - ValidationException: ACM rejects the request, or reports that a quota is
+%% reached.
+%% - ThrottlingException: ACM throttles the call.
+%%
+%% Any other error returns InternalServerException.
+-spec renew_member_certificate(aws_client:aws_client(), renew_member_certificate_input()) ->
+    {ok, renew_member_certificate_output(), tuple()} |
+    {error, any()} |
+    {error, renew_member_certificate_errors(), tuple()}.
+renew_member_certificate(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    renew_member_certificate(Client, Input, []).
+
+-spec renew_member_certificate(aws_client:aws_client(), renew_member_certificate_input(), proplists:proplist()) ->
+    {ok, renew_member_certificate_output(), tuple()} |
+    {error, any()} |
+    {error, renew_member_certificate_errors(), tuple()}.
+renew_member_certificate(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"RenewMemberCertificate">>, Input, Options).
 
 %% @doc Requests an ACM certificate for use with other Amazon Web Services
 %% services.
@@ -2200,6 +3455,37 @@ resend_validation_email(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"ResendValidationEmail">>, Input, Options).
 
+%% @doc Restores a deleted private certificate authority (CA) in a member
+%% account of the caller's organization.
+%%
+%% AWS Private
+%% Certificate Authority (AWS Private CA) applies the rules of its
+%% RestoreCertificateAuthority operation, including
+%% which CAs can be restored and until when. For details, see
+%% RestoreCertificateAuthority in the AWS Private CA API
+%% Reference.
+%%
+%% The caller must be the organization's management account or its
+%% delegated administrator, Certificate actions for
+%% organizations must be on, and the call must be made in the
+%% organization's home Region. For every check and error,
+%% see UpdateMemberCertificateAuthority.
+-spec restore_member_certificate_authority(aws_client:aws_client(), restore_member_certificate_authority_input()) ->
+    {ok, restore_member_certificate_authority_output(), tuple()} |
+    {error, any()} |
+    {error, restore_member_certificate_authority_errors(), tuple()}.
+restore_member_certificate_authority(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    restore_member_certificate_authority(Client, Input, []).
+
+-spec restore_member_certificate_authority(aws_client:aws_client(), restore_member_certificate_authority_input(), proplists:proplist()) ->
+    {ok, restore_member_certificate_authority_output(), tuple()} |
+    {error, any()} |
+    {error, restore_member_certificate_authority_errors(), tuple()}.
+restore_member_certificate_authority(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"RestoreMemberCertificateAuthority">>, Input, Options).
+
 %% @doc Revokes an ACME account, preventing it from requesting or revoking
 %% certificates.
 %%
@@ -2263,6 +3549,65 @@ revoke_certificate(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"RevokeCertificate">>, Input, Options).
 
+%% @doc Revokes an AWS Certificate Manager (ACM) certificate in a member
+%% account of the caller's organization, and returns
+%% the ARN of the revoked certificate.
+%%
+%% ACM applies the rules of its RevokeCertificate operation, including which
+%% certificates it can revoke. For details, see RevokeCertificate in the AWS
+%% Certificate Manager API Reference.
+%%
+%% The caller must be the organization's management account or its
+%% delegated administrator, Certificate actions for
+%% organizations must be on, and the call must be made in the
+%% organization's home Region. For every check and error,
+%% see RenewMemberCertificate.
+-spec revoke_member_certificate(aws_client:aws_client(), revoke_member_certificate_input()) ->
+    {ok, revoke_member_certificate_output(), tuple()} |
+    {error, any()} |
+    {error, revoke_member_certificate_errors(), tuple()}.
+revoke_member_certificate(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    revoke_member_certificate(Client, Input, []).
+
+-spec revoke_member_certificate(aws_client:aws_client(), revoke_member_certificate_input(), proplists:proplist()) ->
+    {ok, revoke_member_certificate_output(), tuple()} |
+    {error, any()} |
+    {error, revoke_member_certificate_errors(), tuple()}.
+revoke_member_certificate(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"RevokeMemberCertificate">>, Input, Options).
+
+%% @doc Revokes a certificate that a private certificate authority (CA) in a
+%% member account of the caller's organization
+%% issued.
+%%
+%% AWS Private Certificate Authority (AWS Private CA) applies the rules of
+%% its RevokeCertificate operation,
+%% including which certificates it can revoke. For details, see
+%% RevokeCertificate in the AWS Private CA API Reference.
+%%
+%% The caller must be the organization's management account or its
+%% delegated administrator, Certificate actions for
+%% organizations must be on, and the call must be made in the
+%% organization's home Region. For every check and error,
+%% see UpdateMemberCertificateAuthority.
+-spec revoke_member_issued_certificate(aws_client:aws_client(), revoke_member_issued_certificate_input()) ->
+    {ok, revoke_member_issued_certificate_output(), tuple()} |
+    {error, any()} |
+    {error, revoke_member_issued_certificate_errors(), tuple()}.
+revoke_member_issued_certificate(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    revoke_member_issued_certificate(Client, Input, []).
+
+-spec revoke_member_issued_certificate(aws_client:aws_client(), revoke_member_issued_certificate_input(), proplists:proplist()) ->
+    {ok, revoke_member_issued_certificate_output(), tuple()} |
+    {error, any()} |
+    {error, revoke_member_issued_certificate_errors(), tuple()}.
+revoke_member_issued_certificate(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"RevokeMemberIssuedCertificate">>, Input, Options).
+
 %% @doc Retrieves a list of certificates matching search criteria.
 %%
 %% You can filter certificates by X.509 attributes and ACM specific
@@ -2284,6 +3629,53 @@ search_certificates(Client, Input)
 search_certificates(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"SearchCertificates">>, Input, Options).
+
+%% @doc Searches Certificate inventory for organizations and returns one page
+%% of certificates, with the number that match.
+%%
+%% The certificate inventory is the set of certificates observed in the
+%% organization's accounts.
+%%
+%% Filter combines typed predicates with And, Or, and Not. Omit it to search
+%% every certificate. These limits apply:
+%% - An And or Or list holds 1 to 15 statements.
+%% - Statements nest at most 3 levels deep. Filter itself is level 1, and
+%% each statement inside an And, Or, or Not is
+%% one level deeper. For example, an And of Not statements that each hold a
+%% predicate is 3 levels deep.
+%% - A filter holds at most 20 predicates in total.
+%%
+%% Results are sorted by NotAfter, latest first, unless SortBy and SortOrder
+%% say otherwise. To read the next page,
+%% repeat the request with the NextToken from the previous response. Keep the
+%% same Filter, SortBy, and SortOrder. A
+%% NextToken from a search with a different Filter, SortBy, or SortOrder
+%% returns ValidationException.
+%%
+%% The caller must be the organization's management account or its
+%% delegated administrator. If the caller's account is
+%% not in an organization, or the caller is neither of these accounts, the
+%% operation returns AccessDeniedException. The
+%% message names the unmet condition. Before the first
+%% PutInventoryConfiguration call, the operation returns
+%% ResourceNotFoundException. Until then, only the management account can
+%% call it; a delegated administrator receives
+%% AccessDeniedException.
+-spec search_inventory(aws_client:aws_client(), search_inventory_input()) ->
+    {ok, search_inventory_output(), tuple()} |
+    {error, any()} |
+    {error, search_inventory_errors(), tuple()}.
+search_inventory(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    search_inventory(Client, Input, []).
+
+-spec search_inventory(aws_client:aws_client(), search_inventory_input(), proplists:proplist()) ->
+    {ok, search_inventory_output(), tuple()} |
+    {error, any()} |
+    {error, search_inventory_errors(), tuple()}.
+search_inventory(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"SearchInventory">>, Input, Options).
 
 %% @doc Adds one or more tags to an ACM resource.
 %%
@@ -2400,6 +3792,130 @@ update_certificate_options(Client, Input)
 update_certificate_options(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"UpdateCertificateOptions">>, Input, Options).
+
+%% @doc Updates the status or the revocation configuration of a private
+%% certificate authority (CA) in a member account of
+%% the caller's organization.
+%%
+%% AWS Private Certificate Authority (AWS Private CA) applies the rules of
+%% its
+%% UpdateCertificateAuthority operation, including which status changes and
+%% revocation settings it accepts. For
+%% details, see UpdateCertificateAuthority in the AWS Private CA API
+%% Reference.
+%%
+%% A parameter you omit is not sent to AWS Private CA, so that setting is
+%% unchanged. AWS Private CA writes CRLs to the
+%% Amazon S3 bucket named by S3BucketName in its own CrlConfiguration, which
+%% you set with AWS Private CA in the member
+%% account.
+%%
+%% The caller must be the organization's management account or its
+%% delegated administrator. The operation acts in the
+%% member account and Region that the certificate authority ARN names. It
+%% returns AccessDeniedException in these cases,
+%% and, except where noted, the message names the unmet condition:
+%% - The caller's account is not in an organization, or the organization
+%% is not active in AWS Certificate Manager.
+%% - The caller is neither the management account nor the delegated
+%% administrator.
+%% - The certificate authority is in the caller's own account. Call the
+%% AWS Private CA operation in that account
+%% instead.
+%% - The organization has no certificate inventory configuration.
+%% - Certificate actions for organizations are turned off. Certificate
+%% actions are the operations that act on
+%% certificates and certificate authorities in member accounts. Turn them on
+%% with LifecycleManagement in
+%% PutInventoryConfiguration.
+%% - The certificate authority's Region is outside the RegionalScope of
+%% the configuration.
+%% - The certificate authority's account is not an active member of the
+%% organization, or is outside the AccountScope of
+%% the configuration.
+%% - The Regions enabled for the certificate authority's account are not
+%% recorded yet.
+%% - AWS Certificate Manager is not authorized to act in the certificate
+%% authority's account, because the account is
+%% not in the organization or access setup there has not finished.
+%%
+%% If member operations are not available in the Region you call, the
+%% operation returns AccessDeniedException with the
+%% message Unauthorized, before any of the checks above. An ARN that is
+%% malformed, does not name an AWS Private CA
+%% certificate authority, is in another partition, or names an unknown Region
+%% also returns AccessDeniedException with
+%% the message Unauthorized. A call outside the organization's home
+%% Region returns ResourceNotFoundException, and the
+%% message names the home Region. A certificate authority ARN whose Region is
+%% not enabled for its account, or where AWS
+%% Private CA is not available, returns ValidationException. A certificate
+%% authority ARN that is too long for the
+%% operation to act on, even within the length limit of
+%% CertificateAuthorityArn, also returns ValidationException.
+%%
+%% Errors that AWS Private CA returns in the member account are returned as
+%% these errors:
+%% - ResourceNotFoundException: AWS Private CA did not find the certificate
+%% authority.
+%% - ConflictException: AWS Private CA reports a conflict, such as a
+%% certificate authority state that does not allow
+%% the change.
+%% - ValidationException: AWS Private CA rejects the request, or reports that
+%% a quota is reached.
+%% - ThrottlingException: AWS Private CA throttles the call.
+%%
+%% Any other error returns InternalServerException.
+-spec update_member_certificate_authority(aws_client:aws_client(), update_member_certificate_authority_input()) ->
+    {ok, update_member_certificate_authority_output(), tuple()} |
+    {error, any()} |
+    {error, update_member_certificate_authority_errors(), tuple()}.
+update_member_certificate_authority(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    update_member_certificate_authority(Client, Input, []).
+
+-spec update_member_certificate_authority(aws_client:aws_client(), update_member_certificate_authority_input(), proplists:proplist()) ->
+    {ok, update_member_certificate_authority_output(), tuple()} |
+    {error, any()} |
+    {error, update_member_certificate_authority_errors(), tuple()}.
+update_member_certificate_authority(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"UpdateMemberCertificateAuthority">>, Input, Options).
+
+%% @doc Updates the options of an AWS Certificate Manager (ACM) certificate
+%% in a member account of the caller's
+%% organization.
+%%
+%% ACM applies the rules of its UpdateCertificateOptions operation, including
+%% which options can change
+%% after a certificate is created. For details, see UpdateCertificateOptions
+%% in the AWS Certificate Manager API
+%% Reference.
+%%
+%% An option you omit is not sent to ACM, so it is unchanged. A request that
+%% sets neither Export nor ValidationMethod
+%% returns ValidationException.
+%%
+%% The caller must be the organization's management account or its
+%% delegated administrator, Certificate actions for
+%% organizations must be on, and the call must be made in the
+%% organization's home Region. For every check and error,
+%% see RenewMemberCertificate.
+-spec update_member_certificate_options(aws_client:aws_client(), update_member_certificate_options_input()) ->
+    {ok, update_member_certificate_options_output(), tuple()} |
+    {error, any()} |
+    {error, update_member_certificate_options_errors(), tuple()}.
+update_member_certificate_options(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    update_member_certificate_options(Client, Input, []).
+
+-spec update_member_certificate_options(aws_client:aws_client(), update_member_certificate_options_input(), proplists:proplist()) ->
+    {ok, update_member_certificate_options_output(), tuple()} |
+    {error, any()} |
+    {error, update_member_certificate_options_errors(), tuple()}.
+update_member_certificate_options(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"UpdateMemberCertificateOptions">>, Input, Options).
 
 %%====================================================================
 %% Internal functions

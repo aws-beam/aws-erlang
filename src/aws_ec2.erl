@@ -62,6 +62,8 @@
          accept_transit_gateway_multicast_domain_associations/3,
          accept_transit_gateway_peering_attachment/2,
          accept_transit_gateway_peering_attachment/3,
+         accept_transit_gateway_sse_connect_attachment/2,
+         accept_transit_gateway_sse_connect_attachment/3,
          accept_transit_gateway_vpc_attachment/2,
          accept_transit_gateway_vpc_attachment/3,
          accept_vpc_endpoint_connections/2,
@@ -322,6 +324,12 @@
          create_route_table/3,
          create_secondary_network/2,
          create_secondary_network/3,
+         create_secondary_network_acl/2,
+         create_secondary_network_acl/3,
+         create_secondary_network_acl_association/2,
+         create_secondary_network_acl_association/3,
+         create_secondary_network_acl_entries/2,
+         create_secondary_network_acl_entries/3,
          create_secondary_subnet/2,
          create_secondary_subnet/3,
          create_security_group/2,
@@ -386,6 +394,18 @@
          create_verified_access_instance/3,
          create_verified_access_trust_provider/2,
          create_verified_access_trust_provider/3,
+         create_virtual_edge_network_gateway/2,
+         create_virtual_edge_network_gateway/3,
+         create_virtual_edge_network_gateway_allowed_advertisement/2,
+         create_virtual_edge_network_gateway_allowed_advertisement/3,
+         create_virtual_edge_network_gateway_route_table/2,
+         create_virtual_edge_network_gateway_route_table/3,
+         create_virtual_edge_network_gateway_route_table_association/2,
+         create_virtual_edge_network_gateway_route_table_association/3,
+         create_virtual_edge_network_gateway_routes/2,
+         create_virtual_edge_network_gateway_routes/3,
+         create_virtual_edge_network_route_server_peer/2,
+         create_virtual_edge_network_route_server_peer/3,
          create_volume/2,
          create_volume/3,
          create_vpc/2,
@@ -526,6 +546,12 @@
          delete_route_table/3,
          delete_secondary_network/2,
          delete_secondary_network/3,
+         delete_secondary_network_acl/2,
+         delete_secondary_network_acl/3,
+         delete_secondary_network_acl_association/2,
+         delete_secondary_network_acl_association/3,
+         delete_secondary_network_acl_entries/2,
+         delete_secondary_network_acl_entries/3,
          delete_secondary_subnet/2,
          delete_secondary_subnet/3,
          delete_security_group/2,
@@ -588,6 +614,18 @@
          delete_verified_access_instance/3,
          delete_verified_access_trust_provider/2,
          delete_verified_access_trust_provider/3,
+         delete_virtual_edge_network_gateway/2,
+         delete_virtual_edge_network_gateway/3,
+         delete_virtual_edge_network_gateway_allowed_advertisement/2,
+         delete_virtual_edge_network_gateway_allowed_advertisement/3,
+         delete_virtual_edge_network_gateway_route_table/2,
+         delete_virtual_edge_network_gateway_route_table/3,
+         delete_virtual_edge_network_gateway_route_table_association/2,
+         delete_virtual_edge_network_gateway_route_table_association/3,
+         delete_virtual_edge_network_gateway_routes/2,
+         delete_virtual_edge_network_gateway_routes/3,
+         delete_virtual_edge_network_route_server_peer/2,
+         delete_virtual_edge_network_route_server_peer/3,
          delete_volume/2,
          delete_volume/3,
          delete_vpc/2,
@@ -894,6 +932,12 @@
          describe_scheduled_instances/3,
          describe_secondary_interfaces/2,
          describe_secondary_interfaces/3,
+         describe_secondary_network_acl_associations/2,
+         describe_secondary_network_acl_associations/3,
+         describe_secondary_network_acl_entries/2,
+         describe_secondary_network_acl_entries/3,
+         describe_secondary_network_acls/2,
+         describe_secondary_network_acls/3,
          describe_secondary_networks/2,
          describe_secondary_networks/3,
          describe_secondary_subnets/2,
@@ -978,6 +1022,22 @@
          describe_verified_access_instances/3,
          describe_verified_access_trust_providers/2,
          describe_verified_access_trust_providers/3,
+         describe_virtual_edge_network_gateway_allowed_advertisements/2,
+         describe_virtual_edge_network_gateway_allowed_advertisements/3,
+         describe_virtual_edge_network_gateway_route_table_associations/2,
+         describe_virtual_edge_network_gateway_route_table_associations/3,
+         describe_virtual_edge_network_gateway_route_table_fib/2,
+         describe_virtual_edge_network_gateway_route_table_fib/3,
+         describe_virtual_edge_network_gateway_route_table_rib/2,
+         describe_virtual_edge_network_gateway_route_table_rib/3,
+         describe_virtual_edge_network_gateway_route_tables/2,
+         describe_virtual_edge_network_gateway_route_tables/3,
+         describe_virtual_edge_network_gateway_routes/2,
+         describe_virtual_edge_network_gateway_routes/3,
+         describe_virtual_edge_network_gateways/2,
+         describe_virtual_edge_network_gateways/3,
+         describe_virtual_edge_network_route_server_peers/2,
+         describe_virtual_edge_network_route_server_peers/3,
          describe_volume_attribute/2,
          describe_volume_attribute/3,
          describe_volume_status/2,
@@ -1590,6 +1650,8 @@
          reject_transit_gateway_multicast_domain_associations/3,
          reject_transit_gateway_peering_attachment/2,
          reject_transit_gateway_peering_attachment/3,
+         reject_transit_gateway_sse_connect_attachment/2,
+         reject_transit_gateway_sse_connect_attachment/3,
          reject_transit_gateway_vpc_attachment/2,
          reject_transit_gateway_vpc_attachment/3,
          reject_vpc_endpoint_connections/2,
@@ -1826,6 +1888,19 @@
 %%   <<"TransitGatewayPeeringAttachment">> => transit_gateway_peering_attachment()
 %% }
 -type accept_transit_gateway_peering_attachment_result() :: #{binary() => any()}.
+
+%% Example:
+%% accept_transit_gateway_sse_connect_attachment_request() :: #{
+%%   <<"DryRun">> => boolean(),
+%%   <<"TransitGatewayAttachmentId">> := string()
+%% }
+-type accept_transit_gateway_sse_connect_attachment_request() :: #{binary() => any()}.
+
+%% Example:
+%% accept_transit_gateway_sse_connect_attachment_result() :: #{
+%%   <<"TransitGatewayAttachment">> => transit_gateway_attachment()
+%% }
+-type accept_transit_gateway_sse_connect_attachment_result() :: #{binary() => any()}.
 
 %% Example:
 %% accept_transit_gateway_vpc_attachment_request() :: #{
@@ -5578,12 +5653,64 @@
 -type create_route_table_result() :: #{binary() => any()}.
 
 %% Example:
-%% create_secondary_network_request() :: #{
+%% create_secondary_network_acl_association_request() :: #{
 %%   <<"ClientToken">> => string(),
 %%   <<"DryRun">> => boolean(),
-%%   <<"Ipv4CidrBlock">> := string(),
-%%   <<"NetworkType">> := list(any()),
+%%   <<"SecondaryNetworkAclId">> := string(),
+%%   <<"SecondarySubnetId">> := string(),
 %%   <<"TagSpecifications">> => list(tag_specification())
+%% }
+-type create_secondary_network_acl_association_request() :: #{binary() => any()}.
+
+%% Example:
+%% create_secondary_network_acl_association_result() :: #{
+%%   <<"ClientToken">> => string(),
+%%   <<"SecondaryNetworkAclAssociation">> => secondary_network_acl_association()
+%% }
+-type create_secondary_network_acl_association_result() :: #{binary() => any()}.
+
+%% Example:
+%% create_secondary_network_acl_entries_request() :: #{
+%%   <<"DryRun">> => boolean(),
+%%   <<"Entries">> := list(secondary_network_acl_entry_request()),
+%%   <<"SecondaryNetworkAclId">> := string()
+%% }
+-type create_secondary_network_acl_entries_request() :: #{binary() => any()}.
+
+%% Example:
+%% create_secondary_network_acl_entries_result() :: #{
+%%   <<"SecondaryNetworkAclEntries">> => list(secondary_network_acl_entry())
+%% }
+-type create_secondary_network_acl_entries_result() :: #{binary() => any()}.
+
+%% Example:
+%% create_secondary_network_acl_request() :: #{
+%%   <<"AddressType">> => list(any()),
+%%   <<"ClientToken">> => string(),
+%%   <<"DryRun">> => boolean(),
+%%   <<"SecondaryNetworkId">> := string(),
+%%   <<"TagSpecifications">> => list(tag_specification())
+%% }
+-type create_secondary_network_acl_request() :: #{binary() => any()}.
+
+%% Example:
+%% create_secondary_network_acl_result() :: #{
+%%   <<"ClientToken">> => string(),
+%%   <<"SecondaryNetworkAcl">> => secondary_network_acl()
+%% }
+-type create_secondary_network_acl_result() :: #{binary() => any()}.
+
+%% Example:
+%% create_secondary_network_request() :: #{
+%%   <<"AvailabilityZone">> => string(),
+%%   <<"AvailabilityZoneId">> => string(),
+%%   <<"ClientToken">> => string(),
+%%   <<"DefaultNativeVlan">> => integer(),
+%%   <<"DryRun">> => boolean(),
+%%   <<"Ipv4CidrBlock">> => string(),
+%%   <<"NetworkType">> := list(any()),
+%%   <<"TagSpecifications">> => list(tag_specification()),
+%%   <<"VlanMode">> => list(any())
 %% }
 -type create_secondary_network_request() :: #{binary() => any()}.
 
@@ -5600,7 +5727,8 @@
 %%   <<"AvailabilityZoneId">> => string(),
 %%   <<"ClientToken">> => string(),
 %%   <<"DryRun">> => boolean(),
-%%   <<"Ipv4CidrBlock">> := string(),
+%%   <<"Ipv4CidrBlock">> => string(),
+%%   <<"Ipv6CidrBlock">> => string(),
 %%   <<"SecondaryNetworkId">> := string(),
 %%   <<"TagSpecifications">> => list(tag_specification())
 %% }
@@ -6260,6 +6388,111 @@
 %%   <<"VerifiedAccessTrustProvider">> => verified_access_trust_provider()
 %% }
 -type create_verified_access_trust_provider_result() :: #{binary() => any()}.
+
+%% Example:
+%% create_virtual_edge_network_gateway_allowed_advertisement_request() :: #{
+%%   <<"DryRun">> => boolean(),
+%%   <<"IpamPoolId">> => string(),
+%%   <<"Ipv4CidrBlock">> => string(),
+%%   <<"Ipv4NetmaskLength">> => integer(),
+%%   <<"Ipv6CidrBlock">> => string(),
+%%   <<"Ipv6NetmaskLength">> => integer(),
+%%   <<"Types">> => list(list(any())()),
+%%   <<"VirtualEdgeNetworkGatewayId">> := string()
+%% }
+-type create_virtual_edge_network_gateway_allowed_advertisement_request() :: #{binary() => any()}.
+
+%% Example:
+%% create_virtual_edge_network_gateway_allowed_advertisement_result() :: #{
+%%   <<"VirtualEdgeNetworkGatewayAllowedAdvertisement">> => virtual_edge_network_gateway_allowed_advertisement()
+%% }
+-type create_virtual_edge_network_gateway_allowed_advertisement_result() :: #{binary() => any()}.
+
+%% Example:
+%% create_virtual_edge_network_gateway_request() :: #{
+%%   <<"ClientToken">> => string(),
+%%   <<"DryRun">> => boolean(),
+%%   <<"SecondaryNetworkId">> := string(),
+%%   <<"TagSpecifications">> => list(tag_specification())
+%% }
+-type create_virtual_edge_network_gateway_request() :: #{binary() => any()}.
+
+%% Example:
+%% create_virtual_edge_network_gateway_result() :: #{
+%%   <<"ClientToken">> => string(),
+%%   <<"VirtualEdgeNetworkGateway">> => virtual_edge_network_gateway()
+%% }
+-type create_virtual_edge_network_gateway_result() :: #{binary() => any()}.
+
+%% Example:
+%% create_virtual_edge_network_gateway_route_table_association_request() :: #{
+%%   <<"BgpOptions">> => virtual_edge_network_gateway_route_table_association_bgp_options_request(),
+%%   <<"ClientToken">> => string(),
+%%   <<"DryRun">> => boolean(),
+%%   <<"SecondarySubnetId">> := string(),
+%%   <<"TagSpecifications">> => list(tag_specification()),
+%%   <<"VirtualEdgeNetworkGatewayRouteTableId">> := string()
+%% }
+-type create_virtual_edge_network_gateway_route_table_association_request() :: #{binary() => any()}.
+
+%% Example:
+%% create_virtual_edge_network_gateway_route_table_association_result() :: #{
+%%   <<"ClientToken">> => string(),
+%%   <<"VirtualEdgeNetworkGatewayRouteTableAssociation">> => virtual_edge_network_gateway_route_table_association()
+%% }
+-type create_virtual_edge_network_gateway_route_table_association_result() :: #{binary() => any()}.
+
+%% Example:
+%% create_virtual_edge_network_gateway_route_table_request() :: #{
+%%   <<"AddressType">> => list(any()),
+%%   <<"ClientToken">> => string(),
+%%   <<"DryRun">> => boolean(),
+%%   <<"TagSpecifications">> => list(tag_specification()),
+%%   <<"VirtualEdgeNetworkGatewayId">> := string()
+%% }
+-type create_virtual_edge_network_gateway_route_table_request() :: #{binary() => any()}.
+
+%% Example:
+%% create_virtual_edge_network_gateway_route_table_result() :: #{
+%%   <<"ClientToken">> => string(),
+%%   <<"VirtualEdgeNetworkGatewayRouteTable">> => virtual_edge_network_gateway_route_table()
+%% }
+-type create_virtual_edge_network_gateway_route_table_result() :: #{binary() => any()}.
+
+%% Example:
+%% create_virtual_edge_network_gateway_routes_request() :: #{
+%%   <<"DryRun">> => boolean(),
+%%   <<"Routes">> := list(virtual_edge_network_gateway_route_request()),
+%%   <<"VirtualEdgeNetworkGatewayRouteTableId">> := string()
+%% }
+-type create_virtual_edge_network_gateway_routes_request() :: #{binary() => any()}.
+
+%% Example:
+%% create_virtual_edge_network_gateway_routes_result() :: #{
+%%   <<"VirtualEdgeNetworkGatewayRoutes">> => list(virtual_edge_network_gateway_route())
+%% }
+-type create_virtual_edge_network_gateway_routes_result() :: #{binary() => any()}.
+
+%% Example:
+%% create_virtual_edge_network_route_server_peer_request() :: #{
+%%   <<"AmazonSideAsn">> := float(),
+%%   <<"BgpOptions">> := virtual_edge_network_route_server_peer_bgp_options_request(),
+%%   <<"ClientToken">> => string(),
+%%   <<"DryRun">> => boolean(),
+%%   <<"Ipv4PeerAddressRange">> => string(),
+%%   <<"Ipv6PeerAddressRange">> => string(),
+%%   <<"RouteServerEndpoint">> => list(any()),
+%%   <<"SecondarySubnetId">> := string(),
+%%   <<"TagSpecifications">> => list(tag_specification())
+%% }
+-type create_virtual_edge_network_route_server_peer_request() :: #{binary() => any()}.
+
+%% Example:
+%% create_virtual_edge_network_route_server_peer_result() :: #{
+%%   <<"ClientToken">> => string(),
+%%   <<"VirtualEdgeNetworkRouteServerPeer">> => virtual_edge_network_route_server_peer()
+%% }
+-type create_virtual_edge_network_route_server_peer_result() :: #{binary() => any()}.
 
 %% Example:
 %% create_volume_permission() :: #{
@@ -7353,6 +7586,50 @@
 -type delete_route_table_request() :: #{binary() => any()}.
 
 %% Example:
+%% delete_secondary_network_acl_association_request() :: #{
+%%   <<"ClientToken">> => string(),
+%%   <<"DryRun">> => boolean(),
+%%   <<"SecondaryNetworkAclAssociationId">> := string()
+%% }
+-type delete_secondary_network_acl_association_request() :: #{binary() => any()}.
+
+%% Example:
+%% delete_secondary_network_acl_association_result() :: #{
+%%   <<"ClientToken">> => string(),
+%%   <<"SecondaryNetworkAclAssociation">> => secondary_network_acl_association()
+%% }
+-type delete_secondary_network_acl_association_result() :: #{binary() => any()}.
+
+%% Example:
+%% delete_secondary_network_acl_entries_request() :: #{
+%%   <<"DryRun">> => boolean(),
+%%   <<"Entries">> => list(secondary_network_acl_entry_key_request()),
+%%   <<"SecondaryNetworkAclId">> := string()
+%% }
+-type delete_secondary_network_acl_entries_request() :: #{binary() => any()}.
+
+%% Example:
+%% delete_secondary_network_acl_entries_result() :: #{
+%%   <<"SecondaryNetworkAclEntries">> => list(secondary_network_acl_entry())
+%% }
+-type delete_secondary_network_acl_entries_result() :: #{binary() => any()}.
+
+%% Example:
+%% delete_secondary_network_acl_request() :: #{
+%%   <<"ClientToken">> => string(),
+%%   <<"DryRun">> => boolean(),
+%%   <<"SecondaryNetworkAclId">> := string()
+%% }
+-type delete_secondary_network_acl_request() :: #{binary() => any()}.
+
+%% Example:
+%% delete_secondary_network_acl_result() :: #{
+%%   <<"ClientToken">> => string(),
+%%   <<"SecondaryNetworkAcl">> => secondary_network_acl()
+%% }
+-type delete_secondary_network_acl_result() :: #{binary() => any()}.
+
+%% Example:
 %% delete_secondary_network_request() :: #{
 %%   <<"ClientToken">> => string(),
 %%   <<"DryRun">> => boolean(),
@@ -7764,6 +8041,96 @@
 %%   <<"VerifiedAccessTrustProvider">> => verified_access_trust_provider()
 %% }
 -type delete_verified_access_trust_provider_result() :: #{binary() => any()}.
+
+%% Example:
+%% delete_virtual_edge_network_gateway_allowed_advertisement_request() :: #{
+%%   <<"DryRun">> => boolean(),
+%%   <<"Ipv4CidrBlock">> => string(),
+%%   <<"Ipv6CidrBlock">> => string(),
+%%   <<"VirtualEdgeNetworkGatewayId">> := string()
+%% }
+-type delete_virtual_edge_network_gateway_allowed_advertisement_request() :: #{binary() => any()}.
+
+%% Example:
+%% delete_virtual_edge_network_gateway_allowed_advertisement_result() :: #{
+%%   <<"VirtualEdgeNetworkGatewayAllowedAdvertisement">> => virtual_edge_network_gateway_allowed_advertisement()
+%% }
+-type delete_virtual_edge_network_gateway_allowed_advertisement_result() :: #{binary() => any()}.
+
+%% Example:
+%% delete_virtual_edge_network_gateway_request() :: #{
+%%   <<"ClientToken">> => string(),
+%%   <<"DryRun">> => boolean(),
+%%   <<"VirtualEdgeNetworkGatewayId">> := string()
+%% }
+-type delete_virtual_edge_network_gateway_request() :: #{binary() => any()}.
+
+%% Example:
+%% delete_virtual_edge_network_gateway_result() :: #{
+%%   <<"ClientToken">> => string(),
+%%   <<"VirtualEdgeNetworkGateway">> => virtual_edge_network_gateway()
+%% }
+-type delete_virtual_edge_network_gateway_result() :: #{binary() => any()}.
+
+%% Example:
+%% delete_virtual_edge_network_gateway_route_table_association_request() :: #{
+%%   <<"ClientToken">> => string(),
+%%   <<"DryRun">> => boolean(),
+%%   <<"VirtualEdgeNetworkGatewayRouteTableAssociationId">> := string()
+%% }
+-type delete_virtual_edge_network_gateway_route_table_association_request() :: #{binary() => any()}.
+
+%% Example:
+%% delete_virtual_edge_network_gateway_route_table_association_result() :: #{
+%%   <<"ClientToken">> => string(),
+%%   <<"VirtualEdgeNetworkGatewayRouteTableAssociation">> => virtual_edge_network_gateway_route_table_association()
+%% }
+-type delete_virtual_edge_network_gateway_route_table_association_result() :: #{binary() => any()}.
+
+%% Example:
+%% delete_virtual_edge_network_gateway_route_table_request() :: #{
+%%   <<"ClientToken">> => string(),
+%%   <<"DryRun">> => boolean(),
+%%   <<"VirtualEdgeNetworkGatewayRouteTableId">> := string()
+%% }
+-type delete_virtual_edge_network_gateway_route_table_request() :: #{binary() => any()}.
+
+%% Example:
+%% delete_virtual_edge_network_gateway_route_table_result() :: #{
+%%   <<"ClientToken">> => string(),
+%%   <<"VirtualEdgeNetworkGatewayRouteTable">> => virtual_edge_network_gateway_route_table()
+%% }
+-type delete_virtual_edge_network_gateway_route_table_result() :: #{binary() => any()}.
+
+%% Example:
+%% delete_virtual_edge_network_gateway_routes_request() :: #{
+%%   <<"DryRun">> => boolean(),
+%%   <<"Ipv4DestinationCidrBlocks">> => list(string()),
+%%   <<"Ipv6DestinationCidrBlocks">> => list(string()),
+%%   <<"VirtualEdgeNetworkGatewayRouteTableId">> := string()
+%% }
+-type delete_virtual_edge_network_gateway_routes_request() :: #{binary() => any()}.
+
+%% Example:
+%% delete_virtual_edge_network_gateway_routes_result() :: #{
+%%   <<"VirtualEdgeNetworkGatewayRoutes">> => list(virtual_edge_network_gateway_route())
+%% }
+-type delete_virtual_edge_network_gateway_routes_result() :: #{binary() => any()}.
+
+%% Example:
+%% delete_virtual_edge_network_route_server_peer_request() :: #{
+%%   <<"ClientToken">> => string(),
+%%   <<"DryRun">> => boolean(),
+%%   <<"VirtualEdgeNetworkRouteServerPeerId">> := string()
+%% }
+-type delete_virtual_edge_network_route_server_peer_request() :: #{binary() => any()}.
+
+%% Example:
+%% delete_virtual_edge_network_route_server_peer_result() :: #{
+%%   <<"ClientToken">> => string(),
+%%   <<"VirtualEdgeNetworkRouteServerPeer">> => virtual_edge_network_route_server_peer()
+%% }
+-type delete_virtual_edge_network_route_server_peer_result() :: #{binary() => any()}.
 
 %% Example:
 %% delete_volume_request() :: #{
@@ -10311,6 +10678,56 @@
 -type describe_secondary_interfaces_result() :: #{binary() => any()}.
 
 %% Example:
+%% describe_secondary_network_acl_associations_request() :: #{
+%%   <<"DryRun">> => boolean(),
+%%   <<"Filters">> => list(filter()),
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string(),
+%%   <<"SecondaryNetworkAclAssociationIds">> => list(string())
+%% }
+-type describe_secondary_network_acl_associations_request() :: #{binary() => any()}.
+
+%% Example:
+%% describe_secondary_network_acl_associations_result() :: #{
+%%   <<"NextToken">> => string(),
+%%   <<"SecondaryNetworkAclAssociations">> => list(secondary_network_acl_association())
+%% }
+-type describe_secondary_network_acl_associations_result() :: #{binary() => any()}.
+
+%% Example:
+%% describe_secondary_network_acl_entries_request() :: #{
+%%   <<"DryRun">> => boolean(),
+%%   <<"Filters">> => list(filter()),
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string()
+%% }
+-type describe_secondary_network_acl_entries_request() :: #{binary() => any()}.
+
+%% Example:
+%% describe_secondary_network_acl_entries_result() :: #{
+%%   <<"NextToken">> => string(),
+%%   <<"SecondaryNetworkAclEntries">> => list(secondary_network_acl_entry())
+%% }
+-type describe_secondary_network_acl_entries_result() :: #{binary() => any()}.
+
+%% Example:
+%% describe_secondary_network_acls_request() :: #{
+%%   <<"DryRun">> => boolean(),
+%%   <<"Filters">> => list(filter()),
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string(),
+%%   <<"SecondaryNetworkAclIds">> => list(string())
+%% }
+-type describe_secondary_network_acls_request() :: #{binary() => any()}.
+
+%% Example:
+%% describe_secondary_network_acls_result() :: #{
+%%   <<"NextToken">> => string(),
+%%   <<"SecondaryNetworkAcls">> => list(secondary_network_acl())
+%% }
+-type describe_secondary_network_acls_result() :: #{binary() => any()}.
+
+%% Example:
 %% describe_secondary_networks_request() :: #{
 %%   <<"DryRun">> => boolean(),
 %%   <<"Filters">> => list(filter()),
@@ -11024,6 +11441,140 @@
 %%   <<"VerifiedAccessTrustProviders">> => list(verified_access_trust_provider())
 %% }
 -type describe_verified_access_trust_providers_result() :: #{binary() => any()}.
+
+%% Example:
+%% describe_virtual_edge_network_gateway_allowed_advertisements_request() :: #{
+%%   <<"DryRun">> => boolean(),
+%%   <<"Filters">> => list(filter()),
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string()
+%% }
+-type describe_virtual_edge_network_gateway_allowed_advertisements_request() :: #{binary() => any()}.
+
+%% Example:
+%% describe_virtual_edge_network_gateway_allowed_advertisements_result() :: #{
+%%   <<"NextToken">> => string(),
+%%   <<"VirtualEdgeNetworkGatewayAllowedAdvertisements">> => list(virtual_edge_network_gateway_allowed_advertisement())
+%% }
+-type describe_virtual_edge_network_gateway_allowed_advertisements_result() :: #{binary() => any()}.
+
+%% Example:
+%% describe_virtual_edge_network_gateway_route_table_associations_request() :: #{
+%%   <<"DryRun">> => boolean(),
+%%   <<"Filters">> => list(filter()),
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string(),
+%%   <<"VirtualEdgeNetworkGatewayRouteTableAssociationIds">> => list(string())
+%% }
+-type describe_virtual_edge_network_gateway_route_table_associations_request() :: #{binary() => any()}.
+
+%% Example:
+%% describe_virtual_edge_network_gateway_route_table_associations_result() :: #{
+%%   <<"NextToken">> => string(),
+%%   <<"VirtualEdgeNetworkGatewayRouteTableAssociations">> => list(virtual_edge_network_gateway_route_table_association())
+%% }
+-type describe_virtual_edge_network_gateway_route_table_associations_result() :: #{binary() => any()}.
+
+%% Example:
+%% describe_virtual_edge_network_gateway_route_table_fib_request() :: #{
+%%   <<"DryRun">> => boolean(),
+%%   <<"Filters">> => list(filter()),
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string(),
+%%   <<"VirtualEdgeNetworkGatewayRouteTableId">> := string()
+%% }
+-type describe_virtual_edge_network_gateway_route_table_fib_request() :: #{binary() => any()}.
+
+%% Example:
+%% describe_virtual_edge_network_gateway_route_table_fib_result() :: #{
+%%   <<"NextToken">> => string(),
+%%   <<"VirtualEdgeNetworkGatewayRoutes">> => list(virtual_edge_network_gateway_route_fib_entry())
+%% }
+-type describe_virtual_edge_network_gateway_route_table_fib_result() :: #{binary() => any()}.
+
+%% Example:
+%% describe_virtual_edge_network_gateway_route_table_rib_request() :: #{
+%%   <<"DryRun">> => boolean(),
+%%   <<"Filters">> => list(filter()),
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string(),
+%%   <<"VirtualEdgeNetworkGatewayRouteTableId">> := string()
+%% }
+-type describe_virtual_edge_network_gateway_route_table_rib_request() :: #{binary() => any()}.
+
+%% Example:
+%% describe_virtual_edge_network_gateway_route_table_rib_result() :: #{
+%%   <<"NextToken">> => string(),
+%%   <<"VirtualEdgeNetworkGatewayRoutes">> => list(virtual_edge_network_gateway_route_rib_entry())
+%% }
+-type describe_virtual_edge_network_gateway_route_table_rib_result() :: #{binary() => any()}.
+
+%% Example:
+%% describe_virtual_edge_network_gateway_route_tables_request() :: #{
+%%   <<"DryRun">> => boolean(),
+%%   <<"Filters">> => list(filter()),
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string(),
+%%   <<"VirtualEdgeNetworkGatewayRouteTableIds">> => list(string())
+%% }
+-type describe_virtual_edge_network_gateway_route_tables_request() :: #{binary() => any()}.
+
+%% Example:
+%% describe_virtual_edge_network_gateway_route_tables_result() :: #{
+%%   <<"NextToken">> => string(),
+%%   <<"VirtualEdgeNetworkGatewayRouteTables">> => list(virtual_edge_network_gateway_route_table())
+%% }
+-type describe_virtual_edge_network_gateway_route_tables_result() :: #{binary() => any()}.
+
+%% Example:
+%% describe_virtual_edge_network_gateway_routes_request() :: #{
+%%   <<"DryRun">> => boolean(),
+%%   <<"Filters">> => list(filter()),
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string()
+%% }
+-type describe_virtual_edge_network_gateway_routes_request() :: #{binary() => any()}.
+
+%% Example:
+%% describe_virtual_edge_network_gateway_routes_result() :: #{
+%%   <<"NextToken">> => string(),
+%%   <<"VirtualEdgeNetworkGatewayRoutes">> => list(virtual_edge_network_gateway_route())
+%% }
+-type describe_virtual_edge_network_gateway_routes_result() :: #{binary() => any()}.
+
+%% Example:
+%% describe_virtual_edge_network_gateways_request() :: #{
+%%   <<"DryRun">> => boolean(),
+%%   <<"Filters">> => list(filter()),
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string(),
+%%   <<"VirtualEdgeNetworkGatewayIds">> => list(string())
+%% }
+-type describe_virtual_edge_network_gateways_request() :: #{binary() => any()}.
+
+%% Example:
+%% describe_virtual_edge_network_gateways_result() :: #{
+%%   <<"NextToken">> => string(),
+%%   <<"VirtualEdgeNetworkGateways">> => list(virtual_edge_network_gateway())
+%% }
+-type describe_virtual_edge_network_gateways_result() :: #{binary() => any()}.
+
+%% Example:
+%% describe_virtual_edge_network_route_server_peers_request() :: #{
+%%   <<"DryRun">> => boolean(),
+%%   <<"Filters">> => list(filter()),
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string(),
+%%   <<"VirtualEdgeNetworkRouteServerPeerIds">> => list(string())
+%% }
+-type describe_virtual_edge_network_route_server_peers_request() :: #{binary() => any()}.
+
+%% Example:
+%% describe_virtual_edge_network_route_server_peers_result() :: #{
+%%   <<"NextToken">> => string(),
+%%   <<"VirtualEdgeNetworkRouteServerPeers">> => list(virtual_edge_network_route_server_peer())
+%% }
+-type describe_virtual_edge_network_route_server_peers_result() :: #{binary() => any()}.
 
 %% Example:
 %% describe_volume_attribute_request() :: #{
@@ -16128,6 +16679,7 @@
 %% instance_secondary_interface() :: #{
 %%   <<"Attachment">> => instance_secondary_interface_attachment(),
 %%   <<"InterfaceType">> => list(any()),
+%%   <<"Ipv6Addresses">> => list(instance_secondary_interface_ipv6_address()),
 %%   <<"MacAddress">> => string(),
 %%   <<"OwnerId">> => string(),
 %%   <<"PrivateIpAddresses">> => list(instance_secondary_interface_private_ip_address()),
@@ -16135,7 +16687,8 @@
 %%   <<"SecondaryNetworkId">> => string(),
 %%   <<"SecondarySubnetId">> => string(),
 %%   <<"SourceDestCheck">> => boolean(),
-%%   <<"Status">> => list(any())
+%%   <<"Status">> => list(any()),
+%%   <<"VlanMode">> => list(any())
 %% }
 -type instance_secondary_interface() :: #{binary() => any()}.
 
@@ -16145,10 +16698,23 @@
 %%   <<"AttachmentId">> => string(),
 %%   <<"DeleteOnTermination">> => boolean(),
 %%   <<"DeviceIndex">> => integer(),
+%%   <<"EnaQueueCount">> => integer(),
 %%   <<"NetworkCardIndex">> => integer(),
 %%   <<"Status">> => list(any())
 %% }
 -type instance_secondary_interface_attachment() :: #{binary() => any()}.
+
+%% Example:
+%% instance_secondary_interface_ipv6_address() :: #{
+%%   <<"Ipv6Address">> => string()
+%% }
+-type instance_secondary_interface_ipv6_address() :: #{binary() => any()}.
+
+%% Example:
+%% instance_secondary_interface_ipv6_address_request() :: #{
+%%   <<"Ipv6Address">> => string()
+%% }
+-type instance_secondary_interface_ipv6_address_request() :: #{binary() => any()}.
 
 %% Example:
 %% instance_secondary_interface_private_ip_address() :: #{
@@ -16166,11 +16732,15 @@
 %% instance_secondary_interface_specification_request() :: #{
 %%   <<"DeleteOnTermination">> => boolean(),
 %%   <<"DeviceIndex">> => integer(),
+%%   <<"EnaQueueCount">> => integer(),
 %%   <<"InterfaceType">> => list(any()),
+%%   <<"Ipv6AddressCount">> => integer(),
+%%   <<"Ipv6Addresses">> => list(instance_secondary_interface_ipv6_address_request()),
 %%   <<"NetworkCardIndex">> => integer(),
 %%   <<"PrivateIpAddressCount">> => integer(),
 %%   <<"PrivateIpAddresses">> => list(instance_secondary_interface_private_ip_address_request()),
-%%   <<"SecondarySubnetId">> => string()
+%%   <<"SecondarySubnetId">> => string(),
+%%   <<"VlanMode">> => list(any())
 %% }
 -type instance_secondary_interface_specification_request() :: #{binary() => any()}.
 
@@ -17372,11 +17942,15 @@
 %% launch_template_instance_secondary_interface_specification() :: #{
 %%   <<"DeleteOnTermination">> => boolean(),
 %%   <<"DeviceIndex">> => integer(),
+%%   <<"EnaQueueCount">> => integer(),
 %%   <<"InterfaceType">> => list(any()),
+%%   <<"Ipv6AddressCount">> => integer(),
+%%   <<"Ipv6Addresses">> => list(launch_template_secondary_interface_ipv6_address()),
 %%   <<"NetworkCardIndex">> => integer(),
 %%   <<"PrivateIpAddressCount">> => integer(),
 %%   <<"PrivateIpAddresses">> => list(secondary_interface_private_ip_address_specification()),
-%%   <<"SecondarySubnetId">> => string()
+%%   <<"SecondarySubnetId">> => string(),
+%%   <<"VlanMode">> => list(any())
 %% }
 -type launch_template_instance_secondary_interface_specification() :: #{binary() => any()}.
 
@@ -17384,11 +17958,15 @@
 %% launch_template_instance_secondary_interface_specification_request() :: #{
 %%   <<"DeleteOnTermination">> => boolean(),
 %%   <<"DeviceIndex">> => integer(),
+%%   <<"EnaQueueCount">> => integer(),
 %%   <<"InterfaceType">> => list(any()),
+%%   <<"Ipv6AddressCount">> => integer(),
+%%   <<"Ipv6Addresses">> => list(launch_template_secondary_interface_ipv6_address_request()),
 %%   <<"NetworkCardIndex">> => integer(),
 %%   <<"PrivateIpAddressCount">> => integer(),
 %%   <<"PrivateIpAddresses">> => list(secondary_interface_private_ip_address_specification_request()),
-%%   <<"SecondarySubnetId">> => string()
+%%   <<"SecondarySubnetId">> => string(),
+%%   <<"VlanMode">> => list(any())
 %% }
 -type launch_template_instance_secondary_interface_specification_request() :: #{binary() => any()}.
 
@@ -17474,6 +18052,18 @@
 %%   <<"HostnameType">> => list(any())
 %% }
 -type launch_template_private_dns_name_options_request() :: #{binary() => any()}.
+
+%% Example:
+%% launch_template_secondary_interface_ipv6_address() :: #{
+%%   <<"Ipv6Address">> => string()
+%% }
+-type launch_template_secondary_interface_ipv6_address() :: #{binary() => any()}.
+
+%% Example:
+%% launch_template_secondary_interface_ipv6_address_request() :: #{
+%%   <<"Ipv6Address">> => string()
+%% }
+-type launch_template_secondary_interface_ipv6_address_request() :: #{binary() => any()}.
 
 %% Example:
 %% launch_template_specification() :: #{
@@ -20967,6 +21557,19 @@
 -type reject_transit_gateway_peering_attachment_result() :: #{binary() => any()}.
 
 %% Example:
+%% reject_transit_gateway_sse_connect_attachment_request() :: #{
+%%   <<"DryRun">> => boolean(),
+%%   <<"TransitGatewayAttachmentId">> := string()
+%% }
+-type reject_transit_gateway_sse_connect_attachment_request() :: #{binary() => any()}.
+
+%% Example:
+%% reject_transit_gateway_sse_connect_attachment_result() :: #{
+%%   <<"TransitGatewayAttachment">> => transit_gateway_attachment()
+%% }
+-type reject_transit_gateway_sse_connect_attachment_result() :: #{binary() => any()}.
+
+%% Example:
 %% reject_transit_gateway_vpc_attachment_request() :: #{
 %%   <<"DryRun">> => boolean(),
 %%   <<"TransitGatewayAttachmentId">> := string()
@@ -22343,6 +22946,7 @@
 %%   <<"Attachment">> => secondary_interface_attachment(),
 %%   <<"AvailabilityZone">> => string(),
 %%   <<"AvailabilityZoneId">> => string(),
+%%   <<"Ipv6Addresses">> => list(secondary_interface_ipv6_address()),
 %%   <<"MacAddress">> => string(),
 %%   <<"OwnerId">> => string(),
 %%   <<"PrivateIpv4Addresses">> => list(secondary_interface_ipv4_address()),
@@ -22354,7 +22958,8 @@
 %%   <<"SecondarySubnetId">> => string(),
 %%   <<"SourceDestCheck">> => boolean(),
 %%   <<"Status">> => list(any()),
-%%   <<"Tags">> => list(tag())
+%%   <<"Tags">> => list(tag()),
+%%   <<"VlanMode">> => list(any())
 %% }
 -type secondary_interface() :: #{binary() => any()}.
 
@@ -22364,6 +22969,7 @@
 %%   <<"AttachmentId">> => string(),
 %%   <<"DeleteOnTermination">> => boolean(),
 %%   <<"DeviceIndex">> => integer(),
+%%   <<"EnaQueueCount">> => integer(),
 %%   <<"InstanceId">> => string(),
 %%   <<"InstanceOwnerId">> => string(),
 %%   <<"NetworkCardIndex">> => integer(),
@@ -22376,6 +22982,12 @@
 %%   <<"PrivateIpAddress">> => string()
 %% }
 -type secondary_interface_ipv4_address() :: #{binary() => any()}.
+
+%% Example:
+%% secondary_interface_ipv6_address() :: #{
+%%   <<"Ipv6Address">> => string()
+%% }
+-type secondary_interface_ipv6_address() :: #{binary() => any()}.
 
 %% Example:
 %% secondary_interface_private_ip_address_specification() :: #{
@@ -22391,6 +23003,9 @@
 
 %% Example:
 %% secondary_network() :: #{
+%%   <<"AvailabilityZone">> => string(),
+%%   <<"AvailabilityZoneId">> => string(),
+%%   <<"DefaultNativeVlan">> => integer(),
 %%   <<"Ipv4CidrBlockAssociations">> => list(secondary_network_ipv4_cidr_block_association()),
 %%   <<"OwnerId">> => string(),
 %%   <<"SecondaryNetworkArn">> => string(),
@@ -22398,9 +23013,103 @@
 %%   <<"State">> => list(any()),
 %%   <<"StateReason">> => string(),
 %%   <<"Tags">> => list(tag()),
-%%   <<"Type">> => list(any())
+%%   <<"Type">> => list(any()),
+%%   <<"VlanMode">> => list(any())
 %% }
 -type secondary_network() :: #{binary() => any()}.
+
+%% Example:
+%% secondary_network_acl() :: #{
+%%   <<"AddressType">> => list(any()),
+%%   <<"AvailabilityZone">> => string(),
+%%   <<"AvailabilityZoneId">> => string(),
+%%   <<"OwnerId">> => string(),
+%%   <<"SecondaryNetworkAclArn">> => string(),
+%%   <<"SecondaryNetworkAclId">> => string(),
+%%   <<"SecondaryNetworkId">> => string(),
+%%   <<"State">> => list(any()),
+%%   <<"StateReason">> => string(),
+%%   <<"Tags">> => list(tag())
+%% }
+-type secondary_network_acl() :: #{binary() => any()}.
+
+%% Example:
+%% secondary_network_acl_association() :: #{
+%%   <<"AvailabilityZone">> => string(),
+%%   <<"AvailabilityZoneId">> => string(),
+%%   <<"OwnerId">> => string(),
+%%   <<"SecondaryNetworkAclAssociationArn">> => string(),
+%%   <<"SecondaryNetworkAclAssociationId">> => string(),
+%%   <<"SecondaryNetworkAclId">> => string(),
+%%   <<"SecondarySubnetId">> => string(),
+%%   <<"State">> => list(any()),
+%%   <<"StateReason">> => string(),
+%%   <<"Tags">> => list(tag())
+%% }
+-type secondary_network_acl_association() :: #{binary() => any()}.
+
+%% Example:
+%% secondary_network_acl_entry() :: #{
+%%   <<"Action">> => list(any()),
+%%   <<"Direction">> => list(any()),
+%%   <<"IcmpTypeCode">> => secondary_network_acl_entry_icmp_type_code(),
+%%   <<"Ipv4CidrBlock">> => string(),
+%%   <<"Ipv6CidrBlock">> => string(),
+%%   <<"OwnerId">> => string(),
+%%   <<"PortRange">> => secondary_network_acl_entry_port_range(),
+%%   <<"Protocol">> => integer(),
+%%   <<"RuleNumber">> => integer(),
+%%   <<"SecondaryNetworkAclId">> => string()
+%% }
+-type secondary_network_acl_entry() :: #{binary() => any()}.
+
+%% Example:
+%% secondary_network_acl_entry_icmp_type_code() :: #{
+%%   <<"Code">> => integer(),
+%%   <<"Type">> => integer()
+%% }
+-type secondary_network_acl_entry_icmp_type_code() :: #{binary() => any()}.
+
+%% Example:
+%% secondary_network_acl_entry_icmp_type_code_request() :: #{
+%%   <<"Code">> => integer(),
+%%   <<"Type">> => integer()
+%% }
+-type secondary_network_acl_entry_icmp_type_code_request() :: #{binary() => any()}.
+
+%% Example:
+%% secondary_network_acl_entry_key_request() :: #{
+%%   <<"Direction">> => list(any()),
+%%   <<"RuleNumber">> => integer()
+%% }
+-type secondary_network_acl_entry_key_request() :: #{binary() => any()}.
+
+%% Example:
+%% secondary_network_acl_entry_port_range() :: #{
+%%   <<"From">> => integer(),
+%%   <<"To">> => integer()
+%% }
+-type secondary_network_acl_entry_port_range() :: #{binary() => any()}.
+
+%% Example:
+%% secondary_network_acl_entry_port_range_request() :: #{
+%%   <<"From">> => integer(),
+%%   <<"To">> => integer()
+%% }
+-type secondary_network_acl_entry_port_range_request() :: #{binary() => any()}.
+
+%% Example:
+%% secondary_network_acl_entry_request() :: #{
+%%   <<"Action">> => list(any()),
+%%   <<"Direction">> => list(any()),
+%%   <<"IcmpTypeCode">> => secondary_network_acl_entry_icmp_type_code_request(),
+%%   <<"Ipv4CidrBlock">> => string(),
+%%   <<"Ipv6CidrBlock">> => string(),
+%%   <<"PortRange">> => secondary_network_acl_entry_port_range_request(),
+%%   <<"Protocol">> => integer(),
+%%   <<"RuleNumber">> => integer()
+%% }
+-type secondary_network_acl_entry_request() :: #{binary() => any()}.
 
 %% Example:
 %% secondary_network_ipv4_cidr_block_association() :: #{
@@ -22416,6 +23125,7 @@
 %%   <<"AvailabilityZone">> => string(),
 %%   <<"AvailabilityZoneId">> => string(),
 %%   <<"Ipv4CidrBlockAssociations">> => list(secondary_subnet_ipv4_cidr_block_association()),
+%%   <<"Ipv6CidrBlockAssociations">> => list(secondary_subnet_ipv6_cidr_block_association()),
 %%   <<"OwnerId">> => string(),
 %%   <<"SecondaryNetworkId">> => string(),
 %%   <<"SecondaryNetworkType">> => list(any()),
@@ -22435,6 +23145,15 @@
 %%   <<"StateReason">> => string()
 %% }
 -type secondary_subnet_ipv4_cidr_block_association() :: #{binary() => any()}.
+
+%% Example:
+%% secondary_subnet_ipv6_cidr_block_association() :: #{
+%%   <<"AssociationId">> => string(),
+%%   <<"Ipv6CidrBlock">> => string(),
+%%   <<"State">> => list(any()),
+%%   <<"StateReason">> => string()
+%% }
+-type secondary_subnet_ipv6_cidr_block_association() :: #{binary() => any()}.
 
 %% Example:
 %% secure_blob_attribute_value() :: #{
@@ -24611,6 +25330,216 @@
 -type vgw_telemetry() :: #{binary() => any()}.
 
 %% Example:
+%% virtual_edge_network_gateway() :: #{
+%%   <<"AvailabilityZone">> => string(),
+%%   <<"AvailabilityZoneId">> => string(),
+%%   <<"OwnerId">> => string(),
+%%   <<"SecondaryNetworkId">> => string(),
+%%   <<"State">> => list(any()),
+%%   <<"StateReason">> => string(),
+%%   <<"Tags">> => list(tag()),
+%%   <<"VirtualEdgeNetworkGatewayArn">> => string(),
+%%   <<"VirtualEdgeNetworkGatewayId">> => string()
+%% }
+-type virtual_edge_network_gateway() :: #{binary() => any()}.
+
+%% Example:
+%% virtual_edge_network_gateway_allowed_advertisement() :: #{
+%%   <<"IpamPoolId">> => string(),
+%%   <<"Ipv4CidrBlock">> => string(),
+%%   <<"Ipv6CidrBlock">> => string(),
+%%   <<"OwnerId">> => string(),
+%%   <<"State">> => list(any()),
+%%   <<"StateReason">> => string(),
+%%   <<"Types">> => list(list(any())()),
+%%   <<"VirtualEdgeNetworkGatewayId">> => string()
+%% }
+-type virtual_edge_network_gateway_allowed_advertisement() :: #{binary() => any()}.
+
+%% Example:
+%% virtual_edge_network_gateway_route() :: #{
+%%   <<"Ipv4DestinationCidrBlock">> => string(),
+%%   <<"Ipv6DestinationCidrBlock">> => string(),
+%%   <<"Mtu">> => integer(),
+%%   <<"OwnerId">> => string(),
+%%   <<"ReachabilityScopes">> => list(list(any())()),
+%%   <<"RoutePreference">> => integer(),
+%%   <<"TargetType">> => list(any()),
+%%   <<"Targets">> => list(virtual_edge_network_gateway_route_target()),
+%%   <<"VirtualEdgeNetworkGatewayRouteTableId">> => string()
+%% }
+-type virtual_edge_network_gateway_route() :: #{binary() => any()}.
+
+%% Example:
+%% virtual_edge_network_gateway_route_fib_entry() :: #{
+%%   <<"Ipv4DestinationCidrBlock">> => string(),
+%%   <<"Ipv6DestinationCidrBlock">> => string(),
+%%   <<"Mtu">> => integer(),
+%%   <<"TargetType">> => list(any()),
+%%   <<"Targets">> => list(virtual_edge_network_gateway_route_target())
+%% }
+-type virtual_edge_network_gateway_route_fib_entry() :: #{binary() => any()}.
+
+%% Example:
+%% virtual_edge_network_gateway_route_request() :: #{
+%%   <<"Ipv4DestinationCidrBlock">> => string(),
+%%   <<"Ipv6DestinationCidrBlock">> => string(),
+%%   <<"ReachabilityScopes">> => list(list(any())()),
+%%   <<"RoutePreference">> => integer(),
+%%   <<"TargetType">> => list(any()),
+%%   <<"Targets">> => list(virtual_edge_network_gateway_route_target_request())
+%% }
+-type virtual_edge_network_gateway_route_request() :: #{binary() => any()}.
+
+%% Example:
+%% virtual_edge_network_gateway_route_rib_entry() :: #{
+%%   <<"AnnouncementTarget">> => list(any()),
+%%   <<"AsPathLength">> => integer(),
+%%   <<"BorderScope">> => list(any()),
+%%   <<"Filtered">> => boolean(),
+%%   <<"FilteredReason">> => list(any()),
+%%   <<"InternetScope">> => list(any()),
+%%   <<"Ipv4DestinationCidrBlock">> => string(),
+%%   <<"Ipv6DestinationCidrBlock">> => string(),
+%%   <<"LocalPref">> => integer(),
+%%   <<"Med">> => integer(),
+%%   <<"Mtu">> => integer(),
+%%   <<"Origin">> => list(any()),
+%%   <<"PrependCount">> => integer(),
+%%   <<"RoutePreference">> => integer(),
+%%   <<"Status">> => list(any()),
+%%   <<"TargetType">> => list(any()),
+%%   <<"Targets">> => list(virtual_edge_network_gateway_route_target())
+%% }
+-type virtual_edge_network_gateway_route_rib_entry() :: #{binary() => any()}.
+
+%% Example:
+%% virtual_edge_network_gateway_route_table() :: #{
+%%   <<"AddressType">> => list(any()),
+%%   <<"AvailabilityZone">> => string(),
+%%   <<"AvailabilityZoneId">> => string(),
+%%   <<"OwnerId">> => string(),
+%%   <<"State">> => list(any()),
+%%   <<"StateReason">> => string(),
+%%   <<"Tags">> => list(tag()),
+%%   <<"VirtualEdgeNetworkGatewayId">> => string(),
+%%   <<"VirtualEdgeNetworkGatewayRouteTableArn">> => string(),
+%%   <<"VirtualEdgeNetworkGatewayRouteTableId">> => string()
+%% }
+-type virtual_edge_network_gateway_route_table() :: #{binary() => any()}.
+
+%% Example:
+%% virtual_edge_network_gateway_route_table_association() :: #{
+%%   <<"AvailabilityZone">> => string(),
+%%   <<"AvailabilityZoneId">> => string(),
+%%   <<"BgpOptions">> => virtual_edge_network_gateway_route_table_association_bgp_options(),
+%%   <<"OwnerId">> => string(),
+%%   <<"SecondarySubnetId">> => string(),
+%%   <<"State">> => list(any()),
+%%   <<"StateReason">> => string(),
+%%   <<"Tags">> => list(tag()),
+%%   <<"VirtualEdgeNetworkGatewayRouteTableAssociationArn">> => string(),
+%%   <<"VirtualEdgeNetworkGatewayRouteTableAssociationId">> => string(),
+%%   <<"VirtualEdgeNetworkGatewayRouteTableId">> => string()
+%% }
+-type virtual_edge_network_gateway_route_table_association() :: #{binary() => any()}.
+
+%% Example:
+%% virtual_edge_network_gateway_route_table_association_bgp_options() :: #{
+%%   <<"RouteFilter">> => virtual_edge_network_gateway_route_table_association_route_filter(),
+%%   <<"RoutePropagationEnabled">> => boolean()
+%% }
+-type virtual_edge_network_gateway_route_table_association_bgp_options() :: #{binary() => any()}.
+
+%% Example:
+%% virtual_edge_network_gateway_route_table_association_bgp_options_request() :: #{
+%%   <<"RouteFilter">> => virtual_edge_network_gateway_route_table_association_route_filter_request(),
+%%   <<"RoutePropagationEnabled">> => boolean()
+%% }
+-type virtual_edge_network_gateway_route_table_association_bgp_options_request() :: #{binary() => any()}.
+
+%% Example:
+%% virtual_edge_network_gateway_route_table_association_route_filter() :: #{
+%%   <<"MaxPrefixLength">> => integer()
+%% }
+-type virtual_edge_network_gateway_route_table_association_route_filter() :: #{binary() => any()}.
+
+%% Example:
+%% virtual_edge_network_gateway_route_table_association_route_filter_request() :: #{
+%%   <<"MaxPrefixLength">> => integer()
+%% }
+-type virtual_edge_network_gateway_route_table_association_route_filter_request() :: #{binary() => any()}.
+
+%% Example:
+%% virtual_edge_network_gateway_route_target() :: #{
+%%   <<"Ipv4Address">> => string(),
+%%   <<"Ipv6Address">> => string(),
+%%   <<"SecondaryInterfaceId">> => string(),
+%%   <<"SecondarySubnetId">> => string(),
+%%   <<"Weight">> => integer()
+%% }
+-type virtual_edge_network_gateway_route_target() :: #{binary() => any()}.
+
+%% Example:
+%% virtual_edge_network_gateway_route_target_request() :: #{
+%%   <<"Ipv4Address">> => string(),
+%%   <<"Ipv6Address">> => string(),
+%%   <<"SecondaryInterfaceId">> => string(),
+%%   <<"SecondarySubnetId">> => string(),
+%%   <<"Weight">> => integer()
+%% }
+-type virtual_edge_network_gateway_route_target_request() :: #{binary() => any()}.
+
+%% Example:
+%% virtual_edge_network_route_server_peer() :: #{
+%%   <<"AmazonSideAsn">> => float(),
+%%   <<"AvailabilityZone">> => string(),
+%%   <<"AvailabilityZoneId">> => string(),
+%%   <<"BgpOptions">> => virtual_edge_network_route_server_peer_bgp_options(),
+%%   <<"Ipv4PeerAddressRange">> => string(),
+%%   <<"Ipv6PeerAddressRange">> => string(),
+%%   <<"OwnerId">> => string(),
+%%   <<"RouteServerEndpoint">> => list(any()),
+%%   <<"SecondarySubnetId">> => string(),
+%%   <<"State">> => list(any()),
+%%   <<"StateReason">> => string(),
+%%   <<"Tags">> => list(tag()),
+%%   <<"VirtualEdgeNetworkRouteServerPeerArn">> => string(),
+%%   <<"VirtualEdgeNetworkRouteServerPeerId">> => string()
+%% }
+-type virtual_edge_network_route_server_peer() :: #{binary() => any()}.
+
+%% Example:
+%% virtual_edge_network_route_server_peer_bfd_configuration() :: #{
+%%   <<"Duration">> => integer(),
+%%   <<"Multiplier">> => integer()
+%% }
+-type virtual_edge_network_route_server_peer_bfd_configuration() :: #{binary() => any()}.
+
+%% Example:
+%% virtual_edge_network_route_server_peer_bfd_configuration_request() :: #{
+%%   <<"Duration">> => integer(),
+%%   <<"Multiplier">> => integer()
+%% }
+-type virtual_edge_network_route_server_peer_bfd_configuration_request() :: #{binary() => any()}.
+
+%% Example:
+%% virtual_edge_network_route_server_peer_bgp_options() :: #{
+%%   <<"BfdConfiguration">> => virtual_edge_network_route_server_peer_bfd_configuration(),
+%%   <<"PeerAsn">> => float(),
+%%   <<"PeerLivenessDetection">> => list(any())
+%% }
+-type virtual_edge_network_route_server_peer_bgp_options() :: #{binary() => any()}.
+
+%% Example:
+%% virtual_edge_network_route_server_peer_bgp_options_request() :: #{
+%%   <<"BfdConfiguration">> => virtual_edge_network_route_server_peer_bfd_configuration_request(),
+%%   <<"PeerAsn">> => float(),
+%%   <<"PeerLivenessDetection">> => list(any())
+%% }
+-type virtual_edge_network_route_server_peer_bgp_options_request() :: #{binary() => any()}.
+
+%% Example:
 %% volume() :: #{
 %%   <<"Attachments">> => list(volume_attachment()),
 %%   <<"AvailabilityZone">> => string(),
@@ -25287,6 +26216,29 @@ accept_transit_gateway_peering_attachment(Client, Input)
 accept_transit_gateway_peering_attachment(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"AcceptTransitGatewayPeeringAttachment">>, Input, Options).
+
+%% @doc Accepts an SSE Connect attachment to a transit gateway.
+%%
+%% To use this operation, you must have ownership of the transit gateway
+%% and must have shared it with the SSE Connect owner using Amazon Web
+%% Services Resource Access Manager (Amazon Web Services RAM).
+%%
+%% The attachment must be in the `pendingAcceptance' state. To reject the
+%% attachment, use
+%% `RejectTransitGatewaySseConnectAttachment'.
+-spec accept_transit_gateway_sse_connect_attachment(aws_client:aws_client(), accept_transit_gateway_sse_connect_attachment_request()) ->
+    {ok, accept_transit_gateway_sse_connect_attachment_result(), tuple()} |
+    {error, any()}.
+accept_transit_gateway_sse_connect_attachment(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    accept_transit_gateway_sse_connect_attachment(Client, Input, []).
+
+-spec accept_transit_gateway_sse_connect_attachment(aws_client:aws_client(), accept_transit_gateway_sse_connect_attachment_request(), proplists:proplist()) ->
+    {ok, accept_transit_gateway_sse_connect_attachment_result(), tuple()} |
+    {error, any()}.
+accept_transit_gateway_sse_connect_attachment(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"AcceptTransitGatewaySseConnectAttachment">>, Input, Options).
 
 %% @doc Accepts a request to attach a VPC to a transit gateway.
 %%
@@ -28979,9 +29931,6 @@ create_route_table(Client, Input, Options)
     request(Client, <<"CreateRouteTable">>, Input, Options).
 
 %% @doc Creates a secondary network.
-%%
-%% The allowed size for a secondary network CIDR block is between /28 netmask
-%% (16 IP addresses) and /12 netmask (1,048,576 IP addresses).
 -spec create_secondary_network(aws_client:aws_client(), create_secondary_network_request()) ->
     {ok, create_secondary_network_result(), tuple()} |
     {error, any()}.
@@ -28996,16 +29945,84 @@ create_secondary_network(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"CreateSecondaryNetwork">>, Input, Options).
 
+%% @doc Creates a secondary network ACL in a secondary network.
+%%
+%% A secondary network ACL provides stateless filtering of inbound and
+%% outbound traffic for the secondary subnets that it is associated with.
+%%
+%% A secondary network ACL doesn't filter traffic between instances in
+%% the same secondary subnet. Traffic that matches no entry is denied. This
+%% operation is supported only for `virtual-edge' secondary networks.
+-spec create_secondary_network_acl(aws_client:aws_client(), create_secondary_network_acl_request()) ->
+    {ok, create_secondary_network_acl_result(), tuple()} |
+    {error, any()}.
+create_secondary_network_acl(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    create_secondary_network_acl(Client, Input, []).
+
+-spec create_secondary_network_acl(aws_client:aws_client(), create_secondary_network_acl_request(), proplists:proplist()) ->
+    {ok, create_secondary_network_acl_result(), tuple()} |
+    {error, any()}.
+create_secondary_network_acl(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"CreateSecondaryNetworkAcl">>, Input, Options).
+
+%% @doc Associates a secondary network ACL with a secondary subnet.
+%%
+%% The secondary network ACL and the secondary subnet must belong to the same
+%% secondary network. The address family of the secondary network ACL must
+%% match the address family of the secondary subnet's CIDR block. This
+%% operation is supported only for secondary subnets in `virtual-edge'
+%% secondary networks.
+-spec create_secondary_network_acl_association(aws_client:aws_client(), create_secondary_network_acl_association_request()) ->
+    {ok, create_secondary_network_acl_association_result(), tuple()} |
+    {error, any()}.
+create_secondary_network_acl_association(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    create_secondary_network_acl_association(Client, Input, []).
+
+-spec create_secondary_network_acl_association(aws_client:aws_client(), create_secondary_network_acl_association_request(), proplists:proplist()) ->
+    {ok, create_secondary_network_acl_association_result(), tuple()} |
+    {error, any()}.
+create_secondary_network_acl_association(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"CreateSecondaryNetworkAclAssociation">>, Input, Options).
+
+%% @doc Creates one or more entries in a secondary network ACL.
+%%
+%% Each secondary network ACL has a set of numbered ingress entries and a
+%% separate set of numbered egress entries. When determining whether a packet
+%% is allowed in or out of a secondary subnet that is associated with the
+%% secondary network ACL, we process the entries in ascending order by rule
+%% number. Each entry must have a unique combination of direction and rule
+%% number in the secondary network ACL.
+-spec create_secondary_network_acl_entries(aws_client:aws_client(), create_secondary_network_acl_entries_request()) ->
+    {ok, create_secondary_network_acl_entries_result(), tuple()} |
+    {error, any()}.
+create_secondary_network_acl_entries(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    create_secondary_network_acl_entries(Client, Input, []).
+
+-spec create_secondary_network_acl_entries(aws_client:aws_client(), create_secondary_network_acl_entries_request(), proplists:proplist()) ->
+    {ok, create_secondary_network_acl_entries_result(), tuple()} |
+    {error, any()}.
+create_secondary_network_acl_entries(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"CreateSecondaryNetworkAclEntries">>, Input, Options).
+
 %% @doc Creates a secondary subnet in a secondary network.
 %%
 %% A secondary subnet CIDR block must not overlap with the CIDR block of an
 %% existing secondary subnet in the secondary network. After you create a
 %% secondary subnet, you can't change its CIDR block.
 %%
-%% The allowed size for a secondary subnet CIDR block is between /28 netmask
-%% (16 IP addresses) and /12 netmask (1,048,576 IP addresses). Amazon
-%% reserves the first four IP addresses and the last IP address in each
-%% secondary subnet for internal use.
+%% For an IPv4 CIDR block, the allowed size is between /28 netmask and /12
+%% netmask. For an IPv6 CIDR block, the allowed size is between /44 netmask
+%% and /64 netmask. Amazon Web Services reserves IP addresses in each
+%% secondary subnet for internal use. In an `rdma' secondary subnet,
+%% Amazon Web Services reserves the first four IP addresses and the last IP
+%% address. In a `virtual-edge' secondary subnet, Amazon Web Services
+%% reserves the first five IP addresses and the last IP address.
 -spec create_secondary_subnet(aws_client:aws_client(), create_secondary_subnet_request()) ->
     {ok, create_secondary_subnet_result(), tuple()} |
     {error, any()}.
@@ -29816,6 +30833,133 @@ create_verified_access_trust_provider(Client, Input)
 create_verified_access_trust_provider(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"CreateVerifiedAccessTrustProvider">>, Input, Options).
+
+%% @doc Creates a virtual edge network gateway in a secondary network.
+%%
+%% The secondary network must have the network type `virtual-edge'. The
+%% virtual edge network gateway is in the same Availability Zone as the
+%% secondary network.
+-spec create_virtual_edge_network_gateway(aws_client:aws_client(), create_virtual_edge_network_gateway_request()) ->
+    {ok, create_virtual_edge_network_gateway_result(), tuple()} |
+    {error, any()}.
+create_virtual_edge_network_gateway(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    create_virtual_edge_network_gateway(Client, Input, []).
+
+-spec create_virtual_edge_network_gateway(aws_client:aws_client(), create_virtual_edge_network_gateway_request(), proplists:proplist()) ->
+    {ok, create_virtual_edge_network_gateway_result(), tuple()} |
+    {error, any()}.
+create_virtual_edge_network_gateway(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"CreateVirtualEdgeNetworkGateway">>, Input, Options).
+
+%% @doc Creates an allowed advertisement for a virtual edge network gateway.
+%%
+%% An allowed advertisement specifies a CIDR block that the virtual edge
+%% network gateway is allowed to advertise, and where the CIDR block can be
+%% advertised.
+%%
+%% Specify one of the following combinations:
+%%
+%% `IpamPoolId' and exactly one of `Ipv4CidrBlock' or
+%% `Ipv6CidrBlock', to allow a CIDR block from an IPAM pool.
+%%
+%% Exactly one of `Ipv4NetmaskLength' or `Ipv6NetmaskLength', without
+%% `IpamPoolId' or a CIDR block, to have Amazon allocate a CIDR block of
+%% that size for you.
+-spec create_virtual_edge_network_gateway_allowed_advertisement(aws_client:aws_client(), create_virtual_edge_network_gateway_allowed_advertisement_request()) ->
+    {ok, create_virtual_edge_network_gateway_allowed_advertisement_result(), tuple()} |
+    {error, any()}.
+create_virtual_edge_network_gateway_allowed_advertisement(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    create_virtual_edge_network_gateway_allowed_advertisement(Client, Input, []).
+
+-spec create_virtual_edge_network_gateway_allowed_advertisement(aws_client:aws_client(), create_virtual_edge_network_gateway_allowed_advertisement_request(), proplists:proplist()) ->
+    {ok, create_virtual_edge_network_gateway_allowed_advertisement_result(), tuple()} |
+    {error, any()}.
+create_virtual_edge_network_gateway_allowed_advertisement(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"CreateVirtualEdgeNetworkGatewayAllowedAdvertisement">>, Input, Options).
+
+%% @doc Creates a route table for a virtual edge network gateway.
+-spec create_virtual_edge_network_gateway_route_table(aws_client:aws_client(), create_virtual_edge_network_gateway_route_table_request()) ->
+    {ok, create_virtual_edge_network_gateway_route_table_result(), tuple()} |
+    {error, any()}.
+create_virtual_edge_network_gateway_route_table(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    create_virtual_edge_network_gateway_route_table(Client, Input, []).
+
+-spec create_virtual_edge_network_gateway_route_table(aws_client:aws_client(), create_virtual_edge_network_gateway_route_table_request(), proplists:proplist()) ->
+    {ok, create_virtual_edge_network_gateway_route_table_result(), tuple()} |
+    {error, any()}.
+create_virtual_edge_network_gateway_route_table(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"CreateVirtualEdgeNetworkGatewayRouteTable">>, Input, Options).
+
+%% @doc Associates a virtual edge network gateway route table with a
+%% secondary subnet.
+%%
+%% The secondary subnet must be in the same secondary network as the route
+%% table. The address family of the route table must match the address family
+%% of the secondary subnet CIDR block.
+-spec create_virtual_edge_network_gateway_route_table_association(aws_client:aws_client(), create_virtual_edge_network_gateway_route_table_association_request()) ->
+    {ok, create_virtual_edge_network_gateway_route_table_association_result(), tuple()} |
+    {error, any()}.
+create_virtual_edge_network_gateway_route_table_association(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    create_virtual_edge_network_gateway_route_table_association(Client, Input, []).
+
+-spec create_virtual_edge_network_gateway_route_table_association(aws_client:aws_client(), create_virtual_edge_network_gateway_route_table_association_request(), proplists:proplist()) ->
+    {ok, create_virtual_edge_network_gateway_route_table_association_result(), tuple()} |
+    {error, any()}.
+create_virtual_edge_network_gateway_route_table_association(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"CreateVirtualEdgeNetworkGatewayRouteTableAssociation">>, Input, Options).
+
+%% @doc Creates one or more static routes in a virtual edge network gateway
+%% route table.
+%%
+%% The request creates all of the specified routes or none of them. Each
+%% destination CIDR block must be unique in the request and must not already
+%% exist in the route table.
+-spec create_virtual_edge_network_gateway_routes(aws_client:aws_client(), create_virtual_edge_network_gateway_routes_request()) ->
+    {ok, create_virtual_edge_network_gateway_routes_result(), tuple()} |
+    {error, any()}.
+create_virtual_edge_network_gateway_routes(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    create_virtual_edge_network_gateway_routes(Client, Input, []).
+
+-spec create_virtual_edge_network_gateway_routes(aws_client:aws_client(), create_virtual_edge_network_gateway_routes_request(), proplists:proplist()) ->
+    {ok, create_virtual_edge_network_gateway_routes_result(), tuple()} |
+    {error, any()}.
+create_virtual_edge_network_gateway_routes(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"CreateVirtualEdgeNetworkGatewayRoutes">>, Input, Options).
+
+%% @doc Creates a virtual edge network route server peer in a secondary
+%% subnet.
+%%
+%% A route server peer authorizes Border Gateway Protocol (BGP) sessions
+%% between a route server endpoint and your instances that run a BGP daemon
+%% in the secondary subnet.
+%%
+%% Each secondary subnet has two route server endpoints, `endpoint-1' and
+%% `endpoint-2'. Each route server peer connects to one endpoint, so for
+%% redundancy, create a route server peer for each endpoint with the same
+%% settings.
+-spec create_virtual_edge_network_route_server_peer(aws_client:aws_client(), create_virtual_edge_network_route_server_peer_request()) ->
+    {ok, create_virtual_edge_network_route_server_peer_result(), tuple()} |
+    {error, any()}.
+create_virtual_edge_network_route_server_peer(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    create_virtual_edge_network_route_server_peer(Client, Input, []).
+
+-spec create_virtual_edge_network_route_server_peer(aws_client:aws_client(), create_virtual_edge_network_route_server_peer_request(), proplists:proplist()) ->
+    {ok, create_virtual_edge_network_route_server_peer_result(), tuple()} |
+    {error, any()}.
+create_virtual_edge_network_route_server_peer(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"CreateVirtualEdgeNetworkRouteServerPeer">>, Input, Options).
 
 %% @doc Creates an EBS volume that can be attached to an instance in the same
 %% Availability Zone.
@@ -31321,8 +32465,9 @@ delete_route_table(Client, Input, Options)
 
 %% @doc Deletes a secondary network.
 %%
-%% You must delete all secondary subnets in the secondary network before you
-%% can delete the secondary network.
+%% You must delete all secondary subnets, virtual edge network gateways, and
+%% secondary network ACLs in the secondary network before you can delete the
+%% secondary network.
 -spec delete_secondary_network(aws_client:aws_client(), delete_secondary_network_request()) ->
     {ok, delete_secondary_network_result(), tuple()} |
     {error, any()}.
@@ -31337,10 +32482,68 @@ delete_secondary_network(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"DeleteSecondaryNetwork">>, Input, Options).
 
+%% @doc Deletes a secondary network ACL.
+%%
+%% You must delete all associations for the secondary network ACL before you
+%% can delete it. You don't need to delete its entries first.
+-spec delete_secondary_network_acl(aws_client:aws_client(), delete_secondary_network_acl_request()) ->
+    {ok, delete_secondary_network_acl_result(), tuple()} |
+    {error, any()}.
+delete_secondary_network_acl(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    delete_secondary_network_acl(Client, Input, []).
+
+-spec delete_secondary_network_acl(aws_client:aws_client(), delete_secondary_network_acl_request(), proplists:proplist()) ->
+    {ok, delete_secondary_network_acl_result(), tuple()} |
+    {error, any()}.
+delete_secondary_network_acl(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DeleteSecondaryNetworkAcl">>, Input, Options).
+
+%% @doc Deletes an association between a secondary network ACL and a
+%% secondary subnet.
+%%
+%% A secondary subnet that isn't associated with a secondary network ACL
+%% denies all inbound and outbound traffic.
+-spec delete_secondary_network_acl_association(aws_client:aws_client(), delete_secondary_network_acl_association_request()) ->
+    {ok, delete_secondary_network_acl_association_result(), tuple()} |
+    {error, any()}.
+delete_secondary_network_acl_association(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    delete_secondary_network_acl_association(Client, Input, []).
+
+-spec delete_secondary_network_acl_association(aws_client:aws_client(), delete_secondary_network_acl_association_request(), proplists:proplist()) ->
+    {ok, delete_secondary_network_acl_association_result(), tuple()} |
+    {error, any()}.
+delete_secondary_network_acl_association(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DeleteSecondaryNetworkAclAssociation">>, Input, Options).
+
+%% @doc Deletes one or more entries from a secondary network ACL.
+%%
+%% You identify each entry by its direction and rule number.
+-spec delete_secondary_network_acl_entries(aws_client:aws_client(), delete_secondary_network_acl_entries_request()) ->
+    {ok, delete_secondary_network_acl_entries_result(), tuple()} |
+    {error, any()}.
+delete_secondary_network_acl_entries(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    delete_secondary_network_acl_entries(Client, Input, []).
+
+-spec delete_secondary_network_acl_entries(aws_client:aws_client(), delete_secondary_network_acl_entries_request(), proplists:proplist()) ->
+    {ok, delete_secondary_network_acl_entries_result(), tuple()} |
+    {error, any()}.
+delete_secondary_network_acl_entries(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DeleteSecondaryNetworkAclEntries">>, Input, Options).
+
 %% @doc Deletes a secondary subnet.
 %%
 %% A secondary subnet must not contain any secondary interfaces prior to
 %% deletion.
+%%
+%% A `virtual-edge' secondary subnet also must not have a route table
+%% association, route server peers, or a secondary network ACL association
+%% prior to deletion.
 -spec delete_secondary_subnet(aws_client:aws_client(), delete_secondary_subnet_request()) ->
     {ok, delete_secondary_subnet_result(), tuple()} |
     {error, any()}.
@@ -31869,6 +33072,115 @@ delete_verified_access_trust_provider(Client, Input)
 delete_verified_access_trust_provider(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"DeleteVerifiedAccessTrustProvider">>, Input, Options).
+
+%% @doc Deletes a virtual edge network gateway.
+%%
+%% A virtual edge network gateway must not have any route tables or allowed
+%% advertisements prior to deletion.
+-spec delete_virtual_edge_network_gateway(aws_client:aws_client(), delete_virtual_edge_network_gateway_request()) ->
+    {ok, delete_virtual_edge_network_gateway_result(), tuple()} |
+    {error, any()}.
+delete_virtual_edge_network_gateway(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    delete_virtual_edge_network_gateway(Client, Input, []).
+
+-spec delete_virtual_edge_network_gateway(aws_client:aws_client(), delete_virtual_edge_network_gateway_request(), proplists:proplist()) ->
+    {ok, delete_virtual_edge_network_gateway_result(), tuple()} |
+    {error, any()}.
+delete_virtual_edge_network_gateway(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DeleteVirtualEdgeNetworkGateway">>, Input, Options).
+
+%% @doc Deletes an allowed advertisement from a virtual edge network gateway.
+%%
+%% An allowed advertisement is identified by the ID of the virtual edge
+%% network gateway and its CIDR block.
+%%
+%% An allowed advertisement must not be used by a secondary subnet, and must
+%% not cover an advertised route, prior to deletion.
+-spec delete_virtual_edge_network_gateway_allowed_advertisement(aws_client:aws_client(), delete_virtual_edge_network_gateway_allowed_advertisement_request()) ->
+    {ok, delete_virtual_edge_network_gateway_allowed_advertisement_result(), tuple()} |
+    {error, any()}.
+delete_virtual_edge_network_gateway_allowed_advertisement(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    delete_virtual_edge_network_gateway_allowed_advertisement(Client, Input, []).
+
+-spec delete_virtual_edge_network_gateway_allowed_advertisement(aws_client:aws_client(), delete_virtual_edge_network_gateway_allowed_advertisement_request(), proplists:proplist()) ->
+    {ok, delete_virtual_edge_network_gateway_allowed_advertisement_result(), tuple()} |
+    {error, any()}.
+delete_virtual_edge_network_gateway_allowed_advertisement(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement">>, Input, Options).
+
+%% @doc Deletes a virtual edge network gateway route table.
+%%
+%% A route table must not have any route table associations prior to
+%% deletion. You don't need to delete the routes in the route table
+%% first.
+-spec delete_virtual_edge_network_gateway_route_table(aws_client:aws_client(), delete_virtual_edge_network_gateway_route_table_request()) ->
+    {ok, delete_virtual_edge_network_gateway_route_table_result(), tuple()} |
+    {error, any()}.
+delete_virtual_edge_network_gateway_route_table(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    delete_virtual_edge_network_gateway_route_table(Client, Input, []).
+
+-spec delete_virtual_edge_network_gateway_route_table(aws_client:aws_client(), delete_virtual_edge_network_gateway_route_table_request(), proplists:proplist()) ->
+    {ok, delete_virtual_edge_network_gateway_route_table_result(), tuple()} |
+    {error, any()}.
+delete_virtual_edge_network_gateway_route_table(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DeleteVirtualEdgeNetworkGatewayRouteTable">>, Input, Options).
+
+%% @doc Deletes an association between a virtual edge network gateway route
+%% table and a secondary subnet.
+-spec delete_virtual_edge_network_gateway_route_table_association(aws_client:aws_client(), delete_virtual_edge_network_gateway_route_table_association_request()) ->
+    {ok, delete_virtual_edge_network_gateway_route_table_association_result(), tuple()} |
+    {error, any()}.
+delete_virtual_edge_network_gateway_route_table_association(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    delete_virtual_edge_network_gateway_route_table_association(Client, Input, []).
+
+-spec delete_virtual_edge_network_gateway_route_table_association(aws_client:aws_client(), delete_virtual_edge_network_gateway_route_table_association_request(), proplists:proplist()) ->
+    {ok, delete_virtual_edge_network_gateway_route_table_association_result(), tuple()} |
+    {error, any()}.
+delete_virtual_edge_network_gateway_route_table_association(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DeleteVirtualEdgeNetworkGatewayRouteTableAssociation">>, Input, Options).
+
+%% @doc Deletes one or more static routes from a virtual edge network gateway
+%% route table.
+%%
+%% You identify each route by its destination CIDR block. Route deletions are
+%% atomic: either all of the specified routes are deleted or none of them
+%% are.
+-spec delete_virtual_edge_network_gateway_routes(aws_client:aws_client(), delete_virtual_edge_network_gateway_routes_request()) ->
+    {ok, delete_virtual_edge_network_gateway_routes_result(), tuple()} |
+    {error, any()}.
+delete_virtual_edge_network_gateway_routes(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    delete_virtual_edge_network_gateway_routes(Client, Input, []).
+
+-spec delete_virtual_edge_network_gateway_routes(aws_client:aws_client(), delete_virtual_edge_network_gateway_routes_request(), proplists:proplist()) ->
+    {ok, delete_virtual_edge_network_gateway_routes_result(), tuple()} |
+    {error, any()}.
+delete_virtual_edge_network_gateway_routes(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DeleteVirtualEdgeNetworkGatewayRoutes">>, Input, Options).
+
+%% @doc Deletes a virtual edge network route server peer.
+-spec delete_virtual_edge_network_route_server_peer(aws_client:aws_client(), delete_virtual_edge_network_route_server_peer_request()) ->
+    {ok, delete_virtual_edge_network_route_server_peer_result(), tuple()} |
+    {error, any()}.
+delete_virtual_edge_network_route_server_peer(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    delete_virtual_edge_network_route_server_peer(Client, Input, []).
+
+-spec delete_virtual_edge_network_route_server_peer(aws_client:aws_client(), delete_virtual_edge_network_route_server_peer_request(), proplists:proplist()) ->
+    {ok, delete_virtual_edge_network_route_server_peer_result(), tuple()} |
+    {error, any()}.
+delete_virtual_edge_network_route_server_peer(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DeleteVirtualEdgeNetworkRouteServerPeer">>, Input, Options).
 
 %% @doc Deletes the specified EBS volume.
 %%
@@ -35427,6 +36739,51 @@ describe_secondary_interfaces(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"DescribeSecondaryInterfaces">>, Input, Options).
 
+%% @doc Describes one or more secondary network ACL associations.
+-spec describe_secondary_network_acl_associations(aws_client:aws_client(), describe_secondary_network_acl_associations_request()) ->
+    {ok, describe_secondary_network_acl_associations_result(), tuple()} |
+    {error, any()}.
+describe_secondary_network_acl_associations(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    describe_secondary_network_acl_associations(Client, Input, []).
+
+-spec describe_secondary_network_acl_associations(aws_client:aws_client(), describe_secondary_network_acl_associations_request(), proplists:proplist()) ->
+    {ok, describe_secondary_network_acl_associations_result(), tuple()} |
+    {error, any()}.
+describe_secondary_network_acl_associations(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DescribeSecondaryNetworkAclAssociations">>, Input, Options).
+
+%% @doc Describes the entries in your secondary network ACLs.
+-spec describe_secondary_network_acl_entries(aws_client:aws_client(), describe_secondary_network_acl_entries_request()) ->
+    {ok, describe_secondary_network_acl_entries_result(), tuple()} |
+    {error, any()}.
+describe_secondary_network_acl_entries(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    describe_secondary_network_acl_entries(Client, Input, []).
+
+-spec describe_secondary_network_acl_entries(aws_client:aws_client(), describe_secondary_network_acl_entries_request(), proplists:proplist()) ->
+    {ok, describe_secondary_network_acl_entries_result(), tuple()} |
+    {error, any()}.
+describe_secondary_network_acl_entries(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DescribeSecondaryNetworkAclEntries">>, Input, Options).
+
+%% @doc Describes one or more secondary network ACLs.
+-spec describe_secondary_network_acls(aws_client:aws_client(), describe_secondary_network_acls_request()) ->
+    {ok, describe_secondary_network_acls_result(), tuple()} |
+    {error, any()}.
+describe_secondary_network_acls(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    describe_secondary_network_acls(Client, Input, []).
+
+-spec describe_secondary_network_acls(aws_client:aws_client(), describe_secondary_network_acls_request(), proplists:proplist()) ->
+    {ok, describe_secondary_network_acls_result(), tuple()} |
+    {error, any()}.
+describe_secondary_network_acls(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DescribeSecondaryNetworkAcls">>, Input, Options).
+
 %% @doc Describes one or more secondary networks.
 -spec describe_secondary_networks(aws_client:aws_client(), describe_secondary_networks_request()) ->
     {ok, describe_secondary_networks_result(), tuple()} |
@@ -36281,6 +37638,152 @@ describe_verified_access_trust_providers(Client, Input)
 describe_verified_access_trust_providers(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"DescribeVerifiedAccessTrustProviders">>, Input, Options).
+
+%% @doc Describes the allowed advertisements for your virtual edge network
+%% gateways.
+-spec describe_virtual_edge_network_gateway_allowed_advertisements(aws_client:aws_client(), describe_virtual_edge_network_gateway_allowed_advertisements_request()) ->
+    {ok, describe_virtual_edge_network_gateway_allowed_advertisements_result(), tuple()} |
+    {error, any()}.
+describe_virtual_edge_network_gateway_allowed_advertisements(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    describe_virtual_edge_network_gateway_allowed_advertisements(Client, Input, []).
+
+-spec describe_virtual_edge_network_gateway_allowed_advertisements(aws_client:aws_client(), describe_virtual_edge_network_gateway_allowed_advertisements_request(), proplists:proplist()) ->
+    {ok, describe_virtual_edge_network_gateway_allowed_advertisements_result(), tuple()} |
+    {error, any()}.
+describe_virtual_edge_network_gateway_allowed_advertisements(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements">>, Input, Options).
+
+%% @doc Describes one or more virtual edge network gateway route table
+%% associations.
+-spec describe_virtual_edge_network_gateway_route_table_associations(aws_client:aws_client(), describe_virtual_edge_network_gateway_route_table_associations_request()) ->
+    {ok, describe_virtual_edge_network_gateway_route_table_associations_result(), tuple()} |
+    {error, any()}.
+describe_virtual_edge_network_gateway_route_table_associations(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    describe_virtual_edge_network_gateway_route_table_associations(Client, Input, []).
+
+-spec describe_virtual_edge_network_gateway_route_table_associations(aws_client:aws_client(), describe_virtual_edge_network_gateway_route_table_associations_request(), proplists:proplist()) ->
+    {ok, describe_virtual_edge_network_gateway_route_table_associations_result(), tuple()} |
+    {error, any()}.
+describe_virtual_edge_network_gateway_route_table_associations(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DescribeVirtualEdgeNetworkGatewayRouteTableAssociations">>, Input, Options).
+
+%% @doc Describes the forwarding information base (FIB) of a virtual edge
+%% network gateway route table.
+%%
+%% The FIB contains the routes that are applied to traffic. For more
+%% information about viewing all candidate routes, including routes that are
+%% filtered out of the FIB, see
+%% `DescribeVirtualEdgeNetworkGatewayRouteTableRib'.
+-spec describe_virtual_edge_network_gateway_route_table_fib(aws_client:aws_client(), describe_virtual_edge_network_gateway_route_table_fib_request()) ->
+    {ok, describe_virtual_edge_network_gateway_route_table_fib_result(), tuple()} |
+    {error, any()}.
+describe_virtual_edge_network_gateway_route_table_fib(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    describe_virtual_edge_network_gateway_route_table_fib(Client, Input, []).
+
+-spec describe_virtual_edge_network_gateway_route_table_fib(aws_client:aws_client(), describe_virtual_edge_network_gateway_route_table_fib_request(), proplists:proplist()) ->
+    {ok, describe_virtual_edge_network_gateway_route_table_fib_result(), tuple()} |
+    {error, any()}.
+describe_virtual_edge_network_gateway_route_table_fib(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DescribeVirtualEdgeNetworkGatewayRouteTableFib">>, Input, Options).
+
+%% @doc Describes the routing information base (RIB) of a virtual edge
+%% network gateway route table.
+%%
+%% The RIB contains all candidate routes for the route table, including
+%% static routes and routes learned from route server peers. For each route,
+%% `filtered' indicates whether the route is filtered out of the
+%% forwarding information base (FIB), and `filteredReason' indicates why.
+%% To view only the routes that are applied to traffic, use
+%% `DescribeVirtualEdgeNetworkGatewayRouteTableFib'.
+-spec describe_virtual_edge_network_gateway_route_table_rib(aws_client:aws_client(), describe_virtual_edge_network_gateway_route_table_rib_request()) ->
+    {ok, describe_virtual_edge_network_gateway_route_table_rib_result(), tuple()} |
+    {error, any()}.
+describe_virtual_edge_network_gateway_route_table_rib(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    describe_virtual_edge_network_gateway_route_table_rib(Client, Input, []).
+
+-spec describe_virtual_edge_network_gateway_route_table_rib(aws_client:aws_client(), describe_virtual_edge_network_gateway_route_table_rib_request(), proplists:proplist()) ->
+    {ok, describe_virtual_edge_network_gateway_route_table_rib_result(), tuple()} |
+    {error, any()}.
+describe_virtual_edge_network_gateway_route_table_rib(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DescribeVirtualEdgeNetworkGatewayRouteTableRib">>, Input, Options).
+
+%% @doc Describes one or more virtual edge network gateway route tables.
+%%
+%% To view the routes in a route table, use
+%% `DescribeVirtualEdgeNetworkGatewayRoutes',
+%% `DescribeVirtualEdgeNetworkGatewayRouteTableRib', or
+%% `DescribeVirtualEdgeNetworkGatewayRouteTableFib'.
+-spec describe_virtual_edge_network_gateway_route_tables(aws_client:aws_client(), describe_virtual_edge_network_gateway_route_tables_request()) ->
+    {ok, describe_virtual_edge_network_gateway_route_tables_result(), tuple()} |
+    {error, any()}.
+describe_virtual_edge_network_gateway_route_tables(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    describe_virtual_edge_network_gateway_route_tables(Client, Input, []).
+
+-spec describe_virtual_edge_network_gateway_route_tables(aws_client:aws_client(), describe_virtual_edge_network_gateway_route_tables_request(), proplists:proplist()) ->
+    {ok, describe_virtual_edge_network_gateway_route_tables_result(), tuple()} |
+    {error, any()}.
+describe_virtual_edge_network_gateway_route_tables(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DescribeVirtualEdgeNetworkGatewayRouteTables">>, Input, Options).
+
+%% @doc Describes the static routes in your virtual edge network gateway
+%% route tables.
+%%
+%% This operation returns only static routes. For more information about
+%% viewing all routes in a route table, including routes learned from route
+%% server peers, see `DescribeVirtualEdgeNetworkGatewayRouteTableRib'.
+-spec describe_virtual_edge_network_gateway_routes(aws_client:aws_client(), describe_virtual_edge_network_gateway_routes_request()) ->
+    {ok, describe_virtual_edge_network_gateway_routes_result(), tuple()} |
+    {error, any()}.
+describe_virtual_edge_network_gateway_routes(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    describe_virtual_edge_network_gateway_routes(Client, Input, []).
+
+-spec describe_virtual_edge_network_gateway_routes(aws_client:aws_client(), describe_virtual_edge_network_gateway_routes_request(), proplists:proplist()) ->
+    {ok, describe_virtual_edge_network_gateway_routes_result(), tuple()} |
+    {error, any()}.
+describe_virtual_edge_network_gateway_routes(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DescribeVirtualEdgeNetworkGatewayRoutes">>, Input, Options).
+
+%% @doc Describes one or more virtual edge network gateways.
+-spec describe_virtual_edge_network_gateways(aws_client:aws_client(), describe_virtual_edge_network_gateways_request()) ->
+    {ok, describe_virtual_edge_network_gateways_result(), tuple()} |
+    {error, any()}.
+describe_virtual_edge_network_gateways(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    describe_virtual_edge_network_gateways(Client, Input, []).
+
+-spec describe_virtual_edge_network_gateways(aws_client:aws_client(), describe_virtual_edge_network_gateways_request(), proplists:proplist()) ->
+    {ok, describe_virtual_edge_network_gateways_result(), tuple()} |
+    {error, any()}.
+describe_virtual_edge_network_gateways(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DescribeVirtualEdgeNetworkGateways">>, Input, Options).
+
+%% @doc Describes one or more virtual edge network route server peers.
+-spec describe_virtual_edge_network_route_server_peers(aws_client:aws_client(), describe_virtual_edge_network_route_server_peers_request()) ->
+    {ok, describe_virtual_edge_network_route_server_peers_result(), tuple()} |
+    {error, any()}.
+describe_virtual_edge_network_route_server_peers(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    describe_virtual_edge_network_route_server_peers(Client, Input, []).
+
+-spec describe_virtual_edge_network_route_server_peers(aws_client:aws_client(), describe_virtual_edge_network_route_server_peers_request(), proplists:proplist()) ->
+    {ok, describe_virtual_edge_network_route_server_peers_result(), tuple()} |
+    {error, any()}.
+describe_virtual_edge_network_route_server_peers(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DescribeVirtualEdgeNetworkRouteServerPeers">>, Input, Options).
 
 %% @doc Describes the specified attribute of the specified volume.
 %%
@@ -43661,6 +45164,29 @@ reject_transit_gateway_peering_attachment(Client, Input)
 reject_transit_gateway_peering_attachment(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"RejectTransitGatewayPeeringAttachment">>, Input, Options).
+
+%% @doc Rejects an SSE Connect attachment to a transit gateway.
+%%
+%% To use this operation, you must have ownership of the transit gateway
+%% and must have shared it with the SSE Connect owner using Amazon Web
+%% Services Resource Access Manager (Amazon Web Services RAM).
+%%
+%% The attachment must be in the `pendingAcceptance' state. To accept the
+%% attachment, use
+%% `AcceptTransitGatewaySseConnectAttachment'.
+-spec reject_transit_gateway_sse_connect_attachment(aws_client:aws_client(), reject_transit_gateway_sse_connect_attachment_request()) ->
+    {ok, reject_transit_gateway_sse_connect_attachment_result(), tuple()} |
+    {error, any()}.
+reject_transit_gateway_sse_connect_attachment(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    reject_transit_gateway_sse_connect_attachment(Client, Input, []).
+
+-spec reject_transit_gateway_sse_connect_attachment(aws_client:aws_client(), reject_transit_gateway_sse_connect_attachment_request(), proplists:proplist()) ->
+    {ok, reject_transit_gateway_sse_connect_attachment_result(), tuple()} |
+    {error, any()}.
+reject_transit_gateway_sse_connect_attachment(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"RejectTransitGatewaySseConnectAttachment">>, Input, Options).
 
 %% @doc Rejects a request to attach a VPC to a transit gateway.
 %%

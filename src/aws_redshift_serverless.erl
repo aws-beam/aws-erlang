@@ -241,6 +241,7 @@
 %%   <<"dbName">> => [string()],
 %%   <<"defaultIamRoleArn">> => [string()],
 %%   <<"iamRoles">> => list(string()),
+%%   <<"identityConfiguration">> => identity_configuration(),
 %%   <<"kmsKeyId">> => [string()],
 %%   <<"logExports">> => list(string()),
 %%   <<"manageAdminPassword">> => [boolean()],
@@ -705,6 +706,20 @@
 -type get_workgroup_response() :: #{binary() => any()}.
 
 %% Example:
+%% identity_configuration() :: #{
+%%   <<"identityFederation">> => identity_federation_setting(),
+%%   <<"systemRolesFederation">> => system_roles_federation_setting()
+%% }
+-type identity_configuration() :: #{binary() => any()}.
+
+%% Example:
+%% identity_federation_setting() :: #{
+%%   <<"inherited">> => [boolean()],
+%%   <<"mode">> => string()
+%% }
+-type identity_federation_setting() :: #{binary() => any()}.
+
+%% Example:
 %% insufficient_capacity_exception() :: #{
 %%   <<"message">> => [string()]
 %% }
@@ -978,6 +993,7 @@
 %%   <<"dbName">> => [string()],
 %%   <<"defaultIamRoleArn">> => [string()],
 %%   <<"iamRoles">> => list(string()),
+%%   <<"identityConfiguration">> => identity_configuration(),
 %%   <<"kmsKeyId">> => [string()],
 %%   <<"lakehouseRegistrationStatus">> => [string()],
 %%   <<"logExports">> => list(string()),
@@ -1232,6 +1248,13 @@
 -type snapshot_copy_configuration() :: #{binary() => any()}.
 
 %% Example:
+%% system_roles_federation_setting() :: #{
+%%   <<"inherited">> => [boolean()],
+%%   <<"roles">> => list(string())
+%% }
+-type system_roles_federation_setting() :: #{binary() => any()}.
+
+%% Example:
 %% table_restore_status() :: #{
 %%   <<"message">> => [string()],
 %%   <<"namespaceName">> => [string()],
@@ -1356,6 +1379,7 @@
 %%   <<"adminUsername">> => string(),
 %%   <<"defaultIamRoleArn">> => [string()],
 %%   <<"iamRoles">> => list(string()),
+%%   <<"identityConfiguration">> => identity_configuration(),
 %%   <<"kmsKeyId">> => [string()],
 %%   <<"logDestinationType">> => string(),
 %%   <<"logExports">> => list(string()),

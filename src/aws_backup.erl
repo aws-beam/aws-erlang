@@ -27,6 +27,8 @@
          create_framework/3,
          create_legal_hold/2,
          create_legal_hold/3,
+         create_local_backup_vault/3,
+         create_local_backup_vault/4,
          create_logically_air_gapped_backup_vault/3,
          create_logically_air_gapped_backup_vault/4,
          create_report_plan/2,
@@ -445,6 +447,7 @@
 %%   <<"EnableContinuousBackup">> => boolean(),
 %%   <<"IndexActions">> => list(index_action()),
 %%   <<"Lifecycle">> => lifecycle(),
+%%   <<"LocalBackupConfiguration">> => local_backup_configuration(),
 %%   <<"RecoveryPointTags">> => map(),
 %%   <<"RuleId">> => string(),
 %%   <<"RuleName">> => string(),
@@ -465,6 +468,7 @@
 %%   <<"EnableContinuousBackup">> => boolean(),
 %%   <<"IndexActions">> => list(index_action()),
 %%   <<"Lifecycle">> => lifecycle(),
+%%   <<"LocalBackupConfiguration">> => local_backup_configuration(),
 %%   <<"RecoveryPointTags">> => map(),
 %%   <<"RuleName">> => string(),
 %%   <<"ScanActions">> => list(scan_action()),
@@ -503,6 +507,7 @@
 
 %% Example:
 %% backup_vault_list_member() :: #{
+%%   <<"ApplianceArn">> => string(),
 %%   <<"BackupVaultArn">> => string(),
 %%   <<"BackupVaultName">> => string(),
 %%   <<"CreationDate">> => non_neg_integer(),
@@ -767,6 +772,25 @@
 
 
 %% Example:
+%% create_local_backup_vault_input() :: #{
+%%   <<"ApplianceArn">> := string(),
+%%   <<"BackupVaultTags">> => map(),
+%%   <<"CreatorRequestId">> => string(),
+%%   <<"EncryptionKeyArn">> := string()
+%% }
+-type create_local_backup_vault_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_local_backup_vault_output() :: #{
+%%   <<"BackupVaultArn">> => string(),
+%%   <<"BackupVaultName">> => string(),
+%%   <<"CreationDate">> => non_neg_integer()
+%% }
+-type create_local_backup_vault_output() :: #{binary() => any()}.
+
+
+%% Example:
 %% create_logically_air_gapped_backup_vault_input() :: #{
 %%   <<"BackupVaultTags">> => map(),
 %%   <<"CreatorRequestId">> => string(),
@@ -1012,6 +1036,7 @@
 %%   <<"InitiationDate">> => non_neg_integer(),
 %%   <<"IsEncrypted">> => boolean(),
 %%   <<"IsParent">> => boolean(),
+%%   <<"JobStatusCode">> => string(),
 %%   <<"MessageCategory">> => string(),
 %%   <<"NumberOfChildJobs">> => float(),
 %%   <<"ParentJobId">> => string(),
@@ -1039,6 +1064,7 @@
 
 %% Example:
 %% describe_backup_vault_output() :: #{
+%%   <<"ApplianceArn">> => string(),
 %%   <<"BackupVaultArn">> => string(),
 %%   <<"BackupVaultName">> => string(),
 %%   <<"CreationDate">> => non_neg_integer(),
@@ -1395,6 +1421,7 @@
 %%   <<"BackupVaultArn">> => string(),
 %%   <<"BackupVaultEvents">> => list(list(any())()),
 %%   <<"BackupVaultName">> => string(),
+%%   <<"ReportsInS3">> => reports_in_s3_configuration(),
 %%   <<"SNSTopicArn">> => string()
 %% }
 -type get_backup_vault_notifications_output() :: #{binary() => any()}.
@@ -2280,6 +2307,15 @@
 
 
 %% Example:
+%% local_backup_configuration() :: #{
+%%   <<"BackupToLocalVaultOnly">> => boolean(),
+%%   <<"DeleteAfterDays">> => float(),
+%%   <<"DeleteAfterNextBackup">> => boolean()
+%% }
+-type local_backup_configuration() :: #{binary() => any()}.
+
+
+%% Example:
 %% missing_parameter_value_exception() :: #{
 %%   <<"Code">> => string(),
 %%   <<"Context">> => string(),
@@ -2328,6 +2364,7 @@
 %% Example:
 %% put_backup_vault_notifications_input() :: #{
 %%   <<"BackupVaultEvents">> := list(list(any())()),
+%%   <<"ReportsInS3">> => reports_in_s3_configuration(),
 %%   <<"SNSTopicArn">> := string()
 %% }
 -type put_backup_vault_notifications_input() :: #{binary() => any()}.
@@ -2485,6 +2522,16 @@
 %%   <<"ReportTemplate">> => string()
 %% }
 -type report_setting() :: #{binary() => any()}.
+
+
+%% Example:
+%% reports_in_s3_configuration() :: #{
+%%   <<"BucketName">> => string(),
+%%   <<"ExpectedBucketOwner">> => string(),
+%%   <<"KeyPrefix">> => string(),
+%%   <<"ResourceTypes">> => list(string())
+%% }
+-type reports_in_s3_configuration() :: #{binary() => any()}.
 
 
 %% Example:
@@ -3172,6 +3219,14 @@
     limit_exceeded_exception() | 
     invalid_parameter_value_exception().
 
+-type create_local_backup_vault_errors() ::
+    service_unavailable_exception() | 
+    resource_not_found_exception() | 
+    missing_parameter_value_exception() | 
+    limit_exceeded_exception() | 
+    invalid_parameter_value_exception() | 
+    already_exists_exception().
+
 -type create_logically_air_gapped_backup_vault_errors() ::
     service_unavailable_exception() | 
     missing_parameter_value_exception() | 
@@ -3245,7 +3300,8 @@
     resource_not_found_exception() | 
     missing_parameter_value_exception() | 
     invalid_request_exception() | 
-    invalid_parameter_value_exception().
+    invalid_parameter_value_exception() | 
+    conflict_exception().
 
 -type delete_backup_vault_access_policy_errors() ::
     service_unavailable_exception() | 
@@ -4116,6 +4172,63 @@ create_legal_hold(Client, Input) ->
 create_legal_hold(Client, Input0, Options0) ->
     Method = post,
     Path = ["/legal-holds"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Creates a local backup vault for a backup appliance.
+%%
+%% A local backup vault represents,
+%% in the Amazon Web Services Cloud, the backup storage on a backup appliance
+%% that runs in
+%% your own environment. Recovery points in a local backup vault are stored
+%% on the
+%% appliance.
+%%
+%% Resources that you register with a backup appliance always back up to the
+%% appliance's local backup vault. To store those recovery points in the
+%% Amazon Web Services Cloud, copy them to a backup vault or a logically
+%% air-gapped
+%% backup vault.
+%%
+%% Each backup appliance can have one local backup vault. A local backup
+%% vault must be
+%% encrypted with a customer managed KMS key, and you can't change the
+%% key after you
+%% create the vault.
+%%
+%% Do not include sensitive data, such as passport numbers, in the name of a
+%% backup
+%% vault.
+-spec create_local_backup_vault(aws_client:aws_client(), binary() | list(), create_local_backup_vault_input()) ->
+    {ok, create_local_backup_vault_output(), tuple()} |
+    {error, any()} |
+    {error, create_local_backup_vault_errors(), tuple()}.
+create_local_backup_vault(Client, BackupVaultName, Input) ->
+    create_local_backup_vault(Client, BackupVaultName, Input, []).
+
+-spec create_local_backup_vault(aws_client:aws_client(), binary() | list(), create_local_backup_vault_input(), proplists:proplist()) ->
+    {ok, create_local_backup_vault_output(), tuple()} |
+    {error, any()} |
+    {error, create_local_backup_vault_errors(), tuple()}.
+create_local_backup_vault(Client, BackupVaultName, Input0, Options0) ->
+    Method = put,
+    Path = ["/local-backup-vaults/", aws_util:encode_uri(BackupVaultName), ""],
     SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),

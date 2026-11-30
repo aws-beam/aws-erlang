@@ -888,6 +888,7 @@
 %%   <<"arn">> => string(),
 %%   <<"containerProvider">> => container_provider(),
 %%   <<"createdAt">> => non_neg_integer(),
+%%   <<"failureReason">> => list(any()),
 %%   <<"id">> => string(),
 %%   <<"name">> => string(),
 %%   <<"schedulerConfiguration">> => scheduler_configuration(),
@@ -895,6 +896,7 @@
 %%   <<"securityConfigurationId">> => string(),
 %%   <<"sessionEnabled">> => boolean(),
 %%   <<"state">> => list(any()),
+%%   <<"stateDetails">> => string(),
 %%   <<"tags">> => map()
 %% }
 -type virtual_cluster() :: #{binary() => any()}.

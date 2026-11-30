@@ -42,6 +42,12 @@
          create_site/4,
          create_site_to_site_vpn_attachment/2,
          create_site_to_site_vpn_attachment/3,
+         create_sse_connect/2,
+         create_sse_connect/3,
+         create_sse_connect_attachment/2,
+         create_sse_connect_attachment/3,
+         create_sse_connect_transit_gateway_attachment/2,
+         create_sse_connect_transit_gateway_attachment/3,
          create_transit_gateway_peering/2,
          create_transit_gateway_peering/3,
          create_transit_gateway_route_table_attachment/2,
@@ -74,6 +80,10 @@
          delete_resource_policy/4,
          delete_site/4,
          delete_site/5,
+         delete_sse_connect/3,
+         delete_sse_connect/4,
+         delete_sse_connect_transit_gateway_attachment/3,
+         delete_sse_connect_transit_gateway_attachment/4,
          deregister_transit_gateway/4,
          deregister_transit_gateway/5,
          describe_global_networks/1,
@@ -165,6 +175,17 @@
          get_sites/2,
          get_sites/4,
          get_sites/5,
+         get_sse_connect/2,
+         get_sse_connect/4,
+         get_sse_connect/5,
+         get_sse_connect_attachment/2,
+         get_sse_connect_attachment/4,
+         get_sse_connect_attachment/5,
+         get_sse_connect_routes/3,
+         get_sse_connect_routes/4,
+         get_sse_connect_transit_gateway_attachment/2,
+         get_sse_connect_transit_gateway_attachment/4,
+         get_sse_connect_transit_gateway_attachment/5,
          get_transit_gateway_connect_peer_associations/2,
          get_transit_gateway_connect_peer_associations/4,
          get_transit_gateway_connect_peer_associations/5,
@@ -220,6 +241,15 @@
          list_peerings/1,
          list_peerings/3,
          list_peerings/4,
+         list_sse_connect_transit_gateway_attachments/1,
+         list_sse_connect_transit_gateway_attachments/3,
+         list_sse_connect_transit_gateway_attachments/4,
+         list_sse_connects/1,
+         list_sse_connects/3,
+         list_sse_connects/4,
+         list_sse_regions/2,
+         list_sse_regions/4,
+         list_sse_regions/5,
          list_tags_for_resource/2,
          list_tags_for_resource/4,
          list_tags_for_resource/5,
@@ -265,6 +295,8 @@
          update_network_resource_metadata/5,
          update_site/4,
          update_site/5,
+         update_sse_connect/3,
+         update_sse_connect/4,
          update_vpc_attachment/3,
          update_vpc_attachment/4]).
 
@@ -1046,6 +1078,61 @@
 
 
 %% Example:
+%% create_sse_connect_attachment_request() :: #{
+%%   <<"ClientToken">> => string(),
+%%   <<"CoreNetworkId">> := string(),
+%%   <<"SseConnectArn">> := string(),
+%%   <<"Tags">> => list(tag())
+%% }
+-type create_sse_connect_attachment_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_sse_connect_attachment_response() :: #{
+%%   <<"SseConnectAttachment">> => sse_connect_attachment()
+%% }
+-type create_sse_connect_attachment_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_sse_connect_request() :: #{
+%%   <<"ClientToken">> => string(),
+%%   <<"Description">> => string(),
+%%   <<"DryRun">> => boolean(),
+%%   <<"SseLicenseModel">> => list(any()),
+%%   <<"SseRegions">> := list(string()),
+%%   <<"SseVendor">> := string(),
+%%   <<"Tags">> => list(tag())
+%% }
+-type create_sse_connect_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_sse_connect_response() :: #{
+%%   <<"SseConnect">> => sse_connect()
+%% }
+-type create_sse_connect_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_sse_connect_transit_gateway_attachment_request() :: #{
+%%   <<"ClientToken">> => string(),
+%%   <<"DryRun">> => boolean(),
+%%   <<"SseConnectId">> := string(),
+%%   <<"Tags">> => list(tag()),
+%%   <<"TransitGatewayArn">> := string()
+%% }
+-type create_sse_connect_transit_gateway_attachment_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_sse_connect_transit_gateway_attachment_response() :: #{
+%%   <<"SseConnectTransitGatewayAttachment">> => sse_connect_transit_gateway_attachment()
+%% }
+-type create_sse_connect_transit_gateway_attachment_response() :: #{binary() => any()}.
+
+
+%% Example:
 %% create_transit_gateway_peering_request() :: #{
 %%   <<"ClientToken">> => string(),
 %%   <<"CoreNetworkId">> := string(),
@@ -1253,6 +1340,34 @@
 %% }
 -type delete_site_response() :: #{binary() => any()}.
 
+
+%% Example:
+%% delete_sse_connect_request() :: #{
+%%   <<"DryRun">> => boolean()
+%% }
+-type delete_sse_connect_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% delete_sse_connect_response() :: #{
+%%   <<"SseConnect">> => sse_connect()
+%% }
+-type delete_sse_connect_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% delete_sse_connect_transit_gateway_attachment_request() :: #{
+%%   <<"DryRun">> => boolean()
+%% }
+-type delete_sse_connect_transit_gateway_attachment_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% delete_sse_connect_transit_gateway_attachment_response() :: #{
+%%   <<"SseConnectTransitGatewayAttachment">> => sse_connect_transit_gateway_attachment()
+%% }
+-type delete_sse_connect_transit_gateway_attachment_response() :: #{binary() => any()}.
+
 %% Example:
 %% deregister_transit_gateway_request() :: #{}
 -type deregister_transit_gateway_request() :: #{}.
@@ -1367,6 +1482,13 @@
 %%   <<"TransitGatewayConnectPeerAssociation">> => transit_gateway_connect_peer_association()
 %% }
 -type disassociate_transit_gateway_connect_peer_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% dry_run_operation() :: #{
+%%   <<"Message">> => string()
+%% }
+-type dry_run_operation() :: #{binary() => any()}.
 
 
 %% Example:
@@ -1779,6 +1901,58 @@
 %% }
 -type get_sites_response() :: #{binary() => any()}.
 
+%% Example:
+%% get_sse_connect_attachment_request() :: #{}
+-type get_sse_connect_attachment_request() :: #{}.
+
+
+%% Example:
+%% get_sse_connect_attachment_response() :: #{
+%%   <<"SseConnectAttachment">> => sse_connect_attachment()
+%% }
+-type get_sse_connect_attachment_response() :: #{binary() => any()}.
+
+%% Example:
+%% get_sse_connect_request() :: #{}
+-type get_sse_connect_request() :: #{}.
+
+
+%% Example:
+%% get_sse_connect_response() :: #{
+%%   <<"SseConnect">> => sse_connect()
+%% }
+-type get_sse_connect_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% get_sse_connect_routes_request() :: #{
+%%   <<"DestinationFilters">> => map(),
+%%   <<"ExactCidrMatches">> => list(string()),
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string(),
+%%   <<"RegionName">> := string()
+%% }
+-type get_sse_connect_routes_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% get_sse_connect_routes_response() :: #{
+%%   <<"NextToken">> => string(),
+%%   <<"Routes">> => list(sse_connect_route())
+%% }
+-type get_sse_connect_routes_response() :: #{binary() => any()}.
+
+%% Example:
+%% get_sse_connect_transit_gateway_attachment_request() :: #{}
+-type get_sse_connect_transit_gateway_attachment_request() :: #{}.
+
+
+%% Example:
+%% get_sse_connect_transit_gateway_attachment_response() :: #{
+%%   <<"SseConnectTransitGatewayAttachment">> => sse_connect_transit_gateway_attachment()
+%% }
+-type get_sse_connect_transit_gateway_attachment_response() :: #{binary() => any()}.
+
 
 %% Example:
 %% get_transit_gateway_connect_peer_associations_request() :: #{
@@ -2147,6 +2321,56 @@
 %%   <<"Peerings">> => list(peering())
 %% }
 -type list_peerings_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_sse_connect_transit_gateway_attachments_request() :: #{
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string(),
+%%   <<"SseConnectId">> => string()
+%% }
+-type list_sse_connect_transit_gateway_attachments_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_sse_connect_transit_gateway_attachments_response() :: #{
+%%   <<"NextToken">> => string(),
+%%   <<"SseConnectTransitGatewayAttachments">> => list(sse_connect_transit_gateway_attachment())
+%% }
+-type list_sse_connect_transit_gateway_attachments_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_sse_connects_request() :: #{
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string()
+%% }
+-type list_sse_connects_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_sse_connects_response() :: #{
+%%   <<"NextToken">> => string(),
+%%   <<"SseConnects">> => list(sse_connect())
+%% }
+-type list_sse_connects_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_sse_regions_request() :: #{
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string(),
+%%   <<"SseVendor">> := string()
+%% }
+-type list_sse_regions_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_sse_regions_response() :: #{
+%%   <<"NextToken">> => string(),
+%%   <<"Regions">> => list(string())
+%% }
+-type list_sse_regions_response() :: #{binary() => any()}.
 
 %% Example:
 %% list_tags_for_resource_request() :: #{}
@@ -2606,6 +2830,112 @@
 
 
 %% Example:
+%% sse_connect() :: #{
+%%   <<"AttachmentRegions">> => list(sse_connect_attachment_region()),
+%%   <<"CreatedAt">> => non_neg_integer(),
+%%   <<"Description">> => string(),
+%%   <<"PartnerLinkStatus">> => list(any()),
+%%   <<"SseConnectArn">> => string(),
+%%   <<"SseConnectId">> => string(),
+%%   <<"SseRegions">> => list(sse_connect_sse_region()),
+%%   <<"SseVendor">> => string(),
+%%   <<"State">> => list(any()),
+%%   <<"Tags">> => list(tag()),
+%%   <<"UpdatedAt">> => non_neg_integer()
+%% }
+-type sse_connect() :: #{binary() => any()}.
+
+
+%% Example:
+%% sse_connect_attachment() :: #{
+%%   <<"Attachment">> => attachment(),
+%%   <<"SseConnectArn">> => string()
+%% }
+-type sse_connect_attachment() :: #{binary() => any()}.
+
+
+%% Example:
+%% sse_connect_attachment_region() :: #{
+%%   <<"RegionName">> => string()
+%% }
+-type sse_connect_attachment_region() :: #{binary() => any()}.
+
+
+%% Example:
+%% sse_connect_route() :: #{
+%%   <<"DestinationCidrBlock">> => string(),
+%%   <<"Destinations">> => list(sse_connect_route_destination()),
+%%   <<"Source">> => list(any())
+%% }
+-type sse_connect_route() :: #{binary() => any()}.
+
+
+%% Example:
+%% sse_connect_route_destination() :: #{
+%%   <<"CoreNetworkDestination">> => sse_route_core_network_destination(),
+%%   <<"SseDestination">> => sse_route_sse_destination(),
+%%   <<"TransitGatewayDestination">> => sse_route_transit_gateway_destination()
+%% }
+-type sse_connect_route_destination() :: #{binary() => any()}.
+
+
+%% Example:
+%% sse_connect_sse_region() :: #{
+%%   <<"PeerHealthStatus">> => list(any()),
+%%   <<"RegionName">> => string()
+%% }
+-type sse_connect_sse_region() :: #{binary() => any()}.
+
+
+%% Example:
+%% sse_connect_transit_gateway_attachment() :: #{
+%%   <<"CreatedAt">> => non_neg_integer(),
+%%   <<"OwnerAccountId">> => string(),
+%%   <<"SseConnectId">> => string(),
+%%   <<"SseConnectTransitGatewayAttachmentArn">> => string(),
+%%   <<"SseConnectTransitGatewayAttachmentId">> => string(),
+%%   <<"State">> => list(any()),
+%%   <<"StateReason">> => sse_connect_transit_gateway_attachment_state_reason(),
+%%   <<"Tags">> => list(tag()),
+%%   <<"TransitGatewayArn">> => string(),
+%%   <<"TransitGatewayAttachmentId">> => string(),
+%%   <<"UpdatedAt">> => non_neg_integer()
+%% }
+-type sse_connect_transit_gateway_attachment() :: #{binary() => any()}.
+
+
+%% Example:
+%% sse_connect_transit_gateway_attachment_state_reason() :: #{
+%%   <<"Code">> => list(any()),
+%%   <<"Message">> => string()
+%% }
+-type sse_connect_transit_gateway_attachment_state_reason() :: #{binary() => any()}.
+
+
+%% Example:
+%% sse_route_core_network_destination() :: #{
+%%   <<"SseConnectCoreNetworkAttachmentId">> => string()
+%% }
+-type sse_route_core_network_destination() :: #{binary() => any()}.
+
+
+%% Example:
+%% sse_route_sse_destination() :: #{
+%%   <<"SseRegion">> => string(),
+%%   <<"SseRouteType">> => list(any()),
+%%   <<"SseVendor">> => string()
+%% }
+-type sse_route_sse_destination() :: #{binary() => any()}.
+
+
+%% Example:
+%% sse_route_transit_gateway_destination() :: #{
+%%   <<"SseConnectTransitGatewayAttachmentId">> => string()
+%% }
+-type sse_route_transit_gateway_destination() :: #{binary() => any()}.
+
+
+%% Example:
 %% start_organization_service_access_update_request() :: #{
 %%   <<"Action">> := string()
 %% }
@@ -2881,6 +3211,22 @@
 
 
 %% Example:
+%% update_sse_connect_request() :: #{
+%%   <<"Description">> => string(),
+%%   <<"DryRun">> => boolean(),
+%%   <<"SseRegions">> => list(string())
+%% }
+-type update_sse_connect_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% update_sse_connect_response() :: #{
+%%   <<"SseConnect">> => sse_connect()
+%% }
+-type update_sse_connect_response() :: #{binary() => any()}.
+
+
+%% Example:
 %% update_vpc_attachment_request() :: #{
 %%   <<"AddSubnetArns">> => list(string()),
 %%   <<"Options">> => vpc_options(),
@@ -3100,6 +3446,33 @@
     conflict_exception() | 
     access_denied_exception().
 
+-type create_sse_connect_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    service_quota_exceeded_exception() | 
+    internal_server_exception() | 
+    dry_run_operation() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type create_sse_connect_attachment_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type create_sse_connect_transit_gateway_attachment_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    service_quota_exceeded_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    dry_run_operation() | 
+    conflict_exception() | 
+    access_denied_exception().
+
 -type create_transit_gateway_peering_errors() ::
     validation_exception() | 
     throttling_exception() | 
@@ -3225,6 +3598,24 @@
     throttling_exception() | 
     resource_not_found_exception() | 
     internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type delete_sse_connect_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    dry_run_operation() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type delete_sse_connect_transit_gateway_attachment_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    dry_run_operation() | 
     conflict_exception() | 
     access_denied_exception().
 
@@ -3466,6 +3857,34 @@
     internal_server_exception() | 
     access_denied_exception().
 
+-type get_sse_connect_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type get_sse_connect_attachment_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type get_sse_connect_routes_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type get_sse_connect_transit_gateway_attachment_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
 -type get_transit_gateway_connect_peer_associations_errors() ::
     validation_exception() | 
     throttling_exception() | 
@@ -3584,6 +4003,25 @@
     access_denied_exception().
 
 -type list_peerings_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type list_sse_connect_transit_gateway_attachments_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type list_sse_connects_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type list_sse_regions_errors() ::
     validation_exception() | 
     throttling_exception() | 
     internal_server_exception() | 
@@ -3767,6 +4205,15 @@
     throttling_exception() | 
     resource_not_found_exception() | 
     internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type update_sse_connect_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    dry_run_operation() | 
     conflict_exception() | 
     access_denied_exception().
 
@@ -4477,6 +4924,135 @@ create_site_to_site_vpn_attachment(Client, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
+%% @doc Creates an Amazon VPC SSE connect (SSE connect).
+%%
+%% An SSE connect sends traffic from your Amazon Web Services Transit Gateway
+%% or Amazon Web Services Cloud WAN network through a third-party Security
+%% Service Edge (SSE) provider for inspection, policy enforcement, and
+%% internet egress.
+%%
+%% You can create one SSE connect for each SSE provider in your account. The
+%% SSE provider must be available in each Amazon Web Services Region that you
+%% specify. To find these Regions, use `ListSSERegions'.
+-spec create_sse_connect(aws_client:aws_client(), create_sse_connect_request()) ->
+    {ok, create_sse_connect_response(), tuple()} |
+    {error, any()} |
+    {error, create_sse_connect_errors(), tuple()}.
+create_sse_connect(Client, Input) ->
+    create_sse_connect(Client, Input, []).
+
+-spec create_sse_connect(aws_client:aws_client(), create_sse_connect_request(), proplists:proplist()) ->
+    {ok, create_sse_connect_response(), tuple()} |
+    {error, any()} |
+    {error, create_sse_connect_errors(), tuple()}.
+create_sse_connect(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/sse-connects"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Creates an attachment between an SSE connect and a Cloud WAN core
+%% network.
+%%
+%% A core network uses a single attachment to an SSE connect for all Regions,
+%% so you don't specify an edge location. The SSE connect must be in the
+%% `AVAILABLE' state.
+%%
+%% The attachment propagates default routes (`0.0.0.0/0' and `::/0')
+%% toward your core network. To send traffic to the SSE provider, place the
+%% attachment in a network function group and use a `send-to' segment
+%% action in your core network policy.
+-spec create_sse_connect_attachment(aws_client:aws_client(), create_sse_connect_attachment_request()) ->
+    {ok, create_sse_connect_attachment_response(), tuple()} |
+    {error, any()} |
+    {error, create_sse_connect_attachment_errors(), tuple()}.
+create_sse_connect_attachment(Client, Input) ->
+    create_sse_connect_attachment(Client, Input, []).
+
+-spec create_sse_connect_attachment(aws_client:aws_client(), create_sse_connect_attachment_request(), proplists:proplist()) ->
+    {ok, create_sse_connect_attachment_response(), tuple()} |
+    {error, any()} |
+    {error, create_sse_connect_attachment_errors(), tuple()}.
+create_sse_connect_attachment(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/sse-connect-attachments"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Creates an attachment between an SSE connect and a transit gateway.
+%%
+%% The attachment is in the Region of the transit gateway, which doesn't
+%% need to be one of the Regions of the SSE connect. The SSE connect must be
+%% in the `AVAILABLE' state.
+%%
+%% If another account owns the transit gateway, the attachment is in the
+%% `PENDING_ATTACHMENT_ACCEPTANCE' state until the transit gateway owner
+%% accepts it. You can't change the transit gateway of an attachment.
+-spec create_sse_connect_transit_gateway_attachment(aws_client:aws_client(), create_sse_connect_transit_gateway_attachment_request()) ->
+    {ok, create_sse_connect_transit_gateway_attachment_response(), tuple()} |
+    {error, any()} |
+    {error, create_sse_connect_transit_gateway_attachment_errors(), tuple()}.
+create_sse_connect_transit_gateway_attachment(Client, Input) ->
+    create_sse_connect_transit_gateway_attachment(Client, Input, []).
+
+-spec create_sse_connect_transit_gateway_attachment(aws_client:aws_client(), create_sse_connect_transit_gateway_attachment_request(), proplists:proplist()) ->
+    {ok, create_sse_connect_transit_gateway_attachment_response(), tuple()} |
+    {error, any()} |
+    {error, create_sse_connect_transit_gateway_attachment_errors(), tuple()}.
+create_sse_connect_transit_gateway_attachment(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/sse-connect-tgw-attachments"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
 %% @doc Creates a transit gateway peering connection.
 -spec create_transit_gateway_peering(aws_client:aws_client(), create_transit_gateway_peering_request()) ->
     {ok, create_transit_gateway_peering_response(), tuple()} |
@@ -5044,6 +5620,83 @@ delete_site(Client, GlobalNetworkId, SiteId, Input0, Options0) ->
     Query_ = [],
     Input = Input2,
 
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Deletes an SSE connect.
+%%
+%% You must delete all attachments of the SSE connect before you delete it.
+%% Deleting an SSE connect doesn't cancel your subscription with the SSE
+%% provider.
+-spec delete_sse_connect(aws_client:aws_client(), binary() | list(), delete_sse_connect_request()) ->
+    {ok, delete_sse_connect_response(), tuple()} |
+    {error, any()} |
+    {error, delete_sse_connect_errors(), tuple()}.
+delete_sse_connect(Client, SseConnectId, Input) ->
+    delete_sse_connect(Client, SseConnectId, Input, []).
+
+-spec delete_sse_connect(aws_client:aws_client(), binary() | list(), delete_sse_connect_request(), proplists:proplist()) ->
+    {ok, delete_sse_connect_response(), tuple()} |
+    {error, any()} |
+    {error, delete_sse_connect_errors(), tuple()}.
+delete_sse_connect(Client, SseConnectId, Input0, Options0) ->
+    Method = delete,
+    Path = ["/sse-connects/", aws_util:encode_uri(SseConnectId), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    QueryMapping = [
+                     {<<"dryRun">>, <<"DryRun">>}
+                   ],
+    {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Deletes an SSE connect transit gateway attachment.
+%%
+%% Before you delete the attachment, update the transit gateway route tables
+%% that direct traffic to it.
+-spec delete_sse_connect_transit_gateway_attachment(aws_client:aws_client(), binary() | list(), delete_sse_connect_transit_gateway_attachment_request()) ->
+    {ok, delete_sse_connect_transit_gateway_attachment_response(), tuple()} |
+    {error, any()} |
+    {error, delete_sse_connect_transit_gateway_attachment_errors(), tuple()}.
+delete_sse_connect_transit_gateway_attachment(Client, SseConnectTransitGatewayAttachmentId, Input) ->
+    delete_sse_connect_transit_gateway_attachment(Client, SseConnectTransitGatewayAttachmentId, Input, []).
+
+-spec delete_sse_connect_transit_gateway_attachment(aws_client:aws_client(), binary() | list(), delete_sse_connect_transit_gateway_attachment_request(), proplists:proplist()) ->
+    {ok, delete_sse_connect_transit_gateway_attachment_response(), tuple()} |
+    {error, any()} |
+    {error, delete_sse_connect_transit_gateway_attachment_errors(), tuple()}.
+delete_sse_connect_transit_gateway_attachment(Client, SseConnectTransitGatewayAttachmentId, Input0, Options0) ->
+    Method = delete,
+    Path = ["/sse-connect-tgw-attachments/", aws_util:encode_uri(SseConnectTransitGatewayAttachmentId), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    QueryMapping = [
+                     {<<"dryRun">>, <<"DryRun">>}
+                   ],
+    {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
 %% @doc Deregisters a transit gateway from your global network.
@@ -6398,6 +7051,158 @@ get_sites(Client, GlobalNetworkId, QueryMap, HeadersMap, Options0)
 
     request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
 
+%% @doc Returns information about an SSE connect, including its state, link
+%% status, Regions, and peer health.
+-spec get_sse_connect(aws_client:aws_client(), binary() | list()) ->
+    {ok, get_sse_connect_response(), tuple()} |
+    {error, any()} |
+    {error, get_sse_connect_errors(), tuple()}.
+get_sse_connect(Client, SseConnectId)
+  when is_map(Client) ->
+    get_sse_connect(Client, SseConnectId, #{}, #{}).
+
+-spec get_sse_connect(aws_client:aws_client(), binary() | list(), map(), map()) ->
+    {ok, get_sse_connect_response(), tuple()} |
+    {error, any()} |
+    {error, get_sse_connect_errors(), tuple()}.
+get_sse_connect(Client, SseConnectId, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    get_sse_connect(Client, SseConnectId, QueryMap, HeadersMap, []).
+
+-spec get_sse_connect(aws_client:aws_client(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, get_sse_connect_response(), tuple()} |
+    {error, any()} |
+    {error, get_sse_connect_errors(), tuple()}.
+get_sse_connect(Client, SseConnectId, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/sse-connects/", aws_util:encode_uri(SseConnectId), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query_ = [],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Returns information about an attachment between an SSE connect and a
+%% Cloud WAN core network.
+-spec get_sse_connect_attachment(aws_client:aws_client(), binary() | list()) ->
+    {ok, get_sse_connect_attachment_response(), tuple()} |
+    {error, any()} |
+    {error, get_sse_connect_attachment_errors(), tuple()}.
+get_sse_connect_attachment(Client, AttachmentId)
+  when is_map(Client) ->
+    get_sse_connect_attachment(Client, AttachmentId, #{}, #{}).
+
+-spec get_sse_connect_attachment(aws_client:aws_client(), binary() | list(), map(), map()) ->
+    {ok, get_sse_connect_attachment_response(), tuple()} |
+    {error, any()} |
+    {error, get_sse_connect_attachment_errors(), tuple()}.
+get_sse_connect_attachment(Client, AttachmentId, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    get_sse_connect_attachment(Client, AttachmentId, QueryMap, HeadersMap, []).
+
+-spec get_sse_connect_attachment(aws_client:aws_client(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, get_sse_connect_attachment_response(), tuple()} |
+    {error, any()} |
+    {error, get_sse_connect_attachment_errors(), tuple()}.
+get_sse_connect_attachment(Client, AttachmentId, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/sse-connect-attachments/", aws_util:encode_uri(AttachmentId), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query_ = [],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Lists the routes of an SSE connect in a Region.
+%%
+%% You can filter the routes by destination CIDR block or by route
+%% destination. Results are paginated. Use the `NextToken' parameter to
+%% retrieve additional results.
+-spec get_sse_connect_routes(aws_client:aws_client(), binary() | list(), get_sse_connect_routes_request()) ->
+    {ok, get_sse_connect_routes_response(), tuple()} |
+    {error, any()} |
+    {error, get_sse_connect_routes_errors(), tuple()}.
+get_sse_connect_routes(Client, SseConnectId, Input) ->
+    get_sse_connect_routes(Client, SseConnectId, Input, []).
+
+-spec get_sse_connect_routes(aws_client:aws_client(), binary() | list(), get_sse_connect_routes_request(), proplists:proplist()) ->
+    {ok, get_sse_connect_routes_response(), tuple()} |
+    {error, any()} |
+    {error, get_sse_connect_routes_errors(), tuple()}.
+get_sse_connect_routes(Client, SseConnectId, Input0, Options0) ->
+    Method = post,
+    Path = ["/sse-connects/", aws_util:encode_uri(SseConnectId), "/routes"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Returns information about an SSE connect transit gateway attachment,
+%% including the ID of the underlying transit gateway attachment.
+-spec get_sse_connect_transit_gateway_attachment(aws_client:aws_client(), binary() | list()) ->
+    {ok, get_sse_connect_transit_gateway_attachment_response(), tuple()} |
+    {error, any()} |
+    {error, get_sse_connect_transit_gateway_attachment_errors(), tuple()}.
+get_sse_connect_transit_gateway_attachment(Client, SseConnectTransitGatewayAttachmentId)
+  when is_map(Client) ->
+    get_sse_connect_transit_gateway_attachment(Client, SseConnectTransitGatewayAttachmentId, #{}, #{}).
+
+-spec get_sse_connect_transit_gateway_attachment(aws_client:aws_client(), binary() | list(), map(), map()) ->
+    {ok, get_sse_connect_transit_gateway_attachment_response(), tuple()} |
+    {error, any()} |
+    {error, get_sse_connect_transit_gateway_attachment_errors(), tuple()}.
+get_sse_connect_transit_gateway_attachment(Client, SseConnectTransitGatewayAttachmentId, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    get_sse_connect_transit_gateway_attachment(Client, SseConnectTransitGatewayAttachmentId, QueryMap, HeadersMap, []).
+
+-spec get_sse_connect_transit_gateway_attachment(aws_client:aws_client(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, get_sse_connect_transit_gateway_attachment_response(), tuple()} |
+    {error, any()} |
+    {error, get_sse_connect_transit_gateway_attachment_errors(), tuple()}.
+get_sse_connect_transit_gateway_attachment(Client, SseConnectTransitGatewayAttachmentId, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/sse-connect-tgw-attachments/", aws_util:encode_uri(SseConnectTransitGatewayAttachmentId), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query_ = [],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
 %% @doc Gets information about one or more of your transit gateway Connect
 %% peer associations in a global network.
 -spec get_transit_gateway_connect_peer_associations(aws_client:aws_client(), binary() | list()) ->
@@ -7200,6 +8005,145 @@ list_peerings(Client, QueryMap, HeadersMap, Options0)
 
     request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
 
+%% @doc Lists the SSE connect transit gateway attachments in your account.
+%%
+%% You can return only the attachments of a specific SSE connect. Results are
+%% paginated. Use the `NextToken' parameter to retrieve additional
+%% results.
+-spec list_sse_connect_transit_gateway_attachments(aws_client:aws_client()) ->
+    {ok, list_sse_connect_transit_gateway_attachments_response(), tuple()} |
+    {error, any()} |
+    {error, list_sse_connect_transit_gateway_attachments_errors(), tuple()}.
+list_sse_connect_transit_gateway_attachments(Client)
+  when is_map(Client) ->
+    list_sse_connect_transit_gateway_attachments(Client, #{}, #{}).
+
+-spec list_sse_connect_transit_gateway_attachments(aws_client:aws_client(), map(), map()) ->
+    {ok, list_sse_connect_transit_gateway_attachments_response(), tuple()} |
+    {error, any()} |
+    {error, list_sse_connect_transit_gateway_attachments_errors(), tuple()}.
+list_sse_connect_transit_gateway_attachments(Client, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    list_sse_connect_transit_gateway_attachments(Client, QueryMap, HeadersMap, []).
+
+-spec list_sse_connect_transit_gateway_attachments(aws_client:aws_client(), map(), map(), proplists:proplist()) ->
+    {ok, list_sse_connect_transit_gateway_attachments_response(), tuple()} |
+    {error, any()} |
+    {error, list_sse_connect_transit_gateway_attachments_errors(), tuple()}.
+list_sse_connect_transit_gateway_attachments(Client, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/sse-connect-tgw-attachments"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query0_ =
+      [
+        {<<"maxResults">>, maps:get(<<"maxResults">>, QueryMap, undefined)},
+        {<<"nextToken">>, maps:get(<<"nextToken">>, QueryMap, undefined)},
+        {<<"sseConnectId">>, maps:get(<<"sseConnectId">>, QueryMap, undefined)}
+      ],
+    Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Lists the SSE connects in your account.
+%%
+%% Results are paginated. Use the `NextToken' parameter to retrieve
+%% additional results.
+-spec list_sse_connects(aws_client:aws_client()) ->
+    {ok, list_sse_connects_response(), tuple()} |
+    {error, any()} |
+    {error, list_sse_connects_errors(), tuple()}.
+list_sse_connects(Client)
+  when is_map(Client) ->
+    list_sse_connects(Client, #{}, #{}).
+
+-spec list_sse_connects(aws_client:aws_client(), map(), map()) ->
+    {ok, list_sse_connects_response(), tuple()} |
+    {error, any()} |
+    {error, list_sse_connects_errors(), tuple()}.
+list_sse_connects(Client, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    list_sse_connects(Client, QueryMap, HeadersMap, []).
+
+-spec list_sse_connects(aws_client:aws_client(), map(), map(), proplists:proplist()) ->
+    {ok, list_sse_connects_response(), tuple()} |
+    {error, any()} |
+    {error, list_sse_connects_errors(), tuple()}.
+list_sse_connects(Client, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/sse-connects"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query0_ =
+      [
+        {<<"maxResults">>, maps:get(<<"maxResults">>, QueryMap, undefined)},
+        {<<"nextToken">>, maps:get(<<"nextToken">>, QueryMap, undefined)}
+      ],
+    Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Lists the Regions where an SSE provider is available.
+%%
+%% You can specify these Regions when you create or update an SSE connect.
+%% Results are paginated. Use the `NextToken' parameter to retrieve
+%% additional results.
+-spec list_sse_regions(aws_client:aws_client(), binary() | list()) ->
+    {ok, list_sse_regions_response(), tuple()} |
+    {error, any()} |
+    {error, list_sse_regions_errors(), tuple()}.
+list_sse_regions(Client, SseVendor)
+  when is_map(Client) ->
+    list_sse_regions(Client, SseVendor, #{}, #{}).
+
+-spec list_sse_regions(aws_client:aws_client(), binary() | list(), map(), map()) ->
+    {ok, list_sse_regions_response(), tuple()} |
+    {error, any()} |
+    {error, list_sse_regions_errors(), tuple()}.
+list_sse_regions(Client, SseVendor, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    list_sse_regions(Client, SseVendor, QueryMap, HeadersMap, []).
+
+-spec list_sse_regions(aws_client:aws_client(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, list_sse_regions_response(), tuple()} |
+    {error, any()} |
+    {error, list_sse_regions_errors(), tuple()}.
+list_sse_regions(Client, SseVendor, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/sse-regions"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query0_ =
+      [
+        {<<"maxResults">>, maps:get(<<"maxResults">>, QueryMap, undefined)},
+        {<<"nextToken">>, maps:get(<<"nextToken">>, QueryMap, undefined)},
+        {<<"sseVendor">>, SseVendor}
+      ],
+    Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
 %% @doc Lists the tags for a specified resource.
 -spec list_tags_for_resource(aws_client:aws_client(), binary() | list()) ->
     {ok, list_tags_for_resource_response(), tuple()} |
@@ -7992,6 +8936,47 @@ update_site(Client, GlobalNetworkId, SiteId, Input) ->
 update_site(Client, GlobalNetworkId, SiteId, Input0, Options0) ->
     Method = patch,
     Path = ["/global-networks/", aws_util:encode_uri(GlobalNetworkId), "/sites/", aws_util:encode_uri(SiteId), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Updates the description or the Regions of an SSE connect.
+%%
+%% Specify at least one of `Description' or `SseRegions'. You
+%% can't change the SSE provider. The SSE connect must be in the
+%% `AVAILABLE' state.
+%%
+%% You can't remove a Region while a core network is attached to the SSE
+%% connect in that Region. Update the core network attachment first.
+-spec update_sse_connect(aws_client:aws_client(), binary() | list(), update_sse_connect_request()) ->
+    {ok, update_sse_connect_response(), tuple()} |
+    {error, any()} |
+    {error, update_sse_connect_errors(), tuple()}.
+update_sse_connect(Client, SseConnectId, Input) ->
+    update_sse_connect(Client, SseConnectId, Input, []).
+
+-spec update_sse_connect(aws_client:aws_client(), binary() | list(), update_sse_connect_request(), proplists:proplist()) ->
+    {ok, update_sse_connect_response(), tuple()} |
+    {error, any()} |
+    {error, update_sse_connect_errors(), tuple()}.
+update_sse_connect(Client, SseConnectId, Input0, Options0) ->
+    Method = patch,
+    Path = ["/sse-connects/", aws_util:encode_uri(SseConnectId), ""],
     SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),

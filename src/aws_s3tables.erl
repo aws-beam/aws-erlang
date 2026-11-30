@@ -28,6 +28,8 @@
          create_table_bucket/3,
          delete_namespace/4,
          delete_namespace/5,
+         delete_storage_lens_configuration/3,
+         delete_storage_lens_configuration/4,
          delete_table/5,
          delete_table/6,
          delete_table_bucket/3,
@@ -46,9 +48,15 @@
          delete_table_replication/3,
          disassociate_table_replication/2,
          disassociate_table_replication/3,
+         get_channel/2,
+         get_channel/4,
+         get_channel/5,
          get_namespace/3,
          get_namespace/5,
          get_namespace/6,
+         get_storage_lens_configuration/2,
+         get_storage_lens_configuration/4,
+         get_storage_lens_configuration/5,
          get_table/1,
          get_table/3,
          get_table/4,
@@ -112,6 +120,9 @@
          list_namespaces/2,
          list_namespaces/4,
          list_namespaces/5,
+         list_storage_lens_configurations/1,
+         list_storage_lens_configurations/3,
+         list_storage_lens_configurations/4,
          list_table_buckets/1,
          list_table_buckets/3,
          list_table_buckets/4,
@@ -124,6 +135,10 @@
          list_tags_for_resource/2,
          list_tags_for_resource/4,
          list_tags_for_resource/5,
+         put_rows/2,
+         put_rows/3,
+         put_storage_lens_configuration/3,
+         put_storage_lens_configuration/4,
          put_table_bucket_encryption/3,
          put_table_bucket_encryption/4,
          put_table_bucket_logging/3,
@@ -268,6 +283,10 @@
 -type delete_namespace_request() :: #{}.
 
 %% Example:
+%% delete_storage_lens_configuration_request() :: #{}
+-type delete_storage_lens_configuration_request() :: #{}.
+
+%% Example:
 %% delete_table_bucket_encryption_request() :: #{}
 -type delete_table_bucket_encryption_request() :: #{}.
 
@@ -351,6 +370,24 @@
 %% }
 -type forbidden_exception() :: #{binary() => any()}.
 
+
+%% Example:
+%% get_channel_request() :: #{
+%%   <<"channelId">> => string(),
+%%   <<"tableARN">> := string()
+%% }
+-type get_channel_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% get_channel_response() :: #{
+%%   <<"approximateNumberOfBufferedRows">> => [float()],
+%%   <<"errorCode">> => list(any()),
+%%   <<"errorMessage">> => [string()],
+%%   <<"state">> => list(any())
+%% }
+-type get_channel_response() :: #{binary() => any()}.
+
 %% Example:
 %% get_namespace_request() :: #{}
 -type get_namespace_request() :: #{}.
@@ -366,6 +403,17 @@
 %%   <<"tableBucketId">> => string()
 %% }
 -type get_namespace_response() :: #{binary() => any()}.
+
+%% Example:
+%% get_storage_lens_configuration_request() :: #{}
+-type get_storage_lens_configuration_request() :: #{}.
+
+
+%% Example:
+%% get_storage_lens_configuration_response() :: #{
+%%   <<"storageLensConfiguration">> => storage_lens_configuration()
+%% }
+-type get_storage_lens_configuration_response() :: #{binary() => any()}.
 
 %% Example:
 %% get_table_bucket_encryption_request() :: #{}
@@ -794,6 +842,21 @@
 
 
 %% Example:
+%% list_storage_lens_configurations_request() :: #{
+%%   <<"nextToken">> => string()
+%% }
+-type list_storage_lens_configurations_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_storage_lens_configurations_response() :: #{
+%%   <<"nextToken">> => string(),
+%%   <<"storageLensConfigurations">> => list(storage_lens_configuration_summary())
+%% }
+-type list_storage_lens_configurations_response() :: #{binary() => any()}.
+
+
+%% Example:
 %% list_table_buckets_request() :: #{
 %%   <<"continuationToken">> => string(),
 %%   <<"maxBuckets">> => integer(),
@@ -1023,6 +1086,39 @@
 
 
 %% Example:
+%% put_rows_request() :: #{
+%%   <<"channelId">> => string(),
+%%   <<"checksumAlgorithm">> => list(any()),
+%%   <<"payload">> := [binary()],
+%%   <<"payloadFormat">> := list(any()),
+%%   <<"tableARN">> := string()
+%% }
+-type put_rows_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% put_rows_response() :: #{
+%%   <<"acceptedRows">> => [float()]
+%% }
+-type put_rows_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% put_storage_lens_configuration_request() :: #{
+%%   <<"storageLensConfiguration">> := storage_lens_configuration(),
+%%   <<"tags">> => map()
+%% }
+-type put_storage_lens_configuration_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% put_storage_lens_configuration_response() :: #{
+%%   <<"arn">> => string()
+%% }
+-type put_storage_lens_configuration_response() :: #{binary() => any()}.
+
+
+%% Example:
 %% put_table_bucket_encryption_request() :: #{
 %%   <<"encryptionConfiguration">> := encryption_configuration()
 %% }
@@ -1162,6 +1258,18 @@
 
 
 %% Example:
+%% s3_bucket_destination() :: #{
+%%   <<"accountId">> => string(),
+%%   <<"arn">> => string(),
+%%   <<"encryption">> => encryption_configuration(),
+%%   <<"format">> => list(any()),
+%%   <<"outputSchemaVersion">> => list(any()),
+%%   <<"prefix">> => [string()]
+%% }
+-type s3_bucket_destination() :: #{binary() => any()}.
+
+
+%% Example:
 %% schema_field() :: #{
 %%   <<"id">> => [integer()],
 %%   <<"name">> => [string()],
@@ -1180,6 +1288,13 @@
 %%   <<"type">> => [any()]
 %% }
 -type schema_v2_field() :: #{binary() => any()}.
+
+
+%% Example:
+%% service_unavailable_exception() :: #{
+%%   <<"message">> => string()
+%% }
+-type service_unavailable_exception() :: #{binary() => any()}.
 
 
 %% Example:
@@ -1208,6 +1323,69 @@
 %%   <<"storageClass">> => list(any())
 %% }
 -type storage_class_configuration() :: #{binary() => any()}.
+
+
+%% Example:
+%% storage_lens_aws_org() :: #{
+%%   <<"arn">> => string()
+%% }
+-type storage_lens_aws_org() :: #{binary() => any()}.
+
+
+%% Example:
+%% storage_lens_configuration() :: #{
+%%   <<"advancedMetricsCategories">> => list(list(any())()),
+%%   <<"awsOrg">> => storage_lens_aws_org(),
+%%   <<"dataExport">> => storage_lens_data_export(),
+%%   <<"exclude">> => storage_lens_scope(),
+%%   <<"id">> => string(),
+%%   <<"include">> => storage_lens_scope(),
+%%   <<"isEnabled">> => [boolean()],
+%%   <<"storageLensArn">> => string()
+%% }
+-type storage_lens_configuration() :: #{binary() => any()}.
+
+
+%% Example:
+%% storage_lens_configuration_item() :: #{
+%%   <<"isEnabled">> => [boolean()]
+%% }
+-type storage_lens_configuration_item() :: #{binary() => any()}.
+
+
+%% Example:
+%% storage_lens_configuration_summary() :: #{
+%%   <<"homeRegion">> => string(),
+%%   <<"id">> => string(),
+%%   <<"isEnabled">> => [boolean()],
+%%   <<"storageLensArn">> => string()
+%% }
+-type storage_lens_configuration_summary() :: #{binary() => any()}.
+
+
+%% Example:
+%% storage_lens_data_export() :: #{
+%%   <<"cloudWatchMetrics">> => storage_lens_configuration_item(),
+%%   <<"s3BucketDestination">> => s3_bucket_destination(),
+%%   <<"storageLensTableDestination">> => storage_lens_table_destination()
+%% }
+-type storage_lens_data_export() :: #{binary() => any()}.
+
+
+%% Example:
+%% storage_lens_scope() :: #{
+%%   <<"regions">> => list(string()),
+%%   <<"tableBuckets">> => list(string())
+%% }
+-type storage_lens_scope() :: #{binary() => any()}.
+
+
+%% Example:
+%% storage_lens_table_destination() :: #{
+%%   <<"encryption">> => encryption_configuration(),
+%%   <<"isEnabled">> => [boolean()]
+%% }
+-type storage_lens_table_destination() :: #{binary() => any()}.
 
 
 %% Example:
@@ -1455,6 +1633,14 @@
     conflict_exception() | 
     bad_request_exception().
 
+-type delete_storage_lens_configuration_errors() ::
+    too_many_requests_exception() | 
+    not_found_exception() | 
+    internal_server_error_exception() | 
+    forbidden_exception() | 
+    bad_request_exception() | 
+    access_denied_exception().
+
 -type delete_table_errors() ::
     too_many_requests_exception() | 
     not_found_exception() | 
@@ -1530,12 +1716,28 @@
     bad_request_exception() | 
     access_denied_exception().
 
+-type get_channel_errors() ::
+    too_many_requests_exception() | 
+    not_found_exception() | 
+    internal_server_error_exception() | 
+    forbidden_exception() | 
+    bad_request_exception() | 
+    access_denied_exception().
+
 -type get_namespace_errors() ::
     too_many_requests_exception() | 
     not_found_exception() | 
     internal_server_error_exception() | 
     forbidden_exception() | 
     conflict_exception() | 
+    bad_request_exception() | 
+    access_denied_exception().
+
+-type get_storage_lens_configuration_errors() ::
+    too_many_requests_exception() | 
+    not_found_exception() | 
+    internal_server_error_exception() | 
+    forbidden_exception() | 
     bad_request_exception() | 
     access_denied_exception().
 
@@ -1712,6 +1914,14 @@
     bad_request_exception() | 
     access_denied_exception().
 
+-type list_storage_lens_configurations_errors() ::
+    too_many_requests_exception() | 
+    not_found_exception() | 
+    internal_server_error_exception() | 
+    forbidden_exception() | 
+    bad_request_exception() | 
+    access_denied_exception().
+
 -type list_table_buckets_errors() ::
     too_many_requests_exception() | 
     not_found_exception() | 
@@ -1744,6 +1954,22 @@
     forbidden_exception() | 
     conflict_exception() | 
     bad_request_exception().
+
+-type put_rows_errors() ::
+    too_many_requests_exception() | 
+    service_unavailable_exception() | 
+    not_found_exception() | 
+    internal_server_error_exception() | 
+    bad_request_exception() | 
+    access_denied_exception().
+
+-type put_storage_lens_configuration_errors() ::
+    too_many_requests_exception() | 
+    internal_server_error_exception() | 
+    forbidden_exception() | 
+    conflict_exception() | 
+    bad_request_exception() | 
+    access_denied_exception().
 
 -type put_table_bucket_encryption_errors() ::
     too_many_requests_exception() | 
@@ -2124,6 +2350,53 @@ delete_namespace(Client, Namespace, TableBucketARN, Input0, Options0) ->
     Method = delete,
     Path = ["/namespaces/", aws_util:encode_uri(TableBucketARN), "/", aws_util:encode_uri(Namespace), ""],
     SuccessStatusCode = 204,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Deletes an Amazon S3 Storage Lens for Tables configuration.
+%%
+%% Send the request to the configuration's home Region. For more
+%% information, see Gaining visibility into your S3 Tables storage activity
+%% and usage with Amazon S3 Storage Lens for Tables:
+%% https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens.html
+%% in the Amazon Simple Storage Service User Guide.
+%%
+%% Permissions You must have the
+%% `s3tables:DeleteStorageLensConfiguration' permission to use this
+%% operation. For more information, see Setting Amazon S3 Storage Lens for
+%% Tables permissions:
+%% https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html
+%% in the Amazon Simple Storage Service User Guide.
+-spec delete_storage_lens_configuration(aws_client:aws_client(), binary() | list(), delete_storage_lens_configuration_request()) ->
+    {ok, undefined, tuple()} |
+    {error, any()} |
+    {error, delete_storage_lens_configuration_errors(), tuple()}.
+delete_storage_lens_configuration(Client, StorageLensId, Input) ->
+    delete_storage_lens_configuration(Client, StorageLensId, Input, []).
+
+-spec delete_storage_lens_configuration(aws_client:aws_client(), binary() | list(), delete_storage_lens_configuration_request(), proplists:proplist()) ->
+    {ok, undefined, tuple()} |
+    {error, any()} |
+    {error, delete_storage_lens_configuration_errors(), tuple()}.
+delete_storage_lens_configuration(Client, StorageLensId, Input0, Options0) ->
+    Method = delete,
+    Path = ["/storagelens/", aws_util:encode_uri(StorageLensId), ""],
+    SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
     Options = [{send_body_as_binary, SendBodyAsBinary},
@@ -2526,6 +2799,65 @@ disassociate_table_replication(Client, Input0, Options0) ->
     {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
+%% @doc Gets the current state of a table's channel in Amazon S3 Tables.
+%%
+%% The operation returns the following information about the channel:
+%%
+%% The state of the channel
+%%
+%% The approximate number of rows that the channel has buffered and not yet
+%% committed to the table
+%%
+%% An error code and a message that describe the error, if an error blocks
+%% commits
+%%
+%% The default channel is created the first time that `PutRows' writes to
+%% the table. Until then, `GetChannel' fails with a
+%% `NotFoundException' error.
+%%
+%% Permissions To use this operation, you must have the
+%% `s3tables:GetChannel' permission on the table.
+-spec get_channel(aws_client:aws_client(), binary() | list()) ->
+    {ok, get_channel_response(), tuple()} |
+    {error, any()} |
+    {error, get_channel_errors(), tuple()}.
+get_channel(Client, TableARN)
+  when is_map(Client) ->
+    get_channel(Client, TableARN, #{}, #{}).
+
+-spec get_channel(aws_client:aws_client(), binary() | list(), map(), map()) ->
+    {ok, get_channel_response(), tuple()} |
+    {error, any()} |
+    {error, get_channel_errors(), tuple()}.
+get_channel(Client, TableARN, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    get_channel(Client, TableARN, QueryMap, HeadersMap, []).
+
+-spec get_channel(aws_client:aws_client(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, get_channel_response(), tuple()} |
+    {error, any()} |
+    {error, get_channel_errors(), tuple()}.
+get_channel(Client, TableARN, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/tables/channel"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query0_ =
+      [
+        {<<"channelId">>, maps:get(<<"channelId">>, QueryMap, undefined)},
+        {<<"tableArn">>, TableARN}
+      ],
+    Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
 %% @doc Gets details about a namespace.
 %%
 %% For more information, see Table namespaces:
@@ -2557,6 +2889,59 @@ get_namespace(Client, Namespace, TableBucketARN, QueryMap, HeadersMap)
 get_namespace(Client, Namespace, TableBucketARN, QueryMap, HeadersMap, Options0)
   when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
     Path = ["/namespaces/", aws_util:encode_uri(TableBucketARN), "/", aws_util:encode_uri(Namespace), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query_ = [],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Gets an Amazon S3 Storage Lens for Tables configuration.
+%%
+%% Send the request to the configuration's home Region. For more
+%% information, see Gaining visibility into your S3 Tables storage activity
+%% and usage with Amazon S3 Storage Lens for Tables:
+%% https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens.html
+%% in the Amazon Simple Storage Service User Guide. For a complete list of S3
+%% Storage Lens for Tables metrics, see Amazon S3 Storage Lens for Tables
+%% metrics glossary:
+%% https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-metrics-glossary.html
+%% in the Amazon Simple Storage Service User Guide.
+%%
+%% Permissions You must have the `s3tables:GetStorageLensConfiguration'
+%% permission to use this operation. For more information, see Setting Amazon
+%% S3 Storage Lens for Tables permissions:
+%% https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html
+%% in the Amazon Simple Storage Service User Guide.
+-spec get_storage_lens_configuration(aws_client:aws_client(), binary() | list()) ->
+    {ok, get_storage_lens_configuration_response(), tuple()} |
+    {error, any()} |
+    {error, get_storage_lens_configuration_errors(), tuple()}.
+get_storage_lens_configuration(Client, StorageLensId)
+  when is_map(Client) ->
+    get_storage_lens_configuration(Client, StorageLensId, #{}, #{}).
+
+-spec get_storage_lens_configuration(aws_client:aws_client(), binary() | list(), map(), map()) ->
+    {ok, get_storage_lens_configuration_response(), tuple()} |
+    {error, any()} |
+    {error, get_storage_lens_configuration_errors(), tuple()}.
+get_storage_lens_configuration(Client, StorageLensId, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    get_storage_lens_configuration(Client, StorageLensId, QueryMap, HeadersMap, []).
+
+-spec get_storage_lens_configuration(aws_client:aws_client(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, get_storage_lens_configuration_response(), tuple()} |
+    {error, any()} |
+    {error, get_storage_lens_configuration_errors(), tuple()}.
+get_storage_lens_configuration(Client, StorageLensId, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/storagelens/", aws_util:encode_uri(StorageLensId), ""],
     SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
@@ -3521,6 +3906,63 @@ list_namespaces(Client, TableBucketARN, QueryMap, HeadersMap, Options0)
 
     request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
 
+%% @doc Lists the Amazon S3 Storage Lens for Tables configurations in your
+%% account whose home Region is the Region that you send the request to.
+%%
+%% For more information, see Gaining visibility into your S3 Tables storage
+%% activity and usage with Amazon S3 Storage Lens for Tables:
+%% https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens.html
+%% in the Amazon Simple Storage Service User Guide.
+%%
+%% Results are paginated. To get the next page of results, pass the
+%% `nextToken' from a response in your next request. Continue until a
+%% response has no `nextToken'.
+%%
+%% Permissions You must have the `s3tables:ListStorageLensConfigurations'
+%% permission to use this operation. For more information, see Setting Amazon
+%% S3 Storage Lens for Tables permissions:
+%% https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html
+%% in the Amazon Simple Storage Service User Guide.
+-spec list_storage_lens_configurations(aws_client:aws_client()) ->
+    {ok, list_storage_lens_configurations_response(), tuple()} |
+    {error, any()} |
+    {error, list_storage_lens_configurations_errors(), tuple()}.
+list_storage_lens_configurations(Client)
+  when is_map(Client) ->
+    list_storage_lens_configurations(Client, #{}, #{}).
+
+-spec list_storage_lens_configurations(aws_client:aws_client(), map(), map()) ->
+    {ok, list_storage_lens_configurations_response(), tuple()} |
+    {error, any()} |
+    {error, list_storage_lens_configurations_errors(), tuple()}.
+list_storage_lens_configurations(Client, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    list_storage_lens_configurations(Client, QueryMap, HeadersMap, []).
+
+-spec list_storage_lens_configurations(aws_client:aws_client(), map(), map(), proplists:proplist()) ->
+    {ok, list_storage_lens_configurations_response(), tuple()} |
+    {error, any()} |
+    {error, list_storage_lens_configurations_errors(), tuple()}.
+list_storage_lens_configurations(Client, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/storagelens"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query0_ =
+      [
+        {<<"nextToken">>, maps:get(<<"nextToken">>, QueryMap, undefined)}
+      ],
+    Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
 %% @doc Lists table buckets for your account.
 %%
 %% For more information, see S3 Table buckets:
@@ -3696,8 +4138,9 @@ list_tables(Client, TableBucketARN, QueryMap, HeadersMap, Options0)
 %% Amazon S3 resources:
 %% https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html#manage-tags.
 %%
-%% Permissions For tables and table buckets, you must have the
-%% `s3tables:ListTagsForResource' permission to use this operation.
+%% Permissions For tables, table buckets, and S3 Storage Lens for Tables
+%% configurations, you must have the `s3tables:ListTagsForResource'
+%% permission to use this operation.
 -spec list_tags_for_resource(aws_client:aws_client(), binary() | list()) ->
     {ok, list_tags_for_resource_response(), tuple()} |
     {error, any()} |
@@ -3733,6 +4176,162 @@ list_tags_for_resource(Client, ResourceArn, QueryMap, HeadersMap, Options0)
     Query_ = [],
 
     request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc The `PutRows' operation writes rows to a channel of a table in
+%% Amazon S3 Tables, so that you can stream data into the table.
+%%
+%% The following limits apply to each request:
+%%
+%% The maximum payload size is 50 MiB (52,428,800 bytes). If the payload is
+%% larger, the request fails with a `BadRequestException' error.
+%%
+%% The maximum number of rows in a payload is 500,000. If the payload
+%% contains more rows, the request fails with a `BadRequestException'
+%% error.
+%%
+%% Only the `default' channel is supported. If you specify any other
+%% `channelId', the request fails with a `BadRequestException' error.
+%%
+%% You can gzip-compress the request body and set `Content-Encoding:
+%% gzip'. The 50 MiB limit applies to the request body and, if the body
+%% is compressed, also to the decompressed body. The data decoded from the
+%% payload is also limited to 50 MiB.
+%%
+%% To send Avro, set `payloadFormat' to `AVRO'. The payload of each
+%% request must be a single Apache Avro Object Container File (OCF) with at
+%% least one row. To write more files, send a separate request for each one.
+%% Each field of the writer schema must match a column of the table. The row
+%% limit counts the rows in the file.
+%%
+%% Permissions To use this operation, you must have all of the following
+%% permissions on the table. Amazon S3 Tables doesn't have a separate
+%% `s3tables:PutRows' permission.
+%%
+%% `s3tables:GetTableData'
+%%
+%% `s3tables:PutTableData'
+%%
+%% `s3tables:GetTableMetadataLocation'
+%%
+%% `s3tables:UpdateTableMetadataLocation'
+-spec put_rows(aws_client:aws_client(), put_rows_request()) ->
+    {ok, put_rows_response(), tuple()} |
+    {error, any()} |
+    {error, put_rows_errors(), tuple()}.
+put_rows(Client, Input) ->
+    put_rows(Client, Input, []).
+
+-spec put_rows(aws_client:aws_client(), put_rows_request(), proplists:proplist()) ->
+    {ok, put_rows_response(), tuple()} |
+    {error, any()} |
+    {error, put_rows_errors(), tuple()}.
+put_rows(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/tables/rows"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    HeadersMapping = [
+                       {<<"x-amz-sdk-checksum-algorithm">>, <<"checksumAlgorithm">>},
+                       {<<"x-amz-payload-format">>, <<"payloadFormat">>}
+                     ],
+    {Headers, Input1} = aws_request:build_headers(HeadersMapping, Input0),
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    QueryMapping = [
+                     {<<"channelId">>, <<"channelId">>},
+                     {<<"tableArn">>, <<"tableARN">>}
+                   ],
+    {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Creates a new Amazon S3 Storage Lens for Tables configuration, or
+%% replaces an existing configuration that has the same ID.
+%%
+%% A configuration reports daily metrics about how the data in your table
+%% buckets is stored, accessed, and maintained. For more information, see
+%% Gaining visibility into your S3 Tables storage activity and usage with
+%% Amazon S3 Storage Lens for Tables:
+%% https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens.html
+%% in the Amazon Simple Storage Service User Guide. For a complete list of S3
+%% Storage Lens for Tables metrics, see Amazon S3 Storage Lens for Tables
+%% metrics glossary:
+%% https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-metrics-glossary.html
+%% in the Amazon Simple Storage Service User Guide.
+%%
+%% The Amazon Web Services Region that you send the request to becomes the
+%% configuration's home Region, and you can't change it later. You
+%% can create a configuration only in a supported home Region.
+%%
+%% Permissions To use this operation, you must have the following
+%% permissions:
+%%
+%% `s3tables:PutStorageLensConfiguration'
+%%
+%% `s3tables:TagResource' – Required if you specify `tags'.
+%%
+%% `s3tables:UntagResource' – Required if the request removes tags from
+%% an existing configuration.
+%%
+%% `s3tables:CreateTableBucket' and `s3tables:PutTableBucketPolicy' –
+%% Required if you enable `storageLensTableDestination'. S3 Storage Lens
+%% uses them to create the Amazon Web Services managed table bucket
+%% `aws-s3' in your account.
+%%
+%% `organizations:DescribeOrganization' and
+%% `organizations:ListAWSServiceAccessForOrganization' – Required if you
+%% specify `awsOrg'.
+%%
+%% `organizations:ListDelegatedAdministrators' – Required if you specify
+%% `awsOrg' in a delegated administrator account.
+%%
+%% `iam:CreateServiceLinkedRole' – Required if you specify `awsOrg'
+%% and the service-linked role `AWSServiceRoleForS3StorageLens'
+%% doesn't exist in your account.
+%%
+%% For more information, see Setting Amazon S3 Storage Lens for Tables
+%% permissions:
+%% https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html
+%% in the Amazon Simple Storage Service User Guide.
+-spec put_storage_lens_configuration(aws_client:aws_client(), binary() | list(), put_storage_lens_configuration_request()) ->
+    {ok, put_storage_lens_configuration_response(), tuple()} |
+    {error, any()} |
+    {error, put_storage_lens_configuration_errors(), tuple()}.
+put_storage_lens_configuration(Client, StorageLensId, Input) ->
+    put_storage_lens_configuration(Client, StorageLensId, Input, []).
+
+-spec put_storage_lens_configuration(aws_client:aws_client(), binary() | list(), put_storage_lens_configuration_request(), proplists:proplist()) ->
+    {ok, put_storage_lens_configuration_response(), tuple()} |
+    {error, any()} |
+    {error, put_storage_lens_configuration_errors(), tuple()}.
+put_storage_lens_configuration(Client, StorageLensId, Input0, Options0) ->
+    Method = put,
+    Path = ["/storagelens/", aws_util:encode_uri(StorageLensId), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
 %% @doc Sets the encryption configuration for a table bucket.
 %%
@@ -4289,10 +4888,15 @@ rename_table(Client, Name, Namespace, TableBucketARN, Input0, Options0) ->
 %% and its initial state, and you track progress with
 %% `GetTableMigration'.
 %%
-%% The namespace must already exist, and a table with the specified name must
-%% not. The migration creates the table during planning and commits data to
-%% it as it runs. Until you call `CompleteTableMigration', you can read
-%% the table but you can't write to it. If the migration fails or is
+%% The namespace must already exist. If a table with the specified name
+%% already exists, the request fails with a `ConflictException'. The
+%% request has no client token. If a request times out, call
+%% `ListTableMigrations' to check whether the migration started before
+%% you retry.
+%%
+%% The migration creates the table during planning and commits data to it as
+%% it runs. Until you call `CompleteTableMigration', you can read the
+%% table, but you can't write to it. If the migration fails or is
 %% cancelled, the table and the data already committed to it remain.
 %%
 %% The migration first checks the source and the destination, and writes the
@@ -4301,18 +4905,17 @@ rename_table(Client, Name, Namespace, TableBucketARN, Input0, Options0) ->
 %% to `true', the migration waits in the `pendingReview' state so
 %% that you can review the reports, and continues only when you call
 %% `UpdateTableMigration' with `requestedState' set to `queued'.
-%% If you don't continue or cancel the migration within 30 days, the
-%% migration fails. Otherwise it continues to migrate the data, and writes
-%% the object migration report when the migration ends. If planning fails,
-%% the migration writes no object migration report.
+%% Otherwise, it continues to migrate the data, and writes the object
+%% migration report when the migration ends. If planning fails, the migration
+%% writes no object migration report.
 %%
 %% Permissions You must have the `s3tables:StartTableMigration'
 %% permission to use this operation.
 %%
 %% You must have the `iam:PassRole' permission on the role that you
 %% specify in `roleARN', with a condition that allows passing it to
-%% `migration.s3tables.amazonaws.com'. The associated resource is the
-%% table bucket.
+%% `migration.s3tables.amazonaws.com'. Set the
+%% `iam:AssociatedResourceArn' condition key to the table bucket ARN.
 %%
 %% If `destinationTable' specifies SSE-KMS encryption, you must have the
 %% `kms:DescribeKey' and `kms:GenerateDataKey' permissions on the KMS
@@ -4361,23 +4964,26 @@ start_table_migration(Client, Input0, Options0) ->
 %% the sync and its initial state, and you track progress with
 %% `GetTableMigration'.
 %%
-%% A sync uses the source, destination and data migration settings of the
+%% A sync uses the source, destination, and data migration settings of the
 %% table's migration, and plans the work and writes its reports in the
 %% same way as `StartTableMigration'. You can sync after a start or sync
-%% that succeeded, failed or was cancelled, if an earlier start or sync of
+%% that succeeded, failed, or was cancelled, if an earlier start or sync of
 %% the table has a valid plan (`hasValidPlan'). You can't sync a
 %% table while a start or sync is in progress for it, and you can sync a
-%% table until you call `CompleteTableMigration' for it. If a source
-%% object that an earlier migration migrated has since been overwritten, the
-%% sync fails.
+%% table until you call `CompleteTableMigration' for it.
+%%
+%% If you overwrite a source object after an earlier migration migrated it,
+%% the sync fails. If no earlier start or sync of the table has a valid plan,
+%% you can't sync the table. To migrate it again, delete the destination
+%% table and start a new migration.
 %%
 %% Permissions You must have the `s3tables:SyncTableMigration' permission
 %% to use this operation.
 %%
 %% You must have the `iam:PassRole' permission on the role that you
 %% specify in `roleARN', with a condition that allows passing it to
-%% `migration.s3tables.amazonaws.com'. The associated resource is the
-%% table.
+%% `migration.s3tables.amazonaws.com'. Set the
+%% `iam:AssociatedResourceArn' condition key to the table ARN.
 -spec sync_table_migration(aws_client:aws_client(), sync_table_migration_request()) ->
     {ok, sync_table_migration_response(), tuple()} |
     {error, any()} |
@@ -4422,8 +5028,9 @@ sync_table_migration(Client, Input0, Options0) ->
 %% Amazon S3 resources:
 %% https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html#manage-tags.
 %%
-%% Permissions For tables and table buckets, you must have the
-%% `s3tables:TagResource' permission to use this operation.
+%% Permissions For tables, table buckets, and S3 Storage Lens for Tables
+%% configurations, you must have the `s3tables:TagResource' permission to
+%% use this operation.
 -spec tag_resource(aws_client:aws_client(), binary() | list(), tag_resource_request()) ->
     {ok, tag_resource_response(), tuple()} |
     {error, any()} |
@@ -4466,8 +5073,9 @@ tag_resource(Client, ResourceArn, Input0, Options0) ->
 %% Amazon S3 resources:
 %% https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html#manage-tags.
 %%
-%% Permissions For tables and table buckets, you must have the
-%% `s3tables:UntagResource' permission to use this operation.
+%% Permissions For tables, table buckets, and S3 Storage Lens for Tables
+%% configurations, you must have the `s3tables:UntagResource' permission
+%% to use this operation.
 -spec untag_resource(aws_client:aws_client(), binary() | list(), untag_resource_request()) ->
     {ok, untag_resource_response(), tuple()} |
     {error, any()} |
@@ -4550,13 +5158,20 @@ update_table_metadata_location(Client, Name, Namespace, TableBucketARN, Input0, 
 %% of its destination table.
 %%
 %% Set `requestedState' to `queued' to continue a migration in the
-%% `pendingReview' state; the migration moves to `queued' or
-%% `migrating'. Set it to `cancelled' to cancel a migration in the
-%% `new', `planning', `pendingReview', `queued' or
-%% `migrating' state; the migration moves to `cancelling', finishes
-%% the work in progress, and then ends in the `cancelled' state, or in
-%% the `failed' state if any objects failed to migrate. Data that the
-%% migration already committed stays in the destination table.
+%% `pendingReview' state. The migration then moves to `queued' or
+%% `migrating'. Set it to `cancelled' to cancel a migration
+%% that's `new', `planning', `pendingReview', `queued',
+%% or `migrating'. A migration in the `new' state moves directly to
+%% `cancelled'. From the other states, the migration moves to
+%% `cancelling' and finishes the work in progress. It then ends in the
+%% `cancelled' state, or in the `failed' state if any objects failed
+%% to migrate. Data that the migration already committed stays in the
+%% destination table.
+%%
+%% If you request `queued' for a migration that's already
+%% `queued' or `migrating', the request fails with a
+%% `ConflictException'. From any other state except `pendingReview',
+%% it fails with a `BadRequestException'.
 %%
 %% Permissions You must have the `s3tables:UpdateTableMigration'
 %% permission to use this operation.

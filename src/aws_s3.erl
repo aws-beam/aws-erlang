@@ -108,6 +108,9 @@
          get_bucket_cors/2,
          get_bucket_cors/4,
          get_bucket_cors/5,
+         get_bucket_default_storage_class/2,
+         get_bucket_default_storage_class/4,
+         get_bucket_default_storage_class/5,
          get_bucket_encryption/2,
          get_bucket_encryption/4,
          get_bucket_encryption/5,
@@ -189,6 +192,9 @@
          get_object_torrent/3,
          get_object_torrent/5,
          get_object_torrent/6,
+         get_part/5,
+         get_part/7,
+         get_part/8,
          get_public_access_block/2,
          get_public_access_block/4,
          get_public_access_block/5,
@@ -242,6 +248,8 @@
          put_bucket_analytics_configuration/4,
          put_bucket_cors/3,
          put_bucket_cors/4,
+         put_bucket_default_storage_class/3,
+         put_bucket_default_storage_class/4,
          put_bucket_encryption/3,
          put_bucket_encryption/4,
          put_bucket_intelligent_tiering_configuration/3,
@@ -912,6 +920,13 @@
 
 
 %% Example:
+%% default_storage_class_configuration() :: #{
+%%   <<"DefaultStorageClass">> => list(any())
+%% }
+-type default_storage_class_configuration() :: #{binary() => any()}.
+
+
+%% Example:
 %% delete() :: #{
 %%   <<"Objects">> => list(object_identifier()),
 %%   <<"Quiet">> => boolean()
@@ -1312,6 +1327,20 @@
 %%   <<"ExpectedBucketOwner">> => string()
 %% }
 -type get_bucket_cors_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% get_bucket_default_storage_class_output() :: #{
+%%   <<"DefaultStorageClassConfiguration">> => default_storage_class_configuration()
+%% }
+-type get_bucket_default_storage_class_output() :: #{binary() => any()}.
+
+
+%% Example:
+%% get_bucket_default_storage_class_request() :: #{
+%%   <<"ExpectedBucketOwner">> => string()
+%% }
+-type get_bucket_default_storage_class_request() :: #{binary() => any()}.
 
 
 %% Example:
@@ -1833,6 +1862,46 @@
 %%   <<"RequestPayer">> => list(any())
 %% }
 -type get_object_torrent_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% get_part_output() :: #{
+%%   <<"AcceptRanges">> => string(),
+%%   <<"Body">> => binary(),
+%%   <<"BucketKeyEnabled">> => boolean(),
+%%   <<"ChecksumCRC32">> => string(),
+%%   <<"ChecksumCRC32C">> => string(),
+%%   <<"ChecksumCRC64NVME">> => string(),
+%%   <<"ChecksumMD5">> => string(),
+%%   <<"ChecksumSHA1">> => string(),
+%%   <<"ChecksumSHA256">> => string(),
+%%   <<"ChecksumSHA512">> => string(),
+%%   <<"ChecksumXXHASH128">> => string(),
+%%   <<"ChecksumXXHASH3">> => string(),
+%%   <<"ChecksumXXHASH64">> => string(),
+%%   <<"ContentLength">> => float(),
+%%   <<"ContentRange">> => string(),
+%%   <<"ETag">> => string(),
+%%   <<"MultipartUploadStatus">> => list(any()),
+%%   <<"RequestCharged">> => list(any()),
+%%   <<"SSEKMSKeyId">> => string(),
+%%   <<"ServerSideEncryption">> => list(any()),
+%%   <<"StorageClass">> => list(any()),
+%%   <<"VersionId">> => string()
+%% }
+-type get_part_output() :: #{binary() => any()}.
+
+
+%% Example:
+%% get_part_request() :: #{
+%%   <<"ChecksumMode">> => list(any()),
+%%   <<"ExpectedBucketOwner">> => string(),
+%%   <<"PartNumber">> := integer(),
+%%   <<"Range">> => string(),
+%%   <<"RequestPayer">> => list(any()),
+%%   <<"UploadId">> := string()
+%% }
+-type get_part_request() :: #{binary() => any()}.
 
 
 %% Example:
@@ -2651,6 +2720,10 @@
 -type no_such_key() :: #{}.
 
 %% Example:
+%% no_such_part() :: #{}
+-type no_such_part() :: #{}.
+
+%% Example:
 %% no_such_upload() :: #{}
 -type no_such_upload() :: #{}.
 
@@ -2947,6 +3020,16 @@
 %%   <<"ExpectedBucketOwner">> => string()
 %% }
 -type put_bucket_cors_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% put_bucket_default_storage_class_request() :: #{
+%%   <<"ChecksumAlgorithm">> => list(any()),
+%%   <<"ContentMD5">> => string(),
+%%   <<"DefaultStorageClassConfiguration">> := default_storage_class_configuration(),
+%%   <<"ExpectedBucketOwner">> => string()
+%% }
+-type put_bucket_default_storage_class_request() :: #{binary() => any()}.
 
 
 %% Example:
@@ -4036,6 +4119,12 @@
 
 -type get_object_attributes_errors() ::
     no_such_key().
+
+-type get_part_errors() ::
+    no_such_upload() | 
+    no_such_part() | 
+    no_such_bucket() | 
+    invalid_object_state().
 
 -type head_bucket_errors() ::
     not_found().
@@ -8339,6 +8428,73 @@ get_bucket_cors(Client, Bucket, QueryMap, HeadersMap, Options0)
 
     request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode, Bucket).
 
+%% @doc
+%% This operation is not supported for directory buckets.
+%%
+%% Returns the default storage class of the general purpose bucket. Amazon S3
+%% uses the default storage class for new objects that you write to the
+%% bucket without the `x-amz-storage-class' request header. If you
+%% haven't set a default storage class for the bucket, Amazon S3 returns
+%% `STANDARD'. For more information, see Setting the default storage
+%% class for a bucket:
+%% https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html
+%% in the Amazon S3 User Guide.
+%%
+%% To use this operation, you must have the
+%% `s3:GetBucketDefaultStorageClass' permission.
+%%
+%% The following operations are related to
+%% `GetBucketDefaultStorageClass':
+%%
+%% PutBucketDefaultStorageClass:
+%% https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketDefaultStorageClass.html
+%%
+%% PutObject:
+%% https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html
+%%
+%% CopyObject:
+%% https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html
+%%
+%% CreateMultipartUpload:
+%% https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html
+-spec get_bucket_default_storage_class(aws_client:aws_client(), binary() | list()) ->
+    {ok, get_bucket_default_storage_class_output(), tuple()} |
+    {error, any()}.
+get_bucket_default_storage_class(Client, Bucket)
+  when is_map(Client) ->
+    get_bucket_default_storage_class(Client, Bucket, #{}, #{}).
+
+-spec get_bucket_default_storage_class(aws_client:aws_client(), binary() | list(), map(), map()) ->
+    {ok, get_bucket_default_storage_class_output(), tuple()} |
+    {error, any()}.
+get_bucket_default_storage_class(Client, Bucket, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    get_bucket_default_storage_class(Client, Bucket, QueryMap, HeadersMap, []).
+
+-spec get_bucket_default_storage_class(aws_client:aws_client(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, get_bucket_default_storage_class_output(), tuple()} |
+    {error, any()}.
+get_bucket_default_storage_class(Client, Bucket, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/", aws_util:encode_uri(Bucket), "?default-storage-class"],
+
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers0 =
+      [
+        {<<"x-amz-expected-bucket-owner">>, maps:get(<<"x-amz-expected-bucket-owner">>, HeadersMap, undefined)}
+      ],
+    Headers = [H || {_, V} = H <- Headers0, V =/= undefined],
+
+    Query_ = [],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode, Bucket).
+
 %% @doc Returns the default encryption configuration for an Amazon S3 bucket.
 %%
 %% By default, all buckets have a
@@ -11129,6 +11285,212 @@ get_object_torrent(Client, Bucket, Key, QueryMap, HeadersMap, Options0)
         Result
     end.
 
+%% @doc Retrieves a single part of an in-progress or completed multipart
+%% upload.
+%%
+%% Before retrieving any part corresponding to an upload ID, a multipart
+%% upload must be
+%% initiated (see CreateMultipartUpload:
+%% https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html).
+%% In response to the initiate request, S3 returns an upload ID, a unique
+%% identifier that
+%% must be included in the `GetPart' request.
+%%
+%% Part numbers can be any number from 1 to 10,000, inclusive. A part number
+%% uniquely
+%% identifies a part and also defines its position within the object being
+%% created.
+%%
+%% The `GetPart' request must specify the full key name for the object.
+%% To retrieve a
+%% specific range of bytes from a part, use the `Range' header to specify
+%% the byte range (for
+%% example, `bytes=0-9').
+%%
+%% Both the virtual-hosted-style requests and the path-style requests are
+%% supported. For a virtual
+%% hosted-style request example, the object
+%% `photos/2006/February/sample.jpg' is
+%% specified as `/photos/2006/February/sample.jpg'. For a path-style
+%% request example,
+%% the object `photos/2006/February/sample.jpg' in the bucket named
+%% `examplebucket' is specified as
+%% `/examplebucket/photos/2006/February/sample.jpg'. For more
+%% information about request types, see HTTP Host Header Bucket
+%% Specification:
+%% https://docs.aws.amazon.com/AmazonS3/latest/dev/VirtualHosting.html#VirtualHostingSpecifyBucket
+%% in the Amazon S3 User Guide.
+%%
+%% Permissions
+%%
+%% General purpose bucket permissions - The
+%% `s3:GetObject' permission is required to use `GetPart' for
+%% unversioned objects or uploads. For versioned objects or uploads, the
+%% `s3:GetObjectVersion' permission is required instead. For all requests
+%% to
+%% in-progress multipart uploads, the `s3:GetIncompleteUpload' permission
+%% is
+%% also required. For more information, see Specifying permissions in a
+%% policy:
+%% https://docs.aws.amazon.com/AmazonS3/latest/dev/using-with-s3-actions.html
+%% in the Amazon S3 User Guide.
+%%
+%% Storage classes
+%%
+%% For completed multipart uploads, `GetPart' does not support retrieving
+%% a part from an object that is stored in the
+%% S3 Glacier Flexible Retrieval storage class, the S3 Glacier Deep Archive
+%% storage class, or the S3 Intelligent-Tiering storage class.
+%% Such requests will return an `InvalidObjectState' error. Restoring is
+%% not supported for `GetPart'. For more information about storage
+%% classes, see
+%% Using Amazon S3 storage classes:
+%% https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+%% in the Amazon S3 User Guide.
+%%
+%% Encryption
+%%
+%% Encryption request headers, like `x-amz-server-side-encryption',
+%% should not be sent
+%% for the `GetPart' requests, if your object uses server-side encryption
+%% with Amazon S3
+%% managed encryption keys (SSE-S3), server-side encryption with Key
+%% Management Service (KMS) keys (SSE-KMS), or
+%% dual-layer server-side encryption with Amazon Web Services KMS keys
+%% (DSSE-KMS). If you include the header in
+%% your `GetPart' requests for the object that uses these types of keys,
+%% you’ll get an
+%% HTTP `400 Bad Request' error.
+%%
+%% Server-side encryption with customer-provided keys (SSE-C) is not
+%% supported for
+%% `GetPart'.
+%%
+%% `GetPart' is only supported for Amazon S3 general purpose buckets. It
+%% is not supported for
+%% Amazon S3 on Outposts:
+%% https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3onOutposts.html,
+%% S3 directory buckets:
+%% https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-overview.html,
+%% and S3 Access Points:
+%% https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html.
+%%
+%% `GetPart' is only supported for multipart uploads that were initiated
+%% after
+%% November 29, 2026, 00:00 UTC. `GetPart' is also not supported for
+%% multipart uploads completed with
+%% non-consecutive part numbers. Use GetObject:
+%% https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html
+%% instead.
+%%
+%% The following operations are related to `GetPart':
+%%
+%% CreateMultipartUpload:
+%% https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html
+%%
+%% UploadPart:
+%% https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html
+%%
+%% CompleteMultipartUpload:
+%% https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html
+%%
+%% AbortMultipartUpload:
+%% https://docs.aws.amazon.com/AmazonS3/latest/API/API_AbortMultipartUpload.html
+%%
+%% ListParts:
+%% https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html
+%%
+%% ListMultipartUploads:
+%% https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListMultipartUploads.html
+%%
+%% You must URL encode any signed header values that contain spaces. For
+%% example, if your header value is `my file.txt', containing two spaces
+%% after `my', you must URL encode this value to `my%20%20file.txt'.
+-spec get_part(aws_client:aws_client(), binary() | list(), binary() | list(), binary() | list(), binary() | list()) ->
+    {ok, get_part_output(), tuple()} |
+    {error, any()} |
+    {error, get_part_errors(), tuple()}.
+get_part(Client, Bucket, Key, PartNumber, UploadId)
+  when is_map(Client) ->
+    get_part(Client, Bucket, Key, PartNumber, UploadId, #{}, #{}).
+
+-spec get_part(aws_client:aws_client(), binary() | list(), binary() | list(), binary() | list(), binary() | list(), map(), map()) ->
+    {ok, get_part_output(), tuple()} |
+    {error, any()} |
+    {error, get_part_errors(), tuple()}.
+get_part(Client, Bucket, Key, PartNumber, UploadId, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    get_part(Client, Bucket, Key, PartNumber, UploadId, QueryMap, HeadersMap, []).
+
+-spec get_part(aws_client:aws_client(), binary() | list(), binary() | list(), binary() | list(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, get_part_output(), tuple()} |
+    {error, any()} |
+    {error, get_part_errors(), tuple()}.
+get_part(Client, Bucket, Key, PartNumber, UploadId, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/", aws_util:encode_uri(Bucket), "/", aws_util:encode_multi_segment_uri(Key), "?part"],
+
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, true),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers0 =
+      [
+        {<<"x-amz-checksum-mode">>, maps:get(<<"x-amz-checksum-mode">>, HeadersMap, undefined)},
+        {<<"x-amz-expected-bucket-owner">>, maps:get(<<"x-amz-expected-bucket-owner">>, HeadersMap, undefined)},
+        {<<"Range">>, maps:get(<<"Range">>, HeadersMap, undefined)},
+        {<<"x-amz-request-payer">>, maps:get(<<"x-amz-request-payer">>, HeadersMap, undefined)}
+      ],
+    Headers = [H || {_, V} = H <- Headers0, V =/= undefined],
+
+    Query0_ =
+      [
+        {<<"partNumber">>, PartNumber},
+        {<<"uploadId">>, UploadId}
+      ],
+    Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
+
+    case request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode, Bucket) of
+      {ok, Body0, {_, ResponseHeaders, _} = Response} ->
+        ResponseHeadersParams =
+          [
+            {<<"accept-ranges">>, <<"AcceptRanges">>},
+            {<<"x-amz-server-side-encryption-bucket-key-enabled">>, <<"BucketKeyEnabled">>},
+            {<<"x-amz-checksum-crc32">>, <<"ChecksumCRC32">>},
+            {<<"x-amz-checksum-crc32c">>, <<"ChecksumCRC32C">>},
+            {<<"x-amz-checksum-crc64nvme">>, <<"ChecksumCRC64NVME">>},
+            {<<"x-amz-checksum-md5">>, <<"ChecksumMD5">>},
+            {<<"x-amz-checksum-sha1">>, <<"ChecksumSHA1">>},
+            {<<"x-amz-checksum-sha256">>, <<"ChecksumSHA256">>},
+            {<<"x-amz-checksum-sha512">>, <<"ChecksumSHA512">>},
+            {<<"x-amz-checksum-xxhash128">>, <<"ChecksumXXHASH128">>},
+            {<<"x-amz-checksum-xxhash3">>, <<"ChecksumXXHASH3">>},
+            {<<"x-amz-checksum-xxhash64">>, <<"ChecksumXXHASH64">>},
+            {<<"Content-Length">>, <<"ContentLength">>},
+            {<<"Content-Range">>, <<"ContentRange">>},
+            {<<"ETag">>, <<"ETag">>},
+            {<<"x-amz-multipart-upload-status">>, <<"MultipartUploadStatus">>},
+            {<<"x-amz-request-charged">>, <<"RequestCharged">>},
+            {<<"x-amz-server-side-encryption-aws-kms-key-id">>, <<"SSEKMSKeyId">>},
+            {<<"x-amz-server-side-encryption">>, <<"ServerSideEncryption">>},
+            {<<"x-amz-storage-class">>, <<"StorageClass">>},
+            {<<"x-amz-version-id">>, <<"VersionId">>}
+          ],
+        FoldFun = fun({Name_, Key_}, Acc_) ->
+                      case lists:keyfind(Name_, 1, ResponseHeaders) of
+                        false -> Acc_;
+                        {_, Value_} -> Acc_#{Key_ => Value_}
+                      end
+                  end,
+        Body = lists:foldl(FoldFun, Body0, ResponseHeadersParams),
+        {ok, Body, Response};
+      Result ->
+        Result
+    end.
+
 %% @doc
 %% This operation is not supported for directory buckets.
 %%
@@ -13714,6 +14076,77 @@ put_bucket_cors(Client, Bucket, Input0, Options0) ->
     Options = [{send_body_as_binary, SendBodyAsBinary},
                {receive_body_as_binary, ReceiveBodyAsBinary},
                {append_sha256_content_hash, true}
+               | Options2],
+
+    HeadersMapping = [
+                       {<<"x-amz-sdk-checksum-algorithm">>, <<"ChecksumAlgorithm">>},
+                       {<<"Content-MD5">>, <<"ContentMD5">>},
+                       {<<"x-amz-expected-bucket-owner">>, <<"ExpectedBucketOwner">>}
+                     ],
+    {Headers, Input1} = aws_request:build_headers(HeadersMapping, Input0),
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode, Bucket).
+
+%% @doc
+%% This operation is not supported for directory buckets.
+%%
+%% Sets the default storage class of the general purpose bucket. Amazon S3
+%% uses the default storage class for new objects that you write to the
+%% bucket without the `x-amz-storage-class' request header. A storage
+%% class that you specify on the write request takes precedence over the
+%% bucket default. For more information, see Setting the default storage
+%% class for a bucket:
+%% https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html
+%% in the Amazon S3 User Guide.
+%%
+%% Changing the default storage class applies only to objects that you write
+%% after you change it. Amazon S3 doesn't change the storage class of
+%% objects that are already in the bucket. There is no operation to delete
+%% the default storage class. To revert the bucket to its original default,
+%% set the storage class to `STANDARD'.
+%%
+%% To use this operation, you must have the
+%% `s3:PutBucketDefaultStorageClass' permission.
+%%
+%% The following operations are related to
+%% `PutBucketDefaultStorageClass':
+%%
+%% GetBucketDefaultStorageClass:
+%% https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketDefaultStorageClass.html
+%%
+%% PutObject:
+%% https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html
+%%
+%% CopyObject:
+%% https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html
+%%
+%% CreateMultipartUpload:
+%% https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html
+-spec put_bucket_default_storage_class(aws_client:aws_client(), binary() | list(), put_bucket_default_storage_class_request()) ->
+    {ok, undefined, tuple()} |
+    {error, any()}.
+put_bucket_default_storage_class(Client, Bucket, Input) ->
+    put_bucket_default_storage_class(Client, Bucket, Input, []).
+
+-spec put_bucket_default_storage_class(aws_client:aws_client(), binary() | list(), put_bucket_default_storage_class_request(), proplists:proplist()) ->
+    {ok, undefined, tuple()} |
+    {error, any()}.
+put_bucket_default_storage_class(Client, Bucket, Input0, Options0) ->
+    Method = put,
+    Path = ["/", aws_util:encode_uri(Bucket), "?default-storage-class"],
+
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
                | Options2],
 
     HeadersMapping = [

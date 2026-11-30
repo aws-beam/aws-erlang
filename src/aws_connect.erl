@@ -1698,6 +1698,15 @@
 
 
 %% Example:
+%% auto_evaluation_participant_selection() :: #{
+%%   <<"ParticipantIdentifiers">> => list(string()),
+%%   <<"ParticipantType">> => list(any()),
+%%   <<"SelectionMode">> => list(any())
+%% }
+-type auto_evaluation_participant_selection() :: #{binary() => any()}.
+
+
+%% Example:
 %% automatic_fail_configuration() :: #{
 %%   <<"TargetSection">> => string()
 %% }
@@ -3374,6 +3383,7 @@
 %%   <<"LastModifiedTime">> => non_neg_integer(),
 %%   <<"Name">> := string(),
 %%   <<"Status">> => list(any()),
+%%   <<"SyntheticCustomerConfiguration">> => synthetic_customer_configuration(),
 %%   <<"Tags">> => map(),
 %%   <<"TestCaseId">> => string()
 %% }
@@ -5310,6 +5320,7 @@
 %%   <<"AIVersion">> => string(),
 %%   <<"ActiveVersion">> => integer(),
 %%   <<"AutoEvaluationEnabled">> => boolean(),
+%%   <<"AutomatedParticipantRole">> => list(any()),
 %%   <<"ContactInteractionType">> => list(any()),
 %%   <<"CreatedBy">> => string(),
 %%   <<"CreatedTime">> => non_neg_integer(),
@@ -5392,6 +5403,7 @@
 
 %% Example:
 %% evaluation_form_target_configuration() :: #{
+%%   <<"AutomatedParticipantRole">> => list(any()),
 %%   <<"ContactInteractionType">> => list(any())
 %% }
 -type evaluation_form_target_configuration() :: #{binary() => any()}.
@@ -5670,6 +5682,7 @@
 %% execution_record() :: #{
 %%   <<"ObservationId">> => string(),
 %%   <<"Record">> => string(),
+%%   <<"RecordType">> => list(any()),
 %%   <<"Status">> => list(any()),
 %%   <<"Timestamp">> => non_neg_integer()
 %% }
@@ -9585,6 +9598,21 @@
 
 
 %% Example:
+%% scenario_known_input() :: #{
+%%   <<"InputName">> => string(),
+%%   <<"InputValue">> => string()
+%% }
+-type scenario_known_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% scenario_stop_conditions() :: #{
+%%   <<"MaxTurns">> => integer()
+%% }
+-type scenario_stop_conditions() :: #{binary() => any()}.
+
+
+%% Example:
 %% search_agent_statuses_request() :: #{
 %%   <<"InstanceId">> := string(),
 %%   <<"MaxResults">> => integer(),
@@ -10583,6 +10611,7 @@
 %%   <<"AutoEvaluationConfiguration">> => auto_evaluation_configuration(),
 %%   <<"ClientToken">> => string(),
 %%   <<"ContactId">> := string(),
+%%   <<"ContactParticipant">> => evaluation_contact_participant(),
 %%   <<"EvaluationFormId">> := string(),
 %%   <<"Tags">> => map()
 %% }
@@ -10942,7 +10971,8 @@
 
 %% Example:
 %% submit_auto_evaluation_action_definition() :: #{
-%%   <<"EvaluationFormId">> => string()
+%%   <<"EvaluationFormId">> => string(),
+%%   <<"ParticipantSelection">> => auto_evaluation_participant_selection()
 %% }
 -type submit_auto_evaluation_action_definition() :: #{binary() => any()}.
 
@@ -10998,6 +11028,41 @@
 %% Example:
 %% suspend_contact_recording_response() :: #{}
 -type suspend_contact_recording_response() :: #{}.
+
+
+%% Example:
+%% synthetic_customer_configuration() :: #{
+%%   <<"Enabled">> => boolean(),
+%%   <<"Persona">> => synthetic_customer_persona(),
+%%   <<"Scenario">> => synthetic_customer_scenario()
+%% }
+-type synthetic_customer_configuration() :: #{binary() => any()}.
+
+
+%% Example:
+%% synthetic_customer_persona() :: #{
+%%   <<"CommunicationStyle">> => list(any()),
+%%   <<"Cooperativeness">> => list(any()),
+%%   <<"DomainKnowledge">> => string(),
+%%   <<"EmotionalState">> => list(any()),
+%%   <<"Language">> => string(),
+%%   <<"Name">> => string(),
+%%   <<"Voice">> => string(),
+%%   <<"VoiceEngine">> => list(any())
+%% }
+-type synthetic_customer_persona() :: #{binary() => any()}.
+
+
+%% Example:
+%% synthetic_customer_scenario() :: #{
+%%   <<"ExpectedOutcome">> => string(),
+%%   <<"Goal">> => string(),
+%%   <<"InitialQuery">> => string(),
+%%   <<"KnownInputs">> => list(scenario_known_input()),
+%%   <<"Name">> => string(),
+%%   <<"StopConditions">> => scenario_stop_conditions()
+%% }
+-type synthetic_customer_scenario() :: #{binary() => any()}.
 
 
 %% Example:
@@ -11169,6 +11234,7 @@
 %%   <<"LastModifiedTime">> => non_neg_integer(),
 %%   <<"Name">> => string(),
 %%   <<"Status">> => list(any()),
+%%   <<"SyntheticCustomerConfiguration">> => synthetic_customer_configuration(),
 %%   <<"Tags">> => map(),
 %%   <<"TestCaseSha256">> => string()
 %% }
@@ -12038,7 +12104,8 @@
 %%   <<"LastModifiedRegion">> => string(),
 %%   <<"LastModifiedTime">> => non_neg_integer(),
 %%   <<"Name">> => string(),
-%%   <<"Status">> => list(any())
+%%   <<"Status">> => list(any()),
+%%   <<"SyntheticCustomerConfiguration">> => synthetic_customer_configuration()
 %% }
 -type update_test_case_request() :: #{binary() => any()}.
 
@@ -12586,7 +12653,8 @@
 %% voice_call_entry_point_parameters() :: #{
 %%   <<"DestinationPhoneNumber">> => string(),
 %%   <<"FlowId">> => string(),
-%%   <<"SourcePhoneNumber">> => string()
+%%   <<"SourcePhoneNumber">> => string(),
+%%   <<"TranscriptionLanguageCodes">> => list(string())
 %% }
 -type voice_call_entry_point_parameters() :: #{binary() => any()}.
 

@@ -1242,6 +1242,7 @@
 %% Example:
 %% hook_result_summary() :: #{
 %%   <<"FailureMode">> => list(any()),
+%%   <<"HookCategory">> => list(any()),
 %%   <<"HookExecutionTarget">> => string(),
 %%   <<"HookResultId">> => string(),
 %%   <<"HookStatusReason">> => string(),
@@ -1357,6 +1358,7 @@
 
 %% Example:
 %% list_hook_results_input() :: #{
+%%   <<"HookCategory">> => list(any()),
 %%   <<"NextToken">> => string(),
 %%   <<"Status">> => list(any()),
 %%   <<"TargetId">> => string(),
@@ -4742,6 +4744,16 @@ list_generated_templates(Client, Input, Options)
 %%
 %% `TargetId' and `TargetType': Returns summaries for a specific
 %% Hook invocation target.
+%%
+%% `HookCategory' only: Returns summaries for the specified category.
+%%
+%% `HookCategory', `TargetId', and `TargetType' set to
+%% `CHANGE_SET': Returns summaries for the specified category and change
+%% set.
+%%
+%% A response can contain no results and a `NextToken'. Continue calling
+%% with
+%% `NextToken' until no token is returned.
 -spec list_hook_results(aws_client:aws_client(), list_hook_results_input()) ->
     {ok, list_hook_results_output(), tuple()} |
     {error, any()} |

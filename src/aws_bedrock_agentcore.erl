@@ -7,20 +7,30 @@
 %% Services services.
 -module(aws_bedrock_agentcore).
 
--export([batch_create_memory_records/3,
+-export([authorize_payment_intent/2,
+         authorize_payment_intent/3,
+         batch_create_memory_records/3,
          batch_create_memory_records/4,
          batch_delete_memory_records/3,
          batch_delete_memory_records/4,
          batch_update_memory_records/3,
          batch_update_memory_records/4,
+         cancel_payment_intent/2,
+         cancel_payment_intent/3,
+         capture_payment_intent/2,
+         capture_payment_intent/3,
          complete_resource_token_auth/2,
          complete_resource_token_auth/3,
          create_a_b_test/2,
          create_a_b_test/3,
+         create_buyer_approval_url/2,
+         create_buyer_approval_url/3,
          create_event/3,
          create_event/4,
          create_payment_instrument/2,
          create_payment_instrument/3,
+         create_payment_intent/2,
+         create_payment_intent/3,
          create_payment_session/2,
          create_payment_session/3,
          delete_a_b_test/3,
@@ -74,6 +84,8 @@
          get_payment_instrument/3,
          get_payment_instrument_balance/2,
          get_payment_instrument_balance/3,
+         get_payment_intent/2,
+         get_payment_intent/3,
          get_payment_session/2,
          get_payment_session/3,
          get_recommendation/2,
@@ -93,6 +105,8 @@
          get_workload_access_token_for_user_id/3,
          ingest_data/3,
          ingest_data/4,
+         initiate_payment_intent/2,
+         initiate_payment_intent/3,
          invoke_agent_runtime/3,
          invoke_agent_runtime/4,
          invoke_agent_runtime_command/3,
@@ -289,9 +303,29 @@
 %% Example:
 %% amount() :: #{
 %%   <<"currency">> => list(any()),
-%%   <<"value">> => [string()]
+%%   <<"value">> => string()
 %% }
 -type amount() :: #{binary() => any()}.
+
+
+%% Example:
+%% authorize_payment_intent_request() :: #{
+%%   <<"agentName">> => string(),
+%%   <<"clientToken">> => string(),
+%%   <<"partnerCallbackResult">> => string(),
+%%   <<"paymentIntentId">> := string(),
+%%   <<"paymentManagerArn">> := string(),
+%%   <<"userId">> => string()
+%% }
+-type authorize_payment_intent_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% authorize_payment_intent_response() :: #{
+%%   <<"capture">> => capture(),
+%%   <<"paymentIntent">> => payment_intent()
+%% }
+-type authorize_payment_intent_response() :: #{binary() => any()}.
 
 
 %% Example:
@@ -484,6 +518,56 @@
 %%   <<"status">> => list(any())
 %% }
 -type browser_session_summary() :: #{binary() => any()}.
+
+
+%% Example:
+%% cancel_payment_intent_request() :: #{
+%%   <<"agentName">> => string(),
+%%   <<"clientToken">> => string(),
+%%   <<"paymentIntentId">> := string(),
+%%   <<"paymentManagerArn">> := string(),
+%%   <<"userId">> => string()
+%% }
+-type cancel_payment_intent_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% cancel_payment_intent_response() :: #{
+%%   <<"paymentIntent">> => payment_intent()
+%% }
+-type cancel_payment_intent_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% capture() :: #{
+%%   <<"captureAmount">> => payment_intent_amount(),
+%%   <<"captureId">> => string(),
+%%   <<"createdAt">> => non_neg_integer(),
+%%   <<"partnerCaptureReference">> => string(),
+%%   <<"status">> => list(any()),
+%%   <<"updatedAt">> => non_neg_integer()
+%% }
+-type capture() :: #{binary() => any()}.
+
+
+%% Example:
+%% capture_payment_intent_request() :: #{
+%%   <<"agentName">> => string(),
+%%   <<"captureAmount">> => payment_intent_amount(),
+%%   <<"clientToken">> => string(),
+%%   <<"paymentIntentId">> := string(),
+%%   <<"paymentManagerArn">> := string(),
+%%   <<"userId">> => string()
+%% }
+-type capture_payment_intent_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% capture_payment_intent_response() :: #{
+%%   <<"capture">> => capture(),
+%%   <<"paymentIntent">> => payment_intent()
+%% }
+-type capture_payment_intent_response() :: #{binary() => any()}.
 
 
 %% Example:
@@ -724,6 +808,28 @@
 
 
 %% Example:
+%% create_buyer_approval_url_request() :: #{
+%%   <<"agentName">> => string(),
+%%   <<"clientToken">> => string(),
+%%   <<"parentOrigin">> := string(),
+%%   <<"paymentIntentId">> := string(),
+%%   <<"paymentManagerArn">> := string(),
+%%   <<"userId">> => string()
+%% }
+-type create_buyer_approval_url_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_buyer_approval_url_response() :: #{
+%%   <<"buyerApprovalUrl">> => string(),
+%%   <<"expiresAt">> => non_neg_integer(),
+%%   <<"paymentIntentId">> => string(),
+%%   <<"paymentIntentVersion">> => integer()
+%% }
+-type create_buyer_approval_url_response() :: #{binary() => any()}.
+
+
+%% Example:
 %% create_event_input() :: #{
 %%   <<"actorId">> := string(),
 %%   <<"branch">> => branch(),
@@ -763,6 +869,26 @@
 %%   <<"paymentInstrument">> => payment_instrument()
 %% }
 -type create_payment_instrument_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_payment_intent_request() :: #{
+%%   <<"agentName">> => string(),
+%%   <<"captureStrategy">> := list(any()),
+%%   <<"checkoutDetails">> := payment_intent_checkout_details(),
+%%   <<"clientToken">> => string(),
+%%   <<"paymentConnectorId">> := string(),
+%%   <<"paymentManagerArn">> := string(),
+%%   <<"userId">> => string()
+%% }
+-type create_payment_intent_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_payment_intent_response() :: #{
+%%   <<"paymentIntent">> => payment_intent()
+%% }
+-type create_payment_intent_response() :: #{binary() => any()}.
 
 
 %% Example:
@@ -1601,6 +1727,23 @@
 
 
 %% Example:
+%% get_payment_intent_request() :: #{
+%%   <<"agentName">> => string(),
+%%   <<"paymentIntentId">> := string(),
+%%   <<"paymentManagerArn">> := string(),
+%%   <<"userId">> => string()
+%% }
+-type get_payment_intent_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% get_payment_intent_response() :: #{
+%%   <<"paymentIntent">> => payment_intent()
+%% }
+-type get_payment_intent_response() :: #{binary() => any()}.
+
+
+%% Example:
 %% get_payment_session_request() :: #{
 %%   <<"agentName">> => string(),
 %%   <<"paymentManagerArn">> := string(),
@@ -2056,6 +2199,28 @@
 %%   <<"sessionId">> => string()
 %% }
 -type ingest_data_output() :: #{binary() => any()}.
+
+
+%% Example:
+%% initiate_payment_intent_request() :: #{
+%%   <<"agentName">> => string(),
+%%   <<"clientToken">> => string(),
+%%   <<"paymentIntentId">> := string(),
+%%   <<"paymentManagerArn">> := string(),
+%%   <<"userId">> => string()
+%% }
+-type initiate_payment_intent_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% initiate_payment_intent_response() :: #{
+%%   <<"partnerIntentData">> => any(),
+%%   <<"partnerIntentReference">> => string(),
+%%   <<"paymentConnectorId">> => string(),
+%%   <<"paymentIntentId">> => string(),
+%%   <<"paymentManagerArn">> => string()
+%% }
+-type initiate_payment_intent_response() :: #{binary() => any()}.
 
 
 %% Example:
@@ -2713,6 +2878,14 @@
 
 
 %% Example:
+%% merchant() :: #{
+%%   <<"name">> => string(),
+%%   <<"website">> => string()
+%% }
+-type merchant() :: #{binary() => any()}.
+
+
+%% Example:
 %% message_metadata() :: #{
 %%   <<"eventId">> => [string()],
 %%   <<"messageIndex">> => [integer()]
@@ -2855,6 +3028,20 @@
 %% }
 -type online_evaluation_trace_config() :: #{binary() => any()}.
 
+%% Example:
+%% pay_pal_token_request_input() :: #{}
+-type pay_pal_token_request_input() :: #{}.
+
+
+%% Example:
+%% pay_pal_token_response_output() :: #{
+%%   <<"bearerToken">> => string(),
+%%   <<"environment">> => list(any()),
+%%   <<"scope">> => string(),
+%%   <<"tokenExpiry">> => [float()]
+%% }
+-type pay_pal_token_response_output() :: #{binary() => any()}.
+
 
 %% Example:
 %% payment_instrument() :: #{
@@ -2883,6 +3070,66 @@
 %%   <<"userId">> => string()
 %% }
 -type payment_instrument_summary() :: #{binary() => any()}.
+
+
+%% Example:
+%% payment_intent() :: #{
+%%   <<"authorizedAmount">> => payment_intent_amount(),
+%%   <<"buyerApprovalStatus">> => list(any()),
+%%   <<"captureStrategy">> => list(any()),
+%%   <<"capturedAmount">> => payment_intent_amount(),
+%%   <<"captures">> => list(capture()),
+%%   <<"checkoutDetails">> => payment_intent_checkout_details(),
+%%   <<"createdAt">> => non_neg_integer(),
+%%   <<"partnerAuthorizationReference">> => string(),
+%%   <<"partnerIntentReference">> => string(),
+%%   <<"paymentConnectorId">> => string(),
+%%   <<"paymentIntentId">> => string(),
+%%   <<"paymentManagerArn">> => string(),
+%%   <<"status">> => list(any()),
+%%   <<"updatedAt">> => non_neg_integer(),
+%%   <<"version">> => integer()
+%% }
+-type payment_intent() :: #{binary() => any()}.
+
+
+%% Example:
+%% payment_intent_amount() :: #{
+%%   <<"currency">> => list(any()),
+%%   <<"value">> => string()
+%% }
+-type payment_intent_amount() :: #{binary() => any()}.
+
+
+%% Example:
+%% payment_intent_amount_breakdown() :: #{
+%%   <<"discount">> => payment_intent_amount(),
+%%   <<"shipping">> => payment_intent_amount(),
+%%   <<"tax">> => payment_intent_amount()
+%% }
+-type payment_intent_amount_breakdown() :: #{binary() => any()}.
+
+
+%% Example:
+%% payment_intent_checkout_details() :: #{
+%%   <<"amountBreakdown">> => payment_intent_amount_breakdown(),
+%%   <<"amountMode">> => list(any()),
+%%   <<"lineItems">> => list(payment_line_item()),
+%%   <<"merchant">> => merchant(),
+%%   <<"referenceId">> => string(),
+%%   <<"returnUrl">> => string(),
+%%   <<"totalAmount">> => payment_intent_amount()
+%% }
+-type payment_intent_checkout_details() :: #{binary() => any()}.
+
+
+%% Example:
+%% payment_line_item() :: #{
+%%   <<"amount">> => payment_intent_amount(),
+%%   <<"quantity">> => [integer()],
+%%   <<"sku">> => string()
+%% }
+-type payment_line_item() :: #{binary() => any()}.
 
 
 %% Example:
@@ -3561,6 +3808,18 @@
 %% }
 -type stripe_privy_token_response_output() :: #{binary() => any()}.
 
+%% Example:
+%% stripe_token_request_input() :: #{}
+-type stripe_token_request_input() :: #{}.
+
+
+%% Example:
+%% stripe_token_response_output() :: #{
+%%   <<"bearerToken">> => string(),
+%%   <<"publishableKey">> => string()
+%% }
+-type stripe_token_response_output() :: #{binary() => any()}.
+
 
 %% Example:
 %% subscription_required_exception() :: #{
@@ -3932,6 +4191,14 @@
 %% }
 -type web_search_user_location() :: #{binary() => any()}.
 
+-type authorize_payment_intent_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
 -type batch_create_memory_records_errors() ::
     validation_exception() | 
     throttled_exception() | 
@@ -3956,6 +4223,22 @@
     resource_not_found_exception() | 
     access_denied_exception().
 
+-type cancel_payment_intent_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type capture_payment_intent_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
 -type complete_resource_token_auth_errors() ::
     validation_exception() | 
     unauthorized_exception() | 
@@ -3969,6 +4252,14 @@
     unauthorized_exception() | 
     throttling_exception() | 
     service_quota_exceeded_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type create_buyer_approval_url_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
     internal_server_exception() | 
     conflict_exception() | 
     access_denied_exception().
@@ -3987,6 +4278,15 @@
     validation_exception() | 
     throttling_exception() | 
     subscription_required_exception() | 
+    service_quota_exceeded_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type create_payment_intent_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
     service_quota_exceeded_exception() | 
     resource_not_found_exception() | 
     internal_server_exception() | 
@@ -4174,6 +4474,13 @@
     internal_server_exception() | 
     access_denied_exception().
 
+-type get_payment_intent_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
 -type get_payment_session_errors() ::
     validation_exception() | 
     throttling_exception() | 
@@ -4242,6 +4549,14 @@
     service_quota_exceeded_exception() | 
     service_exception() | 
     resource_not_found_exception() | 
+    access_denied_exception().
+
+-type initiate_payment_intent_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
     access_denied_exception().
 
 -type invoke_agent_runtime_errors() ::
@@ -4560,6 +4875,58 @@
 %% API
 %%====================================================================
 
+%% @doc Authorize a payment intent with its stored payment connector.
+%%
+%% Completes provider authorization and transitions the intent to AUTHORIZED
+%% (captureStrategy=FUTURE — funds held) or CAPTURED (captureStrategy=INSTANT
+%% — funds captured).
+%% For Stripe this is a server-side verify of the browser-confirmed
+%% authorization; for
+%% PayPal/Amazon Pay it is a mandatory server call that produces the
+%% authorization/charge-permission.
+%%
+%% The partnerCallbackResult varies by partner:
+%% - Stripe: not required (confirmed client-side)
+%% - PayPal: not required
+%% - Amazon Pay: amazonCheckoutSessionId (required)
+%%
+%% Authentication: IAM or OAuth
+-spec authorize_payment_intent(aws_client:aws_client(), authorize_payment_intent_request()) ->
+    {ok, authorize_payment_intent_response(), tuple()} |
+    {error, any()} |
+    {error, authorize_payment_intent_errors(), tuple()}.
+authorize_payment_intent(Client, Input) ->
+    authorize_payment_intent(Client, Input, []).
+
+-spec authorize_payment_intent(aws_client:aws_client(), authorize_payment_intent_request(), proplists:proplist()) ->
+    {ok, authorize_payment_intent_response(), tuple()} |
+    {error, any()} |
+    {error, authorize_payment_intent_errors(), tuple()}.
+authorize_payment_intent(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/payments/authorizePaymentIntent"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    HeadersMapping = [
+                       {<<"X-Amzn-Bedrock-AgentCore-Payments-Agent-Name">>, <<"agentName">>},
+                       {<<"X-Amzn-Bedrock-AgentCore-Payments-User-Id">>, <<"userId">>}
+                     ],
+    {Headers, Input1} = aws_request:build_headers(HeadersMapping, Input0),
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
 %% @doc Creates multiple memory records in a single batch operation for the
 %% specified memory with custom content.
 -spec batch_create_memory_records(aws_client:aws_client(), binary() | list(), batch_create_memory_records_input()) ->
@@ -4665,6 +5032,109 @@ batch_update_memory_records(Client, MemoryId, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
+%% @doc Cancel a payment intent.
+%%
+%% Cancels an intent that has not been captured: a pre-authorization intent
+%% is abandoned
+%% (CANCELLED), and an authorized (held) intent has its authorization
+%% released / voided.
+%% Terminal intents (CAPTURED, FAILED, already CANCELLED) cannot be
+%% cancelled.
+%%
+%% Authentication: IAM or OAuth
+-spec cancel_payment_intent(aws_client:aws_client(), cancel_payment_intent_request()) ->
+    {ok, cancel_payment_intent_response(), tuple()} |
+    {error, any()} |
+    {error, cancel_payment_intent_errors(), tuple()}.
+cancel_payment_intent(Client, Input) ->
+    cancel_payment_intent(Client, Input, []).
+
+-spec cancel_payment_intent(aws_client:aws_client(), cancel_payment_intent_request(), proplists:proplist()) ->
+    {ok, cancel_payment_intent_response(), tuple()} |
+    {error, any()} |
+    {error, cancel_payment_intent_errors(), tuple()}.
+cancel_payment_intent(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/payments/cancelPaymentIntent"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    HeadersMapping = [
+                       {<<"X-Amzn-Bedrock-AgentCore-Payments-Agent-Name">>, <<"agentName">>},
+                       {<<"X-Amzn-Bedrock-AgentCore-Payments-User-Id">>, <<"userId">>}
+                     ],
+    {Headers, Input1} = aws_request:build_headers(HeadersMapping, Input0),
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Capture previously-authorized funds for a payment intent (FUTURE
+%% capture strategy).
+%%
+%% Settles funds held at Authorize using the intent's
+%% partnerAuthorizationReference.
+%% Transitions the intent to CAPTURED (full/final) or PARTIALLY_CAPTURED. Not
+%% used for
+%% INSTANT intents (already captured at Authorize). Supported for Stripe and
+%% PayPal.
+%%
+%% If the provider accepts the capture but has not settled it yet (e.g.
+%% PayPal capture status
+%% PENDING), the capture is returned with status CAPTURE_PENDING, it is not
+%% counted in the intent's
+%% capturedAmount, and the intent status is unchanged. Do not retry with a
+%% new clientToken: the
+%% capture already exists at the provider. Any later CapturePaymentIntent
+%% call first refreshes
+%% pending captures, and GetPaymentIntent lists them.
+%%
+%% Authentication: IAM or OAuth
+-spec capture_payment_intent(aws_client:aws_client(), capture_payment_intent_request()) ->
+    {ok, capture_payment_intent_response(), tuple()} |
+    {error, any()} |
+    {error, capture_payment_intent_errors(), tuple()}.
+capture_payment_intent(Client, Input) ->
+    capture_payment_intent(Client, Input, []).
+
+-spec capture_payment_intent(aws_client:aws_client(), capture_payment_intent_request(), proplists:proplist()) ->
+    {ok, capture_payment_intent_response(), tuple()} |
+    {error, any()} |
+    {error, capture_payment_intent_errors(), tuple()}.
+capture_payment_intent(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/payments/capturePaymentIntent"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    HeadersMapping = [
+                       {<<"X-Amzn-Bedrock-AgentCore-Payments-Agent-Name">>, <<"agentName">>},
+                       {<<"X-Amzn-Bedrock-AgentCore-Payments-User-Id">>, <<"userId">>}
+                     ],
+    {Headers, Input1} = aws_request:build_headers(HeadersMapping, Input0),
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
 %% @doc Confirms the user authentication session for obtaining OAuth2.0
 %% tokens for a resource.
 -spec complete_resource_token_auth(aws_client:aws_client(), complete_resource_token_auth_request()) ->
@@ -4738,6 +5208,46 @@ create_a_b_test(Client, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
+%% @doc Create an opaque URL for collecting buyer approval of the current
+%% PaymentIntent version.
+%%
+%% Authentication: IAM or OAuth
+-spec create_buyer_approval_url(aws_client:aws_client(), create_buyer_approval_url_request()) ->
+    {ok, create_buyer_approval_url_response(), tuple()} |
+    {error, any()} |
+    {error, create_buyer_approval_url_errors(), tuple()}.
+create_buyer_approval_url(Client, Input) ->
+    create_buyer_approval_url(Client, Input, []).
+
+-spec create_buyer_approval_url(aws_client:aws_client(), create_buyer_approval_url_request(), proplists:proplist()) ->
+    {ok, create_buyer_approval_url_response(), tuple()} |
+    {error, any()} |
+    {error, create_buyer_approval_url_errors(), tuple()}.
+create_buyer_approval_url(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/payments/createBuyerApprovalUrl"],
+    SuccessStatusCode = 201,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    HeadersMapping = [
+                       {<<"X-Amzn-Bedrock-AgentCore-Payments-Agent-Name">>, <<"agentName">>},
+                       {<<"X-Amzn-Bedrock-AgentCore-Payments-User-Id">>, <<"userId">>}
+                     ],
+    {Headers, Input1} = aws_request:build_headers(HeadersMapping, Input0),
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
 %% @doc Creates an event in an AgentCore Memory resource.
 %%
 %% Events represent interactions or activities that occur within a session
@@ -4795,6 +5305,51 @@ create_payment_instrument(Client, Input) ->
 create_payment_instrument(Client, Input0, Options0) ->
     Method = post,
     Path = ["/payments/createPaymentInstrument"],
+    SuccessStatusCode = 201,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    HeadersMapping = [
+                       {<<"X-Amzn-Bedrock-AgentCore-Payments-Agent-Name">>, <<"agentName">>},
+                       {<<"X-Amzn-Bedrock-AgentCore-Payments-User-Id">>, <<"userId">>}
+                     ],
+    {Headers, Input1} = aws_request:build_headers(HeadersMapping, Input0),
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Create a new payment intent.
+%%
+%% A payment intent represents a customer's intention to make a payment.
+%% It captures the
+%% checkout details (line items, total amount, return URL) and serves as the
+%% entry point
+%% for the traditional payment flow before a specific connector is selected.
+%%
+%% Authentication: IAM or OAuth
+-spec create_payment_intent(aws_client:aws_client(), create_payment_intent_request()) ->
+    {ok, create_payment_intent_response(), tuple()} |
+    {error, any()} |
+    {error, create_payment_intent_errors(), tuple()}.
+create_payment_intent(Client, Input) ->
+    create_payment_intent(Client, Input, []).
+
+-spec create_payment_intent(aws_client:aws_client(), create_payment_intent_request(), proplists:proplist()) ->
+    {ok, create_payment_intent_response(), tuple()} |
+    {error, any()} |
+    {error, create_payment_intent_errors(), tuple()}.
+create_payment_intent(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/payments/createPaymentIntent"],
     SuccessStatusCode = 201,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
@@ -5733,6 +6288,47 @@ get_payment_instrument_balance(Client, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
+%% @doc Get a payment intent by ID.
+%%
+%% Returns the full payment intent record from the database.
+%%
+%% Authentication: IAM or OAuth
+-spec get_payment_intent(aws_client:aws_client(), get_payment_intent_request()) ->
+    {ok, get_payment_intent_response(), tuple()} |
+    {error, any()} |
+    {error, get_payment_intent_errors(), tuple()}.
+get_payment_intent(Client, Input) ->
+    get_payment_intent(Client, Input, []).
+
+-spec get_payment_intent(aws_client:aws_client(), get_payment_intent_request(), proplists:proplist()) ->
+    {ok, get_payment_intent_response(), tuple()} |
+    {error, any()} |
+    {error, get_payment_intent_errors(), tuple()}.
+get_payment_intent(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/payments/getPaymentIntent"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    HeadersMapping = [
+                       {<<"X-Amzn-Bedrock-AgentCore-Payments-Agent-Name">>, <<"agentName">>},
+                       {<<"X-Amzn-Bedrock-AgentCore-Payments-User-Id">>, <<"userId">>}
+                     ],
+    {Headers, Input1} = aws_request:build_headers(HeadersMapping, Input0),
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
 %% @doc Get a payment session.
 -spec get_payment_session(aws_client:aws_client(), get_payment_session_request()) ->
     {ok, get_payment_session_response(), tuple()} |
@@ -6045,6 +6641,51 @@ ingest_data(Client, MemoryId, Input0, Options0) ->
 
     Headers = [],
     Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Initiate the approved payment intent with its stored payment
+%% connector.
+%%
+%% Creates a partner-side payment session only after Buyer Approval is
+%% confirmed for the current
+%% PaymentIntent version. The connector is selected at CreatePaymentIntent
+%% and loaded by the service.
+%%
+%% Authentication: IAM or OAuth
+-spec initiate_payment_intent(aws_client:aws_client(), initiate_payment_intent_request()) ->
+    {ok, initiate_payment_intent_response(), tuple()} |
+    {error, any()} |
+    {error, initiate_payment_intent_errors(), tuple()}.
+initiate_payment_intent(Client, Input) ->
+    initiate_payment_intent(Client, Input, []).
+
+-spec initiate_payment_intent(aws_client:aws_client(), initiate_payment_intent_request(), proplists:proplist()) ->
+    {ok, initiate_payment_intent_response(), tuple()} |
+    {error, any()} |
+    {error, initiate_payment_intent_errors(), tuple()}.
+initiate_payment_intent(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/payments/initiatePaymentIntent"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    HeadersMapping = [
+                       {<<"X-Amzn-Bedrock-AgentCore-Payments-Agent-Name">>, <<"agentName">>},
+                       {<<"X-Amzn-Bedrock-AgentCore-Payments-User-Id">>, <<"userId">>}
+                     ],
+    {Headers, Input1} = aws_request:build_headers(HeadersMapping, Input0),
 
     CustomHeaders = [],
     Input2 = Input1,

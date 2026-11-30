@@ -530,6 +530,32 @@
 
 
 %% Example:
+%% amazon_pay_configuration_input() :: #{
+%%   <<"amazonPayRegion">> => list(any()),
+%%   <<"authorizationToken">> => string(),
+%%   <<"authorizationTokenConfig">> => secret_reference(),
+%%   <<"authorizationTokenSource">> => list(any()),
+%%   <<"environment">> => list(any()),
+%%   <<"merchantId">> => string(),
+%%   <<"storeId">> => string()
+%% }
+-type amazon_pay_configuration_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% amazon_pay_configuration_output() :: #{
+%%   <<"amazonPayRegion">> => list(any()),
+%%   <<"authorizationTokenArn">> => secret(),
+%%   <<"authorizationTokenJsonKey">> => string(),
+%%   <<"authorizationTokenSource">> => list(any()),
+%%   <<"environment">> => list(any()),
+%%   <<"merchantId">> => string(),
+%%   <<"storeId">> => string()
+%% }
+-type amazon_pay_configuration_output() :: #{binary() => any()}.
+
+
+%% Example:
 %% api_gateway_target_configuration() :: #{
 %%   <<"apiGatewayToolConfiguration">> => api_gateway_tool_configuration(),
 %%   <<"restApiId">> => [string()],
@@ -1009,6 +1035,13 @@
 
 
 %% Example:
+%% cpu_configuration() :: #{
+%%   <<"architecture">> => list(any())
+%% }
+-type cpu_configuration() :: #{binary() => any()}.
+
+
+%% Example:
 %% cpu_options() :: #{
 %%   <<"nestedVirtualization">> => list(any())
 %% }
@@ -1047,6 +1080,7 @@
 %%   <<"authorizerConfiguration">> => list(),
 %%   <<"capacityProviderConfiguration">> => capacity_provider_configuration(),
 %%   <<"clientToken">> => string(),
+%%   <<"cpuConfigurations">> => list(cpu_configuration()),
 %%   <<"description">> => string(),
 %%   <<"environmentVariables">> => map(),
 %%   <<"filesystemConfigurations">> => list(list()),
@@ -2769,6 +2803,7 @@
 %%   <<"allowedPorts">> => list(list()),
 %%   <<"authorizerConfiguration">> => list(),
 %%   <<"capacityProviderConfiguration">> => capacity_provider_configuration(),
+%%   <<"cpuConfigurations">> => list(cpu_configuration()),
 %%   <<"createdAt">> => non_neg_integer(),
 %%   <<"description">> => string(),
 %%   <<"environmentVariables">> => map(),
@@ -5278,6 +5313,28 @@
 
 
 %% Example:
+%% pay_pal_configuration_input() :: #{
+%%   <<"clientId">> => string(),
+%%   <<"clientSecret">> => string(),
+%%   <<"clientSecretConfig">> => secret_reference(),
+%%   <<"clientSecretSource">> => list(any()),
+%%   <<"environment">> => list(any())
+%% }
+-type pay_pal_configuration_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% pay_pal_configuration_output() :: #{
+%%   <<"clientId">> => string(),
+%%   <<"clientSecretArn">> => secret(),
+%%   <<"clientSecretJsonKey">> => string(),
+%%   <<"clientSecretSource">> => list(any()),
+%%   <<"environment">> => list(any())
+%% }
+-type pay_pal_configuration_output() :: #{binary() => any()}.
+
+
+%% Example:
 %% payment_connector_summary() :: #{
 %%   <<"lastUpdatedAt">> => non_neg_integer(),
 %%   <<"name">> => string(),
@@ -6077,6 +6134,27 @@
 
 
 %% Example:
+%% stripe_configuration_input() :: #{
+%%   <<"publishableKey">> => string(),
+%%   <<"restrictedKey">> => string(),
+%%   <<"restrictedKeyConfig">> => secret_reference(),
+%%   <<"restrictedKeySource">> => list(any())
+%% }
+-type stripe_configuration_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% stripe_configuration_output() :: #{
+%%   <<"connectedAccountId">> => string(),
+%%   <<"publishableKey">> => string(),
+%%   <<"restrictedKeyArn">> => secret(),
+%%   <<"restrictedKeyJsonKey">> => string(),
+%%   <<"restrictedKeySource">> => list(any())
+%% }
+-type stripe_configuration_output() :: #{binary() => any()}.
+
+
+%% Example:
 %% stripe_privy_configuration_input() :: #{
 %%   <<"appId">> => string(),
 %%   <<"appSecret">> => string(),
@@ -6379,6 +6457,7 @@
 %%   <<"authorizerConfiguration">> => list(),
 %%   <<"capacityProviderConfiguration">> => capacity_provider_configuration(),
 %%   <<"clientToken">> => string(),
+%%   <<"cpuConfigurations">> => list(cpu_configuration()),
 %%   <<"description">> => string(),
 %%   <<"environmentVariables">> => map(),
 %%   <<"filesystemConfigurations">> => list(list()),

@@ -14,6 +14,8 @@
 
 -export([add_association/2,
          add_association/3,
+         add_candidate/2,
+         add_candidate/3,
          add_inference_gateway/2,
          add_inference_gateway/3,
          add_tags/2,
@@ -118,6 +120,8 @@
          create_job/3,
          create_labeling_job/2,
          create_labeling_job/3,
+         create_leaderboard/2,
+         create_leaderboard/3,
          create_mlflow_app/2,
          create_mlflow_app/3,
          create_mlflow_tracking_server/2,
@@ -132,6 +136,8 @@
          create_model_card_export_job/3,
          create_model_explainability_job_definition/2,
          create_model_explainability_job_definition/3,
+         create_model_monitor_config/2,
+         create_model_monitor_config/3,
          create_model_package/2,
          create_model_package/3,
          create_model_package_group/2,
@@ -204,6 +210,8 @@
          delete_artifact/3,
          delete_association/2,
          delete_association/3,
+         delete_candidate/2,
+         delete_candidate/3,
          delete_cluster/2,
          delete_cluster/3,
          delete_cluster_extension/2,
@@ -264,6 +272,8 @@
          delete_inference_router/3,
          delete_job/2,
          delete_job/3,
+         delete_leaderboard/2,
+         delete_leaderboard/3,
          delete_mlflow_app/2,
          delete_mlflow_app/3,
          delete_mlflow_tracking_server/2,
@@ -276,6 +286,8 @@
          delete_model_card/3,
          delete_model_explainability_job_definition/2,
          delete_model_explainability_job_definition/3,
+         delete_model_monitor_config/2,
+         delete_model_monitor_config/3,
          delete_model_package/2,
          delete_model_package/3,
          delete_model_package_group/2,
@@ -498,14 +510,22 @@
          enable_sagemaker_servicecatalog_portfolio/3,
          extend_training_plan/2,
          extend_training_plan/3,
+         get_candidate/2,
+         get_candidate/3,
          get_capacity_reservation_usage/2,
          get_capacity_reservation_usage/3,
          get_device_fleet_report/2,
          get_device_fleet_report/3,
          get_endpoint_policy/2,
          get_endpoint_policy/3,
+         get_leaderboard/2,
+         get_leaderboard/3,
          get_lineage_group_policy/2,
          get_lineage_group_policy/3,
+         get_model_monitor_config/2,
+         get_model_monitor_config/3,
+         get_model_monitor_execution/2,
+         get_model_monitor_execution/3,
          get_model_package_group_policy/2,
          get_model_package_group_policy/3,
          get_sagemaker_servicecatalog_portfolio_status/2,
@@ -538,6 +558,8 @@
          list_associations/3,
          list_auto_ml_jobs/2,
          list_auto_ml_jobs/3,
+         list_candidates/2,
+         list_candidates/3,
          list_candidates_for_auto_ml_job/2,
          list_candidates_for_auto_ml_job/3,
          list_capacity_reservations/2,
@@ -622,6 +644,8 @@
          list_labeling_jobs/3,
          list_labeling_jobs_for_workteam/2,
          list_labeling_jobs_for_workteam/3,
+         list_leaderboards/2,
+         list_leaderboards/3,
          list_lineage_groups/2,
          list_lineage_groups/3,
          list_mlflow_apps/2,
@@ -640,6 +664,10 @@
          list_model_explainability_job_definitions/3,
          list_model_metadata/2,
          list_model_metadata/3,
+         list_model_monitor_configs/2,
+         list_model_monitor_configs/3,
+         list_model_monitor_executions/2,
+         list_model_monitor_executions/3,
          list_model_package_groups/2,
          list_model_package_groups/3,
          list_model_packages/2,
@@ -854,6 +882,8 @@
          update_mlflow_tracking_server/3,
          update_model_card/2,
          update_model_card/3,
+         update_model_monitor_config/2,
+         update_model_monitor_config/3,
          update_model_package/2,
          update_model_package/3,
          update_monitoring_alert/2,
@@ -1151,6 +1181,13 @@
 -type accelerator_partition_layout() :: #{binary() => any()}.
 
 %% Example:
+%% access_control_configuration() :: #{
+%%   <<"AdminPrincipalArn">> => string(),
+%%   <<"Status">> => list(any())
+%% }
+-type access_control_configuration() :: #{binary() => any()}.
+
+%% Example:
 %% action_source() :: #{
 %%   <<"SourceId">> => string(),
 %%   <<"SourceType">> => string(),
@@ -1184,6 +1221,23 @@
 %%   <<"SourceArn">> => string()
 %% }
 -type add_association_response() :: #{binary() => any()}.
+
+%% Example:
+%% add_candidate_request() :: #{
+%%   <<"CandidateConfig">> := leaderboard_candidate_config(),
+%%   <<"ClientToken">> => string(),
+%%   <<"DisplayName">> => string(),
+%%   <<"EvaluationResults">> := list(leaderboard_evaluation_result()),
+%%   <<"Labels">> => map(),
+%%   <<"LeaderboardArn">> := string()
+%% }
+-type add_candidate_request() :: #{binary() => any()}.
+
+%% Example:
+%% add_candidate_response() :: #{
+%%   <<"CandidateId">> => string()
+%% }
+-type add_candidate_response() :: #{binary() => any()}.
 
 %% Example:
 %% add_cluster_node_specification() :: #{
@@ -1950,6 +2004,13 @@
 %%   <<"Arn">> => string()
 %% }
 -type bedrock_model_import_metadata() :: #{binary() => any()}.
+
+%% Example:
+%% bedrock_model_source() :: #{
+%%   <<"ModelId">> => string(),
+%%   <<"RequestMetadata">> => map()
+%% }
+-type bedrock_model_source() :: #{binary() => any()}.
 
 %% Example:
 %% bedrock_provisioned_model_throughput_metadata() :: #{
@@ -2823,6 +2884,12 @@
 -type cluster_tiered_storage_config() :: #{binary() => any()}.
 
 %% Example:
+%% code_commit_config() :: #{
+%%   <<"RepositoryName">> => string()
+%% }
+-type code_commit_config() :: #{binary() => any()}.
+
+%% Example:
 %% code_editor_app_image_config() :: #{
 %%   <<"ContainerConfig">> => container_config(),
 %%   <<"FileSystemConfig">> => file_system_config()
@@ -3441,6 +3508,7 @@
 %%   <<"ProductionVariants">> := list(production_variant()),
 %%   <<"ShadowProductionVariants">> => list(production_variant()),
 %%   <<"Tags">> => list(tag()),
+%%   <<"TracingConfig">> => tracing_config(),
 %%   <<"VpcConfig">> => vpc_config()
 %% }
 -type create_endpoint_config_input() :: #{binary() => any()}.
@@ -3779,7 +3847,25 @@
 -type create_labeling_job_response() :: #{binary() => any()}.
 
 %% Example:
+%% create_leaderboard_request() :: #{
+%%   <<"ClientToken">> => string(),
+%%   <<"Description">> => string(),
+%%   <<"Name">> := string(),
+%%   <<"RequiredMetrics">> => list(leaderboard_required_metric()),
+%%   <<"Tags">> => list(tag()),
+%%   <<"Type">> := list(any())
+%% }
+-type create_leaderboard_request() :: #{binary() => any()}.
+
+%% Example:
+%% create_leaderboard_response() :: #{
+%%   <<"Arn">> => string()
+%% }
+-type create_leaderboard_response() :: #{binary() => any()}.
+
+%% Example:
 %% create_mlflow_app_request() :: #{
+%%   <<"AccessControlConfiguration">> => access_control_configuration(),
 %%   <<"AccountDefaultStatus">> => list(any()),
 %%   <<"ArtifactStoreUri">> := string(),
 %%   <<"DefaultDomainIdList">> => list(string()),
@@ -3904,6 +3990,24 @@
 %%   <<"VpcConfig">> => vpc_config()
 %% }
 -type create_model_input() :: #{binary() => any()}.
+
+%% Example:
+%% create_model_monitor_config_request() :: #{
+%%   <<"ClientToken">> => string(),
+%%   <<"EvaluationConfig">> => list(),
+%%   <<"ModelMonitorConfigName">> := string(),
+%%   <<"MonitoringSource">> := list(),
+%%   <<"RoleArn">> := string(),
+%%   <<"ScheduleConfig">> := model_monitor_schedule_config(),
+%%   <<"Tags">> => list(tag())
+%% }
+-type create_model_monitor_config_request() :: #{binary() => any()}.
+
+%% Example:
+%% create_model_monitor_config_response() :: #{
+%%   <<"ModelMonitorConfigArn">> => string()
+%% }
+-type create_model_monitor_config_response() :: #{binary() => any()}.
 
 %% Example:
 %% create_model_output() :: #{
@@ -4204,6 +4308,7 @@
 
 %% Example:
 %% create_project_input() :: #{
+%%   <<"ProjectConfig">> => project_config(),
 %%   <<"ProjectDescription">> => string(),
 %%   <<"ProjectName">> := string(),
 %%   <<"ServiceCatalogProvisioningDetails">> => service_catalog_provisioning_details(),
@@ -4726,6 +4831,19 @@
 -type delete_association_response() :: #{binary() => any()}.
 
 %% Example:
+%% delete_candidate_request() :: #{
+%%   <<"CandidateId">> := string(),
+%%   <<"LeaderboardArn">> := string()
+%% }
+-type delete_candidate_request() :: #{binary() => any()}.
+
+%% Example:
+%% delete_candidate_response() :: #{
+
+%% }
+-type delete_candidate_response() :: #{binary() => any()}.
+
+%% Example:
 %% delete_cluster_extension_request() :: #{
 %%   <<"ClusterArn">> := string(),
 %%   <<"ExtensionArn">> := string()
@@ -4991,6 +5109,18 @@
 -type delete_job_response() :: #{binary() => any()}.
 
 %% Example:
+%% delete_leaderboard_request() :: #{
+%%   <<"Arn">> := string()
+%% }
+-type delete_leaderboard_request() :: #{binary() => any()}.
+
+%% Example:
+%% delete_leaderboard_response() :: #{
+
+%% }
+-type delete_leaderboard_response() :: #{binary() => any()}.
+
+%% Example:
 %% delete_mlflow_app_request() :: #{
 %%   <<"Arn">> := string()
 %% }
@@ -5037,6 +5167,18 @@
 %%   <<"ModelName">> := string()
 %% }
 -type delete_model_input() :: #{binary() => any()}.
+
+%% Example:
+%% delete_model_monitor_config_request() :: #{
+%%   <<"ModelMonitorConfigNameOrArn">> := string()
+%% }
+-type delete_model_monitor_config_request() :: #{binary() => any()}.
+
+%% Example:
+%% delete_model_monitor_config_response() :: #{
+
+%% }
+-type delete_model_monitor_config_response() :: #{binary() => any()}.
 
 %% Example:
 %% delete_model_package_group_input() :: #{
@@ -5926,6 +6068,7 @@
 %%   <<"MetricsConfig">> => metrics_config(),
 %%   <<"ProductionVariants">> => list(production_variant()),
 %%   <<"ShadowProductionVariants">> => list(production_variant()),
+%%   <<"TracingConfig">> => tracing_config(),
 %%   <<"VpcConfig">> => vpc_config()
 %% }
 -type describe_endpoint_config_output() :: #{binary() => any()}.
@@ -5953,7 +6096,8 @@
 %%   <<"MetricsConfig">> => metrics_config(),
 %%   <<"PendingDeploymentSummary">> => pending_deployment_summary(),
 %%   <<"ProductionVariants">> => list(production_variant_summary()),
-%%   <<"ShadowProductionVariants">> => list(production_variant_summary())
+%%   <<"ShadowProductionVariants">> => list(production_variant_summary()),
+%%   <<"TracingConfig">> => tracing_config()
 %% }
 -type describe_endpoint_output() :: #{binary() => any()}.
 
@@ -6413,6 +6557,7 @@
 
 %% Example:
 %% describe_mlflow_app_response() :: #{
+%%   <<"AccessControlConfiguration">> => access_control_configuration(),
 %%   <<"AccountDefaultStatus">> => list(any()),
 %%   <<"Arn">> => string(),
 %%   <<"ArtifactStoreUri">> => string(),
@@ -6904,10 +7049,12 @@
 %%   <<"LastModifiedBy">> => user_context(),
 %%   <<"LastModifiedTime">> => non_neg_integer(),
 %%   <<"ProjectArn">> => string(),
+%%   <<"ProjectConfigDetails">> => project_config_details(),
 %%   <<"ProjectDescription">> => string(),
 %%   <<"ProjectId">> => string(),
 %%   <<"ProjectName">> => string(),
 %%   <<"ProjectStatus">> => list(any()),
+%%   <<"ProjectType">> => list(any()),
 %%   <<"ServiceCatalogProvisionedProductDetails">> => service_catalog_provisioned_product_details(),
 %%   <<"ServiceCatalogProvisioningDetails">> => service_catalog_provisioning_details(),
 %%   <<"TemplateProviderDetails">> => list(template_provider_detail())
@@ -7799,6 +7946,14 @@
 -type error_info() :: #{binary() => any()}.
 
 %% Example:
+%% eval_criteria_config() :: #{
+%%   <<"EvalCriteriaArn">> => string(),
+%%   <<"EvalCriteriaVersion">> => string(),
+%%   <<"Sampling">> => model_monitor_sampling()
+%% }
+-type eval_criteria_config() :: #{binary() => any()}.
+
+%% Example:
 %% event_details() :: #{
 %%   <<"EventMetadata">> => list()
 %% }
@@ -8099,6 +8254,26 @@
 -type generative_ai_settings() :: #{binary() => any()}.
 
 %% Example:
+%% get_candidate_request() :: #{
+%%   <<"CandidateId">> := string(),
+%%   <<"LeaderboardArn">> := string()
+%% }
+-type get_candidate_request() :: #{binary() => any()}.
+
+%% Example:
+%% get_candidate_response() :: #{
+%%   <<"CandidateConfig">> => leaderboard_candidate_config(),
+%%   <<"CandidateId">> => string(),
+%%   <<"CreationTime">> => non_neg_integer(),
+%%   <<"DisplayName">> => string(),
+%%   <<"EvaluationResults">> => list(leaderboard_evaluation_result()),
+%%   <<"Labels">> => map(),
+%%   <<"LastModifiedTime">> => non_neg_integer(),
+%%   <<"LeaderboardArn">> => string()
+%% }
+-type get_candidate_response() :: #{binary() => any()}.
+
+%% Example:
 %% get_capacity_reservation_usage_request() :: #{
 %%   <<"MaxResults">> => integer(),
 %%   <<"NextToken">> => string(),
@@ -8151,6 +8326,24 @@
 -type get_endpoint_policy_response() :: #{binary() => any()}.
 
 %% Example:
+%% get_leaderboard_request() :: #{
+%%   <<"Arn">> := string()
+%% }
+-type get_leaderboard_request() :: #{binary() => any()}.
+
+%% Example:
+%% get_leaderboard_response() :: #{
+%%   <<"Arn">> => string(),
+%%   <<"CreationTime">> => non_neg_integer(),
+%%   <<"Description">> => string(),
+%%   <<"Name">> => string(),
+%%   <<"RequiredMetrics">> => list(leaderboard_required_metric()),
+%%   <<"Tags">> => list(tag()),
+%%   <<"Type">> => list(any())
+%% }
+-type get_leaderboard_response() :: #{binary() => any()}.
+
+%% Example:
 %% get_lineage_group_policy_request() :: #{
 %%   <<"LineageGroupName">> := string()
 %% }
@@ -8162,6 +8355,57 @@
 %%   <<"ResourcePolicy">> => string()
 %% }
 -type get_lineage_group_policy_response() :: #{binary() => any()}.
+
+%% Example:
+%% get_model_monitor_config_request() :: #{
+%%   <<"ModelMonitorConfigNameOrArn">> := string()
+%% }
+-type get_model_monitor_config_request() :: #{binary() => any()}.
+
+%% Example:
+%% get_model_monitor_config_response() :: #{
+%%   <<"CreatedAt">> => non_neg_integer(),
+%%   <<"EvaluationConfig">> => list(),
+%%   <<"ModelMonitorConfigArn">> => string(),
+%%   <<"ModelMonitorConfigName">> => string(),
+%%   <<"MonitoringSource">> => list(),
+%%   <<"RoleArn">> => string(),
+%%   <<"ScheduleConfig">> => model_monitor_schedule_config(),
+%%   <<"Status">> => list(any()),
+%%   <<"StatusReason">> => string(),
+%%   <<"UpdatedAt">> => non_neg_integer(),
+%%   <<"Version">> => float()
+%% }
+-type get_model_monitor_config_response() :: #{binary() => any()}.
+
+%% Example:
+%% get_model_monitor_execution_request() :: #{
+%%   <<"ModelMonitorConfigNameOrArn">> := string(),
+%%   <<"ScheduledAt">> := non_neg_integer()
+%% }
+-type get_model_monitor_execution_request() :: #{binary() => any()}.
+
+%% Example:
+%% get_model_monitor_execution_response() :: #{
+%%   <<"ConfigVersion">> => float(),
+%%   <<"EndedAt">> => non_neg_integer(),
+%%   <<"EvalCriteriaVersion">> => string(),
+%%   <<"FailureReason">> => string(),
+%%   <<"ModelMonitorConfigArn">> => string(),
+%%   <<"ModelMonitorConfigName">> => string(),
+%%   <<"PerScorer">> => list(model_monitor_scorer_stat()),
+%%   <<"ReasonCode">> => list(any()),
+%%   <<"ScheduledAt">> => non_neg_integer(),
+%%   <<"ScorerCount">> => integer(),
+%%   <<"ScorerInvocationsFailed">> => float(),
+%%   <<"ScorerInvocationsRun">> => float(),
+%%   <<"ScorerInvocationsSucceeded">> => float(),
+%%   <<"StartedAt">> => non_neg_integer(),
+%%   <<"Status">> => list(any()),
+%%   <<"TracesRead">> => float(),
+%%   <<"TracesSampled">> => float()
+%% }
+-type get_model_monitor_execution_response() :: #{binary() => any()}.
 
 %% Example:
 %% get_model_package_group_policy_input() :: #{
@@ -9350,6 +9594,91 @@
 -type last_update_status() :: #{binary() => any()}.
 
 %% Example:
+%% leaderboard_candidate_config() :: #{
+%%   <<"CustomerModelConfig">> => leaderboard_customer_model_config()
+%% }
+-type leaderboard_candidate_config() :: #{binary() => any()}.
+
+%% Example:
+%% leaderboard_candidate_dimension() :: #{
+%%   <<"Key">> => string(),
+%%   <<"Value">> => string()
+%% }
+-type leaderboard_candidate_dimension() :: #{binary() => any()}.
+
+%% Example:
+%% leaderboard_candidate_evaluation_result() :: #{
+%%   <<"CriterionName">> => string(),
+%%   <<"Metrics">> => map(),
+%%   <<"RecordedAt">> => non_neg_integer(),
+%%   <<"SourceId">> => string()
+%% }
+-type leaderboard_candidate_evaluation_result() :: #{binary() => any()}.
+
+%% Example:
+%% leaderboard_candidate_filters() :: #{
+%%   <<"DatasetArn">> => string(),
+%%   <<"EvalCriteriaArn">> => string()
+%% }
+-type leaderboard_candidate_filters() :: #{binary() => any()}.
+
+%% Example:
+%% leaderboard_candidate_summary() :: #{
+%%   <<"CandidateConfig">> => leaderboard_candidate_config(),
+%%   <<"CandidateId">> => string(),
+%%   <<"DisplayName">> => string(),
+%%   <<"EvaluationResults">> => list(leaderboard_candidate_evaluation_result()),
+%%   <<"Labels">> => map()
+%% }
+-type leaderboard_candidate_summary() :: #{binary() => any()}.
+
+%% Example:
+%% leaderboard_customer_model_config() :: #{
+%%   <<"DatasetArn">> => string(),
+%%   <<"Dimensions">> => list(leaderboard_candidate_dimension()),
+%%   <<"EvalCriteriaArn">> => string(),
+%%   <<"ModelRef">> => string(),
+%%   <<"PromptTemplateArn">> => string()
+%% }
+-type leaderboard_customer_model_config() :: #{binary() => any()}.
+
+%% Example:
+%% leaderboard_evaluation_result() :: #{
+%%   <<"CriterionName">> => string(),
+%%   <<"IngestedAt">> => non_neg_integer(),
+%%   <<"Metrics">> => map(),
+%%   <<"Producer">> => list(any()),
+%%   <<"RecordedAt">> => non_neg_integer(),
+%%   <<"References">> => map(),
+%%   <<"SourceId">> => string(),
+%%   <<"SourceUrl">> => string()
+%% }
+-type leaderboard_evaluation_result() :: #{binary() => any()}.
+
+%% Example:
+%% leaderboard_required_metric() :: #{
+%%   <<"CriterionName">> => string(),
+%%   <<"MetricNames">> => list(string())
+%% }
+-type leaderboard_required_metric() :: #{binary() => any()}.
+
+%% Example:
+%% leaderboard_sort_metric() :: #{
+%%   <<"CriterionName">> => string(),
+%%   <<"MetricName">> => string()
+%% }
+-type leaderboard_sort_metric() :: #{binary() => any()}.
+
+%% Example:
+%% leaderboard_summary() :: #{
+%%   <<"Arn">> => string(),
+%%   <<"CreationTime">> => non_neg_integer(),
+%%   <<"LastModifiedTime">> => non_neg_integer(),
+%%   <<"Name">> => string()
+%% }
+-type leaderboard_summary() :: #{binary() => any()}.
+
+%% Example:
 %% lineage_group_summary() :: #{
 %%   <<"CreationTime">> => non_neg_integer(),
 %%   <<"DisplayName">> => string(),
@@ -9606,6 +9935,25 @@
 %%   <<"NextToken">> => string()
 %% }
 -type list_candidates_for_auto_ml_job_response() :: #{binary() => any()}.
+
+%% Example:
+%% list_candidates_request() :: #{
+%%   <<"Filters">> => leaderboard_candidate_filters(),
+%%   <<"LeaderboardArn">> := string(),
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string(),
+%%   <<"SortBy">> => list(any()),
+%%   <<"SortMetric">> => leaderboard_sort_metric(),
+%%   <<"SortOrder">> => list(any())
+%% }
+-type list_candidates_request() :: #{binary() => any()}.
+
+%% Example:
+%% list_candidates_response() :: #{
+%%   <<"Items">> => list(leaderboard_candidate_summary()),
+%%   <<"NextToken">> => string()
+%% }
+-type list_candidates_response() :: #{binary() => any()}.
 
 %% Example:
 %% list_capacity_reservations_request() :: #{
@@ -10419,6 +10767,20 @@
 -type list_labeling_jobs_response() :: #{binary() => any()}.
 
 %% Example:
+%% list_leaderboards_request() :: #{
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string()
+%% }
+-type list_leaderboards_request() :: #{binary() => any()}.
+
+%% Example:
+%% list_leaderboards_response() :: #{
+%%   <<"Items">> => list(leaderboard_summary()),
+%%   <<"NextToken">> => string()
+%% }
+-type list_leaderboards_response() :: #{binary() => any()}.
+
+%% Example:
 %% list_lineage_groups_request() :: #{
 %%   <<"CreatedAfter">> => non_neg_integer(),
 %%   <<"CreatedBefore">> => non_neg_integer(),
@@ -10594,6 +10956,40 @@
 %%   <<"NextToken">> => string()
 %% }
 -type list_model_metadata_response() :: #{binary() => any()}.
+
+%% Example:
+%% list_model_monitor_configs_request() :: #{
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string(),
+%%   <<"TargetName">> := string(),
+%%   <<"TargetType">> := list(any())
+%% }
+-type list_model_monitor_configs_request() :: #{binary() => any()}.
+
+%% Example:
+%% list_model_monitor_configs_response() :: #{
+%%   <<"ModelMonitorConfigSummaries">> => list(model_monitor_config_summary()),
+%%   <<"NextToken">> => string()
+%% }
+-type list_model_monitor_configs_response() :: #{binary() => any()}.
+
+%% Example:
+%% list_model_monitor_executions_request() :: #{
+%%   <<"MaxResults">> => integer(),
+%%   <<"ModelMonitorConfigNameOrArn">> := string(),
+%%   <<"NextToken">> => string(),
+%%   <<"ScheduledAfter">> => non_neg_integer(),
+%%   <<"ScheduledBefore">> => non_neg_integer(),
+%%   <<"StatusEquals">> => list(any())
+%% }
+-type list_model_monitor_executions_request() :: #{binary() => any()}.
+
+%% Example:
+%% list_model_monitor_executions_response() :: #{
+%%   <<"ModelMonitorExecutionSummaries">> => list(model_monitor_execution_summary()),
+%%   <<"NextToken">> => string()
+%% }
+-type list_model_monitor_executions_response() :: #{binary() => any()}.
 
 %% Example:
 %% list_model_package_groups_input() :: #{
@@ -10965,6 +11361,7 @@
 %%   <<"MaxResults">> => integer(),
 %%   <<"NameContains">> => string(),
 %%   <<"NextToken">> => string(),
+%%   <<"ProjectType">> => list(any()),
 %%   <<"SortBy">> => list(any()),
 %%   <<"SortOrder">> => list(any())
 %% }
@@ -11717,6 +12114,57 @@
 %%   <<"ModelQuality">> => model_quality()
 %% }
 -type model_metrics() :: #{binary() => any()}.
+
+%% Example:
+%% model_monitor_config_summary() :: #{
+%%   <<"CreatedAt">> => non_neg_integer(),
+%%   <<"ModelMonitorConfigArn">> => string(),
+%%   <<"ModelMonitorConfigName">> => string(),
+%%   <<"Status">> => list(any()),
+%%   <<"Target">> => model_monitor_target()
+%% }
+-type model_monitor_config_summary() :: #{binary() => any()}.
+
+%% Example:
+%% model_monitor_execution_summary() :: #{
+%%   <<"EndedAt">> => non_neg_integer(),
+%%   <<"ReasonCode">> => list(any()),
+%%   <<"ScheduledAt">> => non_neg_integer(),
+%%   <<"StartedAt">> => non_neg_integer(),
+%%   <<"Status">> => list(any()),
+%%   <<"TracesSampled">> => float()
+%% }
+-type model_monitor_execution_summary() :: #{binary() => any()}.
+
+%% Example:
+%% model_monitor_sampling() :: #{
+%%   <<"MaxRecords">> => integer(),
+%%   <<"SamplingPercentage">> => float()
+%% }
+-type model_monitor_sampling() :: #{binary() => any()}.
+
+%% Example:
+%% model_monitor_schedule_config() :: #{
+%%   <<"ScheduleExpression">> => string()
+%% }
+-type model_monitor_schedule_config() :: #{binary() => any()}.
+
+%% Example:
+%% model_monitor_scorer_stat() :: #{
+%%   <<"EvaluatorArn">> => string(),
+%%   <<"FailureKind">> => string(),
+%%   <<"ScorerInvocationsFailed">> => float(),
+%%   <<"ScorerInvocationsRun">> => float(),
+%%   <<"ScorerInvocationsSucceeded">> => float()
+%% }
+-type model_monitor_scorer_stat() :: #{binary() => any()}.
+
+%% Example:
+%% model_monitor_target() :: #{
+%%   <<"TargetName">> => string(),
+%%   <<"TargetType">> => list(any())
+%% }
+-type model_monitor_target() :: #{binary() => any()}.
 
 %% Example:
 %% model_package() :: #{
@@ -13063,10 +13511,12 @@
 %%   <<"LastModifiedBy">> => user_context(),
 %%   <<"LastModifiedTime">> => non_neg_integer(),
 %%   <<"ProjectArn">> => string(),
+%%   <<"ProjectConfigDetails">> => project_config_details(),
 %%   <<"ProjectDescription">> => string(),
 %%   <<"ProjectId">> => string(),
 %%   <<"ProjectName">> => string(),
 %%   <<"ProjectStatus">> => list(any()),
+%%   <<"ProjectType">> => list(any()),
 %%   <<"ServiceCatalogProvisionedProductDetails">> => service_catalog_provisioned_product_details(),
 %%   <<"ServiceCatalogProvisioningDetails">> => service_catalog_provisioning_details(),
 %%   <<"Tags">> => list(tag()),
@@ -13075,13 +13525,30 @@
 -type project() :: #{binary() => any()}.
 
 %% Example:
+%% project_config() :: #{
+%%   <<"LeaderboardArn">> => string(),
+%%   <<"RepositoryConfig">> => repository_config()
+%% }
+-type project_config() :: #{binary() => any()}.
+
+%% Example:
+%% project_config_details() :: #{
+%%   <<"LeaderboardArn">> => string(),
+%%   <<"RepositoryConfig">> => repository_config(),
+%%   <<"RepositoryUrl">> => string(),
+%%   <<"StatusMessage">> => string()
+%% }
+-type project_config_details() :: #{binary() => any()}.
+
+%% Example:
 %% project_summary() :: #{
 %%   <<"CreationTime">> => non_neg_integer(),
 %%   <<"ProjectArn">> => string(),
 %%   <<"ProjectDescription">> => string(),
 %%   <<"ProjectId">> => string(),
 %%   <<"ProjectName">> => string(),
-%%   <<"ProjectStatus">> => list(any())
+%%   <<"ProjectStatus">> => list(any()),
+%%   <<"ProjectType">> => list(any())
 %% }
 -type project_summary() :: #{binary() => any()}.
 
@@ -13168,6 +13635,7 @@
 %%   <<"Direction">> => list(any()),
 %%   <<"Filters">> => query_filters(),
 %%   <<"IncludeEdges">> => boolean(),
+%%   <<"IncludeSource">> => boolean(),
 %%   <<"MaxDepth">> => integer(),
 %%   <<"MaxResults">> => integer(),
 %%   <<"NextToken">> => string(),
@@ -13419,6 +13887,12 @@
 %%   <<"RepositoryCredentialsProviderArn">> => string()
 %% }
 -type repository_auth_config() :: #{binary() => any()}.
+
+%% Example:
+%% repository_config() :: #{
+%%   <<"CodeCommitConfig">> => code_commit_config()
+%% }
+-type repository_config() :: #{binary() => any()}.
 
 %% Example:
 %% reserved_capacity_offering() :: #{
@@ -13683,6 +14157,13 @@
 %%   <<"S3Uri">> => string()
 %% }
 -type s3_storage_config() :: #{binary() => any()}.
+
+%% Example:
+%% sage_maker_endpoint_source() :: #{
+%%   <<"EndpointName">> => string(),
+%%   <<"VariantName">> => string()
+%% }
+-type sage_maker_endpoint_source() :: #{binary() => any()}.
 
 %% Example:
 %% scaling_policy_metric() :: #{
@@ -14494,6 +14975,15 @@
 %%   <<"Value">> => float()
 %% }
 -type total_hits() :: #{binary() => any()}.
+
+%% Example:
+%% tracing_config() :: #{
+%%   <<"EnableTracing">> => boolean(),
+%%   <<"InitialSamplingPercentage">> => integer(),
+%%   <<"KmsKeyId">> => string(),
+%%   <<"LargePayloadDeliveryS3Uri">> => string()
+%% }
+-type tracing_config() :: #{binary() => any()}.
 
 %% Example:
 %% tracking_server_summary() :: #{
@@ -15540,6 +16030,7 @@
 
 %% Example:
 %% update_mlflow_app_request() :: #{
+%%   <<"AccessControlConfiguration">> => access_control_configuration(),
 %%   <<"AccountDefaultStatus">> => list(any()),
 %%   <<"Arn">> := string(),
 %%   <<"ArtifactStoreUri">> => string(),
@@ -15587,6 +16078,25 @@
 %%   <<"ModelCardArn">> => string()
 %% }
 -type update_model_card_response() :: #{binary() => any()}.
+
+%% Example:
+%% update_model_monitor_config_request() :: #{
+%%   <<"ClientToken">> => string(),
+%%   <<"Enabled">> => boolean(),
+%%   <<"EvaluationConfig">> => list(),
+%%   <<"ModelMonitorConfigNameOrArn">> := string(),
+%%   <<"RoleArn">> => string(),
+%%   <<"ScheduleConfig">> => model_monitor_schedule_config()
+%% }
+-type update_model_monitor_config_request() :: #{binary() => any()}.
+
+%% Example:
+%% update_model_monitor_config_response() :: #{
+%%   <<"ModelMonitorConfigArn">> => string(),
+%%   <<"Status">> => list(any()),
+%%   <<"Version">> => float()
+%% }
+-type update_model_monitor_config_response() :: #{binary() => any()}.
 
 %% Example:
 %% update_model_package_input() :: #{
@@ -15947,9 +16457,16 @@
 %% vertex() :: #{
 %%   <<"Arn">> => string(),
 %%   <<"LineageType">> => list(any()),
+%%   <<"Source">> => vertex_source(),
 %%   <<"Type">> => string()
 %% }
 -type vertex() :: #{binary() => any()}.
+
+%% Example:
+%% vertex_source() :: #{
+%%   <<"SourceUri">> => string()
+%% }
+-type vertex_source() :: #{binary() => any()}.
 
 %% Example:
 %% visibility_conditions() :: #{
@@ -16039,6 +16556,11 @@
 -type add_association_errors() ::
     resource_not_found() | 
     resource_limit_exceeded().
+
+-type add_candidate_errors() ::
+    resource_not_found() | 
+    resource_limit_exceeded() | 
+    conflict_exception().
 
 -type add_inference_gateway_errors() ::
     resource_not_found() | 
@@ -16222,6 +16744,11 @@
     resource_limit_exceeded() | 
     resource_in_use().
 
+-type create_leaderboard_errors() ::
+    resource_limit_exceeded() | 
+    resource_already_exists() | 
+    conflict_exception().
+
 -type create_mlflow_app_errors() ::
     resource_limit_exceeded().
 
@@ -16247,6 +16774,12 @@
 -type create_model_explainability_job_definition_errors() ::
     resource_limit_exceeded() | 
     resource_in_use().
+
+-type create_model_monitor_config_errors() ::
+    resource_not_found() | 
+    resource_limit_exceeded() | 
+    resource_in_use() | 
+    conflict_exception().
 
 -type create_model_package_errors() ::
     resource_limit_exceeded() | 
@@ -16373,6 +16906,9 @@
 -type delete_association_errors() ::
     resource_not_found().
 
+-type delete_candidate_errors() ::
+    resource_not_found().
+
 -type delete_cluster_errors() ::
     resource_not_found() | 
     conflict_exception().
@@ -16460,6 +16996,10 @@
     resource_not_found() | 
     resource_in_use().
 
+-type delete_leaderboard_errors() ::
+    resource_not_found() | 
+    conflict_exception().
+
 -type delete_mlflow_app_errors() ::
     resource_not_found().
 
@@ -16475,6 +17015,10 @@
 
 -type delete_model_explainability_job_definition_errors() ::
     resource_not_found().
+
+-type delete_model_monitor_config_errors() ::
+    resource_not_found() | 
+    conflict_exception().
 
 -type delete_model_package_errors() ::
     conflict_exception().
@@ -16751,13 +17295,25 @@
 -type extend_training_plan_errors() ::
     resource_not_found().
 
+-type get_candidate_errors() ::
+    resource_not_found().
+
 -type get_capacity_reservation_usage_errors() ::
     resource_not_found().
 
 -type get_endpoint_policy_errors() ::
     resource_not_found().
 
+-type get_leaderboard_errors() ::
+    resource_not_found().
+
 -type get_lineage_group_policy_errors() ::
+    resource_not_found().
+
+-type get_model_monitor_config_errors() ::
+    resource_not_found().
+
+-type get_model_monitor_execution_errors() ::
     resource_not_found().
 
 -type get_scaling_configuration_recommendation_errors() ::
@@ -16778,6 +17334,9 @@
     resource_not_found().
 
 -type list_associations_errors() ::
+    resource_not_found().
+
+-type list_candidates_errors() ::
     resource_not_found().
 
 -type list_candidates_for_auto_ml_job_errors() ::
@@ -17093,6 +17652,10 @@
     resource_limit_exceeded() | 
     conflict_exception().
 
+-type update_model_monitor_config_errors() ::
+    resource_not_found() | 
+    conflict_exception().
+
 -type update_model_package_errors() ::
     conflict_exception().
 
@@ -17183,6 +17746,41 @@ add_association(Client, Input)
 add_association(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"AddAssociation">>, Input, Options).
+
+%% @doc Adds a candidate and its evaluation metrics to a leaderboard, or adds
+%% evaluation metrics to an existing candidate.
+%%
+%% The candidate configuration (`CandidateConfig') identifies the
+%% candidate. SageMaker derives the `CandidateId' from the configuration,
+%% so the same configuration always produces the same `CandidateId' on a
+%% leaderboard. The display name and labels aren't part of the identity.
+%%
+%% If a candidate with the same configuration already exists on the
+%% leaderboard, `AddCandidate' updates it as follows:
+%%
+%% Adds the evaluation metrics in the request to the candidate's existing
+%% metrics.
+%%
+%% Replaces the candidate's labels if you specify `Labels'. If you
+%% don't specify `Labels', the existing labels are kept.
+%%
+%% Keeps the existing display name. `DisplayName' takes effect only when
+%% the candidate is created.
+-spec add_candidate(aws_client:aws_client(), add_candidate_request()) ->
+    {ok, add_candidate_response(), tuple()} |
+    {error, any()} |
+    {error, add_candidate_errors(), tuple()}.
+add_candidate(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    add_candidate(Client, Input, []).
+
+-spec add_candidate(aws_client:aws_client(), add_candidate_request(), proplists:proplist()) ->
+    {ok, add_candidate_response(), tuple()} |
+    {error, any()} |
+    {error, add_candidate_errors(), tuple()}.
+add_candidate(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"AddCandidate">>, Input, Options).
 
 %% @doc Adds an in-cluster inference gateway to a global inference gateway.
 %%
@@ -18708,6 +19306,15 @@ create_inference_router(Client, Input, Options)
 %% DataTransformation Transform datasets into the format you need, for
 %% example for model customization.
 %%
+%% GapAnalysis Run a gap analysis job. Analyze completed model evaluation
+%% results against your evaluation criteria to find the records that fail and
+%% categorize the failures behind model underperformance in your domain.
+%%
+%% GenAIEvaluation Evaluate models against evaluation criteria, such as large
+%% language model (LLM)-as-a-judge evaluators, or score your own
+%% pre-generated responses. Use this category to check response quality
+%% before you deploy.
+%%
 %% SyntheticDataGeneration Generate synthetic training and testing datasets
 %% from your context data and specifications.
 %%
@@ -18805,6 +19412,30 @@ create_labeling_job(Client, Input)
 create_labeling_job(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"CreateLabelingJob">>, Input, Options).
+
+%% @doc Creates a leaderboard.
+%%
+%% A leaderboard ranks candidates, such as your models, by the evaluation
+%% metrics that you add to it with `AddCandidate'.
+%%
+%% The leaderboard name must be unique in your account in the current Region.
+%% If a leaderboard with the same name already exists,
+%% `CreateLeaderboard' returns a `ResourceAlreadyExists' error.
+-spec create_leaderboard(aws_client:aws_client(), create_leaderboard_request()) ->
+    {ok, create_leaderboard_response(), tuple()} |
+    {error, any()} |
+    {error, create_leaderboard_errors(), tuple()}.
+create_leaderboard(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    create_leaderboard(Client, Input, []).
+
+-spec create_leaderboard(aws_client:aws_client(), create_leaderboard_request(), proplists:proplist()) ->
+    {ok, create_leaderboard_response(), tuple()} |
+    {error, any()} |
+    {error, create_leaderboard_errors(), tuple()}.
+create_leaderboard(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"CreateLeaderboard">>, Input, Options).
 
 %% @doc Creates an MLflow Tracking Server using a general purpose Amazon S3
 %% bucket as the artifact store.
@@ -18957,6 +19588,31 @@ create_model_explainability_job_definition(Client, Input)
 create_model_explainability_job_definition(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"CreateModelExplainabilityJobDefinition">>, Input, Options).
+
+%% @doc Creates a model monitor configuration.
+%%
+%% The operation runs synchronously and is idempotent. If you retry the
+%% request with the same `ClientToken', you get the result of the
+%% original request.
+%%
+%% This operation is in public preview release for Amazon SageMaker AI and is
+%% subject to change. This feature is not recommended for production
+%% environments.
+-spec create_model_monitor_config(aws_client:aws_client(), create_model_monitor_config_request()) ->
+    {ok, create_model_monitor_config_response(), tuple()} |
+    {error, any()} |
+    {error, create_model_monitor_config_errors(), tuple()}.
+create_model_monitor_config(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    create_model_monitor_config(Client, Input, []).
+
+-spec create_model_monitor_config(aws_client:aws_client(), create_model_monitor_config_request(), proplists:proplist()) ->
+    {ok, create_model_monitor_config_response(), tuple()} |
+    {error, any()} |
+    {error, create_model_monitor_config_errors(), tuple()}.
+create_model_monitor_config(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"CreateModelMonitorConfig">>, Input, Options).
 
 %% @doc Creates a model package that you can use to create SageMaker models
 %% or list on Amazon Web Services Marketplace, or a versioned model that is
@@ -19376,9 +20032,21 @@ create_processing_job(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"CreateProcessingJob">>, Input, Options).
 
-%% @doc Creates a machine learning (ML) project that can contain one or more
-%% templates that set up an ML pipeline from training to deploying an
-%% approved model.
+%% @doc Creates a machine learning (ML) project.
+%%
+%% You can create the following types of projects:
+%%
+%% `CLASSIC' - A project that contains one or more templates that set up
+%% an ML pipeline from training to deploying an approved model. To create a
+%% `CLASSIC' project, specify `ServiceCatalogProvisioningDetails' or
+%% `TemplateProviders'.
+%%
+%% `STANDARD' - A project that SageMaker sets up with an Amazon Web
+%% Services CodeCommit repository and a leaderboard. To create a
+%% `STANDARD' project, specify `ProjectConfig'.
+%%
+%% `STANDARD' projects are available only in the US East (N. Virginia)
+%% and US West (Oregon) Regions.
 -spec create_project(aws_client:aws_client(), create_project_input()) ->
     {ok, create_project_output(), tuple()} |
     {error, any()} |
@@ -19973,6 +20641,24 @@ delete_association(Client, Input)
 delete_association(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"DeleteAssociation">>, Input, Options).
+
+%% @doc Deletes a candidate and all of its evaluation metrics from a
+%% leaderboard.
+-spec delete_candidate(aws_client:aws_client(), delete_candidate_request()) ->
+    {ok, delete_candidate_response(), tuple()} |
+    {error, any()} |
+    {error, delete_candidate_errors(), tuple()}.
+delete_candidate(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    delete_candidate(Client, Input, []).
+
+-spec delete_candidate(aws_client:aws_client(), delete_candidate_request(), proplists:proplist()) ->
+    {ok, delete_candidate_response(), tuple()} |
+    {error, any()} |
+    {error, delete_candidate_errors(), tuple()}.
+delete_candidate(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DeleteCandidate">>, Input, Options).
 
 %% @doc Delete a SageMaker HyperPod cluster.
 -spec delete_cluster(aws_client:aws_client(), delete_cluster_request()) ->
@@ -20602,6 +21288,28 @@ delete_job(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"DeleteJob">>, Input, Options).
 
+%% @doc Deletes a leaderboard and its tags.
+%%
+%% You can't delete a leaderboard that has candidates. Delete its
+%% candidates first with `DeleteCandidate'. If the leaderboard still has
+%% candidates, `DeleteLeaderboard' returns a `ConflictException'
+%% error.
+-spec delete_leaderboard(aws_client:aws_client(), delete_leaderboard_request()) ->
+    {ok, delete_leaderboard_response(), tuple()} |
+    {error, any()} |
+    {error, delete_leaderboard_errors(), tuple()}.
+delete_leaderboard(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    delete_leaderboard(Client, Input, []).
+
+-spec delete_leaderboard(aws_client:aws_client(), delete_leaderboard_request(), proplists:proplist()) ->
+    {ok, delete_leaderboard_response(), tuple()} |
+    {error, any()} |
+    {error, delete_leaderboard_errors(), tuple()}.
+delete_leaderboard(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DeleteLeaderboard">>, Input, Options).
+
 %% @doc Deletes an MLflow App.
 -spec delete_mlflow_app(aws_client:aws_client(), delete_mlflow_app_request()) ->
     {ok, delete_mlflow_app_response(), tuple()} |
@@ -20709,6 +21417,32 @@ delete_model_explainability_job_definition(Client, Input)
 delete_model_explainability_job_definition(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"DeleteModelExplainabilityJobDefinition">>, Input, Options).
+
+%% @doc Deletes a model monitor configuration.
+%%
+%% You identify the configuration by its name or Amazon Resource Name (ARN).
+%% Deletion is asynchronous: the status of the configuration changes to
+%% `Deleting', and SageMaker AI removes the configuration when deletion
+%% completes. The response is empty.
+%%
+%% This operation is in public preview release for Amazon SageMaker AI and is
+%% subject to change. This feature is not recommended for production
+%% environments.
+-spec delete_model_monitor_config(aws_client:aws_client(), delete_model_monitor_config_request()) ->
+    {ok, delete_model_monitor_config_response(), tuple()} |
+    {error, any()} |
+    {error, delete_model_monitor_config_errors(), tuple()}.
+delete_model_monitor_config(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    delete_model_monitor_config(Client, Input, []).
+
+-spec delete_model_monitor_config(aws_client:aws_client(), delete_model_monitor_config_request(), proplists:proplist()) ->
+    {ok, delete_model_monitor_config_response(), tuple()} |
+    {error, any()} |
+    {error, delete_model_monitor_config_errors(), tuple()}.
+delete_model_monitor_config(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DeleteModelMonitorConfig">>, Input, Options).
 
 %% @doc Deletes a model package.
 %%
@@ -22843,6 +23577,24 @@ extend_training_plan(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"ExtendTrainingPlan">>, Input, Options).
 
+%% @doc Returns information about a candidate on a leaderboard, including all
+%% of its evaluation metrics.
+-spec get_candidate(aws_client:aws_client(), get_candidate_request()) ->
+    {ok, get_candidate_response(), tuple()} |
+    {error, any()} |
+    {error, get_candidate_errors(), tuple()}.
+get_candidate(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    get_candidate(Client, Input, []).
+
+-spec get_candidate(aws_client:aws_client(), get_candidate_request(), proplists:proplist()) ->
+    {ok, get_candidate_response(), tuple()} |
+    {error, any()} |
+    {error, get_candidate_errors(), tuple()}.
+get_candidate(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"GetCandidate">>, Input, Options).
+
 %% @doc Returns the number of instances in use from a SageMaker Capacity
 %% Reservation, for each account that uses them.
 %%
@@ -22899,6 +23651,23 @@ get_endpoint_policy(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"GetEndpointPolicy">>, Input, Options).
 
+%% @doc Returns information about a leaderboard.
+-spec get_leaderboard(aws_client:aws_client(), get_leaderboard_request()) ->
+    {ok, get_leaderboard_response(), tuple()} |
+    {error, any()} |
+    {error, get_leaderboard_errors(), tuple()}.
+get_leaderboard(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    get_leaderboard(Client, Input, []).
+
+-spec get_leaderboard(aws_client:aws_client(), get_leaderboard_request(), proplists:proplist()) ->
+    {ok, get_leaderboard_response(), tuple()} |
+    {error, any()} |
+    {error, get_leaderboard_errors(), tuple()}.
+get_leaderboard(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"GetLeaderboard">>, Input, Options).
+
 %% @doc The resource policy for the lineage group.
 -spec get_lineage_group_policy(aws_client:aws_client(), get_lineage_group_policy_request()) ->
     {ok, get_lineage_group_policy_response(), tuple()} |
@@ -22915,6 +23684,54 @@ get_lineage_group_policy(Client, Input)
 get_lineage_group_policy(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"GetLineageGroupPolicy">>, Input, Options).
+
+%% @doc Returns information about a model monitor configuration.
+%%
+%% You identify the configuration by its name or Amazon Resource Name (ARN).
+%%
+%% This operation is in public preview release for Amazon SageMaker AI and is
+%% subject to change. This feature is not recommended for production
+%% environments.
+-spec get_model_monitor_config(aws_client:aws_client(), get_model_monitor_config_request()) ->
+    {ok, get_model_monitor_config_response(), tuple()} |
+    {error, any()} |
+    {error, get_model_monitor_config_errors(), tuple()}.
+get_model_monitor_config(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    get_model_monitor_config(Client, Input, []).
+
+-spec get_model_monitor_config(aws_client:aws_client(), get_model_monitor_config_request(), proplists:proplist()) ->
+    {ok, get_model_monitor_config_response(), tuple()} |
+    {error, any()} |
+    {error, get_model_monitor_config_errors(), tuple()}.
+get_model_monitor_config(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"GetModelMonitorConfig">>, Input, Options).
+
+%% @doc Returns information about one execution of a model monitor
+%% configuration.
+%%
+%% You identify the execution by the name or Amazon Resource Name (ARN) of
+%% the configuration and the time that the execution was scheduled to run.
+%%
+%% This operation is in public preview release for Amazon SageMaker AI and is
+%% subject to change. This feature is not recommended for production
+%% environments.
+-spec get_model_monitor_execution(aws_client:aws_client(), get_model_monitor_execution_request()) ->
+    {ok, get_model_monitor_execution_response(), tuple()} |
+    {error, any()} |
+    {error, get_model_monitor_execution_errors(), tuple()}.
+get_model_monitor_execution(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    get_model_monitor_execution(Client, Input, []).
+
+-spec get_model_monitor_execution(aws_client:aws_client(), get_model_monitor_execution_request(), proplists:proplist()) ->
+    {ok, get_model_monitor_execution_response(), tuple()} |
+    {error, any()} |
+    {error, get_model_monitor_execution_errors(), tuple()}.
+get_model_monitor_execution(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"GetModelMonitorExecution">>, Input, Options).
 
 %% @doc Gets a resource policy that manages access for a model group.
 %%
@@ -23195,6 +24012,33 @@ list_auto_ml_jobs(Client, Input)
 list_auto_ml_jobs(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"ListAutoMLJobs">>, Input, Options).
+
+%% @doc Lists the candidates on a leaderboard.
+%%
+%% You can filter the candidates by dataset or by evaluation criteria, and
+%% sort them by creation time or by a metric.
+%%
+%% For each evaluation criterion, `ListCandidates' returns the metrics
+%% from the candidate's most recent evaluation run. To get all of a
+%% candidate's evaluation metrics, use `GetCandidate'.
+%%
+%% Changes that you make with `AddCandidate' or `DeleteCandidate' can
+%% take a short time to appear in `ListCandidates' results.
+-spec list_candidates(aws_client:aws_client(), list_candidates_request()) ->
+    {ok, list_candidates_response(), tuple()} |
+    {error, any()} |
+    {error, list_candidates_errors(), tuple()}.
+list_candidates(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    list_candidates(Client, Input, []).
+
+-spec list_candidates(aws_client:aws_client(), list_candidates_request(), proplists:proplist()) ->
+    {ok, list_candidates_response(), tuple()} |
+    {error, any()} |
+    {error, list_candidates_errors(), tuple()}.
+list_candidates(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"ListCandidates">>, Input, Options).
 
 %% @doc List the candidates created for the job.
 -spec list_candidates_for_auto_ml_job(aws_client:aws_client(), list_candidates_for_auto_ml_job_request()) ->
@@ -23926,6 +24770,21 @@ list_labeling_jobs_for_workteam(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"ListLabelingJobsForWorkteam">>, Input, Options).
 
+%% @doc Lists the leaderboards in the caller's account and Region.
+-spec list_leaderboards(aws_client:aws_client(), list_leaderboards_request()) ->
+    {ok, list_leaderboards_response(), tuple()} |
+    {error, any()}.
+list_leaderboards(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    list_leaderboards(Client, Input, []).
+
+-spec list_leaderboards(aws_client:aws_client(), list_leaderboards_request(), proplists:proplist()) ->
+    {ok, list_leaderboards_response(), tuple()} |
+    {error, any()}.
+list_leaderboards(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"ListLeaderboards">>, Input, Options).
+
 %% @doc A list of lineage groups shared with your Amazon Web Services
 %% account.
 %%
@@ -24069,6 +24928,53 @@ list_model_metadata(Client, Input)
 list_model_metadata(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"ListModelMetadata">>, Input, Options).
+
+%% @doc Lists the model monitor configurations that are attached to a single
+%% target, a SageMaker AI endpoint or an Amazon Bedrock model, in your
+%% account.
+%%
+%% SageMaker AI lists the configurations newest first. Results are paginated.
+%% To get the next page, use `NextToken'. A target can have more than one
+%% configuration, so the response includes every configuration that is
+%% attached to the target that you specify.
+%%
+%% This operation is in public preview release for Amazon SageMaker AI and is
+%% subject to change. This feature is not recommended for production
+%% environments.
+-spec list_model_monitor_configs(aws_client:aws_client(), list_model_monitor_configs_request()) ->
+    {ok, list_model_monitor_configs_response(), tuple()} |
+    {error, any()}.
+list_model_monitor_configs(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    list_model_monitor_configs(Client, Input, []).
+
+-spec list_model_monitor_configs(aws_client:aws_client(), list_model_monitor_configs_request(), proplists:proplist()) ->
+    {ok, list_model_monitor_configs_response(), tuple()} |
+    {error, any()}.
+list_model_monitor_configs(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"ListModelMonitorConfigs">>, Input, Options).
+
+%% @doc Lists the executions of a model monitor configuration, newest first.
+%%
+%% Results are paginated. To get the next page, use `NextToken'.
+%%
+%% This operation is in public preview release for Amazon SageMaker AI and is
+%% subject to change. This feature is not recommended for production
+%% environments.
+-spec list_model_monitor_executions(aws_client:aws_client(), list_model_monitor_executions_request()) ->
+    {ok, list_model_monitor_executions_response(), tuple()} |
+    {error, any()}.
+list_model_monitor_executions(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    list_model_monitor_executions(Client, Input, []).
+
+-spec list_model_monitor_executions(aws_client:aws_client(), list_model_monitor_executions_request(), proplists:proplist()) ->
+    {ok, list_model_monitor_executions_response(), tuple()} |
+    {error, any()}.
+list_model_monitor_executions(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"ListModelMonitorExecutions">>, Input, Options).
 
 %% @doc Gets a list of the model groups in your Amazon Web Services account.
 -spec list_model_package_groups(aws_client:aws_client(), list_model_package_groups_input()) ->
@@ -26275,6 +27181,35 @@ update_model_card(Client, Input)
 update_model_card(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"UpdateModelCard">>, Input, Options).
+
+%% @doc Updates a model monitor configuration.
+%%
+%% Parameters that you don't specify keep their current values. If
+%% another request modifies the configuration at the same time, you get a
+%% `ConflictException'.
+%%
+%% The operation runs synchronously and is idempotent. If you retry the
+%% request with the same `ClientToken', you get the result of the
+%% original request.
+%%
+%% This operation is in public preview release for Amazon SageMaker AI and is
+%% subject to change. This feature is not recommended for production
+%% environments.
+-spec update_model_monitor_config(aws_client:aws_client(), update_model_monitor_config_request()) ->
+    {ok, update_model_monitor_config_response(), tuple()} |
+    {error, any()} |
+    {error, update_model_monitor_config_errors(), tuple()}.
+update_model_monitor_config(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    update_model_monitor_config(Client, Input, []).
+
+-spec update_model_monitor_config(aws_client:aws_client(), update_model_monitor_config_request(), proplists:proplist()) ->
+    {ok, update_model_monitor_config_response(), tuple()} |
+    {error, any()} |
+    {error, update_model_monitor_config_errors(), tuple()}.
+update_model_monitor_config(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"UpdateModelMonitorConfig">>, Input, Options).
 
 %% @doc Updates a versioned model.
 -spec update_model_package(aws_client:aws_client(), update_model_package_input()) ->

@@ -259,6 +259,8 @@
          get_resource_policy/3,
          list_recommendations/2,
          list_recommendations/3,
+         modify_account_attributes/2,
+         modify_account_attributes/3,
          modify_aqua_configuration/2,
          modify_aqua_configuration/3,
          modify_authentication_profile/2,
@@ -374,9 +376,29 @@
 
 %% Example:
 %% account_attribute_list() :: #{
-%%   <<"AccountAttributes">> => list(account_attribute())
+%%   <<"AccountAttributes">> => list(account_attribute()),
+%%   <<"IdentityConfiguration">> => account_identity_configuration()
 %% }
 -type account_attribute_list() :: #{binary() => any()}.
+
+%% Example:
+%% account_identity_configuration() :: #{
+%%   <<"IdentityFederation">> => account_identity_federation(),
+%%   <<"SystemRolesFederation">> => account_system_roles_federation()
+%% }
+-type account_identity_configuration() :: #{binary() => any()}.
+
+%% Example:
+%% account_identity_federation() :: #{
+%%   <<"Mode">> => list(any())
+%% }
+-type account_identity_federation() :: #{binary() => any()}.
+
+%% Example:
+%% account_system_roles_federation() :: #{
+%%   <<"Roles">> => list(string())
+%% }
+-type account_system_roles_federation() :: #{binary() => any()}.
 
 %% Example:
 %% account_with_restore_access() :: #{
@@ -616,6 +638,7 @@
 %%   <<"ExtraComputeForAutomaticOptimization">> => string(),
 %%   <<"HsmStatus">> => hsm_status(),
 %%   <<"IamRoles">> => list(cluster_iam_role()),
+%%   <<"IdentityConfiguration">> => identity_configuration(),
 %%   <<"IpAddressType">> => string(),
 %%   <<"KmsKeyId">> => string(),
 %%   <<"LakehouseRegistrationStatus">> => string(),
@@ -995,6 +1018,7 @@
 %%   <<"HsmClientCertificateIdentifier">> => string(),
 %%   <<"HsmConfigurationIdentifier">> => string(),
 %%   <<"IamRoles">> => list(string()),
+%%   <<"IdentityConfiguration">> => identity_configuration(),
 %%   <<"IpAddressType">> => string(),
 %%   <<"KmsKeyId">> => string(),
 %%   <<"LoadSampleData">> => string(),
@@ -2383,6 +2407,20 @@
 -type hsm_status() :: #{binary() => any()}.
 
 %% Example:
+%% identity_configuration() :: #{
+%%   <<"IdentityFederation">> => identity_federation_setting(),
+%%   <<"SystemRolesFederation">> => system_roles_federation_setting()
+%% }
+-type identity_configuration() :: #{binary() => any()}.
+
+%% Example:
+%% identity_federation_setting() :: #{
+%%   <<"Inherited">> => boolean(),
+%%   <<"Mode">> => list(any())
+%% }
+-type identity_federation_setting() :: #{binary() => any()}.
+
+%% Example:
 %% in_progress_table_restore_quota_exceeded_fault() :: #{
 %%   <<"message">> => string()
 %% }
@@ -2762,6 +2800,18 @@
 -type maintenance_track() :: #{binary() => any()}.
 
 %% Example:
+%% modify_account_attributes_message() :: #{
+%%   <<"IdentityConfiguration">> => account_identity_configuration()
+%% }
+-type modify_account_attributes_message() :: #{binary() => any()}.
+
+%% Example:
+%% modify_account_attributes_result() :: #{
+%%   <<"IdentityConfiguration">> => account_identity_configuration()
+%% }
+-type modify_account_attributes_result() :: #{binary() => any()}.
+
+%% Example:
 %% modify_aqua_input_message() :: #{
 %%   <<"AquaConfigurationStatus">> => list(any()),
 %%   <<"ClusterIdentifier">> := string()
@@ -2850,6 +2900,7 @@
 %%   <<"ExtraComputeForAutomaticOptimization">> => boolean(),
 %%   <<"HsmClientCertificateIdentifier">> => string(),
 %%   <<"HsmConfigurationIdentifier">> => string(),
+%%   <<"IdentityConfiguration">> => identity_configuration(),
 %%   <<"IpAddressType">> => string(),
 %%   <<"KmsKeyId">> => string(),
 %%   <<"MaintenanceTrackName">> => string(),
@@ -3559,6 +3610,7 @@
 %%   <<"HsmClientCertificateIdentifier">> => string(),
 %%   <<"HsmConfigurationIdentifier">> => string(),
 %%   <<"IamRoles">> => list(string()),
+%%   <<"IdentityConfiguration">> => identity_configuration(),
 %%   <<"IpAddressType">> => string(),
 %%   <<"KmsKeyId">> => string(),
 %%   <<"MaintenanceTrackName">> => string(),
@@ -4012,6 +4064,13 @@
 %%   <<"Name">> => string()
 %% }
 -type supported_platform() :: #{binary() => any()}.
+
+%% Example:
+%% system_roles_federation_setting() :: #{
+%%   <<"Inherited">> => boolean(),
+%%   <<"Roles">> => list(string())
+%% }
+-type system_roles_federation_setting() :: #{binary() => any()}.
 
 %% Example:
 %% table_limit_exceeded_fault() :: #{
@@ -4762,6 +4821,10 @@
 -type list_recommendations_errors() ::
     unsupported_operation_fault() | 
     cluster_not_found_fault().
+
+-type modify_account_attributes_errors() ::
+    unsupported_operation_fault() | 
+    unauthorized_operation().
 
 -type modify_aqua_configuration_errors() ::
     unsupported_operation_fault() | 
@@ -6255,7 +6318,8 @@ deregister_namespace(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"DeregisterNamespace">>, Input, Options).
 
-%% @doc Returns a list of attributes attached to an account
+%% @doc Returns the attributes and account-level settings of your Amazon
+%% Redshift account, grouped by functional area.
 -spec describe_account_attributes(aws_client:aws_client(), describe_account_attributes_message()) ->
     {ok, account_attribute_list(), tuple()} |
     {error, any()}.
@@ -7619,6 +7683,27 @@ list_recommendations(Client, Input)
 list_recommendations(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"ListRecommendations">>, Input, Options).
+
+%% @doc Modifies the account-level settings for Amazon Redshift in the
+%% current Amazon Web Services Region.
+%%
+%% Account-level settings are the default for provisioned clusters and
+%% Redshift Serverless namespaces in the Region that don't override them.
+-spec modify_account_attributes(aws_client:aws_client(), modify_account_attributes_message()) ->
+    {ok, modify_account_attributes_result(), tuple()} |
+    {error, any()} |
+    {error, modify_account_attributes_errors(), tuple()}.
+modify_account_attributes(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    modify_account_attributes(Client, Input, []).
+
+-spec modify_account_attributes(aws_client:aws_client(), modify_account_attributes_message(), proplists:proplist()) ->
+    {ok, modify_account_attributes_result(), tuple()} |
+    {error, any()} |
+    {error, modify_account_attributes_errors(), tuple()}.
+modify_account_attributes(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"ModifyAccountAttributes">>, Input, Options).
 
 %% @doc This operation is retired.
 %%
