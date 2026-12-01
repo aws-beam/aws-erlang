@@ -78,6 +78,10 @@
          describe_budget_notifications_for_account/3,
          describe_budget_performance_history/2,
          describe_budget_performance_history/3,
+         describe_budget_spend/2,
+         describe_budget_spend/3,
+         describe_budget_spend_for_principal/2,
+         describe_budget_spend_for_principal/3,
          describe_budgets/2,
          describe_budgets/3,
          describe_notifications_for_budget/2,
@@ -166,10 +170,17 @@
 -type billing_view_health_status_exception() :: #{binary() => any()}.
 
 %% Example:
+%% block_service_action_definition() :: #{
+%%   <<"Service">> => list(any())
+%% }
+-type block_service_action_definition() :: #{binary() => any()}.
+
+%% Example:
 %% budget() :: #{
 %%   <<"AutoAdjustData">> => auto_adjust_data(),
 %%   <<"BillingViewArn">> => string(),
 %%   <<"BudgetLimit">> => spend(),
+%%   <<"BudgetLimitDimensions">> => list(budget_limit_dimension()),
 %%   <<"BudgetName">> => string(),
 %%   <<"BudgetType">> => list(any()),
 %%   <<"CalculatedSpend">> => calculated_spend(),
@@ -180,10 +191,19 @@
 %%   <<"LastUpdatedTime">> => non_neg_integer(),
 %%   <<"Metrics">> => list(list(any())()),
 %%   <<"PlannedBudgetLimits">> => map(),
+%%   <<"SpendAttributions">> => list(list(any())()),
+%%   <<"SpendSummary">> => spend_summary(),
 %%   <<"TimePeriod">> => time_period(),
 %%   <<"TimeUnit">> => list(any())
 %% }
 -type budget() :: #{binary() => any()}.
+
+%% Example:
+%% budget_limit_dimension() :: #{
+%%   <<"Key">> => string(),
+%%   <<"Type">> => list(any())
+%% }
+-type budget_limit_dimension() :: #{binary() => any()}.
 
 %% Example:
 %% budget_notifications_for_account() :: #{
@@ -321,6 +341,7 @@
 
 %% Example:
 %% definition() :: #{
+%%   <<"BlockServiceActionDefinition">> => block_service_action_definition(),
 %%   <<"IamActionDefinition">> => iam_action_definition(),
 %%   <<"ScpActionDefinition">> => scp_action_definition(),
 %%   <<"SsmActionDefinition">> => ssm_action_definition()
@@ -423,6 +444,7 @@
 %% describe_budget_actions_for_account_request() :: #{
 %%   <<"AccountId">> := string(),
 %%   <<"MaxResults">> => integer(),
+%%   <<"Metrics">> => list(list(any())()),
 %%   <<"NextToken">> => string()
 %% }
 -type describe_budget_actions_for_account_request() :: #{binary() => any()}.
@@ -454,6 +476,7 @@
 %% describe_budget_notifications_for_account_request() :: #{
 %%   <<"AccountId">> := string(),
 %%   <<"MaxResults">> => integer(),
+%%   <<"Metrics">> => list(list(any())()),
 %%   <<"NextToken">> => string()
 %% }
 -type describe_budget_notifications_for_account_request() :: #{binary() => any()}.
@@ -497,9 +520,49 @@
 -type describe_budget_response() :: #{binary() => any()}.
 
 %% Example:
+%% describe_budget_spend_for_principal_request() :: #{
+%%   <<"AccountId">> := string(),
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string(),
+%%   <<"Principal">> := spend_principal()
+%% }
+-type describe_budget_spend_for_principal_request() :: #{binary() => any()}.
+
+%% Example:
+%% describe_budget_spend_for_principal_response() :: #{
+%%   <<"NextToken">> => string(),
+%%   <<"SpendByBudget">> => list(per_budget_spend_item())
+%% }
+-type describe_budget_spend_for_principal_response() :: #{binary() => any()}.
+
+%% Example:
+%% describe_budget_spend_request() :: #{
+%%   <<"AccountId">> := string(),
+%%   <<"BudgetName">> := string(),
+%%   <<"FilterExpression">> => expression(),
+%%   <<"GroupBy">> => list(group_definition()),
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string()
+%% }
+-type describe_budget_spend_request() :: #{binary() => any()}.
+
+%% Example:
+%% describe_budget_spend_response() :: #{
+%%   <<"BudgetLimit">> => spend(),
+%%   <<"BudgetLimitDimensions">> => list(budget_limit_dimension()),
+%%   <<"GroupDefinitions">> => list(group_definition()),
+%%   <<"LastUpdatedTime">> => non_neg_integer(),
+%%   <<"NextToken">> => string(),
+%%   <<"SpendByGroup">> => list(spend_group()),
+%%   <<"TimePeriod">> => time_period()
+%% }
+-type describe_budget_spend_response() :: #{binary() => any()}.
+
+%% Example:
 %% describe_budgets_request() :: #{
 %%   <<"AccountId">> := string(),
 %%   <<"MaxResults">> => integer(),
+%%   <<"Metrics">> => list(list(any())()),
 %%   <<"NextToken">> => string(),
 %%   <<"ShowFilterExpression">> => boolean()
 %% }
@@ -580,6 +643,7 @@
 %%   <<"And">> => list(expression()),
 %%   <<"CostCategories">> => cost_category_values(),
 %%   <<"Dimensions">> => expression_dimension_values(),
+%%   <<"IdentityCenterAttributes">> => identity_center_attribute_values(),
 %%   <<"Not">> => expression(),
 %%   <<"Or">> => list(expression()),
 %%   <<"ProductAttributes">> => product_attribute_values(),
@@ -594,6 +658,13 @@
 %%   <<"Values">> => list(string())
 %% }
 -type expression_dimension_values() :: #{binary() => any()}.
+
+%% Example:
+%% group_definition() :: #{
+%%   <<"Key">> => string(),
+%%   <<"Type">> => list(any())
+%% }
+-type group_definition() :: #{binary() => any()}.
 
 %% Example:
 %% health_status() :: #{
@@ -618,6 +689,14 @@
 %%   <<"Users">> => list(string())
 %% }
 -type iam_action_definition() :: #{binary() => any()}.
+
+%% Example:
+%% identity_center_attribute_values() :: #{
+%%   <<"Key">> => list(any()),
+%%   <<"MatchOptions">> => list(list(any())()),
+%%   <<"Values">> => list(string())
+%% }
+-type identity_center_attribute_values() :: #{binary() => any()}.
 
 %% Example:
 %% internal_error_exception() :: #{
@@ -658,6 +737,7 @@
 %% Example:
 %% notification() :: #{
 %%   <<"ComparisonOperator">> => list(any()),
+%%   <<"InAlarmCount">> => integer(),
 %%   <<"NotificationState">> => list(any()),
 %%   <<"NotificationType">> => list(any()),
 %%   <<"Threshold">> => float(),
@@ -671,6 +751,20 @@
 %%   <<"Subscribers">> => list(subscriber())
 %% }
 -type notification_with_subscribers() :: #{binary() => any()}.
+
+%% Example:
+%% per_budget_spend_item() :: #{
+%%   <<"BudgetLimit">> => spend(),
+%%   <<"BudgetLimitDimensions">> => list(budget_limit_dimension()),
+%%   <<"BudgetName">> => string(),
+%%   <<"Keys">> => list(string()),
+%%   <<"LastUpdatedTime">> => non_neg_integer(),
+%%   <<"LastUsageTime">> => non_neg_integer(),
+%%   <<"LimitStatus">> => list(any()),
+%%   <<"Spend">> => spend(),
+%%   <<"TimePeriod">> => time_period()
+%% }
+-type per_budget_spend_item() :: #{binary() => any()}.
 
 %% Example:
 %% product_attribute_values() :: #{
@@ -712,6 +806,31 @@
 %%   <<"Unit">> => string()
 %% }
 -type spend() :: #{binary() => any()}.
+
+%% Example:
+%% spend_group() :: #{
+%%   <<"Keys">> => list(string()),
+%%   <<"LastUsageTime">> => non_neg_integer(),
+%%   <<"LimitStatus">> => list(any()),
+%%   <<"Spend">> => spend()
+%% }
+-type spend_group() :: #{binary() => any()}.
+
+%% Example:
+%% spend_principal() :: #{
+%%   <<"Id">> => string(),
+%%   <<"Type">> => list(any())
+%% }
+-type spend_principal() :: #{binary() => any()}.
+
+%% Example:
+%% spend_summary() :: #{
+%%   <<"LastUpdatedTime">> => non_neg_integer(),
+%%   <<"LimitsReached">> => integer(),
+%%   <<"PrincipalsWithSpend">> => integer(),
+%%   <<"TotalSpend">> => spend()
+%% }
+-type spend_summary() :: #{binary() => any()}.
 
 %% Example:
 %% ssm_action_definition() :: #{
@@ -964,6 +1083,23 @@
     internal_error_exception() | 
     expired_next_token_exception() | 
     billing_view_health_status_exception() | 
+    access_denied_exception().
+
+-type describe_budget_spend_errors() ::
+    throttling_exception() | 
+    not_found_exception() | 
+    invalid_parameter_exception() | 
+    invalid_next_token_exception() | 
+    internal_error_exception() | 
+    expired_next_token_exception() | 
+    access_denied_exception().
+
+-type describe_budget_spend_for_principal_errors() ::
+    throttling_exception() | 
+    invalid_parameter_exception() | 
+    invalid_next_token_exception() | 
+    internal_error_exception() | 
+    expired_next_token_exception() | 
     access_denied_exception().
 
 -type describe_budgets_errors() ::
@@ -1363,6 +1499,64 @@ describe_budget_performance_history(Client, Input)
 describe_budget_performance_history(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"DescribeBudgetPerformanceHistory">>, Input, Options).
+
+%% @doc Describes the spend of a budget for the budget's current period.
+%%
+%% Use this operation
+%% with a budget that uses the `PublicOnDemandCost' or
+%% `EstimatedContractedCost' metric.
+%%
+%% By default, the response has one row for each budget limit. If the budget
+%% has
+%% `BudgetLimitDimensions', set `GroupBy' to the budget's
+%% `SpendAttributions' key to get one row for each principal instead. Use
+%% `FilterExpression' to return only some principals. Rows are sorted by
+%% spend, from highest to lowest.
+%%
+%% Results are paginated. Use the `NextToken' parameter to retrieve
+%% additional
+%% results.
+-spec describe_budget_spend(aws_client:aws_client(), describe_budget_spend_request()) ->
+    {ok, describe_budget_spend_response(), tuple()} |
+    {error, any()} |
+    {error, describe_budget_spend_errors(), tuple()}.
+describe_budget_spend(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    describe_budget_spend(Client, Input, []).
+
+-spec describe_budget_spend(aws_client:aws_client(), describe_budget_spend_request(), proplists:proplist()) ->
+    {ok, describe_budget_spend_response(), tuple()} |
+    {error, any()} |
+    {error, describe_budget_spend_errors(), tuple()}.
+describe_budget_spend(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DescribeBudgetSpend">>, Input, Options).
+
+%% @doc Describes one principal's spend in each user-based budget in the
+%% account, for each
+%% budget's current period.
+%%
+%% A user-based budget uses the `PublicOnDemandCost' or
+%% `EstimatedContractedCost' metric.
+%%
+%% Results are paginated. Use the `NextToken' parameter to retrieve
+%% additional
+%% results.
+-spec describe_budget_spend_for_principal(aws_client:aws_client(), describe_budget_spend_for_principal_request()) ->
+    {ok, describe_budget_spend_for_principal_response(), tuple()} |
+    {error, any()} |
+    {error, describe_budget_spend_for_principal_errors(), tuple()}.
+describe_budget_spend_for_principal(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    describe_budget_spend_for_principal(Client, Input, []).
+
+-spec describe_budget_spend_for_principal(aws_client:aws_client(), describe_budget_spend_for_principal_request(), proplists:proplist()) ->
+    {ok, describe_budget_spend_for_principal_response(), tuple()} |
+    {error, any()} |
+    {error, describe_budget_spend_for_principal_errors(), tuple()}.
+describe_budget_spend_for_principal(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DescribeBudgetSpendForPrincipal">>, Input, Options).
 
 %% @doc Lists the budgets that are associated with an account.
 %%

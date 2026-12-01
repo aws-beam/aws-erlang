@@ -137,6 +137,12 @@
          create_user/3,
          create_virtual_mfa_device/2,
          create_virtual_mfa_device/3,
+         create_workload_identity_provider/2,
+         create_workload_identity_provider/3,
+         create_workload_identity_provider_outbound_signer/2,
+         create_workload_identity_provider_outbound_signer/3,
+         create_workload_identity_template/2,
+         create_workload_identity_template/3,
          deactivate_mfa_device/2,
          deactivate_mfa_device/3,
          delete_access_key/2,
@@ -185,26 +191,44 @@
          delete_user_policy/3,
          delete_virtual_mfa_device/2,
          delete_virtual_mfa_device/3,
+         delete_workload_identity_provider/2,
+         delete_workload_identity_provider/3,
+         delete_workload_identity_provider_outbound_signer/2,
+         delete_workload_identity_provider_outbound_signer/3,
+         delete_workload_identity_provider_resource_policy/2,
+         delete_workload_identity_provider_resource_policy/3,
+         delete_workload_identity_template/2,
+         delete_workload_identity_template/3,
+         delete_workload_identity_template_attestation_policy/2,
+         delete_workload_identity_template_attestation_policy/3,
          detach_group_policy/2,
          detach_group_policy/3,
          detach_role_policy/2,
          detach_role_policy/3,
          detach_user_policy/2,
          detach_user_policy/3,
+         disable_organization_level_resources/2,
+         disable_organization_level_resources/3,
          disable_organizations_root_credentials_management/2,
          disable_organizations_root_credentials_management/3,
          disable_organizations_root_sessions/2,
          disable_organizations_root_sessions/3,
          disable_outbound_web_identity_federation/2,
          disable_outbound_web_identity_federation/3,
+         disable_workload_identity_provider_outbound_signer/2,
+         disable_workload_identity_provider_outbound_signer/3,
          enable_mfa_device/2,
          enable_mfa_device/3,
+         enable_organization_level_resources/2,
+         enable_organization_level_resources/3,
          enable_organizations_root_credentials_management/2,
          enable_organizations_root_credentials_management/3,
          enable_organizations_root_sessions/2,
          enable_organizations_root_sessions/3,
          enable_outbound_web_identity_federation/2,
          enable_outbound_web_identity_federation/3,
+         enable_workload_identity_provider_outbound_signer/2,
+         enable_workload_identity_provider_outbound_signer/3,
          generate_credential_report/2,
          generate_credential_report/3,
          generate_organizations_access_report/2,
@@ -273,6 +297,16 @@
          get_user/3,
          get_user_policy/2,
          get_user_policy/3,
+         get_workload_identity_provider/2,
+         get_workload_identity_provider/3,
+         get_workload_identity_provider_deletion_status/2,
+         get_workload_identity_provider_deletion_status/3,
+         get_workload_identity_provider_resource_policy/2,
+         get_workload_identity_provider_resource_policy/3,
+         get_workload_identity_template/2,
+         get_workload_identity_template/3,
+         get_workload_identity_template_attestation_policy/2,
+         get_workload_identity_template_attestation_policy/3,
          list_access_keys/2,
          list_access_keys/3,
          list_account_aliases/2,
@@ -345,6 +379,16 @@
          list_users/3,
          list_virtual_mfa_devices/2,
          list_virtual_mfa_devices/3,
+         list_workload_identity_provider_outbound_signers/2,
+         list_workload_identity_provider_outbound_signers/3,
+         list_workload_identity_provider_tags/2,
+         list_workload_identity_provider_tags/3,
+         list_workload_identity_providers/2,
+         list_workload_identity_providers/3,
+         list_workload_identity_template_tags/2,
+         list_workload_identity_template_tags/3,
+         list_workload_identity_templates/2,
+         list_workload_identity_templates/3,
          put_account_properties/2,
          put_account_properties/3,
          put_group_policy/2,
@@ -357,6 +401,10 @@
          put_user_permissions_boundary/3,
          put_user_policy/2,
          put_user_policy/3,
+         put_workload_identity_provider_resource_policy/2,
+         put_workload_identity_provider_resource_policy/3,
+         put_workload_identity_template_attestation_policy/2,
+         put_workload_identity_template_attestation_policy/3,
          reject_delegation_request/2,
          reject_delegation_request/3,
          remove_client_id_from_open_id_connect_provider/2,
@@ -395,6 +443,10 @@
          tag_server_certificate/3,
          tag_user/2,
          tag_user/3,
+         tag_workload_identity_provider/2,
+         tag_workload_identity_provider/3,
+         tag_workload_identity_template/2,
+         tag_workload_identity_template/3,
          untag_instance_profile/2,
          untag_instance_profile/3,
          untag_mfa_device/2,
@@ -411,6 +463,10 @@
          untag_server_certificate/3,
          untag_user/2,
          untag_user/3,
+         untag_workload_identity_provider/2,
+         untag_workload_identity_provider/3,
+         untag_workload_identity_template/2,
+         untag_workload_identity_template/3,
          update_access_key/2,
          update_access_key/3,
          update_account_password_policy/2,
@@ -443,6 +499,8 @@
          update_ssh_public_key/3,
          update_user/2,
          update_user/3,
+         update_workload_identity_provider_outbound_signer/2,
+         update_workload_identity_provider_outbound_signer/3,
          upload_server_certificate/2,
          upload_server_certificate/3,
          upload_signing_certificate/2,
@@ -850,6 +908,76 @@
 -type create_virtual_mfa_device_response() :: #{binary() => any()}.
 
 %% Example:
+%% create_workload_identity_provider_outbound_signer_request() :: #{
+%%   <<"OutboundSigner">> := list(),
+%%   <<"SigningDelayInHours">> => integer(),
+%%   <<"WorkloadIdentityProviderArn">> := string()
+%% }
+-type create_workload_identity_provider_outbound_signer_request() :: #{binary() => any()}.
+
+%% Example:
+%% create_workload_identity_provider_outbound_signer_response() :: #{
+
+%% }
+-type create_workload_identity_provider_outbound_signer_response() :: #{binary() => any()}.
+
+%% Example:
+%% create_workload_identity_provider_request() :: #{
+%%   <<"Description">> => string(),
+%%   <<"ProviderName">> := string(),
+%%   <<"ResourceScope">> => list(any()),
+%%   <<"Scheme">> := list(any()),
+%%   <<"Tags">> => list(tag()),
+%%   <<"WorkloadIdentityDomain">> => string()
+%% }
+-type create_workload_identity_provider_request() :: #{binary() => any()}.
+
+%% Example:
+%% create_workload_identity_provider_response() :: #{
+%%   <<"Arn">> => string(),
+%%   <<"CreateDate">> => non_neg_integer(),
+%%   <<"Description">> => string(),
+%%   <<"OutboundSigners">> => workload_identity_outbound_signers(),
+%%   <<"ProviderId">> => string(),
+%%   <<"ProviderName">> => string(),
+%%   <<"ResourceScope">> => list(any()),
+%%   <<"Scheme">> => list(any()),
+%%   <<"Tags">> => list(tag()),
+%%   <<"WorkloadIdentityDomain">> => string()
+%% }
+-type create_workload_identity_provider_response() :: #{binary() => any()}.
+
+%% Example:
+%% create_workload_identity_template_request() :: #{
+%%   <<"AttestationPolicy">> => string(),
+%%   <<"Description">> => string(),
+%%   <<"Name">> => string(),
+%%   <<"PathPattern">> => string(),
+%%   <<"PathPrefix">> => string(),
+%%   <<"ResourceScope">> => list(any()),
+%%   <<"Tags">> => list(tag()),
+%%   <<"TemplateDefinition">> => workload_identity_template_definition_type(),
+%%   <<"WorkloadIdentityProviderArn">> => string()
+%% }
+-type create_workload_identity_template_request() :: #{binary() => any()}.
+
+%% Example:
+%% create_workload_identity_template_response() :: #{
+%%   <<"Arn">> => string(),
+%%   <<"AttestationPolicy">> => string(),
+%%   <<"CreateDate">> => non_neg_integer(),
+%%   <<"Description">> => string(),
+%%   <<"Name">> => string(),
+%%   <<"PathPattern">> => string(),
+%%   <<"PathPrefix">> => string(),
+%%   <<"ResourceScope">> => list(any()),
+%%   <<"Tags">> => list(tag()),
+%%   <<"TemplateId">> => string(),
+%%   <<"WorkloadIdentityProviderArn">> => string()
+%% }
+-type create_workload_identity_template_response() :: #{binary() => any()}.
+
+%% Example:
 %% credential_report_expired_exception() :: #{
 %%   <<"message">> => string()
 %% }
@@ -1059,6 +1187,70 @@
 -type delete_virtual_mfa_device_request() :: #{binary() => any()}.
 
 %% Example:
+%% delete_workload_identity_provider_outbound_signer_request() :: #{
+%%   <<"OutboundSigner">> := list(),
+%%   <<"WorkloadIdentityProviderArn">> := string()
+%% }
+-type delete_workload_identity_provider_outbound_signer_request() :: #{binary() => any()}.
+
+%% Example:
+%% delete_workload_identity_provider_outbound_signer_response() :: #{
+%%   <<"OutboundSigner">> => list(),
+%%   <<"Status">> => list(any()),
+%%   <<"WorkloadIdentityProviderArn">> => string()
+%% }
+-type delete_workload_identity_provider_outbound_signer_response() :: #{binary() => any()}.
+
+%% Example:
+%% delete_workload_identity_provider_request() :: #{
+%%   <<"WorkloadIdentityProviderArn">> := string()
+%% }
+-type delete_workload_identity_provider_request() :: #{binary() => any()}.
+
+%% Example:
+%% delete_workload_identity_provider_resource_policy_request() :: #{
+%%   <<"WorkloadIdentityProviderArn">> := string()
+%% }
+-type delete_workload_identity_provider_resource_policy_request() :: #{binary() => any()}.
+
+%% Example:
+%% delete_workload_identity_provider_resource_policy_response() :: #{
+
+%% }
+-type delete_workload_identity_provider_resource_policy_response() :: #{binary() => any()}.
+
+%% Example:
+%% delete_workload_identity_provider_response() :: #{
+%%   <<"DeletionTaskId">> => string()
+%% }
+-type delete_workload_identity_provider_response() :: #{binary() => any()}.
+
+%% Example:
+%% delete_workload_identity_template_attestation_policy_request() :: #{
+%%   <<"WorkloadIdentityTemplateArn">> := string()
+%% }
+-type delete_workload_identity_template_attestation_policy_request() :: #{binary() => any()}.
+
+%% Example:
+%% delete_workload_identity_template_attestation_policy_response() :: #{
+
+%% }
+-type delete_workload_identity_template_attestation_policy_response() :: #{binary() => any()}.
+
+%% Example:
+%% delete_workload_identity_template_request() :: #{
+%%   <<"WorkloadIdentityTemplateArn">> := string()
+%% }
+-type delete_workload_identity_template_request() :: #{binary() => any()}.
+
+%% Example:
+%% delete_workload_identity_template_response() :: #{
+%%   <<"Status">> => list(any()),
+%%   <<"WorkloadIdentityTemplateArn">> => string()
+%% }
+-type delete_workload_identity_template_response() :: #{binary() => any()}.
+
+%% Example:
 %% deletion_task_failure_reason_type() :: #{
 %%   <<"Reason">> => string(),
 %%   <<"RoleUsageList">> => list(role_usage_type())
@@ -1087,6 +1279,19 @@
 -type detach_user_policy_request() :: #{binary() => any()}.
 
 %% Example:
+%% disable_organization_level_resources_request() :: #{
+
+%% }
+-type disable_organization_level_resources_request() :: #{binary() => any()}.
+
+%% Example:
+%% disable_organization_level_resources_response() :: #{
+%%   <<"EnabledFeatures">> => list(list(any())()),
+%%   <<"OrganizationId">> => string()
+%% }
+-type disable_organization_level_resources_response() :: #{binary() => any()}.
+
+%% Example:
 %% disable_organizations_root_credentials_management_request() :: #{
 
 %% }
@@ -1113,6 +1318,19 @@
 -type disable_organizations_root_sessions_response() :: #{binary() => any()}.
 
 %% Example:
+%% disable_workload_identity_provider_outbound_signer_request() :: #{
+%%   <<"SignerType">> := list(any()),
+%%   <<"WorkloadIdentityProviderArn">> := string()
+%% }
+-type disable_workload_identity_provider_outbound_signer_request() :: #{binary() => any()}.
+
+%% Example:
+%% disable_workload_identity_provider_outbound_signer_response() :: #{
+
+%% }
+-type disable_workload_identity_provider_outbound_signer_response() :: #{binary() => any()}.
+
+%% Example:
 %% duplicate_certificate_exception() :: #{
 %%   <<"message">> => string()
 %% }
@@ -1132,6 +1350,19 @@
 %%   <<"UserName">> := string()
 %% }
 -type enable_mfa_device_request() :: #{binary() => any()}.
+
+%% Example:
+%% enable_organization_level_resources_request() :: #{
+
+%% }
+-type enable_organization_level_resources_request() :: #{binary() => any()}.
+
+%% Example:
+%% enable_organization_level_resources_response() :: #{
+%%   <<"EnabledFeatures">> => list(list(any())()),
+%%   <<"OrganizationId">> => string()
+%% }
+-type enable_organization_level_resources_response() :: #{binary() => any()}.
 
 %% Example:
 %% enable_organizations_root_credentials_management_request() :: #{
@@ -1164,6 +1395,20 @@
 %%   <<"IssuerIdentifier">> => string()
 %% }
 -type enable_outbound_web_identity_federation_response() :: #{binary() => any()}.
+
+%% Example:
+%% enable_workload_identity_provider_outbound_signer_request() :: #{
+%%   <<"SignerType">> := list(any()),
+%%   <<"SigningDelayInHours">> => integer(),
+%%   <<"WorkloadIdentityProviderArn">> := string()
+%% }
+-type enable_workload_identity_provider_outbound_signer_request() :: #{binary() => any()}.
+
+%% Example:
+%% enable_workload_identity_provider_outbound_signer_response() :: #{
+
+%% }
+-type enable_workload_identity_provider_outbound_signer_response() :: #{binary() => any()}.
 
 %% Example:
 %% entity_already_exists_exception() :: #{
@@ -1688,6 +1933,87 @@
 %%   <<"User">> => user()
 %% }
 -type get_user_response() :: #{binary() => any()}.
+
+%% Example:
+%% get_workload_identity_provider_deletion_status_request() :: #{
+%%   <<"DeletionTaskId">> := string()
+%% }
+-type get_workload_identity_provider_deletion_status_request() :: #{binary() => any()}.
+
+%% Example:
+%% get_workload_identity_provider_deletion_status_response() :: #{
+%%   <<"Status">> => list(any()),
+%%   <<"WorkloadIdentityProviderArn">> => string()
+%% }
+-type get_workload_identity_provider_deletion_status_response() :: #{binary() => any()}.
+
+%% Example:
+%% get_workload_identity_provider_request() :: #{
+%%   <<"WorkloadIdentityProviderArn">> := string()
+%% }
+-type get_workload_identity_provider_request() :: #{binary() => any()}.
+
+%% Example:
+%% get_workload_identity_provider_resource_policy_request() :: #{
+%%   <<"WorkloadIdentityProviderArn">> := string()
+%% }
+-type get_workload_identity_provider_resource_policy_request() :: #{binary() => any()}.
+
+%% Example:
+%% get_workload_identity_provider_resource_policy_response() :: #{
+%%   <<"Arn">> => string(),
+%%   <<"PolicyDocument">> => string()
+%% }
+-type get_workload_identity_provider_resource_policy_response() :: #{binary() => any()}.
+
+%% Example:
+%% get_workload_identity_provider_response() :: #{
+%%   <<"Arn">> => string(),
+%%   <<"CreateDate">> => non_neg_integer(),
+%%   <<"Description">> => string(),
+%%   <<"OutboundSigners">> => workload_identity_outbound_signers(),
+%%   <<"ProviderId">> => string(),
+%%   <<"ProviderName">> => string(),
+%%   <<"ResourceScope">> => list(any()),
+%%   <<"Scheme">> => list(any()),
+%%   <<"Tags">> => list(tag()),
+%%   <<"WorkloadIdentityDomain">> => string()
+%% }
+-type get_workload_identity_provider_response() :: #{binary() => any()}.
+
+%% Example:
+%% get_workload_identity_template_attestation_policy_request() :: #{
+%%   <<"WorkloadIdentityTemplateArn">> := string()
+%% }
+-type get_workload_identity_template_attestation_policy_request() :: #{binary() => any()}.
+
+%% Example:
+%% get_workload_identity_template_attestation_policy_response() :: #{
+%%   <<"AttestationPolicy">> => string(),
+%%   <<"WorkloadIdentityTemplateArn">> => string()
+%% }
+-type get_workload_identity_template_attestation_policy_response() :: #{binary() => any()}.
+
+%% Example:
+%% get_workload_identity_template_request() :: #{
+%%   <<"WorkloadIdentityTemplateArn">> := string()
+%% }
+-type get_workload_identity_template_request() :: #{binary() => any()}.
+
+%% Example:
+%% get_workload_identity_template_response() :: #{
+%%   <<"Arn">> => string(),
+%%   <<"CreateDate">> => non_neg_integer(),
+%%   <<"Description">> => string(),
+%%   <<"Name">> => string(),
+%%   <<"PathPattern">> => string(),
+%%   <<"PathPrefix">> => string(),
+%%   <<"ResourceScope">> => list(any()),
+%%   <<"Tags">> => list(tag()),
+%%   <<"TemplateId">> => string(),
+%%   <<"WorkloadIdentityProviderArn">> => string()
+%% }
+-type get_workload_identity_template_response() :: #{binary() => any()}.
 
 %% Example:
 %% group() :: #{
@@ -2365,6 +2691,88 @@
 -type list_virtual_mfa_devices_response() :: #{binary() => any()}.
 
 %% Example:
+%% list_workload_identity_provider_outbound_signers_request() :: #{
+%%   <<"Marker">> => string(),
+%%   <<"MaxItems">> => integer(),
+%%   <<"WorkloadIdentityProviderArn">> := string()
+%% }
+-type list_workload_identity_provider_outbound_signers_request() :: #{binary() => any()}.
+
+%% Example:
+%% list_workload_identity_provider_outbound_signers_response() :: #{
+%%   <<"IsTruncated">> => boolean(),
+%%   <<"Marker">> => string(),
+%%   <<"OutboundSigners">> => list(workload_identity_outbound_signer_summary())
+%% }
+-type list_workload_identity_provider_outbound_signers_response() :: #{binary() => any()}.
+
+%% Example:
+%% list_workload_identity_provider_tags_request() :: #{
+%%   <<"Marker">> => string(),
+%%   <<"MaxItems">> => integer(),
+%%   <<"WorkloadIdentityProviderArn">> := string()
+%% }
+-type list_workload_identity_provider_tags_request() :: #{binary() => any()}.
+
+%% Example:
+%% list_workload_identity_provider_tags_response() :: #{
+%%   <<"IsTruncated">> => boolean(),
+%%   <<"Marker">> => string(),
+%%   <<"Tags">> => list(tag())
+%% }
+-type list_workload_identity_provider_tags_response() :: #{binary() => any()}.
+
+%% Example:
+%% list_workload_identity_providers_request() :: #{
+%%   <<"Marker">> => string(),
+%%   <<"MaxItems">> => integer(),
+%%   <<"ResourceScope">> => list(any())
+%% }
+-type list_workload_identity_providers_request() :: #{binary() => any()}.
+
+%% Example:
+%% list_workload_identity_providers_response() :: #{
+%%   <<"IsTruncated">> => boolean(),
+%%   <<"Marker">> => string(),
+%%   <<"WorkloadIdentityProviders">> => list(workload_identity_provider_list_entry())
+%% }
+-type list_workload_identity_providers_response() :: #{binary() => any()}.
+
+%% Example:
+%% list_workload_identity_template_tags_request() :: #{
+%%   <<"Marker">> => string(),
+%%   <<"MaxItems">> => integer(),
+%%   <<"WorkloadIdentityTemplateArn">> := string()
+%% }
+-type list_workload_identity_template_tags_request() :: #{binary() => any()}.
+
+%% Example:
+%% list_workload_identity_template_tags_response() :: #{
+%%   <<"IsTruncated">> => boolean(),
+%%   <<"Marker">> => string(),
+%%   <<"Tags">> => list(tag())
+%% }
+-type list_workload_identity_template_tags_response() :: #{binary() => any()}.
+
+%% Example:
+%% list_workload_identity_templates_request() :: #{
+%%   <<"Filter">> => string(),
+%%   <<"Marker">> => string(),
+%%   <<"MaxItems">> => integer(),
+%%   <<"ResourceScope">> => list(any()),
+%%   <<"WorkloadIdentityProviderArn">> := string()
+%% }
+-type list_workload_identity_templates_request() :: #{binary() => any()}.
+
+%% Example:
+%% list_workload_identity_templates_response() :: #{
+%%   <<"IsTruncated">> => boolean(),
+%%   <<"Marker">> => string(),
+%%   <<"WorkloadIdentityTemplates">> => list(workload_identity_template_summary())
+%% }
+-type list_workload_identity_templates_response() :: #{binary() => any()}.
+
+%% Example:
 %% login_profile() :: #{
 %%   <<"CreateDate">> => non_neg_integer(),
 %%   <<"MaxSigninSessionDuration">> => integer(),
@@ -2440,6 +2848,12 @@
 %%   <<"ServiceControlPolicyInputList">> => list(string())
 %% }
 -type ordered_organization_policy_type() :: #{binary() => any()}.
+
+%% Example:
+%% organization_level_resources_exist_exception() :: #{
+%%   <<"Message">> => string()
+%% }
+-type organization_level_resources_exist_exception() :: #{binary() => any()}.
 
 %% Example:
 %% organization_not_found_exception() :: #{
@@ -2638,6 +3052,32 @@
 %%   <<"UserName">> := string()
 %% }
 -type put_user_policy_request() :: #{binary() => any()}.
+
+%% Example:
+%% put_workload_identity_provider_resource_policy_request() :: #{
+%%   <<"PolicyDocument">> := string(),
+%%   <<"WorkloadIdentityProviderArn">> := string()
+%% }
+-type put_workload_identity_provider_resource_policy_request() :: #{binary() => any()}.
+
+%% Example:
+%% put_workload_identity_provider_resource_policy_response() :: #{
+
+%% }
+-type put_workload_identity_provider_resource_policy_response() :: #{binary() => any()}.
+
+%% Example:
+%% put_workload_identity_template_attestation_policy_request() :: #{
+%%   <<"AttestationPolicy">> := string(),
+%%   <<"WorkloadIdentityTemplateArn">> := string()
+%% }
+-type put_workload_identity_template_attestation_policy_request() :: #{binary() => any()}.
+
+%% Example:
+%% put_workload_identity_template_attestation_policy_response() :: #{
+
+%% }
+-type put_workload_identity_template_attestation_policy_response() :: #{binary() => any()}.
 
 %% Example:
 %% reject_delegation_request_request() :: #{
@@ -3081,6 +3521,20 @@
 -type tag_user_request() :: #{binary() => any()}.
 
 %% Example:
+%% tag_workload_identity_provider_request() :: #{
+%%   <<"Tags">> := list(tag()),
+%%   <<"WorkloadIdentityProviderArn">> := string()
+%% }
+-type tag_workload_identity_provider_request() :: #{binary() => any()}.
+
+%% Example:
+%% tag_workload_identity_template_request() :: #{
+%%   <<"Tags">> := list(tag()),
+%%   <<"WorkloadIdentityTemplateArn">> := string()
+%% }
+-type tag_workload_identity_template_request() :: #{binary() => any()}.
+
+%% Example:
 %% tracked_action_last_accessed() :: #{
 %%   <<"ActionName">> => string(),
 %%   <<"LastAccessedEntity">> => string(),
@@ -3156,6 +3610,20 @@
 %%   <<"UserName">> := string()
 %% }
 -type untag_user_request() :: #{binary() => any()}.
+
+%% Example:
+%% untag_workload_identity_provider_request() :: #{
+%%   <<"TagKeys">> := list(string()),
+%%   <<"WorkloadIdentityProviderArn">> := string()
+%% }
+-type untag_workload_identity_provider_request() :: #{binary() => any()}.
+
+%% Example:
+%% untag_workload_identity_template_request() :: #{
+%%   <<"TagKeys">> := list(string()),
+%%   <<"WorkloadIdentityTemplateArn">> := string()
+%% }
+-type untag_workload_identity_template_request() :: #{binary() => any()}.
 
 %% Example:
 %% update_access_key_request() :: #{
@@ -3318,6 +3786,20 @@
 -type update_user_request() :: #{binary() => any()}.
 
 %% Example:
+%% update_workload_identity_provider_outbound_signer_request() :: #{
+%%   <<"OutboundSigner">> := list(),
+%%   <<"SigningDelayInHours">> => integer(),
+%%   <<"WorkloadIdentityProviderArn">> := string()
+%% }
+-type update_workload_identity_provider_outbound_signer_request() :: #{binary() => any()}.
+
+%% Example:
+%% update_workload_identity_provider_outbound_signer_response() :: #{
+
+%% }
+-type update_workload_identity_provider_outbound_signer_response() :: #{binary() => any()}.
+
+%% Example:
 %% upload_server_certificate_request() :: #{
 %%   <<"CertificateBody">> := string(),
 %%   <<"CertificateChain">> => string(),
@@ -3399,6 +3881,97 @@
 %%   <<"User">> => user()
 %% }
 -type virtual_mfa_device() :: #{binary() => any()}.
+
+%% Example:
+%% workload_identity_jwt_outbound_signer_detail() :: #{
+%%   <<"Configuration">> => workload_identity_jwt_signer_configuration(),
+%%   <<"SigningAlgorithm">> => string(),
+%%   <<"StartSigningTime">> => non_neg_integer()
+%% }
+-type workload_identity_jwt_outbound_signer_detail() :: #{binary() => any()}.
+
+%% Example:
+%% workload_identity_jwt_signer_configuration() :: #{
+%%   <<"KeyAlgorithm">> => string()
+%% }
+-type workload_identity_jwt_signer_configuration() :: #{binary() => any()}.
+
+%% Example:
+%% workload_identity_outbound_signer_summary() :: #{
+%%   <<"Configuration">> => list(),
+%%   <<"DiscoveryExpirationTime">> => non_neg_integer(),
+%%   <<"EndSigningTime">> => non_neg_integer(),
+%%   <<"SignerType">> => list(any()),
+%%   <<"SigningAlgorithm">> => string(),
+%%   <<"StartSigningTime">> => non_neg_integer(),
+%%   <<"Status">> => list(any())
+%% }
+-type workload_identity_outbound_signer_summary() :: #{binary() => any()}.
+
+%% Example:
+%% workload_identity_outbound_signers() :: #{
+%%   <<"BundleEndpointUrl">> => string(),
+%%   <<"Jwt">> => list(workload_identity_jwt_outbound_signer_detail()),
+%%   <<"OidcIssuerUri">> => string(),
+%%   <<"X509">> => list(workload_identity_x509_outbound_signer_detail())
+%% }
+-type workload_identity_outbound_signers() :: #{binary() => any()}.
+
+%% Example:
+%% workload_identity_private_ca() :: #{
+%%   <<"AccountId">> => string(),
+%%   <<"CertificateAuthorityId">> => string()
+%% }
+-type workload_identity_private_ca() :: #{binary() => any()}.
+
+%% Example:
+%% workload_identity_provider_list_entry() :: #{
+%%   <<"Arn">> => string(),
+%%   <<"CreateDate">> => non_neg_integer(),
+%%   <<"Description">> => string(),
+%%   <<"ProviderId">> => string(),
+%%   <<"ProviderName">> => string(),
+%%   <<"ResourceScope">> => list(any()),
+%%   <<"Scheme">> => list(any()),
+%%   <<"WorkloadIdentityDomain">> => string()
+%% }
+-type workload_identity_provider_list_entry() :: #{binary() => any()}.
+
+%% Example:
+%% workload_identity_replacement_value_entry() :: #{
+%%   <<"Values">> => list(string())
+%% }
+-type workload_identity_replacement_value_entry() :: #{binary() => any()}.
+
+%% Example:
+%% workload_identity_template_definition_type() :: #{
+%%   <<"ReplacementValues">> => map(),
+%%   <<"TemplateDefinitionArn">> => string()
+%% }
+-type workload_identity_template_definition_type() :: #{binary() => any()}.
+
+%% Example:
+%% workload_identity_template_summary() :: #{
+%%   <<"Arn">> => string(),
+%%   <<"CreateDate">> => non_neg_integer(),
+%%   <<"Description">> => string(),
+%%   <<"Name">> => string(),
+%%   <<"PathPattern">> => string(),
+%%   <<"PathPrefix">> => string(),
+%%   <<"ResourceScope">> => list(any()),
+%%   <<"WorkloadIdentityProviderArn">> => string()
+%% }
+-type workload_identity_template_summary() :: #{binary() => any()}.
+
+%% Example:
+%% workload_identity_x509_outbound_signer_detail() :: #{
+%%   <<"Configuration">> => workload_identity_private_ca(),
+%%   <<"DiscoveryExpirationTime">> => non_neg_integer(),
+%%   <<"EndSigningTime">> => non_neg_integer(),
+%%   <<"StartSigningTime">> => non_neg_integer(),
+%%   <<"Status">> => list(any())
+%% }
+-type workload_identity_x509_outbound_signer_detail() :: #{binary() => any()}.
 
 -type accept_delegation_request_errors() ::
     service_failure_exception() | 
@@ -3574,6 +4147,29 @@
     entity_already_exists_exception() | 
     concurrent_modification_exception().
 
+-type create_workload_identity_provider_errors() ::
+    service_failure_exception() | 
+    limit_exceeded_exception() | 
+    invalid_input_exception() | 
+    entity_already_exists_exception() | 
+    concurrent_modification_exception().
+
+-type create_workload_identity_provider_outbound_signer_errors() ::
+    service_failure_exception() | 
+    no_such_entity_exception() | 
+    invalid_input_exception() | 
+    entity_already_exists_exception() | 
+    concurrent_modification_exception().
+
+-type create_workload_identity_template_errors() ::
+    service_failure_exception() | 
+    no_such_entity_exception() | 
+    malformed_policy_document_exception() | 
+    limit_exceeded_exception() | 
+    invalid_input_exception() | 
+    entity_already_exists_exception() | 
+    concurrent_modification_exception().
+
 -type deactivate_mfa_device_errors() ::
     service_failure_exception() | 
     no_such_entity_exception() | 
@@ -3712,6 +4308,37 @@
     delete_conflict_exception() | 
     concurrent_modification_exception().
 
+-type delete_workload_identity_provider_errors() ::
+    service_failure_exception() | 
+    no_such_entity_exception() | 
+    invalid_input_exception() | 
+    delete_conflict_exception() | 
+    concurrent_modification_exception().
+
+-type delete_workload_identity_provider_outbound_signer_errors() ::
+    service_failure_exception() | 
+    no_such_entity_exception() | 
+    invalid_input_exception() | 
+    concurrent_modification_exception().
+
+-type delete_workload_identity_provider_resource_policy_errors() ::
+    service_failure_exception() | 
+    no_such_entity_exception() | 
+    invalid_input_exception() | 
+    concurrent_modification_exception().
+
+-type delete_workload_identity_template_errors() ::
+    service_failure_exception() | 
+    no_such_entity_exception() | 
+    invalid_input_exception() | 
+    concurrent_modification_exception().
+
+-type delete_workload_identity_template_attestation_policy_errors() ::
+    service_failure_exception() | 
+    no_such_entity_exception() | 
+    invalid_input_exception() | 
+    concurrent_modification_exception().
+
 -type detach_group_policy_errors() ::
     service_failure_exception() | 
     no_such_entity_exception() | 
@@ -3731,6 +4358,14 @@
     limit_exceeded_exception() | 
     invalid_input_exception().
 
+-type disable_organization_level_resources_errors() ::
+    service_failure_exception() | 
+    service_access_not_enabled_exception() | 
+    organization_not_in_all_features_mode_exception() | 
+    organization_not_found_exception() | 
+    organization_level_resources_exist_exception() | 
+    caller_is_not_management_account_exception().
+
 -type disable_organizations_root_credentials_management_errors() ::
     service_access_not_enabled_exception() | 
     organization_not_in_all_features_mode_exception() | 
@@ -3746,6 +4381,12 @@
 -type disable_outbound_web_identity_federation_errors() ::
     feature_disabled_exception().
 
+-type disable_workload_identity_provider_outbound_signer_errors() ::
+    service_failure_exception() | 
+    no_such_entity_exception() | 
+    invalid_input_exception() | 
+    concurrent_modification_exception().
+
 -type enable_mfa_device_errors() ::
     service_failure_exception() | 
     no_such_entity_exception() | 
@@ -3754,6 +4395,13 @@
     entity_temporarily_unmodifiable_exception() | 
     entity_already_exists_exception() | 
     concurrent_modification_exception().
+
+-type enable_organization_level_resources_errors() ::
+    service_failure_exception() | 
+    service_access_not_enabled_exception() | 
+    organization_not_in_all_features_mode_exception() | 
+    organization_not_found_exception() | 
+    caller_is_not_management_account_exception().
 
 -type enable_organizations_root_credentials_management_errors() ::
     service_access_not_enabled_exception() | 
@@ -3771,6 +4419,12 @@
 
 -type enable_outbound_web_identity_federation_errors() ::
     feature_enabled_exception().
+
+-type enable_workload_identity_provider_outbound_signer_errors() ::
+    service_failure_exception() | 
+    no_such_entity_exception() | 
+    invalid_input_exception() | 
+    concurrent_modification_exception().
 
 -type generate_credential_report_errors() ::
     service_failure_exception() | 
@@ -3906,6 +4560,31 @@
 -type get_user_policy_errors() ::
     service_failure_exception() | 
     no_such_entity_exception().
+
+-type get_workload_identity_provider_errors() ::
+    service_failure_exception() | 
+    no_such_entity_exception() | 
+    invalid_input_exception().
+
+-type get_workload_identity_provider_deletion_status_errors() ::
+    service_failure_exception() | 
+    no_such_entity_exception() | 
+    invalid_input_exception().
+
+-type get_workload_identity_provider_resource_policy_errors() ::
+    service_failure_exception() | 
+    no_such_entity_exception() | 
+    invalid_input_exception().
+
+-type get_workload_identity_template_errors() ::
+    service_failure_exception() | 
+    no_such_entity_exception() | 
+    invalid_input_exception().
+
+-type get_workload_identity_template_attestation_policy_errors() ::
+    service_failure_exception() | 
+    no_such_entity_exception() | 
+    invalid_input_exception().
 
 -type list_access_keys_errors() ::
     service_failure_exception() | 
@@ -4049,6 +4728,30 @@
 -type list_users_errors() ::
     service_failure_exception().
 
+-type list_workload_identity_provider_outbound_signers_errors() ::
+    service_failure_exception() | 
+    no_such_entity_exception() | 
+    invalid_input_exception().
+
+-type list_workload_identity_provider_tags_errors() ::
+    service_failure_exception() | 
+    no_such_entity_exception() | 
+    invalid_input_exception().
+
+-type list_workload_identity_providers_errors() ::
+    service_failure_exception() | 
+    invalid_input_exception().
+
+-type list_workload_identity_template_tags_errors() ::
+    service_failure_exception() | 
+    no_such_entity_exception() | 
+    invalid_input_exception().
+
+-type list_workload_identity_templates_errors() ::
+    service_failure_exception() | 
+    no_such_entity_exception() | 
+    invalid_input_exception().
+
 -type put_account_properties_errors() ::
     service_failure_exception() | 
     invalid_input_exception() | 
@@ -4085,6 +4788,22 @@
     no_such_entity_exception() | 
     malformed_policy_document_exception() | 
     limit_exceeded_exception().
+
+-type put_workload_identity_provider_resource_policy_errors() ::
+    service_failure_exception() | 
+    no_such_entity_exception() | 
+    malformed_policy_document_exception() | 
+    limit_exceeded_exception() | 
+    invalid_input_exception() | 
+    concurrent_modification_exception().
+
+-type put_workload_identity_template_attestation_policy_errors() ::
+    service_failure_exception() | 
+    no_such_entity_exception() | 
+    malformed_policy_document_exception() | 
+    limit_exceeded_exception() | 
+    invalid_input_exception() | 
+    concurrent_modification_exception().
 
 -type reject_delegation_request_errors() ::
     service_failure_exception() | 
@@ -4199,6 +4918,20 @@
     invalid_input_exception() | 
     concurrent_modification_exception().
 
+-type tag_workload_identity_provider_errors() ::
+    service_failure_exception() | 
+    no_such_entity_exception() | 
+    limit_exceeded_exception() | 
+    invalid_input_exception() | 
+    concurrent_modification_exception().
+
+-type tag_workload_identity_template_errors() ::
+    service_failure_exception() | 
+    no_such_entity_exception() | 
+    limit_exceeded_exception() | 
+    invalid_input_exception() | 
+    concurrent_modification_exception().
+
 -type untag_instance_profile_errors() ::
     service_failure_exception() | 
     no_such_entity_exception() | 
@@ -4243,6 +4976,18 @@
 -type untag_user_errors() ::
     service_failure_exception() | 
     no_such_entity_exception() | 
+    concurrent_modification_exception().
+
+-type untag_workload_identity_provider_errors() ::
+    service_failure_exception() | 
+    no_such_entity_exception() | 
+    invalid_input_exception() | 
+    concurrent_modification_exception().
+
+-type untag_workload_identity_template_errors() ::
+    service_failure_exception() | 
+    no_such_entity_exception() | 
+    invalid_input_exception() | 
     concurrent_modification_exception().
 
 -type update_access_key_errors() ::
@@ -4339,6 +5084,13 @@
     limit_exceeded_exception() | 
     entity_temporarily_unmodifiable_exception() | 
     entity_already_exists_exception() | 
+    concurrent_modification_exception().
+
+-type update_workload_identity_provider_outbound_signer_errors() ::
+    service_failure_exception() | 
+    no_such_entity_exception() | 
+    limit_exceeded_exception() | 
+    invalid_input_exception() | 
     concurrent_modification_exception().
 
 -type upload_server_certificate_errors() ::
@@ -5325,6 +6077,205 @@ create_virtual_mfa_device(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"CreateVirtualMFADevice">>, Input, Options).
 
+%% @doc Creates a workload identity provider in your account or in your
+%% organization,
+%% according to `ResourceScope'.
+%%
+%% A provider is the issuer and the trust boundary
+%% for every workload identifier minted under it.
+%%
+%% The provider's name must be unique within the collection it is created
+%% in. A name
+%% conflict returns `EntityAlreadyExistsException'.
+%%
+%% IAM creates one JSON Web Token (JWT) outbound signer for each supported
+%% signing
+%% algorithm along with the provider.
+-spec create_workload_identity_provider(aws_client:aws_client(), create_workload_identity_provider_request()) ->
+    {ok, create_workload_identity_provider_response(), tuple()} |
+    {error, any()} |
+    {error, create_workload_identity_provider_errors(), tuple()}.
+create_workload_identity_provider(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    create_workload_identity_provider(Client, Input, []).
+
+-spec create_workload_identity_provider(aws_client:aws_client(), create_workload_identity_provider_request(), proplists:proplist()) ->
+    {ok, create_workload_identity_provider_response(), tuple()} |
+    {error, any()} |
+    {error, create_workload_identity_provider_errors(), tuple()}.
+create_workload_identity_provider(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"CreateWorkloadIdentityProvider">>, Input, Options).
+
+%% @doc Attaches an Amazon Web Services Private CA certificate authority to a
+%% workload identity provider as
+%% an X.509 outbound signer, in a slot that is empty.
+%%
+%% An outbound signer is the signing
+%% authority a provider uses to issue credentials of one format. It belongs
+%% to its provider
+%% and has no ARN of its own. IAM groups X.509 signers into slots by key
+%% algorithm.
+%%
+%% For an organization-scoped provider, only the organization's
+%% management account or a
+%% delegated administrator can call this operation.
+%%
+%% The new signer starts in `IN_TRANSITION' and begins signing after
+%% `SigningDelayInHours'. Until then, the provider issues no X.509
+%% credentials
+%% from it. To see the new signer and its `StartSigningTime', call
+%% GetWorkloadIdentityProvider:
+%% https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProvider.html
+%% or ListWorkloadIdentityProviderOutboundSigners:
+%% https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListWorkloadIdentityProviderOutboundSigners.html.
+%%
+%% If the slot for the certificate authority's key algorithm already
+%% holds any signer,
+%% the request fails with `EntityAlreadyExistsException'. That includes a
+%% signer
+%% that is disabled, `VALIDATING' or `INACTIVE'. To replace the
+%% authority in a slot, use UpdateWorkloadIdentityProviderOutboundSigner:
+%% https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateWorkloadIdentityProviderOutboundSigner.html.
+%% To free the slot, use DeleteWorkloadIdentityProviderOutboundSigner:
+%% https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProviderOutboundSigner.html.
+%%
+%% The certificate authority must meet all of the following requirements, and
+%% a
+%% certificate authority that fails any of them returns
+%% `InvalidInputException':
+%%
+%% It is in the US East (N. Virginia) Amazon Web Services Region,
+%% `us-east-1'.
+%%
+%% Its status is `ACTIVE'.
+%%
+%% Its type is `ROOT' or `SUBORDINATE'. A subordinate
+%% certificate authority must chain up to a root certificate authority, which
+%% is
+%% the certificate IAM publishes as the trust anchor.
+%%
+%% Its key algorithm is one of `EC_prime256v1',
+%% `EC_secp384r1', `EC_secp521r1', `RSA_2048',
+%% `RSA_3072' or `RSA_4096'. ML-DSA and SM2 keys are not
+%% supported.
+%%
+%% It is a service-affiliated certificate authority created for use with IAM
+%% Workload Identity, with a `UsageMode' of
+%% `SERVICE_AFFILIATED' and a service affiliation code of
+%% `IAM_WORKLOAD_IDENTITY'.
+%%
+%% IAM chooses the signature algorithm from the certificate authority's
+%% key algorithm
+%% rather than from the certificate authority's configured signing
+%% algorithm:
+%%
+%% `EC_prime256v1' signs with `ECDSA_SHA_256'.
+%%
+%% `EC_secp384r1' signs with `ECDSA_SHA_384'.
+%%
+%% `EC_secp521r1' signs with `ECDSA_SHA_512'.
+%%
+%% `RSA_2048' signs with
+%% `RSASSA_PKCS1_V1_5_SHA_256'.
+%%
+%% `RSA_3072' and `RSA_4096' sign with
+%% `RSASSA_PKCS1_V1_5_SHA_384'.
+%%
+%% IAM calls Amazon Web Services Private CA with your credentials, so you
+%% need the
+%% `acm-pca' permissions on the certificate authority. If the certificate
+%% authority is in another account, that certificate authority's resource
+%% policy must
+%% grant them too.
+-spec create_workload_identity_provider_outbound_signer(aws_client:aws_client(), create_workload_identity_provider_outbound_signer_request()) ->
+    {ok, create_workload_identity_provider_outbound_signer_response(), tuple()} |
+    {error, any()} |
+    {error, create_workload_identity_provider_outbound_signer_errors(), tuple()}.
+create_workload_identity_provider_outbound_signer(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    create_workload_identity_provider_outbound_signer(Client, Input, []).
+
+-spec create_workload_identity_provider_outbound_signer(aws_client:aws_client(), create_workload_identity_provider_outbound_signer_request(), proplists:proplist()) ->
+    {ok, create_workload_identity_provider_outbound_signer_response(), tuple()} |
+    {error, any()} |
+    {error, create_workload_identity_provider_outbound_signer_errors(), tuple()}.
+create_workload_identity_provider_outbound_signer(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"CreateWorkloadIdentityProviderOutboundSigner">>, Input, Options).
+
+%% @doc Creates a workload identity template under a workload identity
+%% provider.
+%%
+%% The operation accepts two mutually exclusive modes, and the member you
+%% supply decides
+%% which one you are in. `TemplateDefinition' puts the request in
+%% template
+%% definition mode, and `PathPattern' puts it in direct authoring mode.
+%%
+%% Use template definition mode when a service-owned definition already
+%% covers the
+%% workload you are onboarding. IAM then renders the pattern and the
+%% attestation policy
+%% for you, so there is less to get wrong. Use direct authoring mode when no
+%% definition
+%% covers your case, or when you need a pattern or an attestation policy that
+%% the available
+%% definitions do not offer.
+%%
+%% Template definition mode – You name a
+%% service-owned definition through `TemplateDefinition' and supply only
+%% the values that definition leaves open.
+%% WorkloadIdentityTemplateDefinitionType:
+%% https://docs.aws.amazon.com/IAM/latest/APIReference/API_WorkloadIdentityTemplateDefinitionType.html
+%% carries which values a given
+%% definition leaves open and the name it gives each one. IAM renders
+%% `PathPattern' and `AttestationPolicy' from the definition,
+%% so you author neither. In this mode, `Tags' is the only other request
+%% parameter you can supply.
+%%
+%% Direct authoring mode – You must
+%% supply `Name', `WorkloadIdentityProviderArn' and
+%% `PathPattern' yourself, and you can supply `Description',
+%% `PathPrefix', `AttestationPolicy' and
+%% `Tags'.
+%%
+%% Because the two modes make different members mandatory, no member of this
+%% request is
+%% unconditionally required, and every parameter below therefore reads
+%% ```
+%% Required: No'''. The per-mode rules are what govern.
+%% `TemplateDefinition' is
+%% required in template definition mode and forbidden in direct authoring
+%% mode.
+%% `Name', `WorkloadIdentityProviderArn' and `PathPattern'
+%% are required in direct authoring mode and forbidden in template definition
+%% mode, where
+%% IAM renders all three from the definition.
+%%
+%% `AttestationPolicy' is optional on this operation. A policy supplied
+%% here
+%% is equivalent to one supplied later by
+%% PutWorkloadIdentityTemplateAttestationPolicy:
+%% https://docs.aws.amazon.com/IAM/latest/APIReference/API_PutWorkloadIdentityTemplateAttestationPolicy.html,
+%% and a template created
+%% without one admits nothing until a policy is set.
+-spec create_workload_identity_template(aws_client:aws_client(), create_workload_identity_template_request()) ->
+    {ok, create_workload_identity_template_response(), tuple()} |
+    {error, any()} |
+    {error, create_workload_identity_template_errors(), tuple()}.
+create_workload_identity_template(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    create_workload_identity_template(Client, Input, []).
+
+-spec create_workload_identity_template(aws_client:aws_client(), create_workload_identity_template_request(), proplists:proplist()) ->
+    {ok, create_workload_identity_template_response(), tuple()} |
+    {error, any()} |
+    {error, create_workload_identity_template_errors(), tuple()}.
+create_workload_identity_template(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"CreateWorkloadIdentityTemplate">>, Input, Options).
+
 %% @doc Deactivates the specified MFA device and removes it from association
 %% with the user
 %% name for which it was originally enabled.
@@ -6070,6 +7021,179 @@ delete_virtual_mfa_device(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"DeleteVirtualMFADevice">>, Input, Options).
 
+%% @doc Deletes a workload identity provider.
+%%
+%% The provider must be empty first. A workload identity template that still
+%% references
+%% it causes `DeleteConflictException'. Delete every X.509 outbound
+%% signer on
+%% the provider before you delete the provider itself. A provider that does
+%% not exist
+%% returns `NoSuchEntityException' rather than success, so a
+%% mis-addressed ARN
+%% cannot read as a completed delete.
+%%
+%% The response carries a `DeletionTaskId', a unique token that expires
+%% 24
+%% hours after the call. Pass it to
+%% GetWorkloadIdentityProviderDeletionStatus:
+%% https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProviderDeletionStatus.html
+%% to read the status of the
+%% deletion.
+-spec delete_workload_identity_provider(aws_client:aws_client(), delete_workload_identity_provider_request()) ->
+    {ok, delete_workload_identity_provider_response(), tuple()} |
+    {error, any()} |
+    {error, delete_workload_identity_provider_errors(), tuple()}.
+delete_workload_identity_provider(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    delete_workload_identity_provider(Client, Input, []).
+
+-spec delete_workload_identity_provider(aws_client:aws_client(), delete_workload_identity_provider_request(), proplists:proplist()) ->
+    {ok, delete_workload_identity_provider_response(), tuple()} |
+    {error, any()} |
+    {error, delete_workload_identity_provider_errors(), tuple()}.
+delete_workload_identity_provider(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DeleteWorkloadIdentityProvider">>, Input, Options).
+
+%% @doc Permanently removes one X.509 outbound signer entry from a workload
+%% identity provider.
+%%
+%% The provider stops signing with that entry's certificate authority,
+%% and IAM stops
+%% publishing the entry's trust material. The certificate authority
+%% itself is not
+%% deleted.
+%%
+%% For an organization-scoped provider, only the organization's
+%% management account or a
+%% delegated administrator can call this operation.
+%%
+%% Credentials issued by a deleted signer can no longer be verified. To stop
+%% signing
+%% while keeping existing credentials verifiable, use
+%% DisableWorkloadIdentityProviderOutboundSigner:
+%% https://docs.aws.amazon.com/IAM/latest/APIReference/API_DisableWorkloadIdentityProviderOutboundSigner.html
+%% and wait until the signer
+%% is `INACTIVE' before you delete it.
+%%
+%% You can delete a `VALIDATING' or an `INACTIVE' entry. IAM
+%% rejects an `ACTIVE' or an `IN_TRANSITION' entry with
+%% `InvalidInputException', so disable the signer first.
+%%
+%% You identify the entry by its certificate authority, through the
+%% identifier and the
+%% account. IAM removes only that entry, even if the slot holds others. After
+%% you delete
+%% the last entry in a slot, CreateWorkloadIdentityProviderOutboundSigner:
+%% https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityProviderOutboundSigner.html
+%% can fill the slot
+%% again.
+%%
+%% IAM releases the association in Amazon Web Services Private CA using your
+%% credentials. If Amazon Web Services
+%% Private CA refuses to release the association, IAM removes nothing. If
+%% Amazon Web Services Private
+%% CA reports that the association is already gone, the deletion goes ahead.
+%% In neither
+%% case is the certificate authority or its certificate deleted. The
+%% certificate
+%% authority remains in Amazon Web Services Private CA in your account, and
+%% deleting it there is a
+%% separate action that you take yourself.
+%%
+%% Delete every X.509 outbound signer on a provider before you delete the
+%% provider
+%% itself.
+-spec delete_workload_identity_provider_outbound_signer(aws_client:aws_client(), delete_workload_identity_provider_outbound_signer_request()) ->
+    {ok, delete_workload_identity_provider_outbound_signer_response(), tuple()} |
+    {error, any()} |
+    {error, delete_workload_identity_provider_outbound_signer_errors(), tuple()}.
+delete_workload_identity_provider_outbound_signer(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    delete_workload_identity_provider_outbound_signer(Client, Input, []).
+
+-spec delete_workload_identity_provider_outbound_signer(aws_client:aws_client(), delete_workload_identity_provider_outbound_signer_request(), proplists:proplist()) ->
+    {ok, delete_workload_identity_provider_outbound_signer_response(), tuple()} |
+    {error, any()} |
+    {error, delete_workload_identity_provider_outbound_signer_errors(), tuple()}.
+delete_workload_identity_provider_outbound_signer(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DeleteWorkloadIdentityProviderOutboundSigner">>, Input, Options).
+
+%% @doc Removes the resource policy from a workload identity provider and
+%% leaves the provider
+%% in place.
+%%
+%% Removing the policy while member accounts hold records bound to this
+%% provider
+%% leaves those members unable to delete their own records, because
+%% DeleteWorkloadIdentityTemplate:
+%% https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityTemplate.html
+%% requires
+%% `iam:DisassociateWorkloadIdentityTemplate' permission on the
+%% provider.
+-spec delete_workload_identity_provider_resource_policy(aws_client:aws_client(), delete_workload_identity_provider_resource_policy_request()) ->
+    {ok, delete_workload_identity_provider_resource_policy_response(), tuple()} |
+    {error, any()} |
+    {error, delete_workload_identity_provider_resource_policy_errors(), tuple()}.
+delete_workload_identity_provider_resource_policy(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    delete_workload_identity_provider_resource_policy(Client, Input, []).
+
+-spec delete_workload_identity_provider_resource_policy(aws_client:aws_client(), delete_workload_identity_provider_resource_policy_request(), proplists:proplist()) ->
+    {ok, delete_workload_identity_provider_resource_policy_response(), tuple()} |
+    {error, any()} |
+    {error, delete_workload_identity_provider_resource_policy_errors(), tuple()}.
+delete_workload_identity_provider_resource_policy(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DeleteWorkloadIdentityProviderResourcePolicy">>, Input, Options).
+
+%% @doc Deletes a workload identity template, addressed by its own ARN.
+%%
+%% A template that does
+%% not exist returns `NoSuchEntityException' rather than success, so a
+%% mis-addressed ARN cannot read as a completed delete.
+-spec delete_workload_identity_template(aws_client:aws_client(), delete_workload_identity_template_request()) ->
+    {ok, delete_workload_identity_template_response(), tuple()} |
+    {error, any()} |
+    {error, delete_workload_identity_template_errors(), tuple()}.
+delete_workload_identity_template(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    delete_workload_identity_template(Client, Input, []).
+
+-spec delete_workload_identity_template(aws_client:aws_client(), delete_workload_identity_template_request(), proplists:proplist()) ->
+    {ok, delete_workload_identity_template_response(), tuple()} |
+    {error, any()} |
+    {error, delete_workload_identity_template_errors(), tuple()}.
+delete_workload_identity_template(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DeleteWorkloadIdentityTemplate">>, Input, Options).
+
+%% @doc Removes a workload identity template's attestation policy and
+%% leaves the template
+%% itself in place.
+%%
+%% The template admits nothing until a policy is set again.
+%%
+%% A template that holds no policy returns `NoSuchEntityException' rather
+%% than success.
+-spec delete_workload_identity_template_attestation_policy(aws_client:aws_client(), delete_workload_identity_template_attestation_policy_request()) ->
+    {ok, delete_workload_identity_template_attestation_policy_response(), tuple()} |
+    {error, any()} |
+    {error, delete_workload_identity_template_attestation_policy_errors(), tuple()}.
+delete_workload_identity_template_attestation_policy(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    delete_workload_identity_template_attestation_policy(Client, Input, []).
+
+-spec delete_workload_identity_template_attestation_policy(aws_client:aws_client(), delete_workload_identity_template_attestation_policy_request(), proplists:proplist()) ->
+    {ok, delete_workload_identity_template_attestation_policy_response(), tuple()} |
+    {error, any()} |
+    {error, delete_workload_identity_template_attestation_policy_errors(), tuple()}.
+delete_workload_identity_template_attestation_policy(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DeleteWorkloadIdentityTemplateAttestationPolicy">>, Input, Options).
+
 %% @doc Removes the specified managed policy from the specified IAM group.
 %%
 %% A group can also have inline policies embedded with it. To delete an
@@ -6151,6 +7275,55 @@ detach_user_policy(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"DetachUserPolicy">>, Input, Options).
 
+%% @doc Disables your organization's ability to create organization-level
+%% resources.
+%%
+%% An
+%% organization-level resource is an IAM resource that your organization owns
+%% instead of
+%% an individual Amazon Web Services account owning it. After you disable
+%% this capability, your
+%% organization returns to its default state and cannot create
+%% organization-level resources
+%% until the management account enables the capability again.
+%%
+%% The organization-level resources that this capability governs include
+%% workload
+%% identity providers and workload identity templates that you create with a
+%% `ResourceScope' of `ORGANIZATION'.
+%%
+%% Delete your organization's organization-level resources before you
+%% call this
+%% operation. If any organization-level resource still exists, IAM rejects
+%% the request
+%% with `OrganizationLevelResourcesExistException'. To delete an
+%% organization-scoped workload identity provider or workload identity
+%% template, see DeleteWorkloadIdentityProvider:
+%% https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProvider.html
+%% and DeleteWorkloadIdentityTemplate:
+%% https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityTemplate.html.
+%%
+%% This operation acts on the organization that the calling account belongs
+%% to. Only the
+%% management account of that organization can call this operation. A
+%% delegated
+%% administrator for IAM cannot call it.
+-spec disable_organization_level_resources(aws_client:aws_client(), disable_organization_level_resources_request()) ->
+    {ok, disable_organization_level_resources_response(), tuple()} |
+    {error, any()} |
+    {error, disable_organization_level_resources_errors(), tuple()}.
+disable_organization_level_resources(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    disable_organization_level_resources(Client, Input, []).
+
+-spec disable_organization_level_resources(aws_client:aws_client(), disable_organization_level_resources_request(), proplists:proplist()) ->
+    {ok, disable_organization_level_resources_response(), tuple()} |
+    {error, any()} |
+    {error, disable_organization_level_resources_errors(), tuple()}.
+disable_organization_level_resources(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DisableOrganizationLevelResources">>, Input, Options).
+
 %% @doc Disables the management of privileged root user credentials across
 %% member accounts in
 %% your organization.
@@ -6222,6 +7395,51 @@ disable_outbound_web_identity_federation(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"DisableOutboundWebIdentityFederation">>, Input, Options).
 
+%% @doc Immediately stops a workload identity provider from issuing X.509
+%% credentials.
+%%
+%% For an organization-scoped provider, only the organization's
+%% management account or a
+%% delegated administrator can call this operation.
+%%
+%% It stops every X.509 signer that is signing or waiting
+%% to sign – That includes both halves of a rotation in
+%% progress, across all slots. A signing entry gets an `EndSigningTime'
+%% of now, and an entry still in `IN_TRANSITION' stops before it ever
+%% signs.
+%%
+%% It keeps trust material published for 12
+%% hours – Every stopped entry gets a
+%% `DiscoveryExpirationTime' of now plus 12 hours, so credentials it
+%% already issued keep verifying. Stopped entries become `VALIDATING',
+%% then `INACTIVE' after 12 hours.
+%%
+%% It removes nothing – IAM keeps the
+%% certificate authority associations and the signer configuration, so
+%% EnableWorkloadIdentityProviderOutboundSigner:
+%% https://docs.aws.amazon.com/IAM/latest/APIReference/API_EnableWorkloadIdentityProviderOutboundSigner.html
+%% can resume
+%% signing.
+%%
+%% It is idempotent – Calling it again
+%% while a signer is still `VALIDATING' succeeds and changes
+%% nothing.
+-spec disable_workload_identity_provider_outbound_signer(aws_client:aws_client(), disable_workload_identity_provider_outbound_signer_request()) ->
+    {ok, disable_workload_identity_provider_outbound_signer_response(), tuple()} |
+    {error, any()} |
+    {error, disable_workload_identity_provider_outbound_signer_errors(), tuple()}.
+disable_workload_identity_provider_outbound_signer(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    disable_workload_identity_provider_outbound_signer(Client, Input, []).
+
+-spec disable_workload_identity_provider_outbound_signer(aws_client:aws_client(), disable_workload_identity_provider_outbound_signer_request(), proplists:proplist()) ->
+    {ok, disable_workload_identity_provider_outbound_signer_response(), tuple()} |
+    {error, any()} |
+    {error, disable_workload_identity_provider_outbound_signer_errors(), tuple()}.
+disable_workload_identity_provider_outbound_signer(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DisableWorkloadIdentityProviderOutboundSigner">>, Input, Options).
+
 %% @doc Enables the specified MFA device and associates it with the specified
 %% IAM user.
 %%
@@ -6244,6 +7462,70 @@ enable_mfa_device(Client, Input)
 enable_mfa_device(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"EnableMFADevice">>, Input, Options).
+
+%% @doc Enables your organization to create organization-level resources.
+%%
+%% An
+%% organization-level resource is an IAM resource that your organization owns
+%% instead of
+%% an individual Amazon Web Services account owning it.
+%%
+%% Creating organization-level resources is an opt-in capability. Your
+%% organization
+%% cannot create organization-level resources until the management account
+%% enables the
+%% capability by calling this operation.
+%%
+%% The organization-level resources that this capability governs include
+%% workload
+%% identity providers and workload identity templates that you create with a
+%% `ResourceScope' of `ORGANIZATION'. For more information, see
+%% CreateWorkloadIdentityProvider:
+%% https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityProvider.html
+%% and CreateWorkloadIdentityTemplate:
+%% https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityTemplate.html.
+%%
+%% This operation acts on the organization that the calling account belongs
+%% to. Only the
+%% management account of that organization can call this operation. A
+%% delegated
+%% administrator for IAM cannot call it.
+%%
+%% Before you call this operation, your organization must be configured with
+%% the
+%% following settings:
+%%
+%% You must manage your Amazon Web Services accounts in Organizations:
+%% https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html.
+%%
+%% Your organization must have All features enabled. For more information,
+%% see
+%% Available feature sets:
+%% https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#feature-set
+%% in the Organizations User
+%% Guide.
+%%
+%% Enable trusted access for Identity and Access Management in Organizations.
+%% For details, see
+%% IAM and Organizations:
+%% https://docs.aws.amazon.com/organizations/latest/userguide/services-that-can-integrate-iam.html
+%% in the Organizations User
+%% Guide.
+-spec enable_organization_level_resources(aws_client:aws_client(), enable_organization_level_resources_request()) ->
+    {ok, enable_organization_level_resources_response(), tuple()} |
+    {error, any()} |
+    {error, enable_organization_level_resources_errors(), tuple()}.
+enable_organization_level_resources(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    enable_organization_level_resources(Client, Input, []).
+
+-spec enable_organization_level_resources(aws_client:aws_client(), enable_organization_level_resources_request(), proplists:proplist()) ->
+    {ok, enable_organization_level_resources_response(), tuple()} |
+    {error, any()} |
+    {error, enable_organization_level_resources_errors(), tuple()}.
+enable_organization_level_resources(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"EnableOrganizationLevelResources">>, Input, Options).
 
 %% @doc Enables the management of privileged root user credentials across
 %% member accounts in your
@@ -6347,6 +7629,49 @@ enable_outbound_web_identity_federation(Client, Input)
 enable_outbound_web_identity_federation(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"EnableOutboundWebIdentityFederation">>, Input, Options).
+
+%% @doc Resumes X.509 signing that was stopped with
+%% DisableWorkloadIdentityProviderOutboundSigner:
+%% https://docs.aws.amazon.com/IAM/latest/APIReference/API_DisableWorkloadIdentityProviderOutboundSigner.html.
+%%
+%% For an organization-scoped provider, only the organization's
+%% management account or a
+%% delegated administrator can call this operation.
+%%
+%% In each slot, IAM resumes the entry that stopped signing most recently,
+%% even if that
+%% entry has already become `INACTIVE'. Each resumed entry returns to
+%% `IN_TRANSITION' and IAM clears its end and expiration times. The entry
+%% starts signing after `SigningDelayInHours', so its trust material
+%% reaches
+%% verifiers again first. Other entries keep retiring on their own schedule.
+%%
+%% Two rules govern which entries IAM can resume. IAM never resumes an entry
+%% that a
+%% cancelled rotation stopped before it ever signed, and it does resume an
+%% entry that you
+%% disabled during its `IN_TRANSITION' period.
+%%
+%% IAM does not recheck the certificate authority when it resumes a signer.
+%% Confirm that the certificate authority is still active in Amazon Web
+%% Services Private CA before
+%% you enable the signer. Otherwise, credentials issued after signing resumes
+%% fail.
+-spec enable_workload_identity_provider_outbound_signer(aws_client:aws_client(), enable_workload_identity_provider_outbound_signer_request()) ->
+    {ok, enable_workload_identity_provider_outbound_signer_response(), tuple()} |
+    {error, any()} |
+    {error, enable_workload_identity_provider_outbound_signer_errors(), tuple()}.
+enable_workload_identity_provider_outbound_signer(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    enable_workload_identity_provider_outbound_signer(Client, Input, []).
+
+-spec enable_workload_identity_provider_outbound_signer(aws_client:aws_client(), enable_workload_identity_provider_outbound_signer_request(), proplists:proplist()) ->
+    {ok, enable_workload_identity_provider_outbound_signer_response(), tuple()} |
+    {error, any()} |
+    {error, enable_workload_identity_provider_outbound_signer_errors(), tuple()}.
+enable_workload_identity_provider_outbound_signer(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"EnableWorkloadIdentityProviderOutboundSigner">>, Input, Options).
 
 %% @doc Generates a credential report for the Amazon Web Services account.
 %%
@@ -7762,6 +9087,116 @@ get_user_policy(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"GetUserPolicy">>, Input, Options).
 
+%% @doc Retrieves a workload identity provider by ARN, including its tags and
+%% its outbound
+%% signers.
+-spec get_workload_identity_provider(aws_client:aws_client(), get_workload_identity_provider_request()) ->
+    {ok, get_workload_identity_provider_response(), tuple()} |
+    {error, any()} |
+    {error, get_workload_identity_provider_errors(), tuple()}.
+get_workload_identity_provider(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    get_workload_identity_provider(Client, Input, []).
+
+-spec get_workload_identity_provider(aws_client:aws_client(), get_workload_identity_provider_request(), proplists:proplist()) ->
+    {ok, get_workload_identity_provider_response(), tuple()} |
+    {error, any()} |
+    {error, get_workload_identity_provider_errors(), tuple()}.
+get_workload_identity_provider(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"GetWorkloadIdentityProvider">>, Input, Options).
+
+%% @doc Reads the status of the deletion whose identifier
+%% DeleteWorkloadIdentityProvider:
+%% https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProvider.html
+%% returned.
+%%
+%% Only the account that sent the
+%% delete can read it, and only until the identifier expires.
+-spec get_workload_identity_provider_deletion_status(aws_client:aws_client(), get_workload_identity_provider_deletion_status_request()) ->
+    {ok, get_workload_identity_provider_deletion_status_response(), tuple()} |
+    {error, any()} |
+    {error, get_workload_identity_provider_deletion_status_errors(), tuple()}.
+get_workload_identity_provider_deletion_status(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    get_workload_identity_provider_deletion_status(Client, Input, []).
+
+-spec get_workload_identity_provider_deletion_status(aws_client:aws_client(), get_workload_identity_provider_deletion_status_request(), proplists:proplist()) ->
+    {ok, get_workload_identity_provider_deletion_status_response(), tuple()} |
+    {error, any()} |
+    {error, get_workload_identity_provider_deletion_status_errors(), tuple()}.
+get_workload_identity_provider_deletion_status(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"GetWorkloadIdentityProviderDeletionStatus">>, Input, Options).
+
+%% @doc Reads the resource policy on a workload identity provider.
+%%
+%% `NoSuchEntityException' covers both a provider that does not exist and
+%% a
+%% provider that has no resource policy.
+-spec get_workload_identity_provider_resource_policy(aws_client:aws_client(), get_workload_identity_provider_resource_policy_request()) ->
+    {ok, get_workload_identity_provider_resource_policy_response(), tuple()} |
+    {error, any()} |
+    {error, get_workload_identity_provider_resource_policy_errors(), tuple()}.
+get_workload_identity_provider_resource_policy(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    get_workload_identity_provider_resource_policy(Client, Input, []).
+
+-spec get_workload_identity_provider_resource_policy(aws_client:aws_client(), get_workload_identity_provider_resource_policy_request(), proplists:proplist()) ->
+    {ok, get_workload_identity_provider_resource_policy_response(), tuple()} |
+    {error, any()} |
+    {error, get_workload_identity_provider_resource_policy_errors(), tuple()}.
+get_workload_identity_provider_resource_policy(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"GetWorkloadIdentityProviderResourcePolicy">>, Input, Options).
+
+%% @doc Retrieves a workload identity template, including its tags, addressed
+%% by its own ARN
+%% rather than by any name.
+%%
+%% The attestation policy is deliberately not returned here. It is read
+%% through GetWorkloadIdentityTemplateAttestationPolicy:
+%% https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityTemplateAttestationPolicy.html,
+%% so a principal that is
+%% granted the template read does not thereby learn what the template will
+%% attest.
+-spec get_workload_identity_template(aws_client:aws_client(), get_workload_identity_template_request()) ->
+    {ok, get_workload_identity_template_response(), tuple()} |
+    {error, any()} |
+    {error, get_workload_identity_template_errors(), tuple()}.
+get_workload_identity_template(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    get_workload_identity_template(Client, Input, []).
+
+-spec get_workload_identity_template(aws_client:aws_client(), get_workload_identity_template_request(), proplists:proplist()) ->
+    {ok, get_workload_identity_template_response(), tuple()} |
+    {error, any()} |
+    {error, get_workload_identity_template_errors(), tuple()}.
+get_workload_identity_template(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"GetWorkloadIdentityTemplate">>, Input, Options).
+
+%% @doc Retrieves a workload identity template's attestation policy.
+%%
+%% `NoSuchEntityException' covers both a template that does not exist and
+%% a
+%% template that holds no policy.
+-spec get_workload_identity_template_attestation_policy(aws_client:aws_client(), get_workload_identity_template_attestation_policy_request()) ->
+    {ok, get_workload_identity_template_attestation_policy_response(), tuple()} |
+    {error, any()} |
+    {error, get_workload_identity_template_attestation_policy_errors(), tuple()}.
+get_workload_identity_template_attestation_policy(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    get_workload_identity_template_attestation_policy(Client, Input, []).
+
+-spec get_workload_identity_template_attestation_policy(aws_client:aws_client(), get_workload_identity_template_attestation_policy_request(), proplists:proplist()) ->
+    {ok, get_workload_identity_template_attestation_policy_response(), tuple()} |
+    {error, any()} |
+    {error, get_workload_identity_template_attestation_policy_errors(), tuple()}.
+get_workload_identity_template_attestation_policy(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"GetWorkloadIdentityTemplateAttestationPolicy">>, Input, Options).
+
 %% @doc Returns information about the access key IDs associated with the
 %% specified IAM user.
 %%
@@ -8904,6 +10339,173 @@ list_virtual_mfa_devices(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"ListVirtualMFADevices">>, Input, Options).
 
+%% @doc Lists every outbound signer of a workload identity provider: X.509
+%% and JWT, in every
+%% status, including retired (`INACTIVE') entries.
+%%
+%% For an organization-scoped provider, any account in the organization can
+%% call this
+%% operation.
+%%
+%% GetWorkloadIdentityProvider:
+%% https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProvider.html
+%% also returns the provider's signers, but at
+%% most ten per credential format and without retired entries. Use this
+%% operation to see
+%% every entry, for example to find retired entries to delete.
+%%
+%% One flat list –
+%% `SignerType' on each entry tells you its format and which member of
+%% `Configuration' is set.
+%%
+%% Consistent order, not chronological –
+%% Signers are returned in the same order on every call, but that order is
+%% not by
+%% signing time, so a signer recorded later can appear before one recorded
+%% earlier. Sort on
+%% `StartSigningTime' if you need time order.
+%%
+%% Consistent paging – Signers created or
+%% deleted between calls do not shift the page boundary, so each entry
+%% appears at
+%% most once.
+%%
+%% Markers are tied to the request – A
+%% marker only works with the same provider ARN, spelled exactly as in the
+%% request
+%% that returned it.
+%%
+%% A provider with no signers returns an empty list with `IsTruncated'
+%% set to
+%% `false'. You can paginate the results using the `MaxItems' and
+%% `Marker' parameters. If `IsTruncated' is `true', pass
+%% the returned `Marker' in the next request to retrieve the next page,
+%% and
+%% repeat until `IsTruncated' is `false'.
+-spec list_workload_identity_provider_outbound_signers(aws_client:aws_client(), list_workload_identity_provider_outbound_signers_request()) ->
+    {ok, list_workload_identity_provider_outbound_signers_response(), tuple()} |
+    {error, any()} |
+    {error, list_workload_identity_provider_outbound_signers_errors(), tuple()}.
+list_workload_identity_provider_outbound_signers(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    list_workload_identity_provider_outbound_signers(Client, Input, []).
+
+-spec list_workload_identity_provider_outbound_signers(aws_client:aws_client(), list_workload_identity_provider_outbound_signers_request(), proplists:proplist()) ->
+    {ok, list_workload_identity_provider_outbound_signers_response(), tuple()} |
+    {error, any()} |
+    {error, list_workload_identity_provider_outbound_signers_errors(), tuple()}.
+list_workload_identity_provider_outbound_signers(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"ListWorkloadIdentityProviderOutboundSigners">>, Input, Options).
+
+%% @doc Lists the tags that are attached to the specified workload identity
+%% provider.
+%%
+%% If no tags are attached to the specified resource, the response contains
+%% an empty list. For more information about tagging, see Tagging IAM
+%% resources: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html
+%% in the
+%% IAM User Guide.
+%%
+%% You can paginate the results using the `MaxItems' and `Marker'
+%% parameters. If `IsTruncated' is `true', pass the returned
+%% `Marker' in the next request to retrieve the next page.
+-spec list_workload_identity_provider_tags(aws_client:aws_client(), list_workload_identity_provider_tags_request()) ->
+    {ok, list_workload_identity_provider_tags_response(), tuple()} |
+    {error, any()} |
+    {error, list_workload_identity_provider_tags_errors(), tuple()}.
+list_workload_identity_provider_tags(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    list_workload_identity_provider_tags(Client, Input, []).
+
+-spec list_workload_identity_provider_tags(aws_client:aws_client(), list_workload_identity_provider_tags_request(), proplists:proplist()) ->
+    {ok, list_workload_identity_provider_tags_response(), tuple()} |
+    {error, any()} |
+    {error, list_workload_identity_provider_tags_errors(), tuple()}.
+list_workload_identity_provider_tags(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"ListWorkloadIdentityProviderTags">>, Input, Options).
+
+%% @doc Lists the workload identity providers in one collection.
+%%
+%% If there are none, the
+%% operation returns an empty list.
+%%
+%% `ResourceScope' selects the collection and defaults to
+%% `ACCOUNT', matching the create default, so you list an
+%% organization's
+%% providers by passing `ORGANIZATION'.
+%%
+%% You can paginate the results using the `MaxItems' and `Marker'
+%% parameters.
+-spec list_workload_identity_providers(aws_client:aws_client(), list_workload_identity_providers_request()) ->
+    {ok, list_workload_identity_providers_response(), tuple()} |
+    {error, any()} |
+    {error, list_workload_identity_providers_errors(), tuple()}.
+list_workload_identity_providers(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    list_workload_identity_providers(Client, Input, []).
+
+-spec list_workload_identity_providers(aws_client:aws_client(), list_workload_identity_providers_request(), proplists:proplist()) ->
+    {ok, list_workload_identity_providers_response(), tuple()} |
+    {error, any()} |
+    {error, list_workload_identity_providers_errors(), tuple()}.
+list_workload_identity_providers(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"ListWorkloadIdentityProviders">>, Input, Options).
+
+%% @doc Lists the tags that are attached to the specified workload identity
+%% template.
+%%
+%% If no tags are attached to the specified resource, the response contains
+%% an empty list. For more information about tagging, see Tagging IAM
+%% resources: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html
+%% in the
+%% IAM User Guide.
+%%
+%% You can paginate the results using the `MaxItems' and `Marker'
+%% parameters. If `IsTruncated' is `true', pass the returned
+%% `Marker' in the next request to retrieve the next page.
+-spec list_workload_identity_template_tags(aws_client:aws_client(), list_workload_identity_template_tags_request()) ->
+    {ok, list_workload_identity_template_tags_response(), tuple()} |
+    {error, any()} |
+    {error, list_workload_identity_template_tags_errors(), tuple()}.
+list_workload_identity_template_tags(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    list_workload_identity_template_tags(Client, Input, []).
+
+-spec list_workload_identity_template_tags(aws_client:aws_client(), list_workload_identity_template_tags_request(), proplists:proplist()) ->
+    {ok, list_workload_identity_template_tags_response(), tuple()} |
+    {error, any()} |
+    {error, list_workload_identity_template_tags_errors(), tuple()}.
+list_workload_identity_template_tags(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"ListWorkloadIdentityTemplateTags">>, Input, Options).
+
+%% @doc Lists the workload identity templates under a workload identity
+%% provider.
+%%
+%% If there are
+%% none, the operation returns an empty list.
+%%
+%% You can paginate the results using the `MaxItems' and `Marker'
+%% parameters.
+-spec list_workload_identity_templates(aws_client:aws_client(), list_workload_identity_templates_request()) ->
+    {ok, list_workload_identity_templates_response(), tuple()} |
+    {error, any()} |
+    {error, list_workload_identity_templates_errors(), tuple()}.
+list_workload_identity_templates(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    list_workload_identity_templates(Client, Input, []).
+
+-spec list_workload_identity_templates(aws_client:aws_client(), list_workload_identity_templates_request(), proplists:proplist()) ->
+    {ok, list_workload_identity_templates_response(), tuple()} |
+    {error, any()} |
+    {error, list_workload_identity_templates_errors(), tuple()}.
+list_workload_identity_templates(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"ListWorkloadIdentityTemplates">>, Input, Options).
+
 %% @doc Sets account-level properties for the caller's Amazon Web
 %% Services account.
 %%
@@ -9173,6 +10775,56 @@ put_user_policy(Client, Input)
 put_user_policy(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"PutUserPolicy">>, Input, Options).
+
+%% @doc Attaches a resource policy to a workload identity provider, or
+%% replaces the one
+%% attached.
+%%
+%% A provider carries at most one resource policy, and the policy is a
+%% property
+%% of the provider rather than a resource of its own.
+%%
+%% A member account binding to an organization-scoped provider needs a
+%% matching
+%% `Allow' here for `iam:AssociateWorkloadIdentityTemplate' or
+%% `iam:DisassociateWorkloadIdentityTemplate', in addition to its own
+%% identity
+%% policy.
+-spec put_workload_identity_provider_resource_policy(aws_client:aws_client(), put_workload_identity_provider_resource_policy_request()) ->
+    {ok, put_workload_identity_provider_resource_policy_response(), tuple()} |
+    {error, any()} |
+    {error, put_workload_identity_provider_resource_policy_errors(), tuple()}.
+put_workload_identity_provider_resource_policy(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    put_workload_identity_provider_resource_policy(Client, Input, []).
+
+-spec put_workload_identity_provider_resource_policy(aws_client:aws_client(), put_workload_identity_provider_resource_policy_request(), proplists:proplist()) ->
+    {ok, put_workload_identity_provider_resource_policy_response(), tuple()} |
+    {error, any()} |
+    {error, put_workload_identity_provider_resource_policy_errors(), tuple()}.
+put_workload_identity_provider_resource_policy(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"PutWorkloadIdentityProviderResourcePolicy">>, Input, Options).
+
+%% @doc Sets a workload identity template's attestation policy.
+%%
+%% The operation is an upsert, so
+%% any previous policy is superseded.
+-spec put_workload_identity_template_attestation_policy(aws_client:aws_client(), put_workload_identity_template_attestation_policy_request()) ->
+    {ok, put_workload_identity_template_attestation_policy_response(), tuple()} |
+    {error, any()} |
+    {error, put_workload_identity_template_attestation_policy_errors(), tuple()}.
+put_workload_identity_template_attestation_policy(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    put_workload_identity_template_attestation_policy(Client, Input, []).
+
+-spec put_workload_identity_template_attestation_policy(aws_client:aws_client(), put_workload_identity_template_attestation_policy_request(), proplists:proplist()) ->
+    {ok, put_workload_identity_template_attestation_policy_response(), tuple()} |
+    {error, any()} |
+    {error, put_workload_identity_template_attestation_policy_errors(), tuple()}.
+put_workload_identity_template_attestation_policy(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"PutWorkloadIdentityTemplateAttestationPolicy">>, Input, Options).
 
 %% @doc Rejects a delegation request, denying the requested temporary access.
 %%
@@ -10063,6 +11715,64 @@ tag_user(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"TagUser">>, Input, Options).
 
+%% @doc Adds tags to the specified workload identity provider.
+%%
+%% A supplied key replaces the
+%% value of an existing tag with that key, and tags with other keys are
+%% unchanged. Tag keys
+%% are case sensitive. A request that would leave the provider with two tag
+%% keys that
+%% differ only in case is rejected with `InvalidInputException', whether
+%% both
+%% keys are in the request or one is already attached. For more information
+%% about tagging, see Tagging IAM resources:
+%% https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html in the
+%% IAM User Guide.
+-spec tag_workload_identity_provider(aws_client:aws_client(), tag_workload_identity_provider_request()) ->
+    {ok, undefined, tuple()} |
+    {error, any()} |
+    {error, tag_workload_identity_provider_errors(), tuple()}.
+tag_workload_identity_provider(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    tag_workload_identity_provider(Client, Input, []).
+
+-spec tag_workload_identity_provider(aws_client:aws_client(), tag_workload_identity_provider_request(), proplists:proplist()) ->
+    {ok, undefined, tuple()} |
+    {error, any()} |
+    {error, tag_workload_identity_provider_errors(), tuple()}.
+tag_workload_identity_provider(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"TagWorkloadIdentityProvider">>, Input, Options).
+
+%% @doc Adds tags to the specified workload identity template.
+%%
+%% A supplied key replaces the
+%% value of an existing tag with that key, and tags with other keys are
+%% unchanged. Tag keys
+%% are case sensitive. A request that would leave the template with two tag
+%% keys that
+%% differ only in case is rejected with `InvalidInputException', whether
+%% both
+%% keys are in the request or one is already attached. For more information
+%% about tagging, see Tagging IAM resources:
+%% https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html in the
+%% IAM User Guide.
+-spec tag_workload_identity_template(aws_client:aws_client(), tag_workload_identity_template_request()) ->
+    {ok, undefined, tuple()} |
+    {error, any()} |
+    {error, tag_workload_identity_template_errors(), tuple()}.
+tag_workload_identity_template(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    tag_workload_identity_template(Client, Input, []).
+
+-spec tag_workload_identity_template(aws_client:aws_client(), tag_workload_identity_template_request(), proplists:proplist()) ->
+    {ok, undefined, tuple()} |
+    {error, any()} |
+    {error, tag_workload_identity_template_errors(), tuple()}.
+tag_workload_identity_template(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"TagWorkloadIdentityTemplate">>, Input, Options).
+
 %% @doc Removes the specified tags from the IAM instance profile.
 %%
 %% For more information about tagging, see Tagging IAM resources:
@@ -10252,6 +11962,52 @@ untag_user(Client, Input)
 untag_user(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"UntagUser">>, Input, Options).
+
+%% @doc Removes the specified tag keys from the workload identity provider.
+%%
+%% In a valid
+%% request, IAM ignores keys that are not attached to the resource.
+%% For more information about tagging, see Tagging IAM resources:
+%% https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html in the
+%% IAM User Guide.
+-spec untag_workload_identity_provider(aws_client:aws_client(), untag_workload_identity_provider_request()) ->
+    {ok, undefined, tuple()} |
+    {error, any()} |
+    {error, untag_workload_identity_provider_errors(), tuple()}.
+untag_workload_identity_provider(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    untag_workload_identity_provider(Client, Input, []).
+
+-spec untag_workload_identity_provider(aws_client:aws_client(), untag_workload_identity_provider_request(), proplists:proplist()) ->
+    {ok, undefined, tuple()} |
+    {error, any()} |
+    {error, untag_workload_identity_provider_errors(), tuple()}.
+untag_workload_identity_provider(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"UntagWorkloadIdentityProvider">>, Input, Options).
+
+%% @doc Removes the specified tag keys from the workload identity template.
+%%
+%% In a valid
+%% request, IAM ignores keys that are not attached to the resource.
+%% For more information about tagging, see Tagging IAM resources:
+%% https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html in the
+%% IAM User Guide.
+-spec untag_workload_identity_template(aws_client:aws_client(), untag_workload_identity_template_request()) ->
+    {ok, undefined, tuple()} |
+    {error, any()} |
+    {error, untag_workload_identity_template_errors(), tuple()}.
+untag_workload_identity_template(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    untag_workload_identity_template(Client, Input, []).
+
+-spec untag_workload_identity_template(aws_client:aws_client(), untag_workload_identity_template_request(), proplists:proplist()) ->
+    {ok, undefined, tuple()} |
+    {error, any()} |
+    {error, untag_workload_identity_template_errors(), tuple()}.
+untag_workload_identity_template(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"UntagWorkloadIdentityTemplate">>, Input, Options).
 
 %% @doc Changes the status of the specified access key from Active to
 %% Inactive, or vice versa.
@@ -10830,6 +12586,81 @@ update_user(Client, Input)
 update_user(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"UpdateUser">>, Input, Options).
+
+%% @doc Rotates the X.509 outbound signer in a slot to a different Amazon Web
+%% Services Private CA
+%% certificate authority with the same key algorithm.
+%%
+%% You can also use it to cancel or
+%% re-time a rotation that is already in progress.
+%%
+%% For an organization-scoped provider, only the organization's
+%% management account or a
+%% delegated administrator can call this operation.
+%%
+%% The certificate authority you specify determines what happens:
+%%
+%% A new authority – IAM adds a new
+%% entry that starts signing after `SigningDelayInHours'. The current
+%% signer keeps signing until that moment and then stops, so there is no gap
+%% and no
+%% overlap in signing. The current signer stays `VALIDATING' for 12
+%% hours after it stops, then becomes `INACTIVE'.
+%%
+%% The authority that is currently signing
+%% – If a rotation is pending, IAM cancels it and signing continues
+%% without interruption. If no rotation is pending, the request makes no
+%% change.
+%%
+%% The authority that is being rotated in
+%% – This changes the rotation's timing. Its start time moves to now plus
+%% `SigningDelayInHours', and the current signer stops at that same
+%% moment. IAM adds no entry. You can shorten the delay, and IAM does not
+%% check that the delay leaves verifiers enough time to obtain the new trust
+%% material.
+%%
+%% An authority whose entry in the slot has stopped
+%% signing – An entry that is disabled,
+%% `VALIDATING' or `INACTIVE' attaches again as the incoming
+%% signer, following the rotation process above.
+%%
+%% A slot holds at most five entries. When a rotation would exceed that, IAM
+%% first
+%% deletes the oldest `INACTIVE' entries in the slot, calling
+%% DeleteWorkloadIdentityProviderOutboundSigner:
+%% https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProviderOutboundSigner.html
+%% on your behalf. Those
+%% deletions are permanent even if the rotation then fails. If there are not
+%% enough
+%% `INACTIVE' entries, the request fails with
+%% `LimitExceededException'.
+%%
+%% This operation only rotates within a slot. The certificate authority must
+%% therefore
+%% use the same key algorithm as the slot's signer, and it must meet the
+%% certificate
+%% authority requirements listed under
+%% CreateWorkloadIdentityProviderOutboundSigner:
+%% https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityProviderOutboundSigner.html.
+%% To start using a different
+%% key algorithm, use `CreateWorkloadIdentityProviderOutboundSigner' to
+%% fill
+%% that slot.
+-spec update_workload_identity_provider_outbound_signer(aws_client:aws_client(), update_workload_identity_provider_outbound_signer_request()) ->
+    {ok, update_workload_identity_provider_outbound_signer_response(), tuple()} |
+    {error, any()} |
+    {error, update_workload_identity_provider_outbound_signer_errors(), tuple()}.
+update_workload_identity_provider_outbound_signer(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    update_workload_identity_provider_outbound_signer(Client, Input, []).
+
+-spec update_workload_identity_provider_outbound_signer(aws_client:aws_client(), update_workload_identity_provider_outbound_signer_request(), proplists:proplist()) ->
+    {ok, update_workload_identity_provider_outbound_signer_response(), tuple()} |
+    {error, any()} |
+    {error, update_workload_identity_provider_outbound_signer_errors(), tuple()}.
+update_workload_identity_provider_outbound_signer(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"UpdateWorkloadIdentityProviderOutboundSigner">>, Input, Options).
 
 %% @doc Uploads a server certificate entity for the Amazon Web Services
 %% account.

@@ -8,6 +8,8 @@
 
 -export([add_l_f_tags_to_resource/2,
          add_l_f_tags_to_resource/3,
+         analyze_access/2,
+         analyze_access/3,
          assume_decorated_role_with_saml/2,
          assume_decorated_role_with_saml/3,
          attach_r_l_s_policy/2,
@@ -157,6 +159,28 @@
 
 
 %% Example:
+%% access_contribution() :: #{
+%%   <<"Actions">> => list(list(any())()),
+%%   <<"Condition">> => condition(),
+%%   <<"IssuingSource">> => string(),
+%%   <<"Principal">> => data_lake_principal(),
+%%   <<"Resource">> => resource()
+%% }
+-type access_contribution() :: #{binary() => any()}.
+
+
+%% Example:
+%% access_decision() :: #{
+%%   <<"AuthorizedActions">> => list(list(any())()),
+%%   <<"ContributingGrants">> => list(access_contribution()),
+%%   <<"ContributingRLSPolicies">> => list(r_l_s_contribution()),
+%%   <<"Principal">> => data_lake_principal(),
+%%   <<"SelectActionDetails">> => select_action_details()
+%% }
+-type access_decision() :: #{binary() => any()}.
+
+
+%% Example:
 %% access_denied_exception() :: #{
 %%   <<"Message">> => string()
 %% }
@@ -198,6 +222,23 @@
 %%   <<"Message">> => string()
 %% }
 -type already_exists_exception() :: #{binary() => any()}.
+
+
+%% Example:
+%% analyze_access_request() :: #{
+%%   <<"ContextAttributes">> => list(context_attribute()),
+%%   <<"Groups">> => list(string()),
+%%   <<"Principal">> := data_lake_principal(),
+%%   <<"Resource">> := resource()
+%% }
+-type analyze_access_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% analyze_access_response() :: #{
+%%   <<"AccessDecision">> => access_decision()
+%% }
+-type analyze_access_response() :: #{binary() => any()}.
 
 
 %% Example:
@@ -319,6 +360,14 @@
 
 
 %% Example:
+%% cell_filter() :: #{
+%%   <<"ColumnName">> => string(),
+%%   <<"RowFilterExpression">> => string()
+%% }
+-type cell_filter() :: #{binary() => any()}.
+
+
+%% Example:
 %% column() :: #{
 %%   <<"Name">> => string(),
 %%   <<"Type">> => string()
@@ -374,6 +423,15 @@
 %%   <<"Message">> => string()
 %% }
 -type conflict_exception() :: #{binary() => any()}.
+
+
+%% Example:
+%% context_attribute() :: #{
+%%   <<"Key">> => string(),
+%%   <<"ProviderType">> => list(any()),
+%%   <<"Value">> => string()
+%% }
+-type context_attribute() :: #{binary() => any()}.
 
 
 %% Example:
@@ -498,6 +556,7 @@
 %%   <<"CreateTableDefaultPermissions">> => list(principal_permissions()),
 %%   <<"DataLakeAdmins">> => list(data_lake_principal()),
 %%   <<"ExternalDataFilteringAllowList">> => list(data_lake_principal()),
+%%   <<"IdpSettings">> => idp_settings(),
 %%   <<"Parameters">> => map(),
 %%   <<"ReadOnlyAdmins">> => list(data_lake_principal()),
 %%   <<"TrustedResourceOwners">> => list(string())
@@ -747,6 +806,21 @@
 %%   <<"Status">> => list(any())
 %% }
 -type external_filtering_configuration() :: #{binary() => any()}.
+
+
+%% Example:
+%% federation_source_exception() :: #{
+%%   <<"FederationSourceErrorCode">> => list(any()),
+%%   <<"Message">> => string()
+%% }
+-type federation_source_exception() :: #{binary() => any()}.
+
+
+%% Example:
+%% federation_source_retryable_exception() :: #{
+%%   <<"Message">> => string()
+%% }
+-type federation_source_retryable_exception() :: #{binary() => any()}.
 
 
 %% Example:
@@ -1092,6 +1166,14 @@
 %% Example:
 %% grant_permissions_response() :: #{}
 -type grant_permissions_response() :: #{}.
+
+
+%% Example:
+%% idp_settings() :: #{
+%%   <<"Scope">> => list(data_lake_principal()),
+%%   <<"UseIAMRoleGrants">> => boolean()
+%% }
+-type idp_settings() :: #{binary() => any()}.
 
 
 %% Example:
@@ -1458,6 +1540,17 @@
 
 
 %% Example:
+%% r_l_s_contribution() :: #{
+%%   <<"Condition">> => condition(),
+%%   <<"IssuingSource">> => string(),
+%%   <<"PolicyName">> => string(),
+%%   <<"Principal">> => data_lake_principal(),
+%%   <<"Resource">> => resource()
+%% }
+-type r_l_s_contribution() :: #{binary() => any()}.
+
+
+%% Example:
 %% r_l_s_policy() :: #{
 %%   <<"AttachmentColumns">> => list(column()),
 %%   <<"CatalogId">> => string(),
@@ -1633,6 +1726,15 @@
 %%   <<"TableList">> => list(tagged_table())
 %% }
 -type search_tables_by_l_f_tags_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% select_action_details() :: #{
+%%   <<"AuthorizedColumns">> => list(string()),
+%%   <<"CellFilters">> => list(cell_filter()),
+%%   <<"RowFilter">> => row_filter()
+%% }
+-type select_action_details() :: #{binary() => any()}.
 
 
 %% Example:
@@ -1946,6 +2048,16 @@
     internal_service_exception() | 
     entity_not_found_exception() | 
     concurrent_modification_exception() | 
+    access_denied_exception().
+
+-type analyze_access_errors() ::
+    operation_timeout_exception() | 
+    invalid_input_exception() | 
+    internal_service_exception() | 
+    glue_encryption_exception() | 
+    federation_source_retryable_exception() | 
+    federation_source_exception() | 
+    entity_not_found_exception() | 
     access_denied_exception().
 
 -type assume_decorated_role_with_saml_errors() ::
@@ -2468,6 +2580,42 @@ add_l_f_tags_to_resource(Client, Input) ->
 add_l_f_tags_to_resource(Client, Input0, Options0) ->
     Method = post,
     Path = ["/AddLFTagsToResource"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Returns the effective access of a principal on a resource, and the
+%% Lake Formation permissions and row-level security policies that
+%% contributed to it.
+-spec analyze_access(aws_client:aws_client(), analyze_access_request()) ->
+    {ok, analyze_access_response(), tuple()} |
+    {error, any()} |
+    {error, analyze_access_errors(), tuple()}.
+analyze_access(Client, Input) ->
+    analyze_access(Client, Input, []).
+
+-spec analyze_access(aws_client:aws_client(), analyze_access_request(), proplists:proplist()) ->
+    {ok, analyze_access_response(), tuple()} |
+    {error, any()} |
+    {error, analyze_access_errors(), tuple()}.
+analyze_access(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/AnalyzeAccess"],
     SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),

@@ -1687,6 +1687,7 @@
 %%   <<"dataReplicationInfo">> => data_replication_info(),
 %%   <<"lastLaunchResult">> => string(),
 %%   <<"lifeCycle">> => life_cycle(),
+%%   <<"multiAzEnabledType">> => string(),
 %%   <<"recoveryInstanceId">> => string(),
 %%   <<"replicationDirection">> => string(),
 %%   <<"reversedDirectionSourceServerArn">> => string(),

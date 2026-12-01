@@ -62,6 +62,8 @@
          get_access_key_info/3,
          get_caller_identity/2,
          get_caller_identity/3,
+         get_certificate/2,
+         get_certificate/3,
          get_delegated_access_token/2,
          get_delegated_access_token/3,
          get_federation_token/2,
@@ -70,8 +72,12 @@
          get_scoped_credentials/3,
          get_session_token/2,
          get_session_token/3,
+         get_trust_bundles/2,
+         get_trust_bundles/3,
          get_web_identity_token/2,
-         get_web_identity_token/3]).
+         get_web_identity_token/3,
+         issue_workload_identity_context/2,
+         issue_workload_identity_context/3]).
 
 -include_lib("hackney/include/hackney_lib.hrl").
 
@@ -257,6 +263,23 @@
 -type get_caller_identity_response() :: #{binary() => any()}.
 
 %% Example:
+%% get_certificate_request() :: #{
+%%   <<"CertificateSigningRequest">> := string(),
+%%   <<"MaxDurationSeconds">> => integer()
+%% }
+-type get_certificate_request() :: #{binary() => any()}.
+
+%% Example:
+%% get_certificate_response() :: #{
+%%   <<"Certificate">> => string(),
+%%   <<"CertificateChain">> => string(),
+%%   <<"NotAfter">> => non_neg_integer(),
+%%   <<"NotBefore">> => non_neg_integer(),
+%%   <<"Subject">> => string()
+%% }
+-type get_certificate_response() :: #{binary() => any()}.
+
+%% Example:
 %% get_delegated_access_token_request() :: #{
 %%   <<"TradeInToken">> := string()
 %% }
@@ -329,13 +352,26 @@
 -type get_session_token_response() :: #{binary() => any()}.
 
 %% Example:
+%% get_trust_bundles_request() :: #{
+%%   <<"ProviderArn">> := string()
+%% }
+-type get_trust_bundles_request() :: #{binary() => any()}.
+
+%% Example:
+%% get_trust_bundles_response() :: #{
+%%   <<"TrustBundles">> => list(trust_bundle_entry())
+%% }
+-type get_trust_bundles_response() :: #{binary() => any()}.
+
+%% Example:
 %% get_web_identity_token_request() :: #{
 %%   <<"Audience">> := list(string()),
 %%   <<"DurationSeconds">> => integer(),
 %%   <<"Scope">> => string(),
 %%   <<"SigningAlgorithm">> := string(),
 %%   <<"SubjectMode">> => list(any()),
-%%   <<"Tags">> => list(tag())
+%%   <<"Tags">> => list(tag()),
+%%   <<"TokenType">> => list(any())
 %% }
 -type get_web_identity_token_request() :: #{binary() => any()}.
 
@@ -365,6 +401,13 @@
 -type insufficient_session_lifetime_exception() :: #{binary() => any()}.
 
 %% Example:
+%% invalid_attestation_document_exception() :: #{
+%%   <<"message">> => string(),
+%%   <<"reason">> => list(any())
+%% }
+-type invalid_attestation_document_exception() :: #{binary() => any()}.
+
+%% Example:
 %% invalid_authorization_message_exception() :: #{
 %%   <<"message">> => string()
 %% }
@@ -389,10 +432,43 @@
 -type invalid_subject_credentials_exception() :: #{binary() => any()}.
 
 %% Example:
+%% invalid_workload_identity_configuration_exception() :: #{
+%%   <<"message">> => string(),
+%%   <<"reason">> => list(any())
+%% }
+-type invalid_workload_identity_configuration_exception() :: #{binary() => any()}.
+
+%% Example:
+%% issue_workload_identity_context_request() :: #{
+%%   <<"AttestationDocument">> := string(),
+%%   <<"DurationSeconds">> => integer(),
+%%   <<"SessionDurationSeconds">> => integer(),
+%%   <<"TargetRoleArn">> => string(),
+%%   <<"WorkloadIdentityTemplateArn">> => string()
+%% }
+-type issue_workload_identity_context_request() :: #{binary() => any()}.
+
+%% Example:
+%% issue_workload_identity_context_response() :: #{
+%%   <<"Audience">> => string(),
+%%   <<"Expiration">> => non_neg_integer(),
+%%   <<"ProvidedContext">> => provided_context(),
+%%   <<"SessionExpiration">> => non_neg_integer(),
+%%   <<"Subject">> => string()
+%% }
+-type issue_workload_identity_context_response() :: #{binary() => any()}.
+
+%% Example:
 %% j_w_t_payload_size_exceeded_exception() :: #{
 %%   <<"message">> => string()
 %% }
 -type j_w_t_payload_size_exceeded_exception() :: #{binary() => any()}.
+
+%% Example:
+%% malformed_certificate_signing_request_exception() :: #{
+%%   <<"message">> => string()
+%% }
+-type malformed_certificate_signing_request_exception() :: #{binary() => any()}.
 
 %% Example:
 %% malformed_policy_document_exception() :: #{
@@ -441,6 +517,20 @@
 -type region_disabled_exception() :: #{binary() => any()}.
 
 %% Example:
+%% regional_signer_unavailable_exception() :: #{
+%%   <<"message">> => string()
+%% }
+-type regional_signer_unavailable_exception() :: #{binary() => any()}.
+
+%% Example:
+%% resource_not_found_exception() :: #{
+%%   <<"ResourceId">> => string(),
+%%   <<"ResourceType">> => string(),
+%%   <<"message">> => string()
+%% }
+-type resource_not_found_exception() :: #{binary() => any()}.
+
+%% Example:
 %% scoped_session() :: #{
 %%   <<"Arn">> => string(),
 %%   <<"ScopedSessionId">> => string()
@@ -454,6 +544,12 @@
 -type session_duration_escalation_exception() :: #{binary() => any()}.
 
 %% Example:
+%% signer_not_configured_exception() :: #{
+%%   <<"message">> => string()
+%% }
+-type signer_not_configured_exception() :: #{binary() => any()}.
+
+%% Example:
 %% tag() :: #{
 %%   <<"Key">> => string(),
 %%   <<"Value">> => string()
@@ -465,6 +561,13 @@
 %%   <<"IdentityProvider">> => map()
 %% }
 -type transaction_context() :: #{binary() => any()}.
+
+%% Example:
+%% trust_bundle_entry() :: #{
+%%   <<"Bundle">> => string(),
+%%   <<"TrustDomain">> => string()
+%% }
+-type trust_bundle_entry() :: #{binary() => any()}.
 
 %% Example:
 %% trusted_identity_propagation_context() :: #{
@@ -504,6 +607,11 @@
 -type decode_authorization_message_errors() ::
     invalid_authorization_message_exception().
 
+-type get_certificate_errors() ::
+    signer_not_configured_exception() | 
+    regional_signer_unavailable_exception() | 
+    malformed_certificate_signing_request_exception().
+
 -type get_delegated_access_token_errors() ::
     region_disabled_exception() | 
     packed_policy_too_large_exception() | 
@@ -523,10 +631,19 @@
 -type get_session_token_errors() ::
     region_disabled_exception().
 
+-type get_trust_bundles_errors() ::
+    resource_not_found_exception().
+
 -type get_web_identity_token_errors() ::
+    signer_not_configured_exception() | 
     session_duration_escalation_exception() | 
+    regional_signer_unavailable_exception() | 
     outbound_web_identity_federation_disabled_exception() | 
     j_w_t_payload_size_exceeded_exception().
+
+-type issue_workload_identity_context_errors() ::
+    invalid_workload_identity_configuration_exception() | 
+    invalid_attestation_document_exception().
 
 %%====================================================================
 %% API
@@ -1316,6 +1433,77 @@ get_caller_identity(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"GetCallerIdentity">>, Input, Options).
 
+%% @doc Returns an X.509 SPIFFE Verifiable Identity Document (X509-SVID) for
+%% the workload identity
+%% of the calling session.
+%%
+%% Your workload can use the certificate to prove its identity to peers,
+%% for example in mutual TLS (mTLS). The X.509 signer of the workload
+%% identity provider that issued
+%% the workload identity of the session signs the certificate in the Amazon
+%% Web Services Region that you send
+%% the request to.
+%%
+%% You can call `GetCertificate' only with temporary credentials for a
+%% role session
+%% that has a workload identity, and the workload identity provider must use
+%% the SPIFFE naming
+%% scheme. You can't call it with long-term IAM user credentials or with
+%% federated user
+%% credentials from `GetFederationToken'. Amazon Web Services STS denies
+%% the request if the
+%% calling session doesn't have a workload identity. Amazon Web Services
+%% STS also denies the request if the
+%% workload identity template or provider of the session no longer exists.
+%%
+%% Amazon Web Services STS takes the identity in the certificate from the
+%% calling session, not from the
+%% request. Amazon Web Services STS uses only the public key from the
+%% certificate signing request (CSR) that
+%% you provide. The certificate chain in the response can include the root
+%% certificate authority
+%% (CA) certificate, so don't use it as a source of trust anchors. To
+%% verify certificates that
+%% Amazon Web Services STS issues, get trust anchors only from
+%% `GetTrustBundles'.
+%%
+%% To call `GetCertificate', you must have permission for the
+%% `sts:GetCertificate' action. Because Amazon Web Services STS issues
+%% the certificate on your behalf,
+%% you must also have permission for the `acm-pca:IssueCertificate' and
+%% `acm-pca:GetCertificate' actions on the certificate authority (CA)
+%% that the signer
+%% of the workload identity provider uses.
+%%
+%% Amazon Web Services STS returns some errors from Amazon Web Services
+%% Private CA to you. If Amazon Web Services Private CA denies the
+%% request, the request fails with an access denied error. Check your
+%% permissions on the CA. If
+%% the account that owns the CA has exceeded its Amazon Web Services Private
+%% CA quota for issuing certificates,
+%% the request fails with a throttling error. Check the quotas for Amazon Web
+%% Services Private CA in that
+%% account.
+%%
+%% The `GetCertificate' API is not available on the STS global endpoint.
+%% Send
+%% requests to an STS endpoint in an Amazon Web Services Region.
+-spec get_certificate(aws_client:aws_client(), get_certificate_request()) ->
+    {ok, get_certificate_response(), tuple()} |
+    {error, any()} |
+    {error, get_certificate_errors(), tuple()}.
+get_certificate(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    get_certificate(Client, Input, []).
+
+-spec get_certificate(aws_client:aws_client(), get_certificate_request(), proplists:proplist()) ->
+    {ok, get_certificate_response(), tuple()} |
+    {error, any()} |
+    {error, get_certificate_errors(), tuple()}.
+get_certificate(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"GetCertificate">>, Input, Options).
+
 %% @doc Exchanges a trade-in token for temporary Amazon Web Services
 %% credentials with the permissions
 %% associated with the assumed principal.
@@ -1664,6 +1852,58 @@ get_session_token(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"GetSessionToken">>, Input, Options).
 
+%% @doc Returns the trust bundles for a workload identity provider.
+%%
+%% Relying parties use a trust
+%% bundle to verify the X509-SVIDs and JWT-SVIDs of the workloads of that
+%% provider. For more
+%% information, see `GetCertificate' and
+%% `GetWebIdentityToken'.
+%%
+%% A trust bundle contains the public keys that the provider currently
+%% publishes. Amazon Web Services STS
+%% publishes the key of a new signer before the signer starts signing. After
+%% a signer stops
+%% signing, Amazon Web Services STS continues to publish its key for at least
+%% as long as any certificate or
+%% token that it signed is valid. Get the trust bundle again at the interval
+%% in its
+%% `spiffe_refresh_hint' value, and trust every key that it contains. If
+%% the provider
+%% has no signers, the trust bundle contains no keys.
+%%
+%% You can get the trust bundles for a provider that your account owns. For a
+%% provider that
+%% an organization owns, you can get its trust bundles from any account in
+%% that organization.
+%% If you specify a provider that doesn't exist or that is outside that
+%% scope, the request fails
+%% with `ResourceNotFoundException'.
+%%
+%% You can call `GetTrustBundles' with long-term or temporary
+%% credentials. You
+%% must have permission for the `sts:GetTrustBundles' action. The action
+%% doesn't
+%% support resource-level permissions.
+%%
+%% The `GetTrustBundles' API is not available on the STS global endpoint.
+%% Send requests to an STS endpoint in an Amazon Web Services Region.
+-spec get_trust_bundles(aws_client:aws_client(), get_trust_bundles_request()) ->
+    {ok, get_trust_bundles_response(), tuple()} |
+    {error, any()} |
+    {error, get_trust_bundles_errors(), tuple()}.
+get_trust_bundles(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    get_trust_bundles(Client, Input, []).
+
+-spec get_trust_bundles(aws_client:aws_client(), get_trust_bundles_request(), proplists:proplist()) ->
+    {ok, get_trust_bundles_response(), tuple()} |
+    {error, any()} |
+    {error, get_trust_bundles_errors(), tuple()}.
+get_trust_bundles(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"GetTrustBundles">>, Input, Options).
+
 %% @doc Returns a signed JSON Web Token (JWT) that represents the calling
 %% Amazon Web Services identity or, if you set
 %% `SubjectMode' to `OriginIdentity', the human user or workload on
@@ -1676,13 +1916,48 @@ get_session_token(Client, Input, Options)
 %% verified using the verification keys published at the issuer's JWKS
 %% endpoint.
 %%
-%% The `sub' (subject) claim contains the identity that `SubjectMode'
-%% selects. Whichever
+%% For a token of type `AWSIdentity' (the default), the `sub'
+%% (subject) claim contains the
+%% identity that `SubjectMode' selects. Whichever
 %% subject mode you use, the `principal_id' claim under the
 %% `https://sts.amazonaws.com/'
 %% namespace contains the ARN of the principal that requested the token, when
 %% that principal has an ARN. For a
 %% role session, this is the ARN of the role.
+%%
+%% If you set `TokenType' to `JWT_SVID', Amazon Web Services STS
+%% instead returns a JWT SPIFFE Verifiable Identity Document (JWT-SVID) for
+%% the workload identity of the calling session. You can request a
+%% JWT-SVID only with temporary credentials for a role session that has a
+%% workload identity, and the workload
+%% identity provider must use the SPIFFE naming scheme. Amazon Web Services
+%% STS sets the
+%% `sub' claim to the SPIFFE ID of the workload and the `iss' claim
+%% from the workload
+%% identity provider, and signs the token with the JWT signer of the
+%% provider.
+%%
+%% A JWT-SVID contains only the
+%% `sub', `aud', `iss', `iat', `exp', and
+%% `jti' claims. You must specify exactly one audience for a JWT-SVID,
+%% and you can't specify
+%% `Tags'.
+%%
+%% The `iss' claim of a JWT-SVID identifies a public issuer endpoint that
+%% publishes OpenID
+%% Connect (OIDC) discovery metadata and a JSON Web Key Set (JWKS) for the
+%% provider. Services that verify
+%% the token (relying parties) can verify a JWT-SVID through standard OIDC
+%% discovery from the `iss' value, in the same way as a
+%% token of type `AWSIdentity'. They can also verify it with the trust
+%% bundle that
+%% `GetTrustBundles' returns.
+%%
+%% `TokenType' is mutually exclusive with `SubjectMode' and
+%% `Scope'. If you
+%% specify `TokenType', with either value, you can't also specify
+%% `SubjectMode' or
+%% `Scope'.
 %%
 %% The `GetWebIdentityToken' API is not available on the STS Global
 %% endpoint.
@@ -1701,6 +1976,75 @@ get_web_identity_token(Client, Input)
 get_web_identity_token(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"GetWebIdentityToken">>, Input, Options).
+
+%% @doc Issues a workload identity context for a workload that an Amazon Web
+%% Services service runs for you.
+%%
+%% The service passes the context to `AssumeRole' in
+%% `ProvidedContexts' to get temporary security credentials for the
+%% workload. The
+%% resulting role session has the workload identity. If the workload identity
+%% provider uses the
+%% SPIFFE naming scheme, your workload can then call `GetCertificate', or
+%% `GetWebIdentityToken' with a `TokenType' of
+%% `JWT_SVID'.
+%%
+%% Amazon Web Services services that run workloads call this operation with
+%% their own service
+%% credentials. You don't call it yourself. The service describes the
+%% workload in an
+%% attestation document, and names a workload identity template in
+%% `WorkloadIdentityTemplateArn'. Amazon Web Services STS builds the
+%% identity of the workload
+%% from the template and the attested values.
+%%
+%% The service must also name the account and the resource that it acts for,
+%% which
+%% Amazon Web Services STS makes available as the `aws:SourceAccount' and
+%% `aws:SourceArn' condition keys. For a template that an account owns,
+%% the
+%% source account must be that account. For one that an organization owns,
+%% the source account
+%% must be a member of that organization.
+%%
+%% Amazon Web Services STS issues the context only if the template has an
+%% attestation policy, and that
+%% policy allows the calling service to issue it for the attested values. The
+%% attestation
+%% policy sees each attested value as a condition key whose name begins with
+%% `aws:WorkloadAttestation/aws/'. If the policy doesn't allow the
+%% request, or the
+%% template doesn't exist, the request fails with `AccessDenied'.
+%%
+%% A context can be redeemed only by the service that requested it, with the
+%% same source
+%% account and source ARN, only for the role in `TargetRoleArn', and only
+%% until
+%% `Expiration'. The role session that `AssumeRole' returns ends no
+%% later
+%% than `SessionExpiration'. The trust policy of the role must allow the
+%% `sts:AssumeRole' action for the calling service.
+%%
+%% The `IssueWorkloadIdentityContext' API is not available on the STS
+%% global
+%% endpoint or in every partition. Send requests to an STS endpoint in an
+%% Amazon Web Services Region
+%% where the API is available.
+-spec issue_workload_identity_context(aws_client:aws_client(), issue_workload_identity_context_request()) ->
+    {ok, issue_workload_identity_context_response(), tuple()} |
+    {error, any()} |
+    {error, issue_workload_identity_context_errors(), tuple()}.
+issue_workload_identity_context(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    issue_workload_identity_context(Client, Input, []).
+
+-spec issue_workload_identity_context(aws_client:aws_client(), issue_workload_identity_context_request(), proplists:proplist()) ->
+    {ok, issue_workload_identity_context_response(), tuple()} |
+    {error, any()} |
+    {error, issue_workload_identity_context_errors(), tuple()}.
+issue_workload_identity_context(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"IssueWorkloadIdentityContext">>, Input, Options).
 
 %%====================================================================
 %% Internal functions

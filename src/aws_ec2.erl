@@ -1242,6 +1242,8 @@
          export_transit_gateway_routes/3,
          export_verified_access_instance_client_configuration/2,
          export_verified_access_instance_client_configuration/3,
+         failover_volumes/2,
+         failover_volumes/3,
          get_active_vpn_tunnel_status/2,
          get_active_vpn_tunnel_status/3,
          get_allowed_images_settings/2,
@@ -6518,12 +6520,14 @@
 %%   <<"Iops">> => integer(),
 %%   <<"KmsKeyId">> => string(),
 %%   <<"MultiAttachEnabled">> => boolean(),
+%%   <<"MultiAvailabilityZoneConfiguration">> => multi_availability_zone_volume_configuration_request(),
 %%   <<"Operator">> => operator_request(),
 %%   <<"OutpostArn">> => string(),
 %%   <<"Size">> => integer(),
 %%   <<"SnapshotId">> => string(),
 %%   <<"TagSpecifications">> => list(tag_specification()),
 %%   <<"Throughput">> => integer(),
+%%   <<"TrimOnAttach">> => list(any()),
 %%   <<"VolumeInitializationRate">> => integer(),
 %%   <<"VolumeType">> => list(any())
 %% }
@@ -12790,6 +12794,7 @@
 %%   <<"Encrypted">> => boolean(),
 %%   <<"Iops">> => integer(),
 %%   <<"KmsKeyId">> => string(),
+%%   <<"MultiAvailabilityZoneConfiguration">> => multi_availability_zone_volume_configuration(),
 %%   <<"OutpostArn">> => string(),
 %%   <<"SnapshotId">> => string(),
 %%   <<"Throughput">> => integer(),
@@ -12805,6 +12810,7 @@
 %%   <<"Encrypted">> => boolean(),
 %%   <<"Iops">> => integer(),
 %%   <<"KmsKeyId">> => string(),
+%%   <<"MultiAvailabilityZoneConfiguration">> => multi_availability_zone_volume_configuration(),
 %%   <<"SnapshotId">> => string(),
 %%   <<"Throughput">> => integer(),
 %%   <<"VolumeSize">> => integer(),
@@ -12843,8 +12849,10 @@
 %%   <<"AttachTime">> => non_neg_integer(),
 %%   <<"DeleteOnTermination">> => boolean(),
 %%   <<"EbsCardIndex">> => integer(),
+%%   <<"MultiAvailabilityZoneConfiguration">> => multi_availability_zone_volume_configuration(),
 %%   <<"Operator">> => operator_response(),
 %%   <<"Status">> => list(any()),
+%%   <<"TrimState">> => list(any()),
 %%   <<"VolumeId">> => string(),
 %%   <<"VolumeOwnerId">> => string()
 %% }
@@ -13642,6 +13650,29 @@
 -type failed_queued_purchase_deletion() :: #{binary() => any()}.
 
 %% Example:
+%% failover_availability_zone() :: #{
+%%   <<"AvailabilityZone">> => string(),
+%%   <<"AvailabilityZoneId">> => string()
+%% }
+-type failover_availability_zone() :: #{binary() => any()}.
+
+%% Example:
+%% failover_volumes_request() :: #{
+%%   <<"DryRun">> => boolean(),
+%%   <<"InstanceId">> => string(),
+%%   <<"SourceActiveAvailabilityZone">> => string(),
+%%   <<"SourceActiveAvailabilityZoneId">> => string(),
+%%   <<"VolumeId">> => string()
+%% }
+-type failover_volumes_request() :: #{binary() => any()}.
+
+%% Example:
+%% failover_volumes_result() :: #{
+%%   <<"VolumeFailovers">> => list(volume_failover_info())
+%% }
+-type failover_volumes_result() :: #{binary() => any()}.
+
+%% Example:
 %% fast_launch_launch_template_specification_request() :: #{
 %%   <<"LaunchTemplateId">> => string(),
 %%   <<"LaunchTemplateName">> => string(),
@@ -13788,6 +13819,7 @@
 %%   <<"Encrypted">> => boolean(),
 %%   <<"Iops">> => integer(),
 %%   <<"KmsKeyId">> => string(),
+%%   <<"MultiAvailabilityZoneConfiguration">> => multi_availability_zone_volume_configuration_request(),
 %%   <<"SnapshotId">> => string(),
 %%   <<"Throughput">> => integer(),
 %%   <<"VolumeSize">> => integer(),
@@ -17747,6 +17779,7 @@
 %%   <<"Encrypted">> => boolean(),
 %%   <<"Iops">> => integer(),
 %%   <<"KmsKeyId">> => string(),
+%%   <<"MultiAvailabilityZoneConfiguration">> => multi_availability_zone_volume_configuration(),
 %%   <<"SnapshotId">> => string(),
 %%   <<"Throughput">> => integer(),
 %%   <<"VolumeInitializationRate">> => integer(),
@@ -17762,6 +17795,7 @@
 %%   <<"Encrypted">> => boolean(),
 %%   <<"Iops">> => integer(),
 %%   <<"KmsKeyId">> => string(),
+%%   <<"MultiAvailabilityZoneConfiguration">> => multi_availability_zone_volume_configuration_request(),
 %%   <<"SnapshotId">> => string(),
 %%   <<"Throughput">> => integer(),
 %%   <<"VolumeInitializationRate">> => integer(),
@@ -19882,8 +19916,10 @@
 %%   <<"DryRun">> => boolean(),
 %%   <<"Iops">> => integer(),
 %%   <<"MultiAttachEnabled">> => boolean(),
+%%   <<"MultiAvailabilityZoneConfiguration">> => multi_availability_zone_volume_configuration_modify_request(),
 %%   <<"Size">> => integer(),
 %%   <<"Throughput">> => integer(),
+%%   <<"TrimOnAttach">> => list(any()),
 %%   <<"VolumeId">> := string(),
 %%   <<"VolumeType">> => list(any())
 %% }
@@ -20263,6 +20299,37 @@
 %%   <<"PublicIp">> => string()
 %% }
 -type moving_address_status() :: #{binary() => any()}.
+
+%% Example:
+%% multi_availability_zone_status_details() :: #{
+%%   <<"CatchupProgress">> => integer(),
+%%   <<"CatchupTotalBytes">> => float(),
+%%   <<"FailoverReadiness">> => list(any()),
+%%   <<"ReplicationDataState">> => list(any())
+%% }
+-type multi_availability_zone_status_details() :: #{binary() => any()}.
+
+%% Example:
+%% multi_availability_zone_volume_configuration() :: #{
+%%   <<"ConfigurationType">> => list(any()),
+%%   <<"StandbyAvailabilityZones">> => list(standby_volume_availability_zone())
+%% }
+-type multi_availability_zone_volume_configuration() :: #{binary() => any()}.
+
+%% Example:
+%% multi_availability_zone_volume_configuration_modify_request() :: #{
+%%   <<"ConfigurationType">> => list(any()),
+%%   <<"ForceDetachStandby">> => boolean(),
+%%   <<"StandbyAvailabilityZones">> => list(standby_volume_availability_zone_request())
+%% }
+-type multi_availability_zone_volume_configuration_modify_request() :: #{binary() => any()}.
+
+%% Example:
+%% multi_availability_zone_volume_configuration_request() :: #{
+%%   <<"ConfigurationType">> => list(any()),
+%%   <<"StandbyAvailabilityZones">> => list(standby_volume_availability_zone_request())
+%% }
+-type multi_availability_zone_volume_configuration_request() :: #{binary() => any()}.
 
 %% Example:
 %% nat_flex_cost_allocation_policy_document() :: #{
@@ -23691,6 +23758,20 @@
 -type stale_security_group() :: #{binary() => any()}.
 
 %% Example:
+%% standby_volume_availability_zone() :: #{
+%%   <<"AvailabilityZone">> => string(),
+%%   <<"AvailabilityZoneId">> => string()
+%% }
+-type standby_volume_availability_zone() :: #{binary() => any()}.
+
+%% Example:
+%% standby_volume_availability_zone_request() :: #{
+%%   <<"AvailabilityZone">> => string(),
+%%   <<"AvailabilityZoneId">> => string()
+%% }
+-type standby_volume_availability_zone_request() :: #{binary() => any()}.
+
+%% Example:
 %% start_declarative_policies_report_request() :: #{
 %%   <<"DryRun">> => boolean(),
 %%   <<"S3Bucket">> := string(),
@@ -25550,6 +25631,7 @@
 %%   <<"Iops">> => integer(),
 %%   <<"KmsKeyId">> => string(),
 %%   <<"MultiAttachEnabled">> => boolean(),
+%%   <<"MultiAvailabilityZoneConfiguration">> => multi_availability_zone_volume_configuration(),
 %%   <<"Operator">> => operator_response(),
 %%   <<"OutpostArn">> => string(),
 %%   <<"OwnerId">> => string(),
@@ -25560,6 +25642,7 @@
 %%   <<"State">> => list(any()),
 %%   <<"Tags">> => list(tag()),
 %%   <<"Throughput">> => integer(),
+%%   <<"TrimOnAttach">> => list(any()),
 %%   <<"VolumeArn">> => string(),
 %%   <<"VolumeId">> => string(),
 %%   <<"VolumeInitializationRate">> => integer(),
@@ -25571,12 +25654,15 @@
 %% volume_attachment() :: #{
 %%   <<"AssociatedResource">> => string(),
 %%   <<"AttachTime">> => non_neg_integer(),
+%%   <<"AvailabilityZone">> => string(),
+%%   <<"AvailabilityZoneId">> => string(),
 %%   <<"DeleteOnTermination">> => boolean(),
 %%   <<"Device">> => string(),
 %%   <<"EbsCardIndex">> => integer(),
 %%   <<"InstanceId">> => string(),
 %%   <<"InstanceOwningService">> => string(),
 %%   <<"State">> => list(any()),
+%%   <<"TrimState">> => list(any()),
 %%   <<"VolumeId">> => string()
 %% }
 -type volume_attachment() :: #{binary() => any()}.
@@ -25588,22 +25674,38 @@
 -type volume_detail() :: #{binary() => any()}.
 
 %% Example:
+%% volume_failover_info() :: #{
+%%   <<"SourceActiveAvailabilityZone">> => string(),
+%%   <<"SourceActiveAvailabilityZoneId">> => string(),
+%%   <<"SourceStandbyAvailabilityZones">> => list(failover_availability_zone()),
+%%   <<"TargetActiveAvailabilityZone">> => string(),
+%%   <<"TargetActiveAvailabilityZoneId">> => string(),
+%%   <<"TargetStandbyAvailabilityZones">> => list(failover_availability_zone()),
+%%   <<"VolumeId">> => string()
+%% }
+-type volume_failover_info() :: #{binary() => any()}.
+
+%% Example:
 %% volume_modification() :: #{
 %%   <<"EndTime">> => non_neg_integer(),
 %%   <<"ModificationState">> => list(any()),
 %%   <<"Operator">> => operator_response(),
 %%   <<"OriginalIops">> => integer(),
 %%   <<"OriginalMultiAttachEnabled">> => boolean(),
+%%   <<"OriginalMultiAvailabilityZoneConfiguration">> => multi_availability_zone_volume_configuration(),
 %%   <<"OriginalSize">> => integer(),
 %%   <<"OriginalThroughput">> => integer(),
+%%   <<"OriginalTrimOnAttach">> => list(any()),
 %%   <<"OriginalVolumeType">> => list(any()),
 %%   <<"Progress">> => float(),
 %%   <<"StartTime">> => non_neg_integer(),
 %%   <<"StatusMessage">> => string(),
 %%   <<"TargetIops">> => integer(),
 %%   <<"TargetMultiAttachEnabled">> => boolean(),
+%%   <<"TargetMultiAvailabilityZoneConfiguration">> => multi_availability_zone_volume_configuration(),
 %%   <<"TargetSize">> => integer(),
 %%   <<"TargetThroughput">> => integer(),
+%%   <<"TargetTrimOnAttach">> => list(any()),
 %%   <<"TargetVolumeType">> => list(any()),
 %%   <<"VolumeId">> => string()
 %% }
@@ -25615,6 +25717,7 @@
 %%   <<"AvailabilityZoneId">> => string(),
 %%   <<"CreateTime">> => non_neg_integer(),
 %%   <<"Iops">> => integer(),
+%%   <<"MultiAvailabilityZoneConfiguration">> => multi_availability_zone_volume_configuration(),
 %%   <<"Operator">> => operator_response(),
 %%   <<"OutpostArn">> => string(),
 %%   <<"RecycleBinEnterTime">> => non_neg_integer(),
@@ -25678,6 +25781,7 @@
 %%   <<"AvailabilityZoneId">> => string(),
 %%   <<"Events">> => list(volume_status_event()),
 %%   <<"InitializationStatusDetails">> => initialization_status_details(),
+%%   <<"MultiAvailabilityZoneStatusDetails">> => multi_availability_zone_status_details(),
 %%   <<"Operator">> => operator_response(),
 %%   <<"OutpostArn">> => string(),
 %%   <<"VolumeId">> => string(),
@@ -40218,6 +40322,49 @@ export_verified_access_instance_client_configuration(Client, Input)
 export_verified_access_instance_client_configuration(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"ExportVerifiedAccessInstanceClientConfiguration">>, Input, Options).
+
+%% @doc Initiates a failover for a single Multi-Availability Zone (Multi-AZ)
+%% EBS volume, or fails
+%% over all Multi-AZ volumes that are attached to an instance and have their
+%% active replica in the
+%% instance's Availability Zone.
+%%
+%% During a failover, EBS promotes the standby replica to the active
+%% replica. After the failover, the volume's active and standby
+%% Availability Zones are swapped.
+%%
+%% Specify either a `VolumeId' or an `InstanceId':
+%%
+%% `VolumeId': Fails over the specified volume.
+%%
+%% `InstanceId': Fails over all Multi-AZ volumes that are attached to the
+%% instance and have their active replica in the instance's Availability
+%% Zone. The following
+%% attached volumes are not failed over:
+%%
+%% Volumes that are not Multi-AZ volumes.
+%%
+%% Multi-AZ volumes whose standby replica is in the instance's
+%% Availability Zone.
+%%
+%% When you specify `InstanceId', all of the volumes fail over together,
+%% and the
+%% failover is crash-consistent across all of the volumes. The failover is
+%% atomic: either all
+%% of the volumes fail over, or none of them do.
+-spec failover_volumes(aws_client:aws_client(), failover_volumes_request()) ->
+    {ok, failover_volumes_result(), tuple()} |
+    {error, any()}.
+failover_volumes(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    failover_volumes(Client, Input, []).
+
+-spec failover_volumes(aws_client:aws_client(), failover_volumes_request(), proplists:proplist()) ->
+    {ok, failover_volumes_result(), tuple()} |
+    {error, any()}.
+failover_volumes(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"FailoverVolumes">>, Input, Options).
 
 %% @doc Returns the currently negotiated security parameters for an active
 %% VPN tunnel, including IKE version, DH groups, encryption algorithms, and

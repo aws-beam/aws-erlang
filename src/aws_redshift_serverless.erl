@@ -29,6 +29,8 @@
          create_namespace/3,
          create_reservation/2,
          create_reservation/3,
+         create_role_association/2,
+         create_role_association/3,
          create_scheduled_action/2,
          create_scheduled_action/3,
          create_snapshot/2,
@@ -47,6 +49,8 @@
          delete_namespace/3,
          delete_resource_policy/2,
          delete_resource_policy/3,
+         delete_role_association/2,
+         delete_role_association/3,
          delete_scheduled_action/2,
          delete_scheduled_action/3,
          delete_snapshot/2,
@@ -63,6 +67,8 @@
          get_custom_domain_association/3,
          get_endpoint_access/2,
          get_endpoint_access/3,
+         get_express_configuration/2,
+         get_express_configuration/3,
          get_identity_center_auth_token/2,
          get_identity_center_auth_token/3,
          get_namespace/2,
@@ -101,6 +107,8 @@
          list_reservation_offerings/3,
          list_reservations/2,
          list_reservations/3,
+         list_role_associations/2,
+         list_role_associations/3,
          list_scheduled_actions/2,
          list_scheduled_actions/3,
          list_snapshot_copy_configurations/2,
@@ -135,6 +143,8 @@
          update_custom_domain_association/3,
          update_endpoint_access/2,
          update_endpoint_access/3,
+         update_express_configuration/2,
+         update_express_configuration/3,
          update_lakehouse_configuration/2,
          update_lakehouse_configuration/3,
          update_namespace/2,
@@ -270,6 +280,22 @@
 %%   <<"reservation">> => reservation()
 %% }
 -type create_reservation_response() :: #{binary() => any()}.
+
+%% Example:
+%% create_role_association_request() :: #{
+%%   <<"principal">> := list(),
+%%   <<"roleType">> := string(),
+%%   <<"targetArn">> := string()
+%% }
+-type create_role_association_request() :: #{binary() => any()}.
+
+%% Example:
+%% create_role_association_response() :: #{
+%%   <<"principal">> => list(),
+%%   <<"roleType">> => string(),
+%%   <<"targetArn">> => string()
+%% }
+-type create_role_association_response() :: #{binary() => any()}.
 
 %% Example:
 %% create_scheduled_action_request() :: #{
@@ -424,6 +450,22 @@
 -type delete_resource_policy_response() :: #{binary() => any()}.
 
 %% Example:
+%% delete_role_association_request() :: #{
+%%   <<"principal">> := list(),
+%%   <<"roleType">> := string(),
+%%   <<"targetArn">> := string()
+%% }
+-type delete_role_association_request() :: #{binary() => any()}.
+
+%% Example:
+%% delete_role_association_response() :: #{
+%%   <<"principal">> => list(),
+%%   <<"roleType">> => string(),
+%%   <<"targetArn">> => string()
+%% }
+-type delete_role_association_response() :: #{binary() => any()}.
+
+%% Example:
 %% delete_scheduled_action_request() :: #{
 %%   <<"scheduledActionName">> := string()
 %% }
@@ -513,6 +555,28 @@
 -type endpoint_access() :: #{binary() => any()}.
 
 %% Example:
+%% express_configuration() :: #{
+%%   <<"configParameters">> => list(config_parameter()),
+%%   <<"dbName">> => [string()],
+%%   <<"endpoint">> => endpoint(),
+%%   <<"loggingConfiguration">> => logging_configuration_status(),
+%%   <<"maxCapacity">> => [integer()],
+%%   <<"workgroupArn">> => [string()],
+%%   <<"workgroupName">> => string()
+%% }
+-type express_configuration() :: #{binary() => any()}.
+
+%% Example:
+%% express_s3_table_publish_status() :: #{
+%%   <<"enabledAll">> => [boolean()],
+%%   <<"lastIngestionTimes">> => map(),
+%%   <<"s3TableGranularity">> => string(),
+%%   <<"s3TableNamespace">> => [string()],
+%%   <<"s3Tables">> => list(string())
+%% }
+-type express_s3_table_publish_status() :: #{binary() => any()}.
+
+%% Example:
 %% get_credentials_request() :: #{
 %%   <<"customDomainName">> => string(),
 %%   <<"dbName">> => string(),
@@ -557,6 +621,18 @@
 %%   <<"endpoint">> => endpoint_access()
 %% }
 -type get_endpoint_access_response() :: #{binary() => any()}.
+
+%% Example:
+%% get_express_configuration_request() :: #{
+
+%% }
+-type get_express_configuration_request() :: #{binary() => any()}.
+
+%% Example:
+%% get_express_configuration_response() :: #{
+%%   <<"expressConfiguration">> => express_configuration()
+%% }
+-type get_express_configuration_response() :: #{binary() => any()}.
 
 %% Example:
 %% get_identity_center_auth_token_request() :: #{
@@ -706,6 +782,19 @@
 -type get_workgroup_response() :: #{binary() => any()}.
 
 %% Example:
+%% iam_principal_input() :: #{
+%%   <<"arn">> => string()
+%% }
+-type iam_principal_input() :: #{binary() => any()}.
+
+%% Example:
+%% iam_principal_output() :: #{
+%%   <<"arn">> => string(),
+%%   <<"resolvedUniqueId">> => string()
+%% }
+-type iam_principal_output() :: #{binary() => any()}.
+
+%% Example:
 %% identity_configuration() :: #{
 %%   <<"identityFederation">> => identity_federation_setting(),
 %%   <<"systemRolesFederation">> => system_roles_federation_setting()
@@ -852,6 +941,20 @@
 -type list_reservations_response() :: #{binary() => any()}.
 
 %% Example:
+%% list_role_associations_request() :: #{
+%%   <<"roleType">> => string(),
+%%   <<"targetArn">> := string()
+%% }
+-type list_role_associations_request() :: #{binary() => any()}.
+
+%% Example:
+%% list_role_associations_response() :: #{
+%%   <<"roleAssociations">> => list(role_association_entry()),
+%%   <<"targetArn">> => string()
+%% }
+-type list_role_associations_response() :: #{binary() => any()}.
+
+%% Example:
 %% list_scheduled_actions_request() :: #{
 %%   <<"maxResults">> => [integer()],
 %%   <<"namespaceName">> => string(),
@@ -972,6 +1075,24 @@
 %%   <<"workgroups">> => list(workgroup())
 %% }
 -type list_workgroups_response() :: #{binary() => any()}.
+
+%% Example:
+%% logging_configuration() :: #{
+%%   <<"logDestinationType">> => string(),
+%%   <<"logExports">> => list(string()),
+%%   <<"s3TableAction">> => string(),
+%%   <<"s3TableGranularity">> => string(),
+%%   <<"s3TableKmsKeyId">> => string(),
+%%   <<"s3TableNames">> => list(string())
+%% }
+-type logging_configuration() :: #{binary() => any()}.
+
+%% Example:
+%% logging_configuration_status() :: #{
+%%   <<"logExports">> => list(string()),
+%%   <<"s3TablePublishStatus">> => express_s3_table_publish_status()
+%% }
+-type logging_configuration_status() :: #{binary() => any()}.
 
 %% Example:
 %% managed_workgroup_list_item() :: #{
@@ -1163,6 +1284,13 @@
 -type restore_table_from_snapshot_response() :: #{binary() => any()}.
 
 %% Example:
+%% role_association_entry() :: #{
+%%   <<"principals">> => list(list()),
+%%   <<"roleType">> => string()
+%% }
+-type role_association_entry() :: #{binary() => any()}.
+
+%% Example:
 %% s3_table_publish_status() :: #{
 %%   <<"enabledAll">> => [boolean()],
 %%   <<"lastIngestionTimes">> => map(),
@@ -1351,6 +1479,20 @@
 %%   <<"endpoint">> => endpoint_access()
 %% }
 -type update_endpoint_access_response() :: #{binary() => any()}.
+
+%% Example:
+%% update_express_configuration_request() :: #{
+%%   <<"configParameters">> => list(config_parameter()),
+%%   <<"loggingConfiguration">> => logging_configuration(),
+%%   <<"maxCapacity">> => [integer()]
+%% }
+-type update_express_configuration_request() :: #{binary() => any()}.
+
+%% Example:
+%% update_express_configuration_response() :: #{
+%%   <<"expressConfiguration">> => express_configuration()
+%% }
+-type update_express_configuration_response() :: #{binary() => any()}.
 
 %% Example:
 %% update_lakehouse_configuration_request() :: #{
@@ -1591,6 +1733,14 @@
     internal_server_exception() | 
     conflict_exception().
 
+-type create_role_association_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
 -type create_scheduled_action_errors() ::
     validation_exception() | 
     resource_not_found_exception() | 
@@ -1654,6 +1804,13 @@
     resource_not_found_exception() | 
     internal_server_exception().
 
+-type delete_role_association_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
 -type delete_scheduled_action_errors() ::
     validation_exception() | 
     resource_not_found_exception() | 
@@ -1702,6 +1859,13 @@
     resource_not_found_exception() | 
     internal_server_exception() | 
     conflict_exception().
+
+-type get_express_configuration_errors() ::
+    validation_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
 
 -type get_identity_center_auth_token_errors() ::
     validation_exception() | 
@@ -1809,6 +1973,13 @@
     throttling_exception() | 
     internal_server_exception().
 
+-type list_role_associations_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
 -type list_scheduled_actions_errors() ::
     validation_exception() | 
     resource_not_found_exception() | 
@@ -1910,6 +2081,13 @@
     access_denied_exception().
 
 -type update_endpoint_access_errors() ::
+    validation_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type update_express_configuration_errors() ::
     validation_exception() | 
     resource_not_found_exception() | 
     internal_server_exception() | 
@@ -2056,6 +2234,32 @@ create_reservation(Client, Input)
 create_reservation(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"CreateReservation">>, Input, Options).
+
+%% @doc Associates an IAM principal with an Amazon Redshift system-defined
+%% role on Amazon Redshift Serverless with express configuration.
+%%
+%% When the principal connects to the regional endpoint, its database user
+%% gets the associated system-defined role for monitoring, operational, or
+%% administrative tasks. A role association doesn't give access to your
+%% data. You must also have separate permissions to obtain credentials and
+%% connect to the regional endpoint. To associate multiple principals or role
+%% types, submit a separate request for each association. You can associate
+%% up to 10 principals with each role type.
+-spec create_role_association(aws_client:aws_client(), create_role_association_request()) ->
+    {ok, create_role_association_response(), tuple()} |
+    {error, any()} |
+    {error, create_role_association_errors(), tuple()}.
+create_role_association(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    create_role_association(Client, Input, []).
+
+-spec create_role_association(aws_client:aws_client(), create_role_association_request(), proplists:proplist()) ->
+    {ok, create_role_association_response(), tuple()} |
+    {error, any()} |
+    {error, create_role_association_errors(), tuple()}.
+create_role_association(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"CreateRoleAssociation">>, Input, Options).
 
 %% @doc Creates a scheduled action.
 %%
@@ -2243,6 +2447,28 @@ delete_resource_policy(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"DeleteResourcePolicy">>, Input, Options).
 
+%% @doc Removes the association, if it exists, between an IAM principal and
+%% an Amazon Redshift system-defined role on Amazon Redshift Serverless with
+%% express configuration.
+%%
+%% This operation is idempotent. If the association doesn't exist, the
+%% request still succeeds.
+-spec delete_role_association(aws_client:aws_client(), delete_role_association_request()) ->
+    {ok, delete_role_association_response(), tuple()} |
+    {error, any()} |
+    {error, delete_role_association_errors(), tuple()}.
+delete_role_association(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    delete_role_association(Client, Input, []).
+
+-spec delete_role_association(aws_client:aws_client(), delete_role_association_request(), proplists:proplist()) ->
+    {ok, delete_role_association_response(), tuple()} |
+    {error, any()} |
+    {error, delete_role_association_errors(), tuple()}.
+delete_role_association(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DeleteRoleAssociation">>, Input, Options).
+
 %% @doc Deletes a scheduled action.
 -spec delete_scheduled_action(aws_client:aws_client(), delete_scheduled_action_request()) ->
     {ok, delete_scheduled_action_response(), tuple()} |
@@ -2390,6 +2616,31 @@ get_endpoint_access(Client, Input)
 get_endpoint_access(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"GetEndpointAccess">>, Input, Options).
+
+%% @doc Returns the configuration of Amazon Redshift Serverless with express
+%% configuration.
+%%
+%% The first call in an Amazon Web Services account and Amazon Web Services
+%% Region activates Amazon Redshift Serverless with express configuration in
+%% that Region. To use this operation, you must have the
+%% `redshift-serverless:GetExpressConfiguration' permission, and the
+%% `iam:CreateServiceLinkedRole' permission if the account doesn't
+%% already have the Amazon Redshift service-linked role.
+-spec get_express_configuration(aws_client:aws_client(), get_express_configuration_request()) ->
+    {ok, get_express_configuration_response(), tuple()} |
+    {error, any()} |
+    {error, get_express_configuration_errors(), tuple()}.
+get_express_configuration(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    get_express_configuration(Client, Input, []).
+
+-spec get_express_configuration(aws_client:aws_client(), get_express_configuration_request(), proplists:proplist()) ->
+    {ok, get_express_configuration_response(), tuple()} |
+    {error, any()} |
+    {error, get_express_configuration_errors(), tuple()}.
+get_express_configuration(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"GetExpressConfiguration">>, Input, Options).
 
 %% @doc Returns an Identity Center authentication token for accessing Amazon
 %% Redshift Serverless workgroups.
@@ -2732,6 +2983,27 @@ list_reservations(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"ListReservations">>, Input, Options).
 
+%% @doc Returns the role associations on Amazon Redshift Serverless with
+%% express configuration, grouped by role type.
+%%
+%% The response isn't paginated: it contains at most five role types with
+%% up to 10 principals each.
+-spec list_role_associations(aws_client:aws_client(), list_role_associations_request()) ->
+    {ok, list_role_associations_response(), tuple()} |
+    {error, any()} |
+    {error, list_role_associations_errors(), tuple()}.
+list_role_associations(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    list_role_associations(Client, Input, []).
+
+-spec list_role_associations(aws_client:aws_client(), list_role_associations_request(), proplists:proplist()) ->
+    {ok, list_role_associations_response(), tuple()} |
+    {error, any()} |
+    {error, list_role_associations_errors(), tuple()}.
+list_role_associations(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"ListRoleAssociations">>, Input, Options).
+
 %% @doc Returns a list of scheduled actions.
 %%
 %% You can use the flags to filter the list of returned scheduled actions.
@@ -3036,6 +3308,27 @@ update_endpoint_access(Client, Input)
 update_endpoint_access(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"UpdateEndpointAccess">>, Input, Options).
+
+%% @doc Updates the configuration of Amazon Redshift Serverless with express
+%% configuration.
+%%
+%% Each request can update only one of `configParameters',
+%% `maxCapacity', or `loggingConfiguration'.
+-spec update_express_configuration(aws_client:aws_client(), update_express_configuration_request()) ->
+    {ok, update_express_configuration_response(), tuple()} |
+    {error, any()} |
+    {error, update_express_configuration_errors(), tuple()}.
+update_express_configuration(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    update_express_configuration(Client, Input, []).
+
+-spec update_express_configuration(aws_client:aws_client(), update_express_configuration_request(), proplists:proplist()) ->
+    {ok, update_express_configuration_response(), tuple()} |
+    {error, any()} |
+    {error, update_express_configuration_errors(), tuple()}.
+update_express_configuration(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"UpdateExpressConfiguration">>, Input, Options).
 
 %% @doc Modifies the lakehouse configuration for a namespace.
 %%

@@ -32,14 +32,22 @@
 %% https://console.aws.amazon.com/servicequotas/ console.
 -module(aws_acm_pca).
 
--export([create_certificate_authority/2,
+-export([batch_create_certificate_authority_replica/2,
+         batch_create_certificate_authority_replica/3,
+         create_certificate_authority/2,
          create_certificate_authority/3,
+         create_certificate_authority_association/2,
+         create_certificate_authority_association/3,
          create_certificate_authority_audit_report/2,
          create_certificate_authority_audit_report/3,
+         create_certificate_authority_replica/2,
+         create_certificate_authority_replica/3,
          create_permission/2,
          create_permission/3,
          delete_certificate_authority/2,
          delete_certificate_authority/3,
+         delete_certificate_authority_association/2,
+         delete_certificate_authority_association/3,
          delete_permission/2,
          delete_permission/3,
          delete_policy/2,
@@ -62,6 +70,10 @@
          issue_certificate/3,
          list_certificate_authorities/2,
          list_certificate_authorities/3,
+         list_certificate_authority_associations/2,
+         list_certificate_authority_associations/3,
+         list_certificate_authority_replicas/2,
+         list_certificate_authority_replicas/3,
          list_permissions/2,
          list_permissions/3,
          list_tags/2,
@@ -127,6 +139,36 @@
 -type api_passthrough() :: #{binary() => any()}.
 
 %% Example:
+%% association() :: #{
+%%   <<"AssociatedResourceArn">> => string(),
+%%   <<"CertificateAuthorityArn">> => string(),
+%%   <<"CreatedAt">> => non_neg_integer()
+%% }
+-type association() :: #{binary() => any()}.
+
+%% Example:
+%% batch_create_certificate_authority_replica_request() :: #{
+%%   <<"CertificateAuthorityArn">> := string(),
+%%   <<"Replicas">> := list(batch_create_certificate_authority_replica_request_entry())
+%% }
+-type batch_create_certificate_authority_replica_request() :: #{binary() => any()}.
+
+%% Example:
+%% batch_create_certificate_authority_replica_request_entry() :: #{
+%%   <<"IdempotencyToken">> => string(),
+%%   <<"ReplicaRegion">> => string(),
+%%   <<"Tags">> => list(tag())
+%% }
+-type batch_create_certificate_authority_replica_request_entry() :: #{binary() => any()}.
+
+%% Example:
+%% batch_create_certificate_authority_replica_response() :: #{
+%%   <<"Failed">> => list(failed_replica()),
+%%   <<"Successful">> => list(replica())
+%% }
+-type batch_create_certificate_authority_replica_response() :: #{binary() => any()}.
+
+%% Example:
 %% certificate_authority() :: #{
 %%   <<"Arn">> => string(),
 %%   <<"CertificateAuthorityConfiguration">> => certificate_authority_configuration(),
@@ -134,12 +176,14 @@
 %%   <<"FailureReason">> => list(any()),
 %%   <<"KeyStorageSecurityStandard">> => list(any()),
 %%   <<"LastStateChangeAt">> => non_neg_integer(),
+%%   <<"MultiRegionConfiguration">> => multi_region_configuration(),
 %%   <<"NotAfter">> => non_neg_integer(),
 %%   <<"NotBefore">> => non_neg_integer(),
 %%   <<"OwnerAccount">> => string(),
 %%   <<"RestorableUntil">> => non_neg_integer(),
 %%   <<"RevocationConfiguration">> => revocation_configuration(),
 %%   <<"Serial">> => string(),
+%%   <<"ServiceAffiliation">> => service_affiliation(),
 %%   <<"Status">> => list(any()),
 %%   <<"Type">> => list(any()),
 %%   <<"UsageMode">> => list(any())
@@ -168,6 +212,20 @@
 -type concurrent_modification_exception() :: #{binary() => any()}.
 
 %% Example:
+%% conflict_exception() :: #{
+%%   <<"message">> => string(),
+%%   <<"resourceId">> => string()
+%% }
+-type conflict_exception() :: #{binary() => any()}.
+
+%% Example:
+%% create_certificate_authority_association_request() :: #{
+%%   <<"AssociatedResourceArn">> := string(),
+%%   <<"CertificateAuthorityArn">> := string()
+%% }
+-type create_certificate_authority_association_request() :: #{binary() => any()}.
+
+%% Example:
 %% create_certificate_authority_audit_report_request() :: #{
 %%   <<"AuditReportResponseFormat">> := list(any()),
 %%   <<"CertificateAuthorityArn">> := string(),
@@ -183,12 +241,28 @@
 -type create_certificate_authority_audit_report_response() :: #{binary() => any()}.
 
 %% Example:
+%% create_certificate_authority_replica_request() :: #{
+%%   <<"CertificateAuthorityArn">> := string(),
+%%   <<"IdempotencyToken">> => string(),
+%%   <<"ReplicaRegion">> := string(),
+%%   <<"Tags">> => list(tag())
+%% }
+-type create_certificate_authority_replica_request() :: #{binary() => any()}.
+
+%% Example:
+%% create_certificate_authority_replica_response() :: #{
+%%   <<"Replica">> => replica()
+%% }
+-type create_certificate_authority_replica_response() :: #{binary() => any()}.
+
+%% Example:
 %% create_certificate_authority_request() :: #{
 %%   <<"CertificateAuthorityConfiguration">> := certificate_authority_configuration(),
 %%   <<"CertificateAuthorityType">> := list(any()),
 %%   <<"IdempotencyToken">> => string(),
 %%   <<"KeyStorageSecurityStandard">> => list(any()),
 %%   <<"RevocationConfiguration">> => revocation_configuration(),
+%%   <<"ServiceAffiliation">> => service_affiliation(),
 %%   <<"Tags">> => list(tag()),
 %%   <<"UsageMode">> => list(any())
 %% }
@@ -249,6 +323,13 @@
 %%   <<"Value">> => string()
 %% }
 -type custom_extension() :: #{binary() => any()}.
+
+%% Example:
+%% delete_certificate_authority_association_request() :: #{
+%%   <<"AssociatedResourceArn">> := string(),
+%%   <<"CertificateAuthorityArn">> := string()
+%% }
+-type delete_certificate_authority_association_request() :: #{binary() => any()}.
 
 %% Example:
 %% delete_certificate_authority_request() :: #{
@@ -322,6 +403,14 @@
 %%   <<"SubjectAlternativeNames">> => list(general_name())
 %% }
 -type extensions() :: #{binary() => any()}.
+
+%% Example:
+%% failed_replica() :: #{
+%%   <<"FailureReason">> => list(any()),
+%%   <<"Message">> => string(),
+%%   <<"Region">> => string()
+%% }
+-type failed_replica() :: #{binary() => any()}.
 
 %% Example:
 %% general_name() :: #{
@@ -443,6 +532,7 @@
 %%   <<"CertificateAuthorityArn">> := string(),
 %%   <<"Csr">> := binary(),
 %%   <<"IdempotencyToken">> => string(),
+%%   <<"ReturnValues">> => list(any()),
 %%   <<"SigningAlgorithm">> := list(any()),
 %%   <<"TemplateArn">> => string(),
 %%   <<"Validity">> := validity(),
@@ -452,7 +542,9 @@
 
 %% Example:
 %% issue_certificate_response() :: #{
-%%   <<"CertificateArn">> => string()
+%%   <<"Certificate">> => string(),
+%%   <<"CertificateArn">> => string(),
+%%   <<"CertificateChain">> => string()
 %% }
 -type issue_certificate_response() :: #{binary() => any()}.
 
@@ -490,6 +582,37 @@
 %%   <<"NextToken">> => string()
 %% }
 -type list_certificate_authorities_response() :: #{binary() => any()}.
+
+%% Example:
+%% list_certificate_authority_associations_request() :: #{
+%%   <<"CertificateAuthorityArn">> := string(),
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string()
+%% }
+-type list_certificate_authority_associations_request() :: #{binary() => any()}.
+
+%% Example:
+%% list_certificate_authority_associations_response() :: #{
+%%   <<"Associations">> => list(association()),
+%%   <<"NextToken">> => string(),
+%%   <<"ServiceAffiliation">> => service_affiliation()
+%% }
+-type list_certificate_authority_associations_response() :: #{binary() => any()}.
+
+%% Example:
+%% list_certificate_authority_replicas_request() :: #{
+%%   <<"CertificateAuthorityArn">> := string(),
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string()
+%% }
+-type list_certificate_authority_replicas_request() :: #{binary() => any()}.
+
+%% Example:
+%% list_certificate_authority_replicas_response() :: #{
+%%   <<"NextToken">> => string(),
+%%   <<"Replicas">> => list(replica())
+%% }
+-type list_certificate_authority_replicas_response() :: #{binary() => any()}.
 
 %% Example:
 %% list_permissions_request() :: #{
@@ -538,6 +661,12 @@
 %%   <<"message">> => string()
 %% }
 -type malformed_certificate_exception() :: #{binary() => any()}.
+
+%% Example:
+%% multi_region_configuration() :: #{
+%%   <<"MultiRegionType">> => list(any())
+%% }
+-type multi_region_configuration() :: #{binary() => any()}.
 
 %% Example:
 %% ocsp_configuration() :: #{
@@ -598,6 +727,15 @@
 -type qualifier() :: #{binary() => any()}.
 
 %% Example:
+%% replica() :: #{
+%%   <<"Arn">> => string(),
+%%   <<"FailureReason">> => list(any()),
+%%   <<"Region">> => string(),
+%%   <<"Status">> => list(any())
+%% }
+-type replica() :: #{binary() => any()}.
+
+%% Example:
 %% request_already_processed_exception() :: #{
 %%   <<"message">> => string()
 %% }
@@ -614,6 +752,12 @@
 %%   <<"message">> => string()
 %% }
 -type request_in_progress_exception() :: #{binary() => any()}.
+
+%% Example:
+%% resource_in_use_exception() :: #{
+%%   <<"message">> => string()
+%% }
+-type resource_in_use_exception() :: #{binary() => any()}.
 
 %% Example:
 %% resource_not_found_exception() :: #{
@@ -641,6 +785,12 @@
 %%   <<"RevocationReason">> := list(any())
 %% }
 -type revoke_certificate_request() :: #{binary() => any()}.
+
+%% Example:
+%% service_affiliation() :: #{
+%%   <<"ServiceAffiliationCode">> => string()
+%% }
+-type service_affiliation() :: #{binary() => any()}.
 
 %% Example:
 %% tag() :: #{
@@ -684,19 +834,43 @@
 %% }
 -type validity() :: #{binary() => any()}.
 
+-type batch_create_certificate_authority_replica_errors() ::
+    resource_not_found_exception() | 
+    invalid_state_exception() | 
+    invalid_arn_exception() | 
+    invalid_args_exception().
+
 -type create_certificate_authority_errors() ::
     limit_exceeded_exception() | 
     invalid_tag_exception() | 
     invalid_policy_exception() | 
     invalid_args_exception().
 
+-type create_certificate_authority_association_errors() ::
+    resource_not_found_exception() | 
+    invalid_state_exception() | 
+    invalid_arn_exception() | 
+    invalid_args_exception() | 
+    conflict_exception().
+
 -type create_certificate_authority_audit_report_errors() ::
     resource_not_found_exception() | 
     request_in_progress_exception() | 
     request_failed_exception() | 
     invalid_state_exception() | 
+    invalid_request_exception() | 
     invalid_arn_exception() | 
     invalid_args_exception().
+
+-type create_certificate_authority_replica_errors() ::
+    resource_not_found_exception() | 
+    request_in_progress_exception() | 
+    limit_exceeded_exception() | 
+    invalid_tag_exception() | 
+    invalid_state_exception() | 
+    invalid_arn_exception() | 
+    invalid_args_exception() | 
+    conflict_exception().
 
 -type create_permission_errors() ::
     resource_not_found_exception() | 
@@ -704,13 +878,20 @@
     permission_already_exists_exception() | 
     limit_exceeded_exception() | 
     invalid_state_exception() | 
+    invalid_request_exception() | 
     invalid_arn_exception().
 
 -type delete_certificate_authority_errors() ::
     resource_not_found_exception() | 
+    resource_in_use_exception() | 
     invalid_state_exception() | 
     invalid_arn_exception() | 
     concurrent_modification_exception().
+
+-type delete_certificate_authority_association_errors() ::
+    resource_not_found_exception() | 
+    invalid_state_exception() | 
+    invalid_arn_exception().
 
 -type delete_permission_errors() ::
     resource_not_found_exception() | 
@@ -723,6 +904,7 @@
     request_failed_exception() | 
     lockout_prevented_exception() | 
     invalid_state_exception() | 
+    invalid_request_exception() | 
     invalid_arn_exception() | 
     concurrent_modification_exception().
 
@@ -773,14 +955,28 @@
 
 -type issue_certificate_errors() ::
     resource_not_found_exception() | 
+    request_in_progress_exception() | 
+    request_failed_exception() | 
     malformed_c_s_r_exception() | 
     limit_exceeded_exception() | 
     invalid_state_exception() | 
     invalid_arn_exception() | 
-    invalid_args_exception().
+    invalid_args_exception() | 
+    conflict_exception().
 
 -type list_certificate_authorities_errors() ::
     invalid_next_token_exception().
+
+-type list_certificate_authority_associations_errors() ::
+    resource_not_found_exception() | 
+    invalid_next_token_exception() | 
+    invalid_arn_exception().
+
+-type list_certificate_authority_replicas_errors() ::
+    resource_not_found_exception() | 
+    invalid_next_token_exception() | 
+    invalid_arn_exception() | 
+    invalid_args_exception().
 
 -type list_permissions_errors() ::
     resource_not_found_exception() | 
@@ -800,6 +996,7 @@
     request_failed_exception() | 
     lockout_prevented_exception() | 
     invalid_state_exception() | 
+    invalid_request_exception() | 
     invalid_policy_exception() | 
     invalid_arn_exception() | 
     concurrent_modification_exception().
@@ -845,6 +1042,49 @@
 %% API
 %%====================================================================
 
+%% @doc Creates replicas of an `ACTIVE' multi-Region private certificate
+%% authority (CA) in up to 20 Amazon Web Services Regions.
+%%
+%% Call this operation in the Region of the primary CA. Each replica has the
+%% same Amazon Resource Name (ARN) as the primary CA, except for the Region,
+%% and counts against the CA quota of its Region.
+%%
+%% If the request is not valid, for example because the primary CA is not
+%% `ACTIVE', the operation returns an error and creates no replicas.
+%%
+%% Amazon Web Services Private CA processes each Region independently and
+%% lists the results under `Successful' or `Failed'. For more
+%% information about failure reasons, see `FailedReplica'.
+%%
+%% To use this operation, you must have the
+%% `acm-pca:CreateCertificateAuthorityReplica' permission on the primary
+%% CA, and the `acm-pca:CreateCertificateAuthority' permission in each
+%% replica Region. If you tag the replicas, you must also have the
+%% `acm-pca:TagCertificateAuthority' permission in each replica Region.
+%% Amazon Web Services Private CA checks
+%% `acm-pca:CreateCertificateAuthorityReplica' once for each replica. If
+%% any replica is denied, the whole request is denied and Amazon Web Services
+%% Private CA creates no replicas.
+%%
+%% Amazon Web Services Private CA creates replicas asynchronously. To check
+%% the status of each replica, use the `ListCertificateAuthorityReplicas'
+%% operation.
+-spec batch_create_certificate_authority_replica(aws_client:aws_client(), batch_create_certificate_authority_replica_request()) ->
+    {ok, batch_create_certificate_authority_replica_response(), tuple()} |
+    {error, any()} |
+    {error, batch_create_certificate_authority_replica_errors(), tuple()}.
+batch_create_certificate_authority_replica(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    batch_create_certificate_authority_replica(Client, Input, []).
+
+-spec batch_create_certificate_authority_replica(aws_client:aws_client(), batch_create_certificate_authority_replica_request(), proplists:proplist()) ->
+    {ok, batch_create_certificate_authority_replica_response(), tuple()} |
+    {error, any()} |
+    {error, batch_create_certificate_authority_replica_errors(), tuple()}.
+batch_create_certificate_authority_replica(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"BatchCreateCertificateAuthorityReplica">>, Input, Options).
+
 %% @doc Creates a root or subordinate private certificate authority (CA).
 %%
 %% You must specify the CA configuration, an optional configuration for
@@ -886,6 +1126,30 @@ create_certificate_authority(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"CreateCertificateAuthority">>, Input, Options).
 
+%% @doc Associates an Amazon Web Services resource with a service-affiliated
+%% private certificate authority (CA), authorizing the affiliated Amazon Web
+%% Services service to use the CA to issue certificates for that resource.
+%%
+%% The association is identified by the private CA and the Amazon Resource
+%% Name (ARN) of the associated resource. This operation is idempotent;
+%% associating a resource that is already associated with the private CA
+%% succeeds.
+-spec create_certificate_authority_association(aws_client:aws_client(), create_certificate_authority_association_request()) ->
+    {ok, undefined, tuple()} |
+    {error, any()} |
+    {error, create_certificate_authority_association_errors(), tuple()}.
+create_certificate_authority_association(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    create_certificate_authority_association(Client, Input, []).
+
+-spec create_certificate_authority_association(aws_client:aws_client(), create_certificate_authority_association_request(), proplists:proplist()) ->
+    {ok, undefined, tuple()} |
+    {error, any()} |
+    {error, create_certificate_authority_association_errors(), tuple()}.
+create_certificate_authority_association(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"CreateCertificateAuthorityAssociation">>, Input, Options).
+
 %% @doc Creates an audit report that lists every time that your CA private
 %% key is used to issue a certificate.
 %%
@@ -922,6 +1186,39 @@ create_certificate_authority_audit_report(Client, Input)
 create_certificate_authority_audit_report(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"CreateCertificateAuthorityAuditReport">>, Input, Options).
+
+%% @doc Creates a replica of an `ACTIVE' multi-Region private certificate
+%% authority (CA) in the Amazon Web Services Region that you specify.
+%%
+%% Call this operation in the Region of the primary CA. The replica has the
+%% same Amazon Resource Name (ARN) as the primary CA, except for the Region,
+%% and counts against the CA quota of its Region. If the Region already has a
+%% replica, the operation returns a `ConflictException'.
+%%
+%% Amazon Web Services Private CA creates the replica in its Region with your
+%% credentials. To use this operation, you must also have the
+%% `acm-pca:CreateCertificateAuthority' permission in the replica Region,
+%% and the `acm-pca:TagCertificateAuthority' permission there if you tag
+%% the replica.
+%%
+%% Amazon Web Services Private CA creates replicas asynchronously. To check
+%% the status of the replica, use the `ListCertificateAuthorityReplicas'
+%% operation.
+-spec create_certificate_authority_replica(aws_client:aws_client(), create_certificate_authority_replica_request()) ->
+    {ok, create_certificate_authority_replica_response(), tuple()} |
+    {error, any()} |
+    {error, create_certificate_authority_replica_errors(), tuple()}.
+create_certificate_authority_replica(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    create_certificate_authority_replica(Client, Input, []).
+
+-spec create_certificate_authority_replica(aws_client:aws_client(), create_certificate_authority_replica_request(), proplists:proplist()) ->
+    {ok, create_certificate_authority_replica_response(), tuple()} |
+    {error, any()} |
+    {error, create_certificate_authority_replica_errors(), tuple()}.
+create_certificate_authority_replica(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"CreateCertificateAuthorityReplica">>, Input, Options).
 
 %% @doc Grants one or more permissions on a private CA to the Certificate
 %% Manager (ACM) service principal (`acm.amazonaws.com').
@@ -1026,6 +1323,29 @@ delete_certificate_authority(Client, Input)
 delete_certificate_authority(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"DeleteCertificateAuthority">>, Input, Options).
+
+%% @doc Removes the association between an Amazon Web Services resource and a
+%% service-affiliated private certificate authority (CA).
+%%
+%% After the association is removed, the affiliated Amazon Web Services
+%% service can no longer use the CA to issue certificates for that resource.
+%% This operation is idempotent; removing an association that does not exist
+%% succeeds.
+-spec delete_certificate_authority_association(aws_client:aws_client(), delete_certificate_authority_association_request()) ->
+    {ok, undefined, tuple()} |
+    {error, any()} |
+    {error, delete_certificate_authority_association_errors(), tuple()}.
+delete_certificate_authority_association(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    delete_certificate_authority_association(Client, Input, []).
+
+-spec delete_certificate_authority_association(aws_client:aws_client(), delete_certificate_authority_association_request(), proplists:proplist()) ->
+    {ok, undefined, tuple()} |
+    {error, any()} |
+    {error, delete_certificate_authority_association_errors(), tuple()}.
+delete_certificate_authority_association(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DeleteCertificateAuthorityAssociation">>, Input, Options).
 
 %% @doc Revokes permissions on a private CA granted to the Certificate
 %% Manager (ACM) service principal (acm.amazonaws.com).
@@ -1488,6 +1808,51 @@ list_certificate_authorities(Client, Input)
 list_certificate_authorities(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"ListCertificateAuthorities">>, Input, Options).
+
+%% @doc Lists the resource associations for a service-affiliated private
+%% certificate authority (CA).
+%%
+%% Each entry pairs the private CA with an associated Amazon Web Services
+%% resource. The results can be paginated.
+-spec list_certificate_authority_associations(aws_client:aws_client(), list_certificate_authority_associations_request()) ->
+    {ok, list_certificate_authority_associations_response(), tuple()} |
+    {error, any()} |
+    {error, list_certificate_authority_associations_errors(), tuple()}.
+list_certificate_authority_associations(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    list_certificate_authority_associations(Client, Input, []).
+
+-spec list_certificate_authority_associations(aws_client:aws_client(), list_certificate_authority_associations_request(), proplists:proplist()) ->
+    {ok, list_certificate_authority_associations_response(), tuple()} |
+    {error, any()} |
+    {error, list_certificate_authority_associations_errors(), tuple()}.
+list_certificate_authority_associations(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"ListCertificateAuthorityAssociations">>, Input, Options).
+
+%% @doc Lists the replicas of a multi-Region private certificate authority
+%% (CA).
+%%
+%% Call this operation in the Region of the primary CA, and specify the ARN
+%% of the primary CA. The response does not include deleted replicas. We
+%% recommend using pagination to ensure that the operation returns quickly
+%% and successfully. To retrieve additional replicas, use the `NextToken'
+%% value from the response in a subsequent request.
+-spec list_certificate_authority_replicas(aws_client:aws_client(), list_certificate_authority_replicas_request()) ->
+    {ok, list_certificate_authority_replicas_response(), tuple()} |
+    {error, any()} |
+    {error, list_certificate_authority_replicas_errors(), tuple()}.
+list_certificate_authority_replicas(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    list_certificate_authority_replicas(Client, Input, []).
+
+-spec list_certificate_authority_replicas(aws_client:aws_client(), list_certificate_authority_replicas_request(), proplists:proplist()) ->
+    {ok, list_certificate_authority_replicas_response(), tuple()} |
+    {error, any()} |
+    {error, list_certificate_authority_replicas_errors(), tuple()}.
+list_certificate_authority_replicas(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"ListCertificateAuthorityReplicas">>, Input, Options).
 
 %% @doc List all permissions on a private CA, if any, granted to the
 %% Certificate Manager (ACM) service principal (acm.amazonaws.com).

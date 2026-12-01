@@ -1061,7 +1061,8 @@
 %%   <<"roleArn">> := string(),
 %%   <<"serviceAccount">> := string(),
 %%   <<"tags">> => map(),
-%%   <<"targetRoleArn">> => string()
+%%   <<"targetRoleArn">> => string(),
+%%   <<"workloadIdentityConfig">> => workload_identity_config_request()
 %% }
 -type create_pod_identity_association_request() :: #{binary() => any()}.
 
@@ -2316,7 +2317,8 @@
 %%   <<"roleArn">> => string(),
 %%   <<"serviceAccount">> => string(),
 %%   <<"tags">> => map(),
-%%   <<"targetRoleArn">> => string()
+%%   <<"targetRoleArn">> => string(),
+%%   <<"workloadIdentityConfig">> => workload_identity_config_response()
 %% }
 -type pod_identity_association() :: #{binary() => any()}.
 
@@ -2822,7 +2824,8 @@
 %%   <<"disableSessionTags">> => boolean(),
 %%   <<"policy">> => string(),
 %%   <<"roleArn">> => string(),
-%%   <<"targetRoleArn">> => string()
+%%   <<"targetRoleArn">> => string(),
+%%   <<"workloadIdentityConfig">> => workload_identity_config_request()
 %% }
 -type update_pod_identity_association_request() :: #{binary() => any()}.
 
@@ -2899,6 +2902,24 @@
 %%   <<"reuseOnScaleIn">> => boolean()
 %% }
 -type warm_pool_config() :: #{binary() => any()}.
+
+
+%% Example:
+%% workload_identity_config_request() :: #{
+%%   <<"enabled">> => boolean(),
+%%   <<"providerArn">> => string(),
+%%   <<"templateArn">> => string()
+%% }
+-type workload_identity_config_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% workload_identity_config_response() :: #{
+%%   <<"enabled">> => boolean(),
+%%   <<"providerArn">> => string(),
+%%   <<"templateArn">> => string()
+%% }
+-type workload_identity_config_response() :: #{binary() => any()}.
 
 
 %% Example:
@@ -6659,8 +6680,8 @@ update_nodegroup_version(Client, ClusterName, NodegroupName, Input0, Options0) -
 
 %% @doc Updates a EKS Pod Identity association.
 %%
-%% In an update, you can change the IAM role, the target IAM role, or
-%% `disableSessionTags'.
+%% In an update, you can change the IAM role, the target IAM role,
+%% `disableSessionTags', or `workloadIdentityConfig'.
 %% You must change at least one of these in an update. An association
 %% can't be moved
 %% between clusters, namespaces, or service accounts. If you need to edit the

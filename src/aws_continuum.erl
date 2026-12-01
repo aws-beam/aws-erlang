@@ -2,8 +2,8 @@
 %% See https://github.com/aws-beam/aws-codegen for more details.
 
 %% @doc AWS Continuum finds, validates, prioritizes, and remediates code
-%% vulnerabilities
-%% across the source repositories and AWS resources in your environments.
+%% vulnerabilities across the source repositories and AWS resources in your
+%% environments.
 -module(aws_continuum).
 
 -export([associate_collector/3,
@@ -18,12 +18,22 @@
          create_environment/3,
          create_integration/2,
          create_integration/3,
+         create_package_decision/2,
+         create_package_decision/3,
+         create_supply_chain_policy/2,
+         create_supply_chain_policy/3,
+         create_supply_chain_policy_exception/2,
+         create_supply_chain_policy_exception/3,
          delete_collector/3,
          delete_collector/4,
          delete_environment/3,
          delete_environment/4,
          delete_integration/3,
          delete_integration/4,
+         delete_supply_chain_policy/3,
+         delete_supply_chain_policy/4,
+         delete_supply_chain_policy_exception/3,
+         delete_supply_chain_policy_exception/4,
          disassociate_collector/3,
          disassociate_collector/4,
          get_code_finding/3,
@@ -50,9 +60,24 @@
          get_integration/2,
          get_integration/4,
          get_integration/5,
+         get_package_decision/2,
+         get_package_decision/4,
+         get_package_decision/5,
          get_resource_policy/2,
          get_resource_policy/4,
          get_resource_policy/5,
+         get_supply_chain_managed_policy/2,
+         get_supply_chain_managed_policy/4,
+         get_supply_chain_managed_policy/5,
+         get_supply_chain_policy/2,
+         get_supply_chain_policy/4,
+         get_supply_chain_policy/5,
+         get_supply_chain_policy_exception/2,
+         get_supply_chain_policy_exception/4,
+         get_supply_chain_policy_exception/5,
+         get_vulnerability/2,
+         get_vulnerability/4,
+         get_vulnerability/5,
          list_associated_collectors/2,
          list_associated_collectors/4,
          list_associated_collectors/5,
@@ -74,22 +99,45 @@
          list_collectors/1,
          list_collectors/3,
          list_collectors/4,
+         list_decision_evidence/2,
+         list_decision_evidence/4,
+         list_decision_evidence/5,
          list_environments/1,
          list_environments/3,
          list_environments/4,
          list_integrations/1,
          list_integrations/3,
          list_integrations/4,
+         list_package_decisions/1,
+         list_package_decisions/3,
+         list_package_decisions/4,
+         list_supply_chain_policies/1,
+         list_supply_chain_policies/3,
+         list_supply_chain_policies/4,
+         list_supply_chain_policy_exceptions/1,
+         list_supply_chain_policy_exceptions/3,
+         list_supply_chain_policy_exceptions/4,
+         list_tags_for_resource/2,
+         list_tags_for_resource/4,
+         list_tags_for_resource/5,
          put_resource_policy/2,
          put_resource_policy/3,
          start_integration_authorization/2,
          start_integration_authorization/3,
+         tag_resource/3,
+         tag_resource/4,
+         untag_resource/3,
+         untag_resource/4,
          update_collector/3,
          update_collector/4,
          update_environment/3,
          update_environment/4,
          update_integration/3,
-         update_integration/4]).
+         update_integration/4,
+         update_supply_chain_policy/3,
+         update_supply_chain_policy/4,
+         update_supply_chain_policy_exception/3,
+         update_supply_chain_policy_exception/4]).
 
 -include_lib("hackney/include/hackney_lib.hrl").
 
@@ -207,6 +255,15 @@
 
 
 %% Example:
+%% condition() :: #{
+%%   <<"operator">> => list(any()),
+%%   <<"signal">> => list(any()),
+%%   <<"value">> => list()
+%% }
+-type condition() :: #{binary() => any()}.
+
+
+%% Example:
 %% conflict_exception() :: #{
 %%   <<"message">> => [string()]
 %% }
@@ -302,8 +359,10 @@
 %% Example:
 %% create_integration_input() :: #{
 %%   <<"clientToken">> => string(),
+%%   <<"kmsKeyId">> => string(),
 %%   <<"name">> := string(),
-%%   <<"providerConfiguration">> := list()
+%%   <<"providerConfiguration">> := list(),
+%%   <<"tags">> => map()
 %% }
 -type create_integration_input() :: #{binary() => any()}.
 
@@ -312,9 +371,74 @@
 %% create_integration_output() :: #{
 %%   <<"createdAt">> => [non_neg_integer()],
 %%   <<"integrationArn">> => string(),
-%%   <<"integrationId">> => string()
+%%   <<"integrationId">> => string(),
+%%   <<"kmsKeyId">> => string(),
+%%   <<"tags">> => map()
 %% }
 -type create_integration_output() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_package_decision_request() :: #{
+%%   <<"clientToken">> => string(),
+%%   <<"purl">> := string()
+%% }
+-type create_package_decision_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_package_decision_response() :: #{
+%%   <<"canonicalPurl">> => string(),
+%%   <<"decisionId">> => string(),
+%%   <<"enforcementAction">> => list(any()),
+%%   <<"enforcementMode">> => list(any()),
+%%   <<"evaluatedAction">> => list(any()),
+%%   <<"reason">> => list(any())
+%% }
+-type create_package_decision_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_supply_chain_policy_exception_request() :: #{
+%%   <<"clientToken">> => string(),
+%%   <<"exception">> := supply_chain_policy_exception(),
+%%   <<"tags">> => map()
+%% }
+-type create_supply_chain_policy_exception_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_supply_chain_policy_exception_response() :: #{
+%%   <<"arn">> => string(),
+%%   <<"createdAt">> => [non_neg_integer()],
+%%   <<"exception">> => supply_chain_policy_exception(),
+%%   <<"id">> => string(),
+%%   <<"status">> => list(any()),
+%%   <<"tags">> => map(),
+%%   <<"updatedAt">> => [non_neg_integer()]
+%% }
+-type create_supply_chain_policy_exception_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_supply_chain_policy_request() :: #{
+%%   <<"clientToken">> => string(),
+%%   <<"policy">> := supply_chain_policy(),
+%%   <<"tags">> => map()
+%% }
+-type create_supply_chain_policy_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_supply_chain_policy_response() :: #{
+%%   <<"arn">> => string(),
+%%   <<"createdAt">> => [non_neg_integer()],
+%%   <<"id">> => string(),
+%%   <<"policy">> => supply_chain_policy(),
+%%   <<"tags">> => map(),
+%%   <<"updatedAt">> => [non_neg_integer()]
+%% }
+-type create_supply_chain_policy_response() :: #{binary() => any()}.
 
 %% Example:
 %% delete_collector_input() :: #{}
@@ -328,6 +452,31 @@
 %% delete_integration_input() :: #{}
 -type delete_integration_input() :: #{}.
 
+%% Example:
+%% delete_supply_chain_policy_exception_request() :: #{}
+-type delete_supply_chain_policy_exception_request() :: #{}.
+
+%% Example:
+%% delete_supply_chain_policy_request() :: #{}
+-type delete_supply_chain_policy_request() :: #{}.
+
+
+%% Example:
+%% delivered_change_request() :: #{
+%%   <<"checkedAt">> => [non_neg_integer()],
+%%   <<"closedAt">> => [non_neg_integer()],
+%%   <<"mergedAt">> => [non_neg_integer()],
+%%   <<"state">> => list(any())
+%% }
+-type delivered_change_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% deny_when() :: #{
+%%   <<"allOf">> => list(condition())
+%% }
+-type deny_when() :: #{binary() => any()}.
+
 
 %% Example:
 %% disassociate_collector_input() :: #{
@@ -338,6 +487,8 @@
 
 %% Example:
 %% environment_configuration() :: #{
+%%   <<"focusMode">> => list(any()),
+%%   <<"issueBudget">> => issue_budget(),
 %%   <<"network">> => environment_network_configuration(),
 %%   <<"patchCreationPolicy">> => list(any()),
 %%   <<"scanFrequency">> => string()
@@ -464,6 +615,7 @@
 %%   <<"filePath">> => string(),
 %%   <<"findingArn">> => string(),
 %%   <<"findingId">> => string(),
+%%   <<"notPursuedReason">> => list(any()),
 %%   <<"reportedAt">> => [non_neg_integer()],
 %%   <<"scanRunId">> => string(),
 %%   <<"severity">> => list(any()),
@@ -551,6 +703,7 @@
 %%   <<"lineNumber">> => [integer()],
 %%   <<"mitigation">> => string(),
 %%   <<"mitreTechniques">> => list(string()),
+%%   <<"notPursuedReason">> => list(any()),
 %%   <<"ocsfClass">> => list(any()),
 %%   <<"ocsfSchemaVersion">> => string(),
 %%   <<"owaspCategory">> => string(),
@@ -698,11 +851,31 @@
 %%   <<"integrationArn">> => string(),
 %%   <<"integrationId">> => string(),
 %%   <<"integrationType">> => list(any()),
+%%   <<"kmsKeyId">> => string(),
 %%   <<"name">> => string(),
 %%   <<"providerDetails">> => list(),
+%%   <<"tags">> => map(),
 %%   <<"updatedAt">> => [non_neg_integer()]
 %% }
 -type get_integration_output() :: #{binary() => any()}.
+
+%% Example:
+%% get_package_decision_request() :: #{}
+-type get_package_decision_request() :: #{}.
+
+
+%% Example:
+%% get_package_decision_response() :: #{
+%%   <<"canonicalPurl">> => string(),
+%%   <<"completedAt">> => [non_neg_integer()],
+%%   <<"decisionId">> => string(),
+%%   <<"enforcementAction">> => list(any()),
+%%   <<"enforcementMode">> => list(any()),
+%%   <<"evaluatedAction">> => list(any()),
+%%   <<"evaluatedAt">> => [non_neg_integer()],
+%%   <<"reason">> => list(any())
+%% }
+-type get_package_decision_response() :: #{binary() => any()}.
 
 
 %% Example:
@@ -719,6 +892,70 @@
 %%   <<"revisionId">> => string()
 %% }
 -type get_resource_policy_output() :: #{binary() => any()}.
+
+%% Example:
+%% get_supply_chain_managed_policy_request() :: #{}
+-type get_supply_chain_managed_policy_request() :: #{}.
+
+
+%% Example:
+%% get_supply_chain_managed_policy_response() :: #{
+%%   <<"arn">> => string(),
+%%   <<"id">> => string(),
+%%   <<"managedBy">> => string(),
+%%   <<"policy">> => supply_chain_policy()
+%% }
+-type get_supply_chain_managed_policy_response() :: #{binary() => any()}.
+
+%% Example:
+%% get_supply_chain_policy_exception_request() :: #{}
+-type get_supply_chain_policy_exception_request() :: #{}.
+
+
+%% Example:
+%% get_supply_chain_policy_exception_response() :: #{
+%%   <<"arn">> => string(),
+%%   <<"createdAt">> => [non_neg_integer()],
+%%   <<"exception">> => supply_chain_policy_exception(),
+%%   <<"id">> => string(),
+%%   <<"status">> => list(any()),
+%%   <<"tags">> => map(),
+%%   <<"updatedAt">> => [non_neg_integer()]
+%% }
+-type get_supply_chain_policy_exception_response() :: #{binary() => any()}.
+
+%% Example:
+%% get_supply_chain_policy_request() :: #{}
+-type get_supply_chain_policy_request() :: #{}.
+
+
+%% Example:
+%% get_supply_chain_policy_response() :: #{
+%%   <<"arn">> => string(),
+%%   <<"createdAt">> => [non_neg_integer()],
+%%   <<"id">> => string(),
+%%   <<"policy">> => supply_chain_policy(),
+%%   <<"tags">> => map(),
+%%   <<"updatedAt">> => [non_neg_integer()]
+%% }
+-type get_supply_chain_policy_response() :: #{binary() => any()}.
+
+%% Example:
+%% get_vulnerability_request() :: #{}
+-type get_vulnerability_request() :: #{}.
+
+
+%% Example:
+%% get_vulnerability_response() :: #{
+%%   <<"advisoryUrls">> => list(string()),
+%%   <<"analysisState">> => list(any()),
+%%   <<"cwes">> => list(integer()),
+%%   <<"description">> => string(),
+%%   <<"id">> => string(),
+%%   <<"malicious">> => [boolean()],
+%%   <<"severity">> => list(any())
+%% }
+-type get_vulnerability_response() :: #{binary() => any()}.
 
 
 %% Example:
@@ -777,11 +1014,22 @@
 
 
 %% Example:
+%% git_lab_target() :: #{
+%%   <<"headSha">> => string(),
+%%   <<"mergeRequestNumber">> => float(),
+%%   <<"mergeRequestUri">> => string(),
+%%   <<"projectPath">> => string()
+%% }
+-type git_lab_target() :: #{binary() => any()}.
+
+
+%% Example:
 %% integration_summary() :: #{
 %%   <<"createdAt">> => [non_neg_integer()],
 %%   <<"integrationArn">> => string(),
 %%   <<"integrationId">> => string(),
 %%   <<"integrationType">> => list(any()),
+%%   <<"kmsKeyId">> => string(),
 %%   <<"name">> => string(),
 %%   <<"providerDetails">> => list(),
 %%   <<"updatedAt">> => [non_neg_integer()]
@@ -816,10 +1064,18 @@
 
 
 %% Example:
+%% issue_budget() :: #{
+%%   <<"maxIssuesPerScan">> => integer()
+%% }
+-type issue_budget() :: #{binary() => any()}.
+
+
+%% Example:
 %% issue_patch_delivery() :: #{
 %%   <<"failedCount">> => integer(),
 %%   <<"failureReasons">> => list(list(any())()),
 %%   <<"patchCount">> => integer(),
+%%   <<"skippedReasons">> => list(list(any())()),
 %%   <<"status">> => list(any()),
 %%   <<"succeededCount">> => integer()
 %% }
@@ -961,6 +1217,22 @@
 
 
 %% Example:
+%% list_decision_evidence_request() :: #{
+%%   <<"maxResults">> => [integer()],
+%%   <<"nextToken">> => string()
+%% }
+-type list_decision_evidence_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_decision_evidence_response() :: #{
+%%   <<"evidence">> => list(list()),
+%%   <<"nextToken">> => string()
+%% }
+-type list_decision_evidence_response() :: #{binary() => any()}.
+
+
+%% Example:
 %% list_environments_input() :: #{
 %%   <<"maxResults">> => integer(),
 %%   <<"nextToken">> => string()
@@ -993,6 +1265,111 @@
 
 
 %% Example:
+%% list_package_decisions_request() :: #{
+%%   <<"completedAfter">> => [non_neg_integer()],
+%%   <<"completedBefore">> => [non_neg_integer()],
+%%   <<"maxResults">> => [integer()],
+%%   <<"nextToken">> => string()
+%% }
+-type list_package_decisions_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_package_decisions_response() :: #{
+%%   <<"decisions">> => list(package_decision_summary()),
+%%   <<"nextToken">> => string()
+%% }
+-type list_package_decisions_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_supply_chain_policies_request() :: #{
+%%   <<"maxResults">> => [integer()],
+%%   <<"nextToken">> => string(),
+%%   <<"policyType">> => list(any())
+%% }
+-type list_supply_chain_policies_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_supply_chain_policies_response() :: #{
+%%   <<"nextToken">> => string(),
+%%   <<"policies">> => list(list())
+%% }
+-type list_supply_chain_policies_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_supply_chain_policy_exceptions_request() :: #{
+%%   <<"maxResults">> => [integer()],
+%%   <<"nextToken">> => string()
+%% }
+-type list_supply_chain_policy_exceptions_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_supply_chain_policy_exceptions_response() :: #{
+%%   <<"exceptions">> => list(policy_exception_summary()),
+%%   <<"nextToken">> => string()
+%% }
+-type list_supply_chain_policy_exceptions_response() :: #{binary() => any()}.
+
+%% Example:
+%% list_tags_for_resource_input() :: #{}
+-type list_tags_for_resource_input() :: #{}.
+
+
+%% Example:
+%% list_tags_for_resource_output() :: #{
+%%   <<"tags">> => map()
+%% }
+-type list_tags_for_resource_output() :: #{binary() => any()}.
+
+
+%% Example:
+%% managed_policy_summary() :: #{
+%%   <<"arn">> => string(),
+%%   <<"id">> => string(),
+%%   <<"managedBy">> => string(),
+%%   <<"name">> => string(),
+%%   <<"policyType">> => list(any())
+%% }
+-type managed_policy_summary() :: #{binary() => any()}.
+
+
+%% Example:
+%% mandatory_baseline_evidence() :: #{
+%%   <<"baselineArn">> => string(),
+%%   <<"vulnerabilityIds">> => list(string())
+%% }
+-type mandatory_baseline_evidence() :: #{binary() => any()}.
+
+
+%% Example:
+%% package_decision_summary() :: #{
+%%   <<"canonicalPurl">> => string(),
+%%   <<"completedAt">> => [non_neg_integer()],
+%%   <<"decisionId">> => string(),
+%%   <<"enforcementAction">> => list(any()),
+%%   <<"enforcementMode">> => list(any()),
+%%   <<"evaluatedAction">> => list(any()),
+%%   <<"evaluatedAt">> => [non_neg_integer()],
+%%   <<"reason">> => list(any())
+%% }
+-type package_decision_summary() :: #{binary() => any()}.
+
+
+%% Example:
+%% package_identity() :: #{
+%%   <<"ecosystem">> => string(),
+%%   <<"name">> => string(),
+%%   <<"version">> => string(),
+%%   <<"versionRange">> => string()
+%% }
+-type package_identity() :: #{binary() => any()}.
+
+
+%% Example:
 %% patch_body() :: #{
 %%   <<"delivery">> => patch_delivery(),
 %%   <<"format">> => list(any()),
@@ -1006,6 +1383,7 @@
 
 %% Example:
 %% patch_delivery() :: #{
+%%   <<"changeRequest">> => delivered_change_request(),
 %%   <<"status">> => list(any()),
 %%   <<"target">> => list(),
 %%   <<"updatedAt">> => [non_neg_integer()]
@@ -1023,6 +1401,51 @@
 %%   <<"reasoningChain">> => list(reasoning_step())
 %% }
 -type per_finding_result() :: #{binary() => any()}.
+
+
+%% Example:
+%% policy_exception_evidence() :: #{
+%%   <<"exceptionArn">> => string(),
+%%   <<"policyArn">> => string(),
+%%   <<"ruleIds">> => list(string())
+%% }
+-type policy_exception_evidence() :: #{binary() => any()}.
+
+
+%% Example:
+%% policy_exception_summary() :: #{
+%%   <<"arn">> => string(),
+%%   <<"createdAt">> => [non_neg_integer()],
+%%   <<"expiresAt">> => [non_neg_integer()],
+%%   <<"id">> => string(),
+%%   <<"name">> => string(),
+%%   <<"policyArn">> => string(),
+%%   <<"ruleIds">> => list(string()),
+%%   <<"status">> => list(any()),
+%%   <<"updatedAt">> => [non_neg_integer()]
+%% }
+-type policy_exception_summary() :: #{binary() => any()}.
+
+
+%% Example:
+%% policy_rule_match_evidence() :: #{
+%%   <<"enforcementMode">> => list(any()),
+%%   <<"policyArn">> => string(),
+%%   <<"ruleId">> => string()
+%% }
+-type policy_rule_match_evidence() :: #{binary() => any()}.
+
+
+%% Example:
+%% policy_summary() :: #{
+%%   <<"arn">> => string(),
+%%   <<"createdAt">> => [non_neg_integer()],
+%%   <<"id">> => string(),
+%%   <<"name">> => string(),
+%%   <<"policyType">> => list(any()),
+%%   <<"updatedAt">> => [non_neg_integer()]
+%% }
+-type policy_summary() :: #{binary() => any()}.
 
 
 %% Example:
@@ -1098,6 +1521,15 @@
 %%   <<"message">> => [string()]
 %% }
 -type resource_not_found_exception() :: #{binary() => any()}.
+
+
+%% Example:
+%% rule() :: #{
+%%   <<"denyWhen">> => deny_when(),
+%%   <<"enforcementMode">> => list(any()),
+%%   <<"ruleId">> => string()
+%% }
+-type rule() :: #{binary() => any()}.
 
 
 %% Example:
@@ -1252,10 +1684,53 @@
 
 
 %% Example:
+%% supply_chain_policy() :: #{
+%%   <<"description">> => string(),
+%%   <<"name">> => string(),
+%%   <<"rules">> => list(rule())
+%% }
+-type supply_chain_policy() :: #{binary() => any()}.
+
+
+%% Example:
+%% supply_chain_policy_exception() :: #{
+%%   <<"expiresAt">> => [non_neg_integer()],
+%%   <<"justification">> => string(),
+%%   <<"name">> => string(),
+%%   <<"package">> => package_identity(),
+%%   <<"policyArn">> => string(),
+%%   <<"ruleIds">> => list(string())
+%% }
+-type supply_chain_policy_exception() :: #{binary() => any()}.
+
+
+%% Example:
+%% tag_resource_input() :: #{
+%%   <<"tags">> := map()
+%% }
+-type tag_resource_input() :: #{binary() => any()}.
+
+%% Example:
+%% tag_resource_output() :: #{}
+-type tag_resource_output() :: #{}.
+
+
+%% Example:
 %% throttling_exception() :: #{
 %%   <<"message">> => [string()]
 %% }
 -type throttling_exception() :: #{binary() => any()}.
+
+
+%% Example:
+%% untag_resource_input() :: #{
+%%   <<"tagKeys">> := list(string())
+%% }
+-type untag_resource_input() :: #{binary() => any()}.
+
+%% Example:
+%% untag_resource_output() :: #{}
+-type untag_resource_output() :: #{}.
 
 
 %% Example:
@@ -1346,6 +1821,43 @@
 
 
 %% Example:
+%% update_supply_chain_policy_exception_request() :: #{
+%%   <<"exception">> := supply_chain_policy_exception()
+%% }
+-type update_supply_chain_policy_exception_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% update_supply_chain_policy_exception_response() :: #{
+%%   <<"arn">> => string(),
+%%   <<"createdAt">> => [non_neg_integer()],
+%%   <<"exception">> => supply_chain_policy_exception(),
+%%   <<"id">> => string(),
+%%   <<"status">> => list(any()),
+%%   <<"updatedAt">> => [non_neg_integer()]
+%% }
+-type update_supply_chain_policy_exception_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% update_supply_chain_policy_request() :: #{
+%%   <<"policy">> := supply_chain_policy()
+%% }
+-type update_supply_chain_policy_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% update_supply_chain_policy_response() :: #{
+%%   <<"arn">> => string(),
+%%   <<"createdAt">> => [non_neg_integer()],
+%%   <<"id">> => string(),
+%%   <<"policy">> => supply_chain_policy(),
+%%   <<"updatedAt">> => [non_neg_integer()]
+%% }
+-type update_supply_chain_policy_response() :: #{binary() => any()}.
+
+
+%% Example:
 %% validation_evidence_body() :: #{
 %%   <<"attackFlowsConfirmed">> => list(string()),
 %%   <<"executedProof">> => validation_executed_proof(),
@@ -1369,8 +1881,8 @@
 
 %% Example:
 %% validation_exception_field() :: #{
-%%   <<"message">> := [string()],
-%%   <<"path">> := [string()]
+%%   <<"message">> => [string()],
+%%   <<"path">> => [string()]
 %% }
 -type validation_exception_field() :: #{binary() => any()}.
 
@@ -1379,7 +1891,9 @@
 %% validation_executed_proof() :: #{
 %%   <<"code">> => validation_proof_code(),
 %%   <<"observedEffect">> => list(any()),
-%%   <<"output">> => validation_proof_output()
+%%   <<"output">> => validation_proof_output(),
+%%   <<"resultMaterials">> => list(validation_proof_result_material()),
+%%   <<"setting">> => validation_proof_setting()
 %% }
 -type validation_executed_proof() :: #{binary() => any()}.
 
@@ -1399,14 +1913,17 @@
 
 %% Example:
 %% validation_proof_code() :: #{
-%%   <<"proofCode">> => list(validation_proof_material())
+%%   <<"command">> => string(),
+%%   <<"proofCode">> => list(validation_proof_material()),
+%%   <<"workingDirectory">> => string()
 %% }
 -type validation_proof_code() :: #{binary() => any()}.
 
 
 %% Example:
 %% validation_proof_material() :: #{
-%%   <<"content">> => string()
+%%   <<"content">> => string(),
+%%   <<"path">> => string()
 %% }
 -type validation_proof_material() :: #{binary() => any()}.
 
@@ -1419,11 +1936,43 @@
 
 
 %% Example:
+%% validation_proof_result_material() :: #{
+%%   <<"after">> => string(),
+%%   <<"before">> => string(),
+%%   <<"change">> => list(any()),
+%%   <<"path">> => string()
+%% }
+-type validation_proof_result_material() :: #{binary() => any()}.
+
+
+%% Example:
+%% validation_proof_setting() :: #{
+%%   <<"conditions">> => list(string()),
+%%   <<"substitutions">> => list(string()),
+%%   <<"testBoundary">> => string()
+%% }
+-type validation_proof_setting() :: #{binary() => any()}.
+
+
+%% Example:
 %% validation_source_analysis() :: #{
+%%   <<"diagram">> => string(),
 %%   <<"inferredEffect">> => list(any()),
+%%   <<"references">> => list(validation_source_reference()),
 %%   <<"summary">> => string()
 %% }
 -type validation_source_analysis() :: #{binary() => any()}.
+
+
+%% Example:
+%% validation_source_reference() :: #{
+%%   <<"endLine">> => integer(),
+%%   <<"excerpt">> => string(),
+%%   <<"nodeId">> => string(),
+%%   <<"path">> => string(),
+%%   <<"startLine">> => integer()
+%% }
+-type validation_source_reference() :: #{binary() => any()}.
 
 -type associate_collector_errors() ::
     validation_exception() | 
@@ -1475,6 +2024,27 @@
     conflict_exception() | 
     access_denied_exception().
 
+-type create_package_decision_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type create_supply_chain_policy_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type create_supply_chain_policy_exception_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
 -type delete_collector_errors() ::
     validation_exception() | 
     throttling_exception() | 
@@ -1495,6 +2065,20 @@
     validation_exception() | 
     throttling_exception() | 
     resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type delete_supply_chain_policy_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type delete_supply_chain_policy_exception_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
     internal_server_exception() | 
     conflict_exception() | 
     access_denied_exception().
@@ -1561,7 +2145,42 @@
     internal_server_exception() | 
     access_denied_exception().
 
+-type get_package_decision_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
 -type get_resource_policy_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type get_supply_chain_managed_policy_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type get_supply_chain_policy_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type get_supply_chain_policy_exception_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type get_vulnerability_errors() ::
     validation_exception() | 
     throttling_exception() | 
     resource_not_found_exception() | 
@@ -1616,6 +2235,13 @@
     internal_server_exception() | 
     access_denied_exception().
 
+-type list_decision_evidence_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
 -type list_environments_errors() ::
     validation_exception() | 
     throttling_exception() | 
@@ -1625,6 +2251,31 @@
 -type list_integrations_errors() ::
     validation_exception() | 
     throttling_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type list_package_decisions_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type list_supply_chain_policies_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type list_supply_chain_policy_exceptions_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type list_tags_for_resource_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
     internal_server_exception() | 
     access_denied_exception().
 
@@ -1641,6 +2292,20 @@
     throttling_exception() | 
     internal_server_exception() | 
     conflict_exception() | 
+    access_denied_exception().
+
+-type tag_resource_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type untag_resource_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
     access_denied_exception().
 
 -type update_collector_errors() ::
@@ -1660,6 +2325,22 @@
     access_denied_exception().
 
 -type update_integration_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type update_supply_chain_policy_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type update_supply_chain_policy_exception_errors() ::
     validation_exception() | 
     throttling_exception() | 
     resource_not_found_exception() | 
@@ -1892,39 +2573,11 @@ create_environment(Client, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Creates a new integration with an external source provider.
+%% @doc Creates a Continuum Integration.
 %%
-%% Repeating an identical
-%% request with the same clientToken returns the original integrationId,
-%% integrationArn,
-%% and createdAt. Token records are retained for eight hours after success or
-%% terminal failure,
-%% including after the integration is deleted; replaying a deleted
-%% integration's token
-%% does not recreate it. An identical request with a retained terminal
-%% failure returns
-%% the recorded error.
-%%
-%% Reusing a token with different parameters returns ValidationException. A
-%% fresh token
-%% starts a new create attempt; if the name is already owned by another
-%% integration,
-%% ConflictException includes that integration's identifier. An attempt
-%% still in progress
-%% may return ThrottlingException with retryAfterSeconds set to 1; retry with
-%% the same token
-%% and identical parameters.
-%%
-%% GitHub authorization codes are single use. Retry an unresolved attempt
-%% with its
-%% original token and unchanged parameters first. If the service reports a
-%% terminal
-%% failure, an expired attempt, or a successful token exchange whose
-%% integration could
-%% not be saved, restart GitHub authorization with a fresh token and
-%% authorization code.
-%% The service does not checkpoint provider results for recovery by another
-%% request.
+%% The ContinuumControlPlane adapter Lambda forwards the API
+%% Gateway event (customer identity + FAS) to HoFES, which executes this
+%% operation.
 -spec create_integration(aws_client:aws_client(), create_integration_input()) ->
     {ok, create_integration_output(), tuple()} |
     {error, any()} |
@@ -1940,6 +2593,119 @@ create_integration(Client, Input0, Options0) ->
     Method = post,
     Path = ["/integrations"],
     SuccessStatusCode = 201,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Evaluates one package against the service-managed malicious-package
+%% baseline and the calling account's policies, and records an immutable
+%% decision.
+%%
+%% Call it before installing a package to learn whether to allow or deny it.
+-spec create_package_decision(aws_client:aws_client(), create_package_decision_request()) ->
+    {ok, create_package_decision_response(), tuple()} |
+    {error, any()} |
+    {error, create_package_decision_errors(), tuple()}.
+create_package_decision(Client, Input) ->
+    create_package_decision(Client, Input, []).
+
+-spec create_package_decision(aws_client:aws_client(), create_package_decision_request(), proplists:proplist()) ->
+    {ok, create_package_decision_response(), tuple()} |
+    {error, any()} |
+    {error, create_package_decision_errors(), tuple()}.
+create_package_decision(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/supplychain/package-decisions"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Creates a Supply Chain policy in the calling account and Region.
+%%
+%% A policy holds up to five deny rules, which CreatePackageDecision
+%% evaluates for every package.
+-spec create_supply_chain_policy(aws_client:aws_client(), create_supply_chain_policy_request()) ->
+    {ok, create_supply_chain_policy_response(), tuple()} |
+    {error, any()} |
+    {error, create_supply_chain_policy_errors(), tuple()}.
+create_supply_chain_policy(Client, Input) ->
+    create_supply_chain_policy(Client, Input, []).
+
+-spec create_supply_chain_policy(aws_client:aws_client(), create_supply_chain_policy_request(), proplists:proplist()) ->
+    {ok, create_supply_chain_policy_response(), tuple()} |
+    {error, any()} |
+    {error, create_supply_chain_policy_errors(), tuple()}.
+create_supply_chain_policy(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/supplychain/policies"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Creates a policy exception that suppresses specific rules of one
+%% policy, customer-managed or service-managed, for packages that match a
+%% package identity, until the exception expires.
+%%
+%% An exception never produces an allow decision on its own.
+-spec create_supply_chain_policy_exception(aws_client:aws_client(), create_supply_chain_policy_exception_request()) ->
+    {ok, create_supply_chain_policy_exception_response(), tuple()} |
+    {error, any()} |
+    {error, create_supply_chain_policy_exception_errors(), tuple()}.
+create_supply_chain_policy_exception(Client, Input) ->
+    create_supply_chain_policy_exception(Client, Input, []).
+
+-spec create_supply_chain_policy_exception(aws_client:aws_client(), create_supply_chain_policy_exception_request(), proplists:proplist()) ->
+    {ok, create_supply_chain_policy_exception_response(), tuple()} |
+    {error, any()} |
+    {error, create_supply_chain_policy_exception_errors(), tuple()}.
+create_supply_chain_policy_exception(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/supplychain/policy-exceptions"],
+    SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
     Options = [{send_body_as_binary, SendBodyAsBinary},
@@ -2030,18 +2796,8 @@ delete_environment(Client, EnvironmentId, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Deletes an integration and releases its name and account quota.
-%%
-%% Its retained
-%% CreateIntegration token receipt can still replay the original result
-%% without
-%% recreating the integration. Shared provider registrations are retained:
-%% deleting
-%% one integration does not remove provider access used by another
-%% integration.
-%% A fresh GitHub CreateIntegration attempt requires a fresh OAuth
-%% authorization
-%% code and a new clientToken.
+%% @doc Deletes a Continuum integration owned by the forwarded customer
+%% account.
 -spec delete_integration(aws_client:aws_client(), binary() | list(), delete_integration_input()) ->
     {ok, undefined, tuple()} |
     {error, any()} |
@@ -2056,6 +2812,76 @@ delete_integration(Client, IntegrationId, Input) ->
 delete_integration(Client, IntegrationId, Input0, Options0) ->
     Method = delete,
     Path = ["/integrations/", aws_util:encode_uri(IntegrationId), ""],
+    SuccessStatusCode = 204,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Deletes a policy and every policy exception that references it.
+-spec delete_supply_chain_policy(aws_client:aws_client(), binary() | list(), delete_supply_chain_policy_request()) ->
+    {ok, undefined, tuple()} |
+    {error, any()} |
+    {error, delete_supply_chain_policy_errors(), tuple()}.
+delete_supply_chain_policy(Client, Id, Input) ->
+    delete_supply_chain_policy(Client, Id, Input, []).
+
+-spec delete_supply_chain_policy(aws_client:aws_client(), binary() | list(), delete_supply_chain_policy_request(), proplists:proplist()) ->
+    {ok, undefined, tuple()} |
+    {error, any()} |
+    {error, delete_supply_chain_policy_errors(), tuple()}.
+delete_supply_chain_policy(Client, Id, Input0, Options0) ->
+    Method = delete,
+    Path = ["/supplychain/policies/", aws_util:encode_uri(Id), ""],
+    SuccessStatusCode = 204,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Deletes a policy exception.
+%%
+%% Subsequent decisions no longer consider this exception.
+-spec delete_supply_chain_policy_exception(aws_client:aws_client(), binary() | list(), delete_supply_chain_policy_exception_request()) ->
+    {ok, undefined, tuple()} |
+    {error, any()} |
+    {error, delete_supply_chain_policy_exception_errors(), tuple()}.
+delete_supply_chain_policy_exception(Client, Id, Input) ->
+    delete_supply_chain_policy_exception(Client, Id, Input, []).
+
+-spec delete_supply_chain_policy_exception(aws_client:aws_client(), binary() | list(), delete_supply_chain_policy_exception_request(), proplists:proplist()) ->
+    {ok, undefined, tuple()} |
+    {error, any()} |
+    {error, delete_supply_chain_policy_exception_errors(), tuple()}.
+delete_supply_chain_policy_exception(Client, Id, Input0, Options0) ->
+    Method = delete,
+    Path = ["/supplychain/policy-exceptions/", aws_util:encode_uri(Id), ""],
     SuccessStatusCode = 204,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
@@ -2403,7 +3229,8 @@ get_environment(Client, EnvironmentId, QueryMap, HeadersMap, Options0)
 
     request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
 
-%% @doc Retrieves information about an integration.
+%% @doc Reads a Continuum integration owned by the forwarded customer
+%% account.
 -spec get_integration(aws_client:aws_client(), binary() | list()) ->
     {ok, get_integration_output(), tuple()} |
     {error, any()} |
@@ -2427,6 +3254,46 @@ get_integration(Client, IntegrationId, QueryMap, HeadersMap)
 get_integration(Client, IntegrationId, QueryMap, HeadersMap, Options0)
   when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
     Path = ["/integrations/", aws_util:encode_uri(IntegrationId), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query_ = [],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Returns one package decision owned by the calling account.
+%%
+%% Never re-evaluates. Use ListDecisionEvidence to read the evidence recorded
+%% for the decision.
+-spec get_package_decision(aws_client:aws_client(), binary() | list()) ->
+    {ok, get_package_decision_response(), tuple()} |
+    {error, any()} |
+    {error, get_package_decision_errors(), tuple()}.
+get_package_decision(Client, DecisionId)
+  when is_map(Client) ->
+    get_package_decision(Client, DecisionId, #{}, #{}).
+
+-spec get_package_decision(aws_client:aws_client(), binary() | list(), map(), map()) ->
+    {ok, get_package_decision_response(), tuple()} |
+    {error, any()} |
+    {error, get_package_decision_errors(), tuple()}.
+get_package_decision(Client, DecisionId, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    get_package_decision(Client, DecisionId, QueryMap, HeadersMap, []).
+
+-spec get_package_decision(aws_client:aws_client(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, get_package_decision_response(), tuple()} |
+    {error, any()} |
+    {error, get_package_decision_errors(), tuple()}.
+get_package_decision(Client, DecisionId, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/supplychain/package-decisions/", aws_util:encode_uri(DecisionId), ""],
     SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
@@ -2478,6 +3345,165 @@ get_resource_policy(Client, Arn, QueryMap, HeadersMap, Options0)
         {<<"arn">>, Arn}
       ],
     Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Returns one read-only policy created and managed by an AWS service,
+%% such as the malicious-package baseline.
+%%
+%% You can read a service-managed policy and create policy exceptions for it,
+%% but you can't change or delete it.
+-spec get_supply_chain_managed_policy(aws_client:aws_client(), binary() | list()) ->
+    {ok, get_supply_chain_managed_policy_response(), tuple()} |
+    {error, any()} |
+    {error, get_supply_chain_managed_policy_errors(), tuple()}.
+get_supply_chain_managed_policy(Client, Id)
+  when is_map(Client) ->
+    get_supply_chain_managed_policy(Client, Id, #{}, #{}).
+
+-spec get_supply_chain_managed_policy(aws_client:aws_client(), binary() | list(), map(), map()) ->
+    {ok, get_supply_chain_managed_policy_response(), tuple()} |
+    {error, any()} |
+    {error, get_supply_chain_managed_policy_errors(), tuple()}.
+get_supply_chain_managed_policy(Client, Id, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    get_supply_chain_managed_policy(Client, Id, QueryMap, HeadersMap, []).
+
+-spec get_supply_chain_managed_policy(aws_client:aws_client(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, get_supply_chain_managed_policy_response(), tuple()} |
+    {error, any()} |
+    {error, get_supply_chain_managed_policy_errors(), tuple()}.
+get_supply_chain_managed_policy(Client, Id, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/supplychain/managed-policies/", aws_util:encode_uri(Id), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query_ = [],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Returns one policy owned by the calling account.
+%%
+%% The path identifier is the opaque ID returned by CreateSupplyChainPolicy.
+-spec get_supply_chain_policy(aws_client:aws_client(), binary() | list()) ->
+    {ok, get_supply_chain_policy_response(), tuple()} |
+    {error, any()} |
+    {error, get_supply_chain_policy_errors(), tuple()}.
+get_supply_chain_policy(Client, Id)
+  when is_map(Client) ->
+    get_supply_chain_policy(Client, Id, #{}, #{}).
+
+-spec get_supply_chain_policy(aws_client:aws_client(), binary() | list(), map(), map()) ->
+    {ok, get_supply_chain_policy_response(), tuple()} |
+    {error, any()} |
+    {error, get_supply_chain_policy_errors(), tuple()}.
+get_supply_chain_policy(Client, Id, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    get_supply_chain_policy(Client, Id, QueryMap, HeadersMap, []).
+
+-spec get_supply_chain_policy(aws_client:aws_client(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, get_supply_chain_policy_response(), tuple()} |
+    {error, any()} |
+    {error, get_supply_chain_policy_errors(), tuple()}.
+get_supply_chain_policy(Client, Id, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/supplychain/policies/", aws_util:encode_uri(Id), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query_ = [],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Returns one policy exception owned by the calling account, with its
+%% status computed from expiresAt.
+%%
+%% The path identifier is the opaque ID returned by
+%% CreateSupplyChainPolicyException.
+-spec get_supply_chain_policy_exception(aws_client:aws_client(), binary() | list()) ->
+    {ok, get_supply_chain_policy_exception_response(), tuple()} |
+    {error, any()} |
+    {error, get_supply_chain_policy_exception_errors(), tuple()}.
+get_supply_chain_policy_exception(Client, Id)
+  when is_map(Client) ->
+    get_supply_chain_policy_exception(Client, Id, #{}, #{}).
+
+-spec get_supply_chain_policy_exception(aws_client:aws_client(), binary() | list(), map(), map()) ->
+    {ok, get_supply_chain_policy_exception_response(), tuple()} |
+    {error, any()} |
+    {error, get_supply_chain_policy_exception_errors(), tuple()}.
+get_supply_chain_policy_exception(Client, Id, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    get_supply_chain_policy_exception(Client, Id, QueryMap, HeadersMap, []).
+
+-spec get_supply_chain_policy_exception(aws_client:aws_client(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, get_supply_chain_policy_exception_response(), tuple()} |
+    {error, any()} |
+    {error, get_supply_chain_policy_exception_errors(), tuple()}.
+get_supply_chain_policy_exception(Client, Id, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/supplychain/policy-exceptions/", aws_util:encode_uri(Id), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query_ = [],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Returns metadata for one vulnerability ID, such as an ID from
+%% MandatoryBaselineEvidence.vulnerabilityIds.
+-spec get_vulnerability(aws_client:aws_client(), binary() | list()) ->
+    {ok, get_vulnerability_response(), tuple()} |
+    {error, any()} |
+    {error, get_vulnerability_errors(), tuple()}.
+get_vulnerability(Client, VulnerabilityId)
+  when is_map(Client) ->
+    get_vulnerability(Client, VulnerabilityId, #{}, #{}).
+
+-spec get_vulnerability(aws_client:aws_client(), binary() | list(), map(), map()) ->
+    {ok, get_vulnerability_response(), tuple()} |
+    {error, any()} |
+    {error, get_vulnerability_errors(), tuple()}.
+get_vulnerability(Client, VulnerabilityId, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    get_vulnerability(Client, VulnerabilityId, QueryMap, HeadersMap, []).
+
+-spec get_vulnerability(aws_client:aws_client(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, get_vulnerability_response(), tuple()} |
+    {error, any()} |
+    {error, get_vulnerability_errors(), tuple()}.
+get_vulnerability(Client, VulnerabilityId, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/supplychain/vulnerabilities/", aws_util:encode_uri(VulnerabilityId), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query_ = [],
 
     request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
 
@@ -2791,6 +3817,51 @@ list_collectors(Client, QueryMap, HeadersMap, Options0)
 
     request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
 
+%% @doc Returns the immutable evidence recorded for one decision: which
+%% baseline, rules, and policy exceptions applied to the package.
+%%
+%% Never re-evaluates.
+-spec list_decision_evidence(aws_client:aws_client(), binary() | list()) ->
+    {ok, list_decision_evidence_response(), tuple()} |
+    {error, any()} |
+    {error, list_decision_evidence_errors(), tuple()}.
+list_decision_evidence(Client, DecisionId)
+  when is_map(Client) ->
+    list_decision_evidence(Client, DecisionId, #{}, #{}).
+
+-spec list_decision_evidence(aws_client:aws_client(), binary() | list(), map(), map()) ->
+    {ok, list_decision_evidence_response(), tuple()} |
+    {error, any()} |
+    {error, list_decision_evidence_errors(), tuple()}.
+list_decision_evidence(Client, DecisionId, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    list_decision_evidence(Client, DecisionId, QueryMap, HeadersMap, []).
+
+-spec list_decision_evidence(aws_client:aws_client(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, list_decision_evidence_response(), tuple()} |
+    {error, any()} |
+    {error, list_decision_evidence_errors(), tuple()}.
+list_decision_evidence(Client, DecisionId, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/supplychain/package-decisions/", aws_util:encode_uri(DecisionId), "/evidence"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query0_ =
+      [
+        {<<"maxResults">>, maps:get(<<"maxResults">>, QueryMap, undefined)},
+        {<<"nextToken">>, maps:get(<<"nextToken">>, QueryMap, undefined)}
+      ],
+    Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
 %% @doc Lists all environments in your account in descending environmentId
 %% order.
 %%
@@ -2837,8 +3908,7 @@ list_environments(Client, QueryMap, HeadersMap, Options0)
 
     request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
 
-%% @doc Lists the integrations in your account in descending integrationId
-%% order.
+%% @doc Lists Continuum integrations owned by the forwarded customer account.
 -spec list_integrations(aws_client:aws_client()) ->
     {ok, list_integrations_output(), tuple()} |
     {error, any()} |
@@ -2880,6 +3950,177 @@ list_integrations(Client, QueryMap, HeadersMap, Options0)
 
     request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
 
+%% @doc Lists the package decisions made for the calling account, newest
+%% first by completedAt.
+%%
+%% Decisions are retained for 45 days.
+-spec list_package_decisions(aws_client:aws_client()) ->
+    {ok, list_package_decisions_response(), tuple()} |
+    {error, any()} |
+    {error, list_package_decisions_errors(), tuple()}.
+list_package_decisions(Client)
+  when is_map(Client) ->
+    list_package_decisions(Client, #{}, #{}).
+
+-spec list_package_decisions(aws_client:aws_client(), map(), map()) ->
+    {ok, list_package_decisions_response(), tuple()} |
+    {error, any()} |
+    {error, list_package_decisions_errors(), tuple()}.
+list_package_decisions(Client, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    list_package_decisions(Client, QueryMap, HeadersMap, []).
+
+-spec list_package_decisions(aws_client:aws_client(), map(), map(), proplists:proplist()) ->
+    {ok, list_package_decisions_response(), tuple()} |
+    {error, any()} |
+    {error, list_package_decisions_errors(), tuple()}.
+list_package_decisions(Client, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/supplychain/package-decisions"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query0_ =
+      [
+        {<<"completedAfter">>, maps:get(<<"completedAfter">>, QueryMap, undefined)},
+        {<<"completedBefore">>, maps:get(<<"completedBefore">>, QueryMap, undefined)},
+        {<<"maxResults">>, maps:get(<<"maxResults">>, QueryMap, undefined)},
+        {<<"nextToken">>, maps:get(<<"nextToken">>, QueryMap, undefined)}
+      ],
+    Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Lists customer-managed and service-managed policies visible to the
+%% calling account in the current Region.
+-spec list_supply_chain_policies(aws_client:aws_client()) ->
+    {ok, list_supply_chain_policies_response(), tuple()} |
+    {error, any()} |
+    {error, list_supply_chain_policies_errors(), tuple()}.
+list_supply_chain_policies(Client)
+  when is_map(Client) ->
+    list_supply_chain_policies(Client, #{}, #{}).
+
+-spec list_supply_chain_policies(aws_client:aws_client(), map(), map()) ->
+    {ok, list_supply_chain_policies_response(), tuple()} |
+    {error, any()} |
+    {error, list_supply_chain_policies_errors(), tuple()}.
+list_supply_chain_policies(Client, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    list_supply_chain_policies(Client, QueryMap, HeadersMap, []).
+
+-spec list_supply_chain_policies(aws_client:aws_client(), map(), map(), proplists:proplist()) ->
+    {ok, list_supply_chain_policies_response(), tuple()} |
+    {error, any()} |
+    {error, list_supply_chain_policies_errors(), tuple()}.
+list_supply_chain_policies(Client, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/supplychain/policies"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query0_ =
+      [
+        {<<"maxResults">>, maps:get(<<"maxResults">>, QueryMap, undefined)},
+        {<<"nextToken">>, maps:get(<<"nextToken">>, QueryMap, undefined)},
+        {<<"policyType">>, maps:get(<<"policyType">>, QueryMap, undefined)}
+      ],
+    Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Lists policy exceptions owned by the calling account in the current
+%% Region.
+-spec list_supply_chain_policy_exceptions(aws_client:aws_client()) ->
+    {ok, list_supply_chain_policy_exceptions_response(), tuple()} |
+    {error, any()} |
+    {error, list_supply_chain_policy_exceptions_errors(), tuple()}.
+list_supply_chain_policy_exceptions(Client)
+  when is_map(Client) ->
+    list_supply_chain_policy_exceptions(Client, #{}, #{}).
+
+-spec list_supply_chain_policy_exceptions(aws_client:aws_client(), map(), map()) ->
+    {ok, list_supply_chain_policy_exceptions_response(), tuple()} |
+    {error, any()} |
+    {error, list_supply_chain_policy_exceptions_errors(), tuple()}.
+list_supply_chain_policy_exceptions(Client, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    list_supply_chain_policy_exceptions(Client, QueryMap, HeadersMap, []).
+
+-spec list_supply_chain_policy_exceptions(aws_client:aws_client(), map(), map(), proplists:proplist()) ->
+    {ok, list_supply_chain_policy_exceptions_response(), tuple()} |
+    {error, any()} |
+    {error, list_supply_chain_policy_exceptions_errors(), tuple()}.
+list_supply_chain_policy_exceptions(Client, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/supplychain/policy-exceptions"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query0_ =
+      [
+        {<<"maxResults">>, maps:get(<<"maxResults">>, QueryMap, undefined)},
+        {<<"nextToken">>, maps:get(<<"nextToken">>, QueryMap, undefined)}
+      ],
+    Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Returns the tags on a Continuum resource.
+-spec list_tags_for_resource(aws_client:aws_client(), binary() | list()) ->
+    {ok, list_tags_for_resource_output(), tuple()} |
+    {error, any()} |
+    {error, list_tags_for_resource_errors(), tuple()}.
+list_tags_for_resource(Client, ResourceArn)
+  when is_map(Client) ->
+    list_tags_for_resource(Client, ResourceArn, #{}, #{}).
+
+-spec list_tags_for_resource(aws_client:aws_client(), binary() | list(), map(), map()) ->
+    {ok, list_tags_for_resource_output(), tuple()} |
+    {error, any()} |
+    {error, list_tags_for_resource_errors(), tuple()}.
+list_tags_for_resource(Client, ResourceArn, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    list_tags_for_resource(Client, ResourceArn, QueryMap, HeadersMap, []).
+
+-spec list_tags_for_resource(aws_client:aws_client(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, list_tags_for_resource_output(), tuple()} |
+    {error, any()} |
+    {error, list_tags_for_resource_errors(), tuple()}.
+list_tags_for_resource(Client, ResourceArn, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/tags/", aws_util:encode_uri(ResourceArn), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query_ = [],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
 %% @doc Creates or replaces the resource policy attached to a Continuum
 %% resource.
 -spec put_resource_policy(aws_client:aws_client(), put_resource_policy_input()) ->
@@ -2915,12 +4156,14 @@ put_resource_policy(Client, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Starts an OAuth authorization for a new integration and returns the
-%% values the caller sends to the provider's authorization endpoint.
+%% @doc Starts an OAuth authorization for a new Continuum integration.
 %%
-%% The authorization belongs to the calling AWS account, can be redeemed once
-%% by CreateIntegration from that same account, and expires after ten
-%% minutes.
+%% Returns a server-stored OAuth
+%% `state` nonce and the PKCE code challenge for the matching code verifier
+%% HoFES retains. The
+%% caller sends the state and code challenge to the provider's authorize
+%% endpoint; CreateIntegration
+%% redeems the authorization code with the matching state.
 -spec start_integration_authorization(aws_client:aws_client(), start_integration_authorization_input()) ->
     {ok, start_integration_authorization_output(), tuple()} |
     {error, any()} |
@@ -2952,6 +4195,80 @@ start_integration_authorization(Client, Input0, Options0) ->
     Query_ = [],
     Input = Input2,
 
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Adds tags to a Continuum resource, or changes the values of tags that
+%% it already has.
+%%
+%% Tags that the request doesn't name stay as they are.
+-spec tag_resource(aws_client:aws_client(), binary() | list(), tag_resource_input()) ->
+    {ok, tag_resource_output(), tuple()} |
+    {error, any()} |
+    {error, tag_resource_errors(), tuple()}.
+tag_resource(Client, ResourceArn, Input) ->
+    tag_resource(Client, ResourceArn, Input, []).
+
+-spec tag_resource(aws_client:aws_client(), binary() | list(), tag_resource_input(), proplists:proplist()) ->
+    {ok, tag_resource_output(), tuple()} |
+    {error, any()} |
+    {error, tag_resource_errors(), tuple()}.
+tag_resource(Client, ResourceArn, Input0, Options0) ->
+    Method = post,
+    Path = ["/tags/", aws_util:encode_uri(ResourceArn), ""],
+    SuccessStatusCode = 204,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Removes tags from a Continuum resource.
+%%
+%% A key that the resource doesn't have is ignored.
+-spec untag_resource(aws_client:aws_client(), binary() | list(), untag_resource_input()) ->
+    {ok, untag_resource_output(), tuple()} |
+    {error, any()} |
+    {error, untag_resource_errors(), tuple()}.
+untag_resource(Client, ResourceArn, Input) ->
+    untag_resource(Client, ResourceArn, Input, []).
+
+-spec untag_resource(aws_client:aws_client(), binary() | list(), untag_resource_input(), proplists:proplist()) ->
+    {ok, untag_resource_output(), tuple()} |
+    {error, any()} |
+    {error, untag_resource_errors(), tuple()}.
+untag_resource(Client, ResourceArn, Input0, Options0) ->
+    Method = delete,
+    Path = ["/tags/", aws_util:encode_uri(ResourceArn), ""],
+    SuccessStatusCode = 204,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    QueryMapping = [
+                     {<<"tagKeys">>, <<"tagKeys">>}
+                   ],
+    {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
 %% @doc Updates the customer-controlled mutable properties of a Collector.
@@ -2993,8 +4310,8 @@ update_collector(Client, CollectorId, Input0, Options0) ->
 %% @doc Updates the customer-controlled mutable properties of an environment.
 %%
 %% Only the name, the environment's S3 integration source and repository
-%% selections, its scan frequency, its network policy, and its patch creation
-%% policy can be changed.
+%% selections, its scan frequency, its network policy, its patch creation
+%% policy, its focus mode, and its pentest configuration can be changed.
 -spec update_environment(aws_client:aws_client(), binary() | list(), update_environment_input()) ->
     {ok, update_environment_output(), tuple()} |
     {error, any()} |
@@ -3028,23 +4345,11 @@ update_environment(Client, EnvironmentId, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Rotates the credentials used by an Amazon S3 integration.
+%% @doc Updates a Continuum integration.
 %%
-%% Only S3 integrations can
-%% be updated; GitHub integrations cannot be modified. The integration's
-%% name,
-%% provider type, and bucket remain fixed.
-%%
-%% The caller must have iam:PassRole permission for the supplied role,
-%% including
-%% when only the external ID changes. Continuum verifies that the role can be
-%% assumed with the requested external ID and can access the existing bucket
-%% before
-%% saving both credentials atomically. Omitting externalId preserves its
-%% current
-%% value. Repeating both current credentials leaves updatedAt unchanged, but
-%% still
-%% requires authorization and access validation.
+%% Only S3 integrations can be updated today; GitHub integrations
+%% cannot be modified. The integration's name, provider type, and bucket
+%% remain fixed.
 -spec update_integration(aws_client:aws_client(), binary() | list(), update_integration_input()) ->
     {ok, update_integration_output(), tuple()} |
     {error, any()} |
@@ -3059,6 +4364,86 @@ update_integration(Client, IntegrationId, Input) ->
 update_integration(Client, IntegrationId, Input0, Options0) ->
     Method = patch,
     Path = ["/integrations/", aws_util:encode_uri(IntegrationId), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Updates an existing policy.
+%%
+%% You can change the description, add rules, and change rules that have no
+%% active policy exception. The name can't be changed, existing rules
+%% can't be removed, and rules with an active policy exception can't
+%% be changed until the exception expires or is deleted. The policy's ID,
+%% ARN, and tags don't change.
+-spec update_supply_chain_policy(aws_client:aws_client(), binary() | list(), update_supply_chain_policy_request()) ->
+    {ok, update_supply_chain_policy_response(), tuple()} |
+    {error, any()} |
+    {error, update_supply_chain_policy_errors(), tuple()}.
+update_supply_chain_policy(Client, Id, Input) ->
+    update_supply_chain_policy(Client, Id, Input, []).
+
+-spec update_supply_chain_policy(aws_client:aws_client(), binary() | list(), update_supply_chain_policy_request(), proplists:proplist()) ->
+    {ok, update_supply_chain_policy_response(), tuple()} |
+    {error, any()} |
+    {error, update_supply_chain_policy_errors(), tuple()}.
+update_supply_chain_policy(Client, Id, Input0, Options0) ->
+    Method = patch,
+    Path = ["/supplychain/policies/", aws_util:encode_uri(Id), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Replaces the mutable fields of an active policy exception: the rules
+%% it suppresses, the package it applies to, the justification, and the
+%% expiry time.
+%%
+%% The name and the referenced policy can't be changed, and an expired
+%% exception can't be updated. The exception's ID, ARN, and tags
+%% don't change.
+-spec update_supply_chain_policy_exception(aws_client:aws_client(), binary() | list(), update_supply_chain_policy_exception_request()) ->
+    {ok, update_supply_chain_policy_exception_response(), tuple()} |
+    {error, any()} |
+    {error, update_supply_chain_policy_exception_errors(), tuple()}.
+update_supply_chain_policy_exception(Client, Id, Input) ->
+    update_supply_chain_policy_exception(Client, Id, Input, []).
+
+-spec update_supply_chain_policy_exception(aws_client:aws_client(), binary() | list(), update_supply_chain_policy_exception_request(), proplists:proplist()) ->
+    {ok, update_supply_chain_policy_exception_response(), tuple()} |
+    {error, any()} |
+    {error, update_supply_chain_policy_exception_errors(), tuple()}.
+update_supply_chain_policy_exception(Client, Id, Input0, Options0) ->
+    Method = patch,
+    Path = ["/supplychain/policy-exceptions/", aws_util:encode_uri(Id), ""],
     SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),

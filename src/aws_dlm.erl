@@ -68,15 +68,25 @@
 
 
 %% Example:
+%% copy_interval() :: #{
+%%   <<"Interval">> => integer(),
+%%   <<"IntervalUnit">> => list(any())
+%% }
+-type copy_interval() :: #{binary() => any()}.
+
+
+%% Example:
 %% create_lifecycle_policy_request() :: #{
 %%   <<"CopyTags">> => boolean(),
 %%   <<"CreateInterval">> => integer(),
+%%   <<"CrossRegionCopyConfiguration">> => cross_region_copy_configuration(),
 %%   <<"CrossRegionCopyTargets">> => list(cross_region_copy_target()),
 %%   <<"DefaultPolicy">> => list(any()),
 %%   <<"Description">> := string(),
 %%   <<"Exclusions">> => exclusions(),
 %%   <<"ExecutionRoleArn">> := string(),
 %%   <<"ExtendDeletion">> => boolean(),
+%%   <<"PolicyClass">> => list(any()),
 %%   <<"PolicyDetails">> => policy_details(),
 %%   <<"RetainInterval">> => integer(),
 %%   <<"State">> := list(any()),
@@ -111,6 +121,14 @@
 %%   <<"Target">> => string()
 %% }
 -type cross_region_copy_action() :: #{binary() => any()}.
+
+
+%% Example:
+%% cross_region_copy_configuration() :: #{
+%%   <<"CopyInterval">> => copy_interval(),
+%%   <<"Destinations">> => list(cross_region_copy_target())
+%% }
+-type cross_region_copy_configuration() :: #{binary() => any()}.
 
 
 %% Example:
@@ -214,6 +232,7 @@
 %% Example:
 %% get_lifecycle_policies_request() :: #{
 %%   <<"DefaultPolicyType">> => list(any()),
+%%   <<"PolicyClass">> => list(any()),
 %%   <<"PolicyIds">> => list(string()),
 %%   <<"ResourceTypes">> => list(list(any())()),
 %%   <<"State">> => list(any()),
@@ -267,6 +286,7 @@
 %%   <<"Description">> => string(),
 %%   <<"ExecutionRoleArn">> => string(),
 %%   <<"PolicyArn">> => string(),
+%%   <<"PolicyClass">> => list(any()),
 %%   <<"PolicyDetails">> => policy_details(),
 %%   <<"PolicyId">> => string(),
 %%   <<"State">> => list(any()),
@@ -280,6 +300,7 @@
 %% lifecycle_policy_summary() :: #{
 %%   <<"DefaultPolicy">> => boolean(),
 %%   <<"Description">> => string(),
+%%   <<"PolicyClass">> => list(any()),
 %%   <<"PolicyId">> => string(),
 %%   <<"PolicyType">> => list(any()),
 %%   <<"State">> => list(any()),
@@ -322,6 +343,7 @@
 %%   <<"Actions">> => list(action()),
 %%   <<"CopyTags">> => boolean(),
 %%   <<"CreateInterval">> => integer(),
+%%   <<"CrossRegionCopyConfiguration">> => cross_region_copy_configuration(),
 %%   <<"CrossRegionCopyTargets">> => list(cross_region_copy_target()),
 %%   <<"EventSource">> => event_source(),
 %%   <<"Exclusions">> => exclusions(),
@@ -439,6 +461,7 @@
 %% update_lifecycle_policy_request() :: #{
 %%   <<"CopyTags">> => boolean(),
 %%   <<"CreateInterval">> => integer(),
+%%   <<"CrossRegionCopyConfiguration">> => cross_region_copy_configuration(),
 %%   <<"CrossRegionCopyTargets">> => list(cross_region_copy_target()),
 %%   <<"Description">> => string(),
 %%   <<"Exclusions">> => exclusions(),
@@ -477,16 +500,19 @@
 
 -type list_tags_for_resource_errors() ::
     resource_not_found_exception() | 
+    limit_exceeded_exception() | 
     invalid_request_exception() | 
     internal_server_exception().
 
 -type tag_resource_errors() ::
     resource_not_found_exception() | 
+    limit_exceeded_exception() | 
     invalid_request_exception() | 
     internal_server_exception().
 
 -type untag_resource_errors() ::
     resource_not_found_exception() | 
+    limit_exceeded_exception() | 
     invalid_request_exception() | 
     internal_server_exception().
 
@@ -514,6 +540,8 @@
 %%
 %% Default policy for EBS-backed AMIs
 %%
+%% MultiAvailabilityZone policy for EBS snapshots
+%%
 %% For more information, see
 %% Default policies vs custom policies:
 %% https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/policy-differences.html.
@@ -521,6 +549,10 @@
 %% If you create a default policy, you can specify the request parameters
 %% either in
 %% the request body, or in the PolicyDetails request structure, but not both.
+%%
+%% If you create a MultiAvailabilityZone policy, specify the request
+%% parameters in
+%% the request body. You can't use the PolicyDetails request structure.
 -spec create_lifecycle_policy(aws_client:aws_client(), create_lifecycle_policy_request()) ->
     {ok, create_lifecycle_policy_response(), tuple()} |
     {error, any()} |
@@ -634,6 +666,7 @@ get_lifecycle_policies(Client, QueryMap, HeadersMap, Options0)
     Query0_ =
       [
         {<<"defaultPolicyType">>, maps:get(<<"defaultPolicyType">>, QueryMap, undefined)},
+        {<<"policyClass">>, maps:get(<<"policyClass">>, QueryMap, undefined)},
         {<<"policyIds">>, maps:get(<<"policyIds">>, QueryMap, undefined)},
         {<<"resourceTypes">>, maps:get(<<"resourceTypes">>, QueryMap, undefined)},
         {<<"state">>, maps:get(<<"state">>, QueryMap, undefined)},

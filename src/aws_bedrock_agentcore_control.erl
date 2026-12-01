@@ -1092,7 +1092,8 @@
 %%   <<"requestHeaderConfiguration">> => list(),
 %%   <<"resourceConfigurations">> => list(resource_configuration()),
 %%   <<"roleArn">> := string(),
-%%   <<"tags">> => map()
+%%   <<"tags">> => map(),
+%%   <<"workloadIdentityTemplateArn">> => string()
 %% }
 -type create_agent_runtime_request() :: #{binary() => any()}.
 
@@ -1104,7 +1105,8 @@
 %%   <<"agentRuntimeVersion">> => string(),
 %%   <<"createdAt">> => non_neg_integer(),
 %%   <<"status">> => list(any()),
-%%   <<"workloadIdentityDetails">> => workload_identity_details()
+%%   <<"workloadIdentityDetails">> => workload_identity_details(),
+%%   <<"workloadIdentityTemplateArn">> => string()
 %% }
 -type create_agent_runtime_response() :: #{binary() => any()}.
 
@@ -1383,7 +1385,8 @@
 %%   <<"protocolConfiguration">> => list(),
 %%   <<"protocolType">> => list(any()),
 %%   <<"roleArn">> := string(),
-%%   <<"tags">> => map()
+%%   <<"tags">> => map(),
+%%   <<"workloadIdentityTemplateArn">> => string()
 %% }
 -type create_gateway_request() :: #{binary() => any()}.
 
@@ -1412,7 +1415,8 @@
 %%   <<"updatedAt">> => non_neg_integer(),
 %%   <<"wafConfiguration">> => waf_configuration(),
 %%   <<"webAclArn">> => string(),
-%%   <<"workloadIdentityDetails">> => workload_identity_details()
+%%   <<"workloadIdentityDetails">> => workload_identity_details(),
+%%   <<"workloadIdentityTemplateArn">> => string()
 %% }
 -type create_gateway_response() :: #{binary() => any()}.
 
@@ -1692,6 +1696,7 @@
 %%   <<"description">> => string(),
 %%   <<"encryptionKeyArn">> => string(),
 %%   <<"name">> := string(),
+%%   <<"policyInformationProviderConfiguration">> => map(),
 %%   <<"tags">> => map()
 %% }
 -type create_policy_engine_request() :: #{binary() => any()}.
@@ -1705,11 +1710,20 @@
 %%   <<"name">> => string(),
 %%   <<"policyEngineArn">> => string(),
 %%   <<"policyEngineId">> => string(),
+%%   <<"policyInformationProviderConfiguration">> => map(),
 %%   <<"status">> => list(any()),
 %%   <<"statusReasons">> => list(string()),
 %%   <<"updatedAt">> => non_neg_integer()
 %% }
 -type create_policy_engine_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_policy_information_provider_configuration() :: #{
+%%   <<"credentialProvider">> => list(),
+%%   <<"url">> => string()
+%% }
+-type create_policy_information_provider_configuration() :: #{binary() => any()}.
 
 
 %% Example:
@@ -2287,6 +2301,7 @@
 %%   <<"name">> => string(),
 %%   <<"policyEngineArn">> => string(),
 %%   <<"policyEngineId">> => string(),
+%%   <<"policyInformationProviderConfiguration">> => map(),
 %%   <<"status">> => list(any()),
 %%   <<"statusReasons">> => list(string()),
 %%   <<"updatedAt">> => non_neg_integer()
@@ -2719,7 +2734,8 @@
 %%   <<"name">> => string(),
 %%   <<"protocolType">> => list(any()),
 %%   <<"status">> => list(any()),
-%%   <<"updatedAt">> => non_neg_integer()
+%%   <<"updatedAt">> => non_neg_integer(),
+%%   <<"workloadIdentityTemplateArn">> => string()
 %% }
 -type gateway_summary() :: #{binary() => any()}.
 
@@ -2780,6 +2796,7 @@
 %%   <<"lastUpdatedAt">> => non_neg_integer(),
 %%   <<"liveVersion">> => string(),
 %%   <<"name">> => string(),
+%%   <<"quarantineStatus">> => list(any()),
 %%   <<"status">> => list(any()),
 %%   <<"targetVersion">> => string()
 %% }
@@ -2816,11 +2833,13 @@
 %%   <<"networkConfiguration">> => network_configuration(),
 %%   <<"platformVersion">> => string(),
 %%   <<"protocolConfiguration">> => protocol_configuration(),
+%%   <<"quarantineStatus">> => list(any()),
 %%   <<"requestHeaderConfiguration">> => list(),
 %%   <<"resourceConfigurations">> => list(resource_configuration()),
 %%   <<"roleArn">> => string(),
 %%   <<"status">> => list(any()),
-%%   <<"workloadIdentityDetails">> => workload_identity_details()
+%%   <<"workloadIdentityDetails">> => workload_identity_details(),
+%%   <<"workloadIdentityTemplateArn">> => string()
 %% }
 -type get_agent_runtime_response() :: #{binary() => any()}.
 
@@ -3103,7 +3122,8 @@
 %%   <<"updatedAt">> => non_neg_integer(),
 %%   <<"wafConfiguration">> => waf_configuration(),
 %%   <<"webAclArn">> => string(),
-%%   <<"workloadIdentityDetails">> => workload_identity_details()
+%%   <<"workloadIdentityDetails">> => workload_identity_details(),
+%%   <<"workloadIdentityTemplateArn">> => string()
 %% }
 -type get_gateway_response() :: #{binary() => any()}.
 
@@ -3321,6 +3341,7 @@
 %%   <<"name">> => string(),
 %%   <<"policyEngineArn">> => string(),
 %%   <<"policyEngineId">> => string(),
+%%   <<"policyInformationProviderConfiguration">> => map(),
 %%   <<"status">> => list(any()),
 %%   <<"statusReasons">> => list(string()),
 %%   <<"updatedAt">> => non_neg_integer()
@@ -5412,6 +5433,7 @@
 %%   <<"name">> => string(),
 %%   <<"policyEngineArn">> => string(),
 %%   <<"policyEngineId">> => string(),
+%%   <<"policyInformationProviderConfiguration">> => map(),
 %%   <<"status">> => list(any()),
 %%   <<"statusReasons">> => list(string()),
 %%   <<"updatedAt">> => non_neg_integer()
@@ -5479,6 +5501,55 @@
 %%   <<"updatedAt">> => non_neg_integer()
 %% }
 -type policy_generation_summary() :: #{binary() => any()}.
+
+
+%% Example:
+%% policy_information_provider_api_key_credential_provider() :: #{
+%%   <<"arn">> => string()
+%% }
+-type policy_information_provider_api_key_credential_provider() :: #{binary() => any()}.
+
+
+%% Example:
+%% policy_information_provider_capability() :: #{
+%%   <<"argumentTypes">> => list(policy_information_provider_parameter_type()),
+%%   <<"availableMethods">> => map(),
+%%   <<"outputType">> => policy_information_provider_parameter_type()
+%% }
+-type policy_information_provider_capability() :: #{binary() => any()}.
+
+
+%% Example:
+%% policy_information_provider_configuration() :: #{
+%%   <<"credentialProvider">> => list(),
+%%   <<"providerCapabilities">> => map(),
+%%   <<"settings">> => map(),
+%%   <<"url">> => string()
+%% }
+-type policy_information_provider_configuration() :: #{binary() => any()}.
+
+%% Example:
+%% policy_information_provider_iam_credentials() :: #{}
+-type policy_information_provider_iam_credentials() :: #{}.
+
+
+%% Example:
+%% policy_information_provider_method() :: #{
+%%   <<"argumentTypes">> => list(policy_information_provider_parameter_type()),
+%%   <<"inputType">> => policy_information_provider_parameter_type(),
+%%   <<"outputType">> => policy_information_provider_parameter_type()
+%% }
+-type policy_information_provider_method() :: #{binary() => any()}.
+
+
+%% Example:
+%% policy_information_provider_parameter_type() :: #{
+%%   <<"fields">> => map(),
+%%   <<"items">> => policy_information_provider_parameter_type(),
+%%   <<"parameterType">> => list(any()),
+%%   <<"required">> => list(string())
+%% }
+-type policy_information_provider_parameter_type() :: #{binary() => any()}.
 
 
 %% Example:
@@ -6242,6 +6313,14 @@
 
 
 %% Example:
+%% svid_credential_provider() :: #{
+%%   <<"audiences">> => list(string()),
+%%   <<"signingAlgorithm">> => list(any())
+%% }
+-type svid_credential_provider() :: #{binary() => any()}.
+
+
+%% Example:
 %% synchronization_configuration() :: #{
 %%   <<"fromUrl">> => from_url_synchronization_configuration()
 %% }
@@ -6469,7 +6548,8 @@
 %%   <<"protocolConfiguration">> => protocol_configuration(),
 %%   <<"requestHeaderConfiguration">> => list(),
 %%   <<"resourceConfigurations">> => list(resource_configuration()),
-%%   <<"roleArn">> := string()
+%%   <<"roleArn">> := string(),
+%%   <<"workloadIdentityTemplateArn">> => string()
 %% }
 -type update_agent_runtime_request() :: #{binary() => any()}.
 
@@ -6482,7 +6562,8 @@
 %%   <<"createdAt">> => non_neg_integer(),
 %%   <<"lastUpdatedAt">> => non_neg_integer(),
 %%   <<"status">> => list(any()),
-%%   <<"workloadIdentityDetails">> => workload_identity_details()
+%%   <<"workloadIdentityDetails">> => workload_identity_details(),
+%%   <<"workloadIdentityTemplateArn">> => string()
 %% }
 -type update_agent_runtime_response() :: #{binary() => any()}.
 
@@ -6677,7 +6758,8 @@
 %%   <<"protocolConfiguration">> => list(),
 %%   <<"protocolType">> => list(any()),
 %%   <<"roleArn">> := string(),
-%%   <<"wafConfiguration">> => waf_configuration()
+%%   <<"wafConfiguration">> => waf_configuration(),
+%%   <<"workloadIdentityTemplateArn">> => string()
 %% }
 -type update_gateway_request() :: #{binary() => any()}.
 
@@ -6706,7 +6788,8 @@
 %%   <<"updatedAt">> => non_neg_integer(),
 %%   <<"wafConfiguration">> => waf_configuration(),
 %%   <<"webAclArn">> => string(),
-%%   <<"workloadIdentityDetails">> => workload_identity_details()
+%%   <<"workloadIdentityDetails">> => workload_identity_details(),
+%%   <<"workloadIdentityTemplateArn">> => string()
 %% }
 -type update_gateway_response() :: #{binary() => any()}.
 
@@ -6968,7 +7051,8 @@
 
 %% Example:
 %% update_policy_engine_request() :: #{
-%%   <<"description">> => updated_description()
+%%   <<"description">> => updated_description(),
+%%   <<"policyInformationProviderConfiguration">> => map()
 %% }
 -type update_policy_engine_request() :: #{binary() => any()}.
 
@@ -6981,11 +7065,20 @@
 %%   <<"name">> => string(),
 %%   <<"policyEngineArn">> => string(),
 %%   <<"policyEngineId">> => string(),
+%%   <<"policyInformationProviderConfiguration">> => map(),
 %%   <<"status">> => list(any()),
 %%   <<"statusReasons">> => list(string()),
 %%   <<"updatedAt">> => non_neg_integer()
 %% }
 -type update_policy_engine_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% update_policy_information_provider_configuration() :: #{
+%%   <<"credentialProvider">> => list(),
+%%   <<"url">> => updated_policy_information_provider_url()
+%% }
+-type update_policy_information_provider_configuration() :: #{binary() => any()}.
 
 
 %% Example:
@@ -7209,6 +7302,20 @@
 %%   <<"tools">> => updated_tools_definition()
 %% }
 -type updated_mcp_descriptor_fields() :: #{binary() => any()}.
+
+
+%% Example:
+%% updated_policy_information_provider_configuration() :: #{
+%%   <<"providerConfiguration">> => update_policy_information_provider_configuration()
+%% }
+-type updated_policy_information_provider_configuration() :: #{binary() => any()}.
+
+
+%% Example:
+%% updated_policy_information_provider_url() :: #{
+%%   <<"optionalValue">> => string()
+%% }
+-type updated_policy_information_provider_url() :: #{binary() => any()}.
 
 
 %% Example:
@@ -7652,6 +7759,7 @@
     validation_exception() | 
     throttling_exception() | 
     service_quota_exceeded_exception() | 
+    resource_not_found_exception() | 
     internal_server_exception() | 
     conflict_exception() | 
     access_denied_exception().
@@ -8750,6 +8858,7 @@
 -type update_policy_engine_errors() ::
     validation_exception() | 
     throttling_exception() | 
+    service_quota_exceeded_exception() | 
     resource_not_found_exception() | 
     internal_server_exception() | 
     conflict_exception() | 

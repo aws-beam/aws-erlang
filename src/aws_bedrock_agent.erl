@@ -833,7 +833,9 @@
 %%   <<"name">> := string(),
 %%   <<"roleArn">> := string(),
 %%   <<"storageConfiguration">> => storage_configuration(),
-%%   <<"tags">> => map()
+%%   <<"tags">> => map(),
+%%   <<"trustedIdentitySources">> => list(list()),
+%%   <<"userContextModeForRetrieval">> => list(any())
 %% }
 -type create_knowledge_base_request() :: #{binary() => any()}.
 
@@ -1953,7 +1955,9 @@
 %%   <<"roleArn">> => string(),
 %%   <<"status">> => list(any()),
 %%   <<"storageConfiguration">> => storage_configuration(),
-%%   <<"updatedAt">> => non_neg_integer()
+%%   <<"trustedIdentitySources">> => list(list()),
+%%   <<"updatedAt">> => non_neg_integer(),
+%%   <<"userContextModeForRetrieval">> => list(any())
 %% }
 -type knowledge_base() :: #{binary() => any()}.
 
@@ -3630,7 +3634,9 @@
 %%   <<"metadataConfigurations">> => list(metadata_configuration()),
 %%   <<"name">> := string(),
 %%   <<"roleArn">> := string(),
-%%   <<"storageConfiguration">> => storage_configuration()
+%%   <<"storageConfiguration">> => storage_configuration(),
+%%   <<"trustedIdentitySources">> => list(list()),
+%%   <<"userContextModeForRetrieval">> => list(any())
 %% }
 -type update_knowledge_base_request() :: #{binary() => any()}.
 
