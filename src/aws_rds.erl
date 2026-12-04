@@ -56,7 +56,9 @@
 %% https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Using_the_Query_API.html.
 -module(aws_rds).
 
--export([add_role_to_db_cluster/2,
+-export([add_db_cluster_to_db_cluster_group/2,
+         add_db_cluster_to_db_cluster_group/3,
+         add_role_to_db_cluster/2,
          add_role_to_db_cluster/3,
          add_role_to_db_instance/2,
          add_role_to_db_instance/3,
@@ -86,14 +88,22 @@
          copy_option_group/3,
          create_blue_green_deployment/2,
          create_blue_green_deployment/3,
+         create_branch/2,
+         create_branch/3,
          create_custom_db_engine_version/2,
          create_custom_db_engine_version/3,
+         create_data_group/2,
+         create_data_group/3,
          create_db_capacity_reservation/2,
          create_db_capacity_reservation/3,
          create_db_cluster/2,
          create_db_cluster/3,
          create_db_cluster_endpoint/2,
          create_db_cluster_endpoint/3,
+         create_db_cluster_group/2,
+         create_db_cluster_group/3,
+         create_db_cluster_group_snapshot/2,
+         create_db_cluster_group_snapshot/3,
          create_db_cluster_parameter_group/2,
          create_db_cluster_parameter_group/3,
          create_db_cluster_snapshot/2,
@@ -128,14 +138,24 @@
          create_tenant_database/3,
          delete_blue_green_deployment/2,
          delete_blue_green_deployment/3,
+         delete_branch/2,
+         delete_branch/3,
          delete_custom_db_engine_version/2,
          delete_custom_db_engine_version/3,
+         delete_data_group/2,
+         delete_data_group/3,
          delete_db_cluster/2,
          delete_db_cluster/3,
          delete_db_cluster_automated_backup/2,
          delete_db_cluster_automated_backup/3,
          delete_db_cluster_endpoint/2,
          delete_db_cluster_endpoint/3,
+         delete_db_cluster_group/2,
+         delete_db_cluster_group/3,
+         delete_db_cluster_group_automated_backup/2,
+         delete_db_cluster_group_automated_backup/3,
+         delete_db_cluster_group_snapshot/2,
+         delete_db_cluster_group_snapshot/3,
          delete_db_cluster_parameter_group/2,
          delete_db_cluster_parameter_group/3,
          delete_db_cluster_snapshot/2,
@@ -174,8 +194,14 @@
          describe_account_attributes/3,
          describe_blue_green_deployments/2,
          describe_blue_green_deployments/3,
+         describe_branches/2,
+         describe_branches/3,
          describe_certificates/2,
          describe_certificates/3,
+         describe_data_group_restore_windows/2,
+         describe_data_group_restore_windows/3,
+         describe_data_groups/2,
+         describe_data_groups/3,
          describe_db_capacity_reservations/2,
          describe_db_capacity_reservations/3,
          describe_db_cluster_automated_backups/2,
@@ -184,12 +210,22 @@
          describe_db_cluster_backtracks/3,
          describe_db_cluster_endpoints/2,
          describe_db_cluster_endpoints/3,
+         describe_db_cluster_group_automated_backup_members/2,
+         describe_db_cluster_group_automated_backup_members/3,
+         describe_db_cluster_group_automated_backups/2,
+         describe_db_cluster_group_automated_backups/3,
+         describe_db_cluster_group_snapshots/2,
+         describe_db_cluster_group_snapshots/3,
+         describe_db_cluster_groups/2,
+         describe_db_cluster_groups/3,
          describe_db_cluster_parameter_groups/2,
          describe_db_cluster_parameter_groups/3,
          describe_db_cluster_parameters/2,
          describe_db_cluster_parameters/3,
          describe_db_cluster_snapshot_attributes/2,
          describe_db_cluster_snapshot_attributes/3,
+         describe_db_cluster_snapshot_data_groups/2,
+         describe_db_cluster_snapshot_data_groups/3,
          describe_db_cluster_snapshots/2,
          describe_db_cluster_snapshots/3,
          describe_db_clusters/2,
@@ -286,12 +322,16 @@
          modify_current_db_cluster_capacity/3,
          modify_custom_db_engine_version/2,
          modify_custom_db_engine_version/3,
+         modify_data_group/2,
+         modify_data_group/3,
          modify_db_capacity_reservation/2,
          modify_db_capacity_reservation/3,
          modify_db_cluster/2,
          modify_db_cluster/3,
          modify_db_cluster_endpoint/2,
          modify_db_cluster_endpoint/3,
+         modify_db_cluster_group/2,
+         modify_db_cluster_group/3,
          modify_db_cluster_parameter_group/2,
          modify_db_cluster_parameter_group/3,
          modify_db_cluster_snapshot_attribute/2,
@@ -326,6 +366,8 @@
          modify_option_group/3,
          modify_tenant_database/2,
          modify_tenant_database/3,
+         move_data_group/2,
+         move_data_group/3,
          promote_read_replica/2,
          promote_read_replica/3,
          promote_read_replica_db_cluster/2,
@@ -340,6 +382,8 @@
          reboot_db_shard_group/3,
          register_db_proxy_targets/2,
          register_db_proxy_targets/3,
+         remove_db_cluster_from_db_cluster_group/2,
+         remove_db_cluster_from_db_cluster_group/3,
          remove_from_global_cluster/2,
          remove_from_global_cluster/3,
          remove_role_from_db_cluster/2,
@@ -358,6 +402,10 @@
          restore_db_cluster_from_s3/3,
          restore_db_cluster_from_snapshot/2,
          restore_db_cluster_from_snapshot/3,
+         restore_db_cluster_group_from_snapshot/2,
+         restore_db_cluster_group_from_snapshot/3,
+         restore_db_cluster_group_to_point_in_time/2,
+         restore_db_cluster_group_to_point_in_time/3,
          restore_db_cluster_to_point_in_time/2,
          restore_db_cluster_to_point_in_time/3,
          restore_db_instance_from_db_snapshot/2,
@@ -366,6 +414,8 @@
          restore_db_instance_from_s3/3,
          restore_db_instance_to_point_in_time/2,
          restore_db_instance_to_point_in_time/3,
+         resync_integration/2,
+         resync_integration/3,
          revoke_db_security_group_ingress/2,
          revoke_db_security_group_ingress/3,
          start_activity_stream/2,
@@ -412,6 +462,14 @@
 %%   <<"Used">> => float()
 %% }
 -type account_quota() :: #{binary() => any()}.
+
+%% Example:
+%% add_db_cluster_to_db_cluster_group_message() :: #{
+%%   <<"DBClusterGroupIdentifier">> := string(),
+%%   <<"DBClusterGroupUpgradeWave">> => integer(),
+%%   <<"DBClusterIdentifier">> := string()
+%% }
+-type add_db_cluster_to_db_cluster_group_message() :: #{binary() => any()}.
 
 %% Example:
 %% add_role_to_db_cluster_message() :: #{
@@ -609,6 +667,57 @@
 %%   <<"Status">> => string()
 %% }
 -type blue_green_deployment_task() :: #{binary() => any()}.
+
+%% Example:
+%% branch() :: #{
+%%   <<"BranchArn">> => string(),
+%%   <<"BranchCreateTime">> => non_neg_integer(),
+%%   <<"BranchExpiryTime">> => non_neg_integer(),
+%%   <<"BranchName">> => string(),
+%%   <<"BranchResourceId">> => string(),
+%%   <<"DBClusterParameterGroup">> => string(),
+%%   <<"DBSubnetGroup">> => string(),
+%%   <<"Endpoint">> => string(),
+%%   <<"Engine">> => string(),
+%%   <<"EngineVersion">> => string(),
+%%   <<"HttpEndpointEnabled">> => boolean(),
+%%   <<"IAMDatabaseAuthenticationEnabled">> => boolean(),
+%%   <<"InternetAccessGatewayEnabled">> => boolean(),
+%%   <<"Port">> => integer(),
+%%   <<"RootArn">> => string(),
+%%   <<"ScalingConfiguration">> => branch_scaling_configuration(),
+%%   <<"SourceArn">> => string(),
+%%   <<"Status">> => list(any()),
+%%   <<"TagList">> => list(tag()),
+%%   <<"TtlSeconds">> => float(),
+%%   <<"VpcSecurityGroups">> => list(vpc_security_group_membership())
+%% }
+-type branch() :: #{binary() => any()}.
+
+%% Example:
+%% branch_already_exists_fault() :: #{
+%%   <<"message">> => string()
+%% }
+-type branch_already_exists_fault() :: #{binary() => any()}.
+
+%% Example:
+%% branch_not_found_fault() :: #{
+%%   <<"message">> => string()
+%% }
+-type branch_not_found_fault() :: #{binary() => any()}.
+
+%% Example:
+%% branch_quota_exceeded_fault() :: #{
+%%   <<"message">> => string()
+%% }
+-type branch_quota_exceeded_fault() :: #{binary() => any()}.
+
+%% Example:
+%% branch_scaling_configuration() :: #{
+%%   <<"MaxCapacity">> => float(),
+%%   <<"SecondsUntilAutoPause">> => integer()
+%% }
+-type branch_scaling_configuration() :: #{binary() => any()}.
 
 %% Example:
 %% cancel_db_capacity_reservation_request() :: #{
@@ -831,6 +940,23 @@
 -type create_blue_green_deployment_response() :: #{binary() => any()}.
 
 %% Example:
+%% create_branch_message() :: #{
+%%   <<"BranchName">> := string(),
+%%   <<"ScalingConfiguration">> => branch_scaling_configuration(),
+%%   <<"SourceBranchName">> => string(),
+%%   <<"SourceDBClusterIdentifier">> := string(),
+%%   <<"Tags">> => list(tag()),
+%%   <<"TtlSeconds">> => float()
+%% }
+-type create_branch_message() :: #{binary() => any()}.
+
+%% Example:
+%% create_branch_result() :: #{
+%%   <<"Branch">> => branch()
+%% }
+-type create_branch_result() :: #{binary() => any()}.
+
+%% Example:
 %% create_custom_db_engine_version_fault() :: #{
 %%   <<"message">> => string()
 %% }
@@ -852,6 +978,24 @@
 %%   <<"UseAwsProvidedLatestImage">> => boolean()
 %% }
 -type create_custom_db_engine_version_message() :: #{binary() => any()}.
+
+%% Example:
+%% create_data_group_message() :: #{
+%%   <<"AdditionalEncryptionContext">> => map(),
+%%   <<"DBClusterIdentifier">> := string(),
+%%   <<"DataGroupEndpointName">> => string(),
+%%   <<"DataGroupName">> := string(),
+%%   <<"EnableEndpoint">> => boolean(),
+%%   <<"KmsKeyId">> => string(),
+%%   <<"Tags">> => list(tag())
+%% }
+-type create_data_group_message() :: #{binary() => any()}.
+
+%% Example:
+%% create_data_group_result() :: #{
+%%   <<"DataGroup">> => data_group()
+%% }
+-type create_data_group_result() :: #{binary() => any()}.
 
 %% Example:
 %% create_db_capacity_reservation_request() :: #{
@@ -884,6 +1028,44 @@
 %%   <<"Tags">> => list(tag())
 %% }
 -type create_db_cluster_endpoint_message() :: #{binary() => any()}.
+
+%% Example:
+%% create_db_cluster_group_message() :: #{
+%%   <<"AdminUserPassword">> => string(),
+%%   <<"AdminUsername">> => string(),
+%%   <<"BackupRetentionPeriod">> => integer(),
+%%   <<"CopyTagsToSnapshot">> => boolean(),
+%%   <<"DBClusterGroupIdentifier">> := string(),
+%%   <<"DeletionProtection">> => boolean(),
+%%   <<"EnableRouting">> => boolean(),
+%%   <<"Engine">> := string(),
+%%   <<"PreferredBackupWindow">> => string(),
+%%   <<"PreferredMaintenanceWindow">> => string(),
+%%   <<"RoutingEndpointConfiguration">> => routing_endpoint_configuration(),
+%%   <<"TagSpecifications">> => list(tag_specification()),
+%%   <<"Tags">> => list(tag())
+%% }
+-type create_db_cluster_group_message() :: #{binary() => any()}.
+
+%% Example:
+%% create_db_cluster_group_result() :: #{
+%%   <<"DBClusterGroup">> => db_cluster_group()
+%% }
+-type create_db_cluster_group_result() :: #{binary() => any()}.
+
+%% Example:
+%% create_db_cluster_group_snapshot_message() :: #{
+%%   <<"DBClusterGroupIdentifier">> := string(),
+%%   <<"DBClusterGroupSnapshotIdentifier">> := string(),
+%%   <<"Tags">> => list(tag())
+%% }
+-type create_db_cluster_group_snapshot_message() :: #{binary() => any()}.
+
+%% Example:
+%% create_db_cluster_group_snapshot_result() :: #{
+%%   <<"DBClusterGroupSnapshot">> => db_cluster_group_snapshot()
+%% }
+-type create_db_cluster_group_snapshot_result() :: #{binary() => any()}.
 
 %% Example:
 %% create_db_cluster_message() :: #{
@@ -1281,6 +1463,7 @@
 %% create_integration_message() :: #{
 %%   <<"AdditionalEncryptionContext">> => map(),
 %%   <<"DataFilter">> => string(),
+%%   <<"DataRules">> => string(),
 %%   <<"Description">> => string(),
 %%   <<"IntegrationName">> := string(),
 %%   <<"KMSKeyId">> => string(),
@@ -1358,6 +1541,86 @@
 -type custom_db_engine_version_quota_exceeded_fault() :: #{binary() => any()}.
 
 %% Example:
+%% data_group() :: #{
+%%   <<"AdditionalEncryptionContext">> => map(),
+%%   <<"DBClusterIdentifier">> => string(),
+%%   <<"DataGroupArn">> => string(),
+%%   <<"DataGroupCreateTime">> => non_neg_integer(),
+%%   <<"DataGroupIdentifier">> => string(),
+%%   <<"DataGroupName">> => string(),
+%%   <<"Endpoint">> => string(),
+%%   <<"HostedZoneId">> => string(),
+%%   <<"KmsKeyId">> => string(),
+%%   <<"ReaderEndpoint">> => string(),
+%%   <<"Status">> => list(any()),
+%%   <<"StorageEncryptionType">> => list(any()),
+%%   <<"TagList">> => list(tag()),
+%%   <<"TargetDBClusterIdentifier">> => string()
+%% }
+-type data_group() :: #{binary() => any()}.
+
+%% Example:
+%% data_group_endpoint_already_exists_fault() :: #{
+%%   <<"message">> => string()
+%% }
+-type data_group_endpoint_already_exists_fault() :: #{binary() => any()}.
+
+%% Example:
+%% data_group_endpoint_name_required_fault() :: #{
+%%   <<"message">> => string()
+%% }
+-type data_group_endpoint_name_required_fault() :: #{binary() => any()}.
+
+%% Example:
+%% data_group_endpoint_quota_exceeded_fault() :: #{
+%%   <<"message">> => string()
+%% }
+-type data_group_endpoint_quota_exceeded_fault() :: #{binary() => any()}.
+
+%% Example:
+%% data_group_name_in_use_fault() :: #{
+%%   <<"message">> => string()
+%% }
+-type data_group_name_in_use_fault() :: #{binary() => any()}.
+
+%% Example:
+%% data_group_not_found_fault() :: #{
+%%   <<"message">> => string()
+%% }
+-type data_group_not_found_fault() :: #{binary() => any()}.
+
+%% Example:
+%% data_group_quota_exceeded_fault() :: #{
+%%   <<"message">> => string()
+%% }
+-type data_group_quota_exceeded_fault() :: #{binary() => any()}.
+
+%% Example:
+%% data_group_restore_configuration() :: #{
+%%   <<"AdditionalEncryptionContext">> => map(),
+%%   <<"DataGroupIdentifier">> => string(),
+%%   <<"KmsKeyId">> => string()
+%% }
+-type data_group_restore_configuration() :: #{binary() => any()}.
+
+%% Example:
+%% data_group_restore_window() :: #{
+%%   <<"AdditionalEncryptionContext">> => map(),
+%%   <<"DBClusterAutomatedBackupsArn">> => string(),
+%%   <<"DataGroupIdentifier">> => string(),
+%%   <<"KmsKeyId">> => string(),
+%%   <<"RestoreWindow">> => restore_window(),
+%%   <<"StorageEncryptionType">> => list(any())
+%% }
+-type data_group_restore_window() :: #{binary() => any()}.
+
+%% Example:
+%% data_group_restore_window_not_found_fault() :: #{
+%%   <<"message">> => string()
+%% }
+-type data_group_restore_window_not_found_fault() :: #{binary() => any()}.
+
+%% Example:
 %% db_capacity_reservation() :: #{
 %%   <<"AvailableCapacityPerAvailabilityZoneList">> => list(available_capacity_per_availability_zone()),
 %%   <<"CommitmentInfo">> => db_capacity_reservation_commitment_info(),
@@ -1424,8 +1687,11 @@
 %%   <<"ClusterScalabilityType">> => list(any()),
 %%   <<"CopyTagsToSnapshot">> => boolean(),
 %%   <<"CrossAccountClone">> => boolean(),
+%%   <<"CustomDataGroupPresent">> => boolean(),
 %%   <<"CustomEndpoints">> => list(string()),
 %%   <<"DBClusterArn">> => string(),
+%%   <<"DBClusterGroupIdentifier">> => string(),
+%%   <<"DBClusterGroupUpgradeWave">> => integer(),
 %%   <<"DBClusterIdentifier">> => string(),
 %%   <<"DBClusterInstanceClass">> => string(),
 %%   <<"DBClusterMembers">> => list(db_cluster_member()),
@@ -1433,6 +1699,7 @@
 %%   <<"DBClusterParameterGroup">> => string(),
 %%   <<"DBSubnetGroup">> => string(),
 %%   <<"DBSystemId">> => string(),
+%%   <<"DataGroupDomainIdentifier">> => string(),
 %%   <<"DatabaseInsightsMode">> => list(any()),
 %%   <<"DatabaseName">> => string(),
 %%   <<"DbClusterResourceId">> => string(),
@@ -1514,6 +1781,7 @@
 %%   <<"AwsBackupRecoveryPointArn">> => string(),
 %%   <<"BackupRetentionPeriod">> => integer(),
 %%   <<"ClusterCreateTime">> => non_neg_integer(),
+%%   <<"CustomDataGroupPresent">> => boolean(),
 %%   <<"DBClusterArn">> => string(),
 %%   <<"DBClusterAutomatedBackupsArn">> => string(),
 %%   <<"DBClusterIdentifier">> => string(),
@@ -1634,6 +1902,150 @@
 -type db_cluster_endpoint_quota_exceeded_fault() :: #{binary() => any()}.
 
 %% Example:
+%% db_cluster_group() :: #{
+%%   <<"AdminUsername">> => string(),
+%%   <<"BackupRetentionPeriod">> => integer(),
+%%   <<"CopyTagsToSnapshot">> => boolean(),
+%%   <<"DBClusterGroupArn">> => string(),
+%%   <<"DBClusterGroupCreateTime">> => non_neg_integer(),
+%%   <<"DBClusterGroupIdentifier">> => string(),
+%%   <<"DBClusterGroupMembers">> => list(db_cluster_group_member()),
+%%   <<"DBClusterGroupResourceId">> => string(),
+%%   <<"DeletionProtection">> => boolean(),
+%%   <<"EarliestRestorableTime">> => non_neg_integer(),
+%%   <<"Engine">> => string(),
+%%   <<"LatestRestorableTime">> => non_neg_integer(),
+%%   <<"MaxEngineVersion">> => string(),
+%%   <<"MinEngineVersion">> => string(),
+%%   <<"PendingModifiedValues">> => db_cluster_group_pending_modified_values(),
+%%   <<"PreferredBackupWindow">> => string(),
+%%   <<"PreferredMaintenanceWindow">> => string(),
+%%   <<"RoutingEnabled">> => boolean(),
+%%   <<"RoutingEndpointConfigurationInfo">> => routing_endpoint_configuration_info(),
+%%   <<"Status">> => list(any()),
+%%   <<"TagList">> => list(tag())
+%% }
+-type db_cluster_group() :: #{binary() => any()}.
+
+%% Example:
+%% db_cluster_group_already_exists_fault() :: #{
+%%   <<"message">> => string()
+%% }
+-type db_cluster_group_already_exists_fault() :: #{binary() => any()}.
+
+%% Example:
+%% db_cluster_group_automated_backup() :: #{
+%%   <<"BackupRetentionPeriod">> => integer(),
+%%   <<"DBClusterGroupArn">> => string(),
+%%   <<"DBClusterGroupAutomatedBackupArn">> => string(),
+%%   <<"DBClusterGroupCreateTime">> => non_neg_integer(),
+%%   <<"DBClusterGroupIdentifier">> => string(),
+%%   <<"DBClusterGroupResourceId">> => string(),
+%%   <<"Engine">> => list(any()),
+%%   <<"PreferredBackupWindow">> => string(),
+%%   <<"Region">> => string(),
+%%   <<"RestoreWindow">> => restore_window(),
+%%   <<"Status">> => list(any()),
+%%   <<"TagList">> => list(tag())
+%% }
+-type db_cluster_group_automated_backup() :: #{binary() => any()}.
+
+%% Example:
+%% db_cluster_group_automated_backup_member() :: #{
+%%   <<"DBClusterIdentifier">> => string(),
+%%   <<"DBClusterResourceId">> => string(),
+%%   <<"EnableIAMDatabaseAuthentication">> => boolean(),
+%%   <<"EngineVersion">> => string(),
+%%   <<"KmsKeyId">> => string(),
+%%   <<"MembershipInterval">> => membership_interval(),
+%%   <<"StorageEncryptionType">> => list(any())
+%% }
+-type db_cluster_group_automated_backup_member() :: #{binary() => any()}.
+
+%% Example:
+%% db_cluster_group_automated_backup_not_found_fault() :: #{
+%%   <<"message">> => string()
+%% }
+-type db_cluster_group_automated_backup_not_found_fault() :: #{binary() => any()}.
+
+%% Example:
+%% db_cluster_group_member() :: #{
+%%   <<"DBClusterArn">> => string()
+%% }
+-type db_cluster_group_member() :: #{binary() => any()}.
+
+%% Example:
+%% db_cluster_group_member_quota_exceeded_fault() :: #{
+%%   <<"message">> => string()
+%% }
+-type db_cluster_group_member_quota_exceeded_fault() :: #{binary() => any()}.
+
+%% Example:
+%% db_cluster_group_member_snapshot() :: #{
+%%   <<"DBClusterIdentifier">> => string(),
+%%   <<"DBClusterResourceId">> => string(),
+%%   <<"EngineVersion">> => string(),
+%%   <<"KmsKeyId">> => string(),
+%%   <<"StorageEncryptionType">> => list(any())
+%% }
+-type db_cluster_group_member_snapshot() :: #{binary() => any()}.
+
+%% Example:
+%% db_cluster_group_not_found_fault() :: #{
+%%   <<"message">> => string()
+%% }
+-type db_cluster_group_not_found_fault() :: #{binary() => any()}.
+
+%% Example:
+%% db_cluster_group_pending_modified_values() :: #{
+%%   <<"EngineVersion">> => string()
+%% }
+-type db_cluster_group_pending_modified_values() :: #{binary() => any()}.
+
+%% Example:
+%% db_cluster_group_quota_exceeded_fault() :: #{
+%%   <<"message">> => string()
+%% }
+-type db_cluster_group_quota_exceeded_fault() :: #{binary() => any()}.
+
+%% Example:
+%% db_cluster_group_snapshot() :: #{
+%%   <<"AdminUsername">> => string(),
+%%   <<"BackupRetentionPeriod">> => integer(),
+%%   <<"DBClusterGroupIdentifier">> => string(),
+%%   <<"DBClusterGroupMemberSnapshots">> => list(db_cluster_group_member_snapshot()),
+%%   <<"DBClusterGroupResourceId">> => string(),
+%%   <<"DBClusterGroupSnapshotArn">> => string(),
+%%   <<"DBClusterGroupSnapshotIdentifier">> => string(),
+%%   <<"Engine">> => list(any()),
+%%   <<"PreferredBackupWindow">> => string(),
+%%   <<"SnapshotCreateTime">> => non_neg_integer(),
+%%   <<"SnapshotDatabaseTime">> => non_neg_integer(),
+%%   <<"SnapshotType">> => list(any()),
+%%   <<"Status">> => list(any()),
+%%   <<"TagList">> => list(tag())
+%% }
+-type db_cluster_group_snapshot() :: #{binary() => any()}.
+
+%% Example:
+%% db_cluster_group_snapshot_already_exists_fault() :: #{
+%%   <<"message">> => string()
+%% }
+-type db_cluster_group_snapshot_already_exists_fault() :: #{binary() => any()}.
+
+%% Example:
+%% db_cluster_group_snapshot_not_found_fault() :: #{
+%%   <<"message">> => string()
+%% }
+-type db_cluster_group_snapshot_not_found_fault() :: #{binary() => any()}.
+
+%% Example:
+%% db_cluster_group_snapshot_quota_exceeded_fault() :: #{
+%%   <<"message">> => string()
+%% }
+-type db_cluster_group_snapshot_quota_exceeded_fault() :: #{binary() => any()}.
+
+%% Example:
 %% db_cluster_member() :: #{
 %%   <<"DBClusterParameterGroupStatus">> => string(),
 %%   <<"DBInstanceIdentifier">> => string(),
@@ -1735,6 +2147,7 @@
 %%   <<"AvailabilityZones">> => list(string()),
 %%   <<"BackupRetentionPeriod">> => integer(),
 %%   <<"ClusterCreateTime">> => non_neg_integer(),
+%%   <<"CustomDataGroupPresent">> => boolean(),
 %%   <<"DBClusterIdentifier">> => string(),
 %%   <<"DBClusterSnapshotArn">> => string(),
 %%   <<"DBClusterSnapshotIdentifier">> => string(),
@@ -1782,6 +2195,25 @@
 %%   <<"DBClusterSnapshotIdentifier">> => string()
 %% }
 -type db_cluster_snapshot_attributes_result() :: #{binary() => any()}.
+
+%% Example:
+%% db_cluster_snapshot_data_group() :: #{
+%%   <<"AdditionalEncryptionContext">> => map(),
+%%   <<"DBClusterIdentifier">> => string(),
+%%   <<"DBClusterSnapshotCreateTime">> => non_neg_integer(),
+%%   <<"DBClusterSnapshotIdentifier">> => string(),
+%%   <<"DataGroupIdentifier">> => string(),
+%%   <<"DataGroupName">> => string(),
+%%   <<"KmsKeyId">> => string(),
+%%   <<"StorageEncryptionType">> => list(any())
+%% }
+-type db_cluster_snapshot_data_group() :: #{binary() => any()}.
+
+%% Example:
+%% db_cluster_snapshot_data_group_not_found_fault() :: #{
+%%   <<"message">> => string()
+%% }
+-type db_cluster_snapshot_data_group_not_found_fault() :: #{binary() => any()}.
 
 %% Example:
 %% db_cluster_snapshot_message() :: #{
@@ -1835,6 +2267,8 @@
 %%   <<"SupportedTimezones">> => list(timezone()),
 %%   <<"SupportsBabelfish">> => boolean(),
 %%   <<"SupportsCertificateRotationWithoutRestart">> => boolean(),
+%%   <<"SupportsDBClusterGroup">> => boolean(),
+%%   <<"SupportsDataGroups">> => boolean(),
 %%   <<"SupportsGlobalDatabases">> => boolean(),
 %%   <<"SupportsIntegrations">> => boolean(),
 %%   <<"SupportsLimitlessDatabase">> => boolean(),
@@ -2570,11 +3004,36 @@
 -type delete_blue_green_deployment_response() :: #{binary() => any()}.
 
 %% Example:
+%% delete_branch_message() :: #{
+%%   <<"BranchName">> := string(),
+%%   <<"DBClusterIdentifier">> := string()
+%% }
+-type delete_branch_message() :: #{binary() => any()}.
+
+%% Example:
+%% delete_branch_result() :: #{
+%%   <<"Branch">> => branch()
+%% }
+-type delete_branch_result() :: #{binary() => any()}.
+
+%% Example:
 %% delete_custom_db_engine_version_message() :: #{
 %%   <<"Engine">> := string(),
 %%   <<"EngineVersion">> := string()
 %% }
 -type delete_custom_db_engine_version_message() :: #{binary() => any()}.
+
+%% Example:
+%% delete_data_group_message() :: #{
+%%   <<"DataGroupIdentifier">> := string()
+%% }
+-type delete_data_group_message() :: #{binary() => any()}.
+
+%% Example:
+%% delete_data_group_result() :: #{
+%%   <<"DataGroup">> => data_group()
+%% }
+-type delete_data_group_result() :: #{binary() => any()}.
 
 %% Example:
 %% delete_db_cluster_automated_backup_message() :: #{
@@ -2593,6 +3052,43 @@
 %%   <<"DBClusterEndpointIdentifier">> := string()
 %% }
 -type delete_db_cluster_endpoint_message() :: #{binary() => any()}.
+
+%% Example:
+%% delete_db_cluster_group_automated_backup_message() :: #{
+%%   <<"DBClusterGroupResourceId">> := string()
+%% }
+-type delete_db_cluster_group_automated_backup_message() :: #{binary() => any()}.
+
+%% Example:
+%% delete_db_cluster_group_automated_backup_result() :: #{
+%%   <<"DBClusterGroupAutomatedBackup">> => db_cluster_group_automated_backup()
+%% }
+-type delete_db_cluster_group_automated_backup_result() :: #{binary() => any()}.
+
+%% Example:
+%% delete_db_cluster_group_message() :: #{
+%%   <<"DBClusterGroupIdentifier">> := string(),
+%%   <<"DeleteAutomatedBackups">> => boolean()
+%% }
+-type delete_db_cluster_group_message() :: #{binary() => any()}.
+
+%% Example:
+%% delete_db_cluster_group_result() :: #{
+%%   <<"DBClusterGroup">> => db_cluster_group()
+%% }
+-type delete_db_cluster_group_result() :: #{binary() => any()}.
+
+%% Example:
+%% delete_db_cluster_group_snapshot_message() :: #{
+%%   <<"DBClusterGroupSnapshotIdentifier">> := string()
+%% }
+-type delete_db_cluster_group_snapshot_message() :: #{binary() => any()}.
+
+%% Example:
+%% delete_db_cluster_group_snapshot_result() :: #{
+%%   <<"DBClusterGroupSnapshot">> => db_cluster_group_snapshot()
+%% }
+-type delete_db_cluster_group_snapshot_result() :: #{binary() => any()}.
 
 %% Example:
 %% delete_db_cluster_message() :: #{
@@ -2805,6 +3301,23 @@
 -type describe_blue_green_deployments_response() :: #{binary() => any()}.
 
 %% Example:
+%% describe_branches_message() :: #{
+%%   <<"BranchName">> => string(),
+%%   <<"DBClusterIdentifier">> => string(),
+%%   <<"Filters">> => list(filter()),
+%%   <<"Marker">> => string(),
+%%   <<"MaxRecords">> => integer()
+%% }
+-type describe_branches_message() :: #{binary() => any()}.
+
+%% Example:
+%% describe_branches_response() :: #{
+%%   <<"Branches">> => list(branch()),
+%%   <<"Marker">> => string()
+%% }
+-type describe_branches_response() :: #{binary() => any()}.
+
+%% Example:
 %% describe_certificates_message() :: #{
 %%   <<"CertificateIdentifier">> => string(),
 %%   <<"Filters">> => list(filter()),
@@ -2812,6 +3325,40 @@
 %%   <<"MaxRecords">> => integer()
 %% }
 -type describe_certificates_message() :: #{binary() => any()}.
+
+%% Example:
+%% describe_data_group_restore_windows_message() :: #{
+%%   <<"DBClusterAutomatedBackupsArn">> => string(),
+%%   <<"DataGroupIdentifier">> => string(),
+%%   <<"Marker">> => string(),
+%%   <<"MaxRecords">> => integer(),
+%%   <<"RestoreToTime">> => non_neg_integer()
+%% }
+-type describe_data_group_restore_windows_message() :: #{binary() => any()}.
+
+%% Example:
+%% describe_data_group_restore_windows_response() :: #{
+%%   <<"DataGroupRestoreWindows">> => list(data_group_restore_window()),
+%%   <<"Marker">> => string()
+%% }
+-type describe_data_group_restore_windows_response() :: #{binary() => any()}.
+
+%% Example:
+%% describe_data_groups_message() :: #{
+%%   <<"DBClusterIdentifier">> => string(),
+%%   <<"DataGroupIdentifier">> => string(),
+%%   <<"Filters">> => list(filter()),
+%%   <<"Marker">> => string(),
+%%   <<"MaxRecords">> => integer()
+%% }
+-type describe_data_groups_message() :: #{binary() => any()}.
+
+%% Example:
+%% describe_data_groups_response() :: #{
+%%   <<"DataGroups">> => list(data_group()),
+%%   <<"Marker">> => string()
+%% }
+-type describe_data_groups_response() :: #{binary() => any()}.
 
 %% Example:
 %% describe_db_capacity_reservations_request() :: #{
@@ -2860,6 +3407,75 @@
 -type describe_db_cluster_endpoints_message() :: #{binary() => any()}.
 
 %% Example:
+%% describe_db_cluster_group_automated_backup_members_message() :: #{
+%%   <<"DBClusterGroupIdentifier">> => string(),
+%%   <<"DBClusterGroupResourceId">> => string(),
+%%   <<"DBClusterResourceId">> => string(),
+%%   <<"Marker">> => string(),
+%%   <<"MaxRecords">> => integer(),
+%%   <<"RestoreToTime">> => non_neg_integer()
+%% }
+-type describe_db_cluster_group_automated_backup_members_message() :: #{binary() => any()}.
+
+%% Example:
+%% describe_db_cluster_group_automated_backup_members_response() :: #{
+%%   <<"DBClusterGroupAutomatedBackupMembers">> => list(db_cluster_group_automated_backup_member()),
+%%   <<"Marker">> => string()
+%% }
+-type describe_db_cluster_group_automated_backup_members_response() :: #{binary() => any()}.
+
+%% Example:
+%% describe_db_cluster_group_automated_backups_message() :: #{
+%%   <<"DBClusterGroupIdentifier">> => string(),
+%%   <<"DBClusterGroupResourceId">> => string(),
+%%   <<"Filters">> => list(filter()),
+%%   <<"Marker">> => string(),
+%%   <<"MaxRecords">> => integer()
+%% }
+-type describe_db_cluster_group_automated_backups_message() :: #{binary() => any()}.
+
+%% Example:
+%% describe_db_cluster_group_automated_backups_response() :: #{
+%%   <<"DBClusterGroupAutomatedBackups">> => list(db_cluster_group_automated_backup()),
+%%   <<"Marker">> => string()
+%% }
+-type describe_db_cluster_group_automated_backups_response() :: #{binary() => any()}.
+
+%% Example:
+%% describe_db_cluster_group_snapshots_message() :: #{
+%%   <<"DBClusterGroupIdentifier">> => string(),
+%%   <<"DBClusterGroupSnapshotIdentifier">> => string(),
+%%   <<"Filters">> => list(filter()),
+%%   <<"Marker">> => string(),
+%%   <<"MaxRecords">> => integer(),
+%%   <<"SnapshotType">> => list(any())
+%% }
+-type describe_db_cluster_group_snapshots_message() :: #{binary() => any()}.
+
+%% Example:
+%% describe_db_cluster_group_snapshots_response() :: #{
+%%   <<"DBClusterGroupSnapshots">> => list(db_cluster_group_snapshot()),
+%%   <<"Marker">> => string()
+%% }
+-type describe_db_cluster_group_snapshots_response() :: #{binary() => any()}.
+
+%% Example:
+%% describe_db_cluster_groups_message() :: #{
+%%   <<"DBClusterGroupIdentifier">> => string(),
+%%   <<"Filters">> => list(filter()),
+%%   <<"Marker">> => string(),
+%%   <<"MaxRecords">> => integer()
+%% }
+-type describe_db_cluster_groups_message() :: #{binary() => any()}.
+
+%% Example:
+%% describe_db_cluster_groups_response() :: #{
+%%   <<"DBClusterGroups">> => list(db_cluster_group()),
+%%   <<"Marker">> => string()
+%% }
+-type describe_db_cluster_groups_response() :: #{binary() => any()}.
+
+%% Example:
 %% describe_db_cluster_parameter_groups_message() :: #{
 %%   <<"DBClusterParameterGroupName">> => string(),
 %%   <<"Filters">> => list(filter()),
@@ -2889,6 +3505,22 @@
 %%   <<"DBClusterSnapshotAttributesResult">> => db_cluster_snapshot_attributes_result()
 %% }
 -type describe_db_cluster_snapshot_attributes_result() :: #{binary() => any()}.
+
+%% Example:
+%% describe_db_cluster_snapshot_data_groups_message() :: #{
+%%   <<"DBClusterSnapshotIdentifier">> => string(),
+%%   <<"DataGroupIdentifier">> => string(),
+%%   <<"Marker">> => string(),
+%%   <<"MaxRecords">> => integer()
+%% }
+-type describe_db_cluster_snapshot_data_groups_message() :: #{binary() => any()}.
+
+%% Example:
+%% describe_db_cluster_snapshot_data_groups_response() :: #{
+%%   <<"DBClusterSnapshotDataGroups">> => list(db_cluster_snapshot_data_group()),
+%%   <<"Marker">> => string()
+%% }
+-type describe_db_cluster_snapshot_data_groups_response() :: #{binary() => any()}.
 
 %% Example:
 %% describe_db_cluster_snapshots_message() :: #{
@@ -3703,6 +4335,12 @@
 -type insufficient_available_ips_in_subnet_fault() :: #{binary() => any()}.
 
 %% Example:
+%% insufficient_capacity_fault() :: #{
+%%   <<"message">> => string()
+%% }
+-type insufficient_capacity_fault() :: #{binary() => any()}.
+
+%% Example:
 %% insufficient_db_cluster_capacity_fault() :: #{
 %%   <<"message">> => string()
 %% }
@@ -3725,12 +4363,16 @@
 %%   <<"AdditionalEncryptionContext">> => map(),
 %%   <<"CreateTime">> => non_neg_integer(),
 %%   <<"DataFilter">> => string(),
+%%   <<"DataRules">> => string(),
 %%   <<"Description">> => string(),
+%%   <<"ErrorMessage">> => string(),
 %%   <<"Errors">> => list(integration_error()),
 %%   <<"IntegrationArn">> => string(),
+%%   <<"IntegrationCreateTime">> => non_neg_integer(),
 %%   <<"IntegrationName">> => string(),
 %%   <<"KMSKeyId">> => string(),
 %%   <<"SourceArn">> => string(),
+%%   <<"Statistics">> => integration_statistics(),
 %%   <<"Status">> => list(any()),
 %%   <<"Tags">> => list(tag()),
 %%   <<"TargetArn">> => string()
@@ -3769,16 +4411,43 @@
 -type integration_quota_exceeded_fault() :: #{binary() => any()}.
 
 %% Example:
+%% integration_statistics() :: #{
+%%   <<"ReplicationLagMilliseconds">> => float(),
+%%   <<"TablesDropped">> => float(),
+%%   <<"TablesErrored">> => float(),
+%%   <<"TablesReplicating">> => float()
+%% }
+-type integration_statistics() :: #{binary() => any()}.
+
+%% Example:
 %% invalid_blue_green_deployment_state_fault() :: #{
 %%   <<"message">> => string()
 %% }
 -type invalid_blue_green_deployment_state_fault() :: #{binary() => any()}.
 
 %% Example:
+%% invalid_branch_source_fault() :: #{
+%%   <<"message">> => string()
+%% }
+-type invalid_branch_source_fault() :: #{binary() => any()}.
+
+%% Example:
+%% invalid_branch_state_fault() :: #{
+%%   <<"message">> => string()
+%% }
+-type invalid_branch_state_fault() :: #{binary() => any()}.
+
+%% Example:
 %% invalid_custom_db_engine_version_state_fault() :: #{
 %%   <<"message">> => string()
 %% }
 -type invalid_custom_db_engine_version_state_fault() :: #{binary() => any()}.
+
+%% Example:
+%% invalid_data_group_state_fault() :: #{
+%%   <<"message">> => string()
+%% }
+-type invalid_data_group_state_fault() :: #{binary() => any()}.
 
 %% Example:
 %% invalid_db_capacity_reservation_state_fault() :: #{
@@ -3803,6 +4472,24 @@
 %%   <<"message">> => string()
 %% }
 -type invalid_db_cluster_endpoint_state_fault() :: #{binary() => any()}.
+
+%% Example:
+%% invalid_db_cluster_group_automated_backup_state_fault() :: #{
+%%   <<"message">> => string()
+%% }
+-type invalid_db_cluster_group_automated_backup_state_fault() :: #{binary() => any()}.
+
+%% Example:
+%% invalid_db_cluster_group_snapshot_state_fault() :: #{
+%%   <<"message">> => string()
+%% }
+-type invalid_db_cluster_group_snapshot_state_fault() :: #{binary() => any()}.
+
+%% Example:
+%% invalid_db_cluster_group_state_fault() :: #{
+%%   <<"message">> => string()
+%% }
+-type invalid_db_cluster_group_state_fault() :: #{binary() => any()}.
 
 %% Example:
 %% invalid_db_cluster_snapshot_state_fault() :: #{
@@ -4002,6 +4689,33 @@
 -type max_db_shard_group_limit_reached() :: #{binary() => any()}.
 
 %% Example:
+%% member_cluster_override() :: #{
+%%   <<"DBClusterIdentifier">> => string(),
+%%   <<"ProvisioningConfiguration">> => member_cluster_provisioning_configuration(),
+%%   <<"SourceDBClusterResourceId">> => string()
+%% }
+-type member_cluster_override() :: #{binary() => any()}.
+
+%% Example:
+%% member_cluster_provisioning_configuration() :: #{
+%%   <<"CopyTagsToSnapshot">> => boolean(),
+%%   <<"DBSubnetGroupName">> => string(),
+%%   <<"DeletionProtection">> => boolean(),
+%%   <<"EngineLifecycleSupport">> => string(),
+%%   <<"KmsKeyId">> => string(),
+%%   <<"TagSpecifications">> => list(tag_specification()),
+%%   <<"Tags">> => list(tag())
+%% }
+-type member_cluster_provisioning_configuration() :: #{binary() => any()}.
+
+%% Example:
+%% membership_interval() :: #{
+%%   <<"End">> => non_neg_integer(),
+%%   <<"Start">> => non_neg_integer()
+%% }
+-type membership_interval() :: #{binary() => any()}.
+
+%% Example:
 %% metric() :: #{
 %%   <<"MetricQuery">> => metric_query(),
 %%   <<"Name">> => string(),
@@ -4092,6 +4806,20 @@
 -type modify_custom_db_engine_version_message() :: #{binary() => any()}.
 
 %% Example:
+%% modify_data_group_message() :: #{
+%%   <<"DataGroupEndpointName">> => string(),
+%%   <<"DataGroupIdentifier">> := string(),
+%%   <<"EnableEndpoint">> => boolean()
+%% }
+-type modify_data_group_message() :: #{binary() => any()}.
+
+%% Example:
+%% modify_data_group_result() :: #{
+%%   <<"DataGroup">> => data_group()
+%% }
+-type modify_data_group_result() :: #{binary() => any()}.
+
+%% Example:
 %% modify_db_capacity_reservation_request() :: #{
 %%   <<"CapacityPerAvailabilityZone">> => integer(),
 %%   <<"DBCapacityReservationIdentifier">> := string(),
@@ -4116,6 +4844,29 @@
 -type modify_db_cluster_endpoint_message() :: #{binary() => any()}.
 
 %% Example:
+%% modify_db_cluster_group_message() :: #{
+%%   <<"AdminUserPassword">> => string(),
+%%   <<"AdminUsername">> => string(),
+%%   <<"ApplyImmediately">> => boolean(),
+%%   <<"BackupRetentionPeriod">> => integer(),
+%%   <<"CopyTagsToSnapshot">> => boolean(),
+%%   <<"DBClusterGroupIdentifier">> := string(),
+%%   <<"DeletionProtection">> => boolean(),
+%%   <<"EnableRouting">> => boolean(),
+%%   <<"EngineVersion">> => string(),
+%%   <<"PreferredBackupWindow">> => string(),
+%%   <<"PreferredMaintenanceWindow">> => string(),
+%%   <<"RoutingEndpointConfiguration">> => routing_endpoint_configuration()
+%% }
+-type modify_db_cluster_group_message() :: #{binary() => any()}.
+
+%% Example:
+%% modify_db_cluster_group_result() :: #{
+%%   <<"DBClusterGroup">> => db_cluster_group()
+%% }
+-type modify_db_cluster_group_result() :: #{binary() => any()}.
+
+%% Example:
 %% modify_db_cluster_message() :: #{
 %%   <<"AllocatedStorage">> => integer(),
 %%   <<"AllowEngineModeChange">> => boolean(),
@@ -4128,6 +4879,7 @@
 %%   <<"CACertificateIdentifier">> => string(),
 %%   <<"CloudwatchLogsExportConfiguration">> => cloudwatch_logs_export_configuration(),
 %%   <<"CopyTagsToSnapshot">> => boolean(),
+%%   <<"DBClusterGroupUpgradeWave">> => integer(),
 %%   <<"DBClusterIdentifier">> := string(),
 %%   <<"DBClusterInstanceClass">> => string(),
 %%   <<"DBClusterParameterGroupName">> => string(),
@@ -4428,6 +5180,7 @@
 %% Example:
 %% modify_integration_message() :: #{
 %%   <<"DataFilter">> => string(),
+%%   <<"DataRules">> => string(),
 %%   <<"Description">> => string(),
 %%   <<"IntegrationIdentifier">> := string(),
 %%   <<"IntegrationName">> => string()
@@ -4466,6 +5219,20 @@
 %%   <<"TenantDatabase">> => tenant_database()
 %% }
 -type modify_tenant_database_result() :: #{binary() => any()}.
+
+%% Example:
+%% move_data_group_message() :: #{
+%%   <<"DataGroupIdentifier">> := string(),
+%%   <<"MoveOperation">> := list(any()),
+%%   <<"TargetDBClusterIdentifier">> => string()
+%% }
+-type move_data_group_message() :: #{binary() => any()}.
+
+%% Example:
+%% move_data_group_result() :: #{
+%%   <<"DataGroup">> => data_group()
+%% }
+-type move_data_group_result() :: #{binary() => any()}.
 
 %% Example:
 %% network_type_not_supported() :: #{
@@ -4640,6 +5407,7 @@
 %%   <<"SupportedNetworkTypes">> => list(string()),
 %%   <<"SupportsAdditionalStorageVolumes">> => boolean(),
 %%   <<"SupportsClusters">> => boolean(),
+%%   <<"SupportsDBClusterGroup">> => boolean(),
 %%   <<"SupportsDedicatedLogVolume">> => boolean(),
 %%   <<"SupportsEnhancedMonitoring">> => boolean(),
 %%   <<"SupportsGlobalDatabases">> => boolean(),
@@ -4934,6 +5702,13 @@
 -type register_db_proxy_targets_response() :: #{binary() => any()}.
 
 %% Example:
+%% remove_db_cluster_from_db_cluster_group_message() :: #{
+%%   <<"DBClusterGroupIdentifier">> := string(),
+%%   <<"DBClusterIdentifier">> := string()
+%% }
+-type remove_db_cluster_from_db_cluster_group_message() :: #{binary() => any()}.
+
+%% Example:
 %% remove_from_global_cluster_message() :: #{
 %%   <<"DbClusterIdentifier">> := string(),
 %%   <<"GlobalClusterIdentifier">> := string()
@@ -5146,6 +5921,7 @@
 %%   <<"DBClusterInstanceClass">> => string(),
 %%   <<"DBClusterParameterGroupName">> => string(),
 %%   <<"DBSubnetGroupName">> => string(),
+%%   <<"DataGroupRestoreConfigurations">> => list(data_group_restore_configuration()),
 %%   <<"DatabaseName">> => string(),
 %%   <<"DeletionProtection">> => boolean(),
 %%   <<"Domain">> => string(),
@@ -5188,6 +5964,61 @@
 -type restore_db_cluster_from_snapshot_result() :: #{binary() => any()}.
 
 %% Example:
+%% restore_db_cluster_group_from_snapshot_message() :: #{
+%%   <<"AdminUserPassword">> => string(),
+%%   <<"AdminUsername">> => string(),
+%%   <<"BackupRetentionPeriod">> => integer(),
+%%   <<"CopyTagsToSnapshot">> => boolean(),
+%%   <<"DBClusterGroupIdentifier">> := string(),
+%%   <<"DBClusterGroupSnapshotIdentifier">> := string(),
+%%   <<"DeletionProtection">> => boolean(),
+%%   <<"EnableRouting">> => boolean(),
+%%   <<"MemberClusterOverrides">> => list(member_cluster_override()),
+%%   <<"MemberClusterProvisioningConfiguration">> => member_cluster_provisioning_configuration(),
+%%   <<"PreferredBackupWindow">> => string(),
+%%   <<"PreferredMaintenanceWindow">> => string(),
+%%   <<"RoutingEndpointConfiguration">> => routing_endpoint_configuration(),
+%%   <<"TagSpecifications">> => list(tag_specification()),
+%%   <<"Tags">> => list(tag())
+%% }
+-type restore_db_cluster_group_from_snapshot_message() :: #{binary() => any()}.
+
+%% Example:
+%% restore_db_cluster_group_from_snapshot_result() :: #{
+%%   <<"DBClusterGroup">> => db_cluster_group()
+%% }
+-type restore_db_cluster_group_from_snapshot_result() :: #{binary() => any()}.
+
+%% Example:
+%% restore_db_cluster_group_to_point_in_time_message() :: #{
+%%   <<"AdminUserPassword">> => string(),
+%%   <<"AdminUsername">> => string(),
+%%   <<"BackupRetentionPeriod">> => integer(),
+%%   <<"CopyTagsToSnapshot">> => boolean(),
+%%   <<"DBClusterGroupIdentifier">> := string(),
+%%   <<"DeletionProtection">> => boolean(),
+%%   <<"EnableRouting">> => boolean(),
+%%   <<"MemberClusterOverrides">> => list(member_cluster_override()),
+%%   <<"MemberClusterProvisioningConfiguration">> => member_cluster_provisioning_configuration(),
+%%   <<"PreferredBackupWindow">> => string(),
+%%   <<"PreferredMaintenanceWindow">> => string(),
+%%   <<"RestoreToTime">> => non_neg_integer(),
+%%   <<"RoutingEndpointConfiguration">> => routing_endpoint_configuration(),
+%%   <<"SourceDBClusterGroupIdentifier">> => string(),
+%%   <<"SourceDBClusterGroupResourceId">> => string(),
+%%   <<"TagSpecifications">> => list(tag_specification()),
+%%   <<"Tags">> => list(tag()),
+%%   <<"UseLatestRestorableTime">> => boolean()
+%% }
+-type restore_db_cluster_group_to_point_in_time_message() :: #{binary() => any()}.
+
+%% Example:
+%% restore_db_cluster_group_to_point_in_time_result() :: #{
+%%   <<"DBClusterGroup">> => db_cluster_group()
+%% }
+-type restore_db_cluster_group_to_point_in_time_result() :: #{binary() => any()}.
+
+%% Example:
 %% restore_db_cluster_to_point_in_time_message() :: #{
 %%   <<"AssociatedRoles">> => list(db_cluster_associated_role()),
 %%   <<"BacktrackWindow">> => float(),
@@ -5197,6 +6028,7 @@
 %%   <<"DBClusterInstanceClass">> => string(),
 %%   <<"DBClusterParameterGroupName">> => string(),
 %%   <<"DBSubnetGroupName">> => string(),
+%%   <<"DataGroupRestoreConfigurations">> => list(data_group_restore_configuration()),
 %%   <<"DeletionProtection">> => boolean(),
 %%   <<"Domain">> => string(),
 %%   <<"DomainIAMRoleName">> => string(),
@@ -5437,6 +6269,14 @@
 -type restore_window() :: #{binary() => any()}.
 
 %% Example:
+%% resync_integration_message() :: #{
+%%   <<"FullResync">> => boolean(),
+%%   <<"IntegrationIdentifier">> := string(),
+%%   <<"Tables">> => list(string())
+%% }
+-type resync_integration_message() :: #{binary() => any()}.
+
+%% Example:
 %% revoke_db_security_group_ingress_message() :: #{
 %%   <<"CIDRIP">> => string(),
 %%   <<"DBSecurityGroupName">> := string(),
@@ -5451,6 +6291,29 @@
 %%   <<"DBSecurityGroup">> => db_security_group()
 %% }
 -type revoke_db_security_group_ingress_result() :: #{binary() => any()}.
+
+%% Example:
+%% routing_endpoint_configuration() :: #{
+%%   <<"NetworkType">> => list(any()),
+%%   <<"Parameters">> => map(),
+%%   <<"VpcSecurityGroupIds">> => list(string()),
+%%   <<"VpcSubnetIds">> => list(string())
+%% }
+-type routing_endpoint_configuration() :: #{binary() => any()}.
+
+%% Example:
+%% routing_endpoint_configuration_info() :: #{
+%%   <<"Endpoint">> => string(),
+%%   <<"NetworkType">> => list(any()),
+%%   <<"Parameters">> => map(),
+%%   <<"Port">> => integer(),
+%%   <<"ReaderEndpoint">> => string(),
+%%   <<"Status">> => list(any()),
+%%   <<"VpcId">> => string(),
+%%   <<"VpcSecurityGroupIds">> => list(string()),
+%%   <<"VpcSubnetIds">> => list(string())
+%% }
+-type routing_endpoint_configuration_info() :: #{binary() => any()}.
 
 %% Example:
 %% s_n_s_invalid_topic_fault() :: #{
@@ -5924,6 +6787,7 @@
 %%   <<"IsMajorVersionUpgrade">> => boolean(),
 %%   <<"SupportedEngineModes">> => list(string()),
 %%   <<"SupportsBabelfish">> => boolean(),
+%%   <<"SupportsDataGroups">> => boolean(),
 %%   <<"SupportsGlobalDatabases">> => boolean(),
 %%   <<"SupportsIntegrations">> => boolean(),
 %%   <<"SupportsLimitlessDatabase">> => boolean(),
@@ -6002,6 +6866,13 @@
 %% }
 -type vpc_security_group_membership() :: #{binary() => any()}.
 
+-type add_db_cluster_to_db_cluster_group_errors() ::
+    invalid_db_cluster_state_fault() | 
+    invalid_db_cluster_group_state_fault() | 
+    db_cluster_not_found_fault() | 
+    db_cluster_group_not_found_fault() | 
+    db_cluster_group_member_quota_exceeded_fault().
+
 -type add_role_to_db_cluster_errors() ::
     invalid_db_cluster_state_fault() | 
     db_cluster_role_quota_exceeded_fault() | 
@@ -6032,13 +6903,19 @@
     db_proxy_endpoint_not_found_fault() | 
     db_instance_not_found_fault() | 
     db_cluster_not_found_fault() | 
+    db_cluster_group_snapshot_not_found_fault() | 
+    db_cluster_group_not_found_fault() | 
+    db_cluster_group_automated_backup_not_found_fault() | 
     db_capacity_reservation_not_found_fault() | 
+    data_group_not_found_fault() | 
+    branch_not_found_fault() | 
     blue_green_deployment_not_found_fault().
 
 -type apply_pending_maintenance_action_errors() ::
     resource_not_found_fault() | 
     invalid_db_instance_state_fault() | 
-    invalid_db_cluster_state_fault().
+    invalid_db_cluster_state_fault() | 
+    invalid_db_cluster_group_state_fault().
 
 -type authorize_db_security_group_ingress_errors() ::
     invalid_db_security_group_state_fault() | 
@@ -6103,6 +6980,17 @@
     db_cluster_not_found_fault() | 
     blue_green_deployment_already_exists_fault().
 
+-type create_branch_errors() ::
+    invalid_vpc_network_state_fault() | 
+    invalid_db_cluster_state_fault() | 
+    invalid_branch_state_fault() | 
+    invalid_branch_source_fault() | 
+    insufficient_capacity_fault() | 
+    db_cluster_not_found_fault() | 
+    branch_quota_exceeded_fault() | 
+    branch_not_found_fault() | 
+    branch_already_exists_fault().
+
 -type create_custom_db_engine_version_errors() ::
     kms_key_not_accessible_fault() | 
     invalid_custom_db_engine_version_state_fault() | 
@@ -6111,6 +6999,16 @@
     custom_db_engine_version_not_found_fault() | 
     custom_db_engine_version_already_exists_fault() | 
     create_custom_db_engine_version_fault().
+
+-type create_data_group_errors() ::
+    kms_key_not_accessible_fault() | 
+    invalid_db_cluster_state_fault() | 
+    db_cluster_not_found_fault() | 
+    data_group_quota_exceeded_fault() | 
+    data_group_name_in_use_fault() | 
+    data_group_endpoint_quota_exceeded_fault() | 
+    data_group_endpoint_name_required_fault() | 
+    data_group_endpoint_already_exists_fault().
 
 -type create_db_capacity_reservation_errors() ::
     insufficient_db_instance_capacity_fault() | 
@@ -6152,6 +7050,18 @@
     db_cluster_not_found_fault() | 
     db_cluster_endpoint_quota_exceeded_fault() | 
     db_cluster_endpoint_already_exists_fault().
+
+-type create_db_cluster_group_errors() ::
+    invalid_subnet() | 
+    insufficient_available_ips_in_subnet_fault() | 
+    db_cluster_group_quota_exceeded_fault() | 
+    db_cluster_group_already_exists_fault().
+
+-type create_db_cluster_group_snapshot_errors() ::
+    invalid_db_cluster_group_state_fault() | 
+    db_cluster_group_snapshot_quota_exceeded_fault() | 
+    db_cluster_group_snapshot_already_exists_fault() | 
+    db_cluster_group_not_found_fault().
 
 -type create_db_cluster_parameter_group_errors() ::
     db_parameter_group_quota_exceeded_fault() | 
@@ -6303,9 +7213,19 @@
     invalid_blue_green_deployment_state_fault() | 
     blue_green_deployment_not_found_fault().
 
+-type delete_branch_errors() ::
+    invalid_branch_state_fault() | 
+    db_cluster_not_found_fault() | 
+    branch_not_found_fault().
+
 -type delete_custom_db_engine_version_errors() ::
     invalid_custom_db_engine_version_state_fault() | 
     custom_db_engine_version_not_found_fault().
+
+-type delete_data_group_errors() ::
+    invalid_db_cluster_state_fault() | 
+    invalid_data_group_state_fault() | 
+    data_group_not_found_fault().
 
 -type delete_db_cluster_errors() ::
     snapshot_quota_exceeded_fault() | 
@@ -6325,6 +7245,18 @@
     invalid_db_cluster_state_fault() | 
     invalid_db_cluster_endpoint_state_fault() | 
     db_cluster_endpoint_not_found_fault().
+
+-type delete_db_cluster_group_errors() ::
+    invalid_db_cluster_group_state_fault() | 
+    db_cluster_group_not_found_fault().
+
+-type delete_db_cluster_group_automated_backup_errors() ::
+    invalid_db_cluster_group_automated_backup_state_fault() | 
+    db_cluster_group_automated_backup_not_found_fault().
+
+-type delete_db_cluster_group_snapshot_errors() ::
+    invalid_db_cluster_group_snapshot_state_fault() | 
+    db_cluster_group_snapshot_not_found_fault().
 
 -type delete_db_cluster_parameter_group_errors() ::
     invalid_db_parameter_group_state_fault() | 
@@ -6409,8 +7341,20 @@
 -type describe_blue_green_deployments_errors() ::
     blue_green_deployment_not_found_fault().
 
+-type describe_branches_errors() ::
+    db_cluster_not_found_fault() | 
+    branch_not_found_fault().
+
 -type describe_certificates_errors() ::
     certificate_not_found_fault().
+
+-type describe_data_group_restore_windows_errors() ::
+    db_cluster_automated_backup_not_found_fault() | 
+    data_group_restore_window_not_found_fault().
+
+-type describe_data_groups_errors() ::
+    db_cluster_not_found_fault() | 
+    data_group_not_found_fault().
 
 -type describe_db_capacity_reservations_errors() ::
     db_capacity_reservation_not_found_fault().
@@ -6425,6 +7369,18 @@
 -type describe_db_cluster_endpoints_errors() ::
     db_cluster_not_found_fault().
 
+-type describe_db_cluster_group_automated_backup_members_errors() ::
+    db_cluster_group_automated_backup_not_found_fault().
+
+-type describe_db_cluster_group_automated_backups_errors() ::
+    db_cluster_group_automated_backup_not_found_fault().
+
+-type describe_db_cluster_group_snapshots_errors() ::
+    db_cluster_group_snapshot_not_found_fault().
+
+-type describe_db_cluster_groups_errors() ::
+    db_cluster_group_not_found_fault().
+
 -type describe_db_cluster_parameter_groups_errors() ::
     db_parameter_group_not_found_fault().
 
@@ -6433,6 +7389,10 @@
 
 -type describe_db_cluster_snapshot_attributes_errors() ::
     db_cluster_snapshot_not_found_fault().
+
+-type describe_db_cluster_snapshot_data_groups_errors() ::
+    db_cluster_snapshot_not_found_fault() | 
+    db_cluster_snapshot_data_group_not_found_fault().
 
 -type describe_db_cluster_snapshots_errors() ::
     db_cluster_snapshot_not_found_fault().
@@ -6559,7 +7519,12 @@
     db_proxy_endpoint_not_found_fault() | 
     db_instance_not_found_fault() | 
     db_cluster_not_found_fault() | 
+    db_cluster_group_snapshot_not_found_fault() | 
+    db_cluster_group_not_found_fault() | 
+    db_cluster_group_automated_backup_not_found_fault() | 
     db_capacity_reservation_not_found_fault() | 
+    data_group_not_found_fault() | 
+    branch_not_found_fault() | 
     blue_green_deployment_not_found_fault().
 
 -type modify_activity_stream_errors() ::
@@ -6578,6 +7543,15 @@
 -type modify_custom_db_engine_version_errors() ::
     invalid_custom_db_engine_version_state_fault() | 
     custom_db_engine_version_not_found_fault().
+
+-type modify_data_group_errors() ::
+    invalid_db_cluster_state_fault() | 
+    invalid_data_group_state_fault() | 
+    db_cluster_not_found_fault() | 
+    data_group_not_found_fault() | 
+    data_group_endpoint_quota_exceeded_fault() | 
+    data_group_endpoint_name_required_fault() | 
+    data_group_endpoint_already_exists_fault().
 
 -type modify_db_capacity_reservation_errors() ::
     invalid_db_capacity_reservation_state_fault() | 
@@ -6614,6 +7588,13 @@
     invalid_db_cluster_endpoint_state_fault() | 
     db_instance_not_found_fault() | 
     db_cluster_endpoint_not_found_fault().
+
+-type modify_db_cluster_group_errors() ::
+    invalid_subnet() | 
+    invalid_db_cluster_group_state_fault() | 
+    insufficient_available_ips_in_subnet_fault() | 
+    db_cluster_group_not_found_fault() | 
+    db_cluster_group_already_exists_fault().
 
 -type modify_db_cluster_parameter_group_errors() ::
     invalid_db_parameter_group_state_fault() | 
@@ -6724,6 +7705,16 @@
     invalid_db_instance_state_fault() | 
     db_instance_not_found_fault().
 
+-type move_data_group_errors() ::
+    kms_key_not_accessible_fault() | 
+    invalid_db_cluster_state_fault() | 
+    invalid_data_group_state_fault() | 
+    db_cluster_not_found_fault() | 
+    data_group_quota_exceeded_fault() | 
+    data_group_not_found_fault() | 
+    data_group_name_in_use_fault() | 
+    data_group_endpoint_quota_exceeded_fault().
+
 -type promote_read_replica_errors() ::
     invalid_db_instance_state_fault() | 
     db_instance_not_found_fault().
@@ -6762,6 +7753,12 @@
     db_instance_not_found_fault() | 
     db_cluster_not_found_fault().
 
+-type remove_db_cluster_from_db_cluster_group_errors() ::
+    invalid_db_cluster_state_fault() | 
+    invalid_db_cluster_group_state_fault() | 
+    db_cluster_not_found_fault() | 
+    db_cluster_group_not_found_fault().
+
 -type remove_from_global_cluster_errors() ::
     invalid_global_cluster_state_fault() | 
     invalid_db_cluster_state_fault() | 
@@ -6796,7 +7793,12 @@
     db_proxy_endpoint_not_found_fault() | 
     db_instance_not_found_fault() | 
     db_cluster_not_found_fault() | 
+    db_cluster_group_snapshot_not_found_fault() | 
+    db_cluster_group_not_found_fault() | 
+    db_cluster_group_automated_backup_not_found_fault() | 
     db_capacity_reservation_not_found_fault() | 
+    data_group_not_found_fault() | 
+    branch_not_found_fault() | 
     blue_green_deployment_not_found_fault().
 
 -type reset_db_cluster_parameter_group_errors() ::
@@ -6850,6 +7852,33 @@
     db_cluster_role_quota_exceeded_fault() | 
     db_cluster_quota_exceeded_fault() | 
     db_cluster_parameter_group_not_found_fault() | 
+    db_cluster_already_exists_fault().
+
+-type restore_db_cluster_group_from_snapshot_errors() ::
+    kms_key_not_accessible_fault() | 
+    invalid_vpc_network_state_fault() | 
+    invalid_subnet() | 
+    invalid_db_cluster_group_snapshot_state_fault() | 
+    insufficient_available_ips_in_subnet_fault() | 
+    db_subnet_group_not_found_fault() | 
+    db_cluster_quota_exceeded_fault() | 
+    db_cluster_group_snapshot_not_found_fault() | 
+    db_cluster_group_quota_exceeded_fault() | 
+    db_cluster_group_already_exists_fault() | 
+    db_cluster_already_exists_fault().
+
+-type restore_db_cluster_group_to_point_in_time_errors() ::
+    kms_key_not_accessible_fault() | 
+    invalid_vpc_network_state_fault() | 
+    invalid_subnet() | 
+    invalid_db_cluster_group_state_fault() | 
+    insufficient_available_ips_in_subnet_fault() | 
+    db_subnet_group_not_found_fault() | 
+    db_cluster_quota_exceeded_fault() | 
+    db_cluster_group_quota_exceeded_fault() | 
+    db_cluster_group_not_found_fault() | 
+    db_cluster_group_automated_backup_not_found_fault() | 
+    db_cluster_group_already_exists_fault() | 
     db_cluster_already_exists_fault().
 
 -type restore_db_cluster_to_point_in_time_errors() ::
@@ -6961,6 +7990,11 @@
     backup_policy_not_found_fault() | 
     authorization_not_found_fault().
 
+-type resync_integration_errors() ::
+    invalid_integration_state_fault() | 
+    integration_not_found_fault() | 
+    integration_conflict_operation_fault().
+
 -type revoke_db_security_group_ingress_errors() ::
     invalid_db_security_group_state_fault() | 
     db_security_group_not_found_fault() | 
@@ -7060,6 +8094,28 @@
 %%====================================================================
 %% API
 %%====================================================================
+
+%% @doc Adds an Aurora DB cluster to a DB cluster group.
+%%
+%% The DB cluster must use the same database engine as the DB cluster group.
+%% The DB cluster's maintenance window can't overlap the backup
+%% window of the DB cluster group, and its backup retention period must be at
+%% least the backup retention period of the DB cluster group.
+-spec add_db_cluster_to_db_cluster_group(aws_client:aws_client(), add_db_cluster_to_db_cluster_group_message()) ->
+    {ok, undefined, tuple()} |
+    {error, any()} |
+    {error, add_db_cluster_to_db_cluster_group_errors(), tuple()}.
+add_db_cluster_to_db_cluster_group(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    add_db_cluster_to_db_cluster_group(Client, Input, []).
+
+-spec add_db_cluster_to_db_cluster_group(aws_client:aws_client(), add_db_cluster_to_db_cluster_group_message(), proplists:proplist()) ->
+    {ok, undefined, tuple()} |
+    {error, any()} |
+    {error, add_db_cluster_to_db_cluster_group_errors(), tuple()}.
+add_db_cluster_to_db_cluster_group(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"AddDBClusterToDBClusterGroup">>, Input, Options).
 
 %% @doc Associates an Identity and Access Management (IAM) role with a DB
 %% cluster.
@@ -7482,6 +8538,39 @@ create_blue_green_deployment(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"CreateBlueGreenDeployment">>, Input, Options).
 
+%% @doc Creates a branch of an Amazon Aurora PostgreSQL DB cluster, called
+%% the root DB cluster of the branch.
+%%
+%% Amazon Relational Database Service (Amazon RDS) creates the branch as an
+%% isolated, writable copy of the DB cluster with its own endpoint, for
+%% development and testing.
+%%
+%% Every branch has a time to live (TTL). When the TTL ends, Amazon RDS
+%% deletes the branch.
+%%
+%% A DB cluster can have up to 50 branches, or up to 10 branches for a free
+%% plan account. Branches that are being deleted count toward this quota. For
+%% the quota on branches per account, see Quotas for Amazon Aurora:
+%% https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_Limits.html
+%% in the Amazon Aurora User Guide.
+%%
+%% CreateBranch returns the branch with the status `creating'.
+-spec create_branch(aws_client:aws_client(), create_branch_message()) ->
+    {ok, create_branch_result(), tuple()} |
+    {error, any()} |
+    {error, create_branch_errors(), tuple()}.
+create_branch(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    create_branch(Client, Input, []).
+
+-spec create_branch(aws_client:aws_client(), create_branch_message(), proplists:proplist()) ->
+    {ok, create_branch_result(), tuple()} |
+    {error, any()} |
+    {error, create_branch_errors(), tuple()}.
+create_branch(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"CreateBranch">>, Input, Options).
+
 %% @doc Creates a custom DB engine version (CEV).
 -spec create_custom_db_engine_version(aws_client:aws_client(), create_custom_db_engine_version_message()) ->
     {ok, db_engine_version(), tuple()} |
@@ -7498,6 +8587,29 @@ create_custom_db_engine_version(Client, Input)
 create_custom_db_engine_version(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"CreateCustomDBEngineVersion">>, Input, Options).
+
+%% @doc Creates a data group in an Aurora DB cluster.
+%%
+%% A data group is a container for one or more databases in an Aurora DB
+%% cluster that you manage as a single unit.
+%%
+%% Creating a data group is asynchronous. The data group has the status
+%% `creating' until it becomes `active'.
+-spec create_data_group(aws_client:aws_client(), create_data_group_message()) ->
+    {ok, create_data_group_result(), tuple()} |
+    {error, any()} |
+    {error, create_data_group_errors(), tuple()}.
+create_data_group(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    create_data_group(Client, Input, []).
+
+-spec create_data_group(aws_client:aws_client(), create_data_group_message(), proplists:proplist()) ->
+    {ok, create_data_group_result(), tuple()} |
+    {error, any()} |
+    {error, create_data_group_errors(), tuple()}.
+create_data_group(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"CreateDataGroup">>, Input, Options).
 
 %% @doc Creates a DB capacity reservation.
 %%
@@ -7641,6 +8753,46 @@ create_db_cluster_endpoint(Client, Input)
 create_db_cluster_endpoint(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"CreateDBClusterEndpoint">>, Input, Options).
+
+%% @doc Creates a DB cluster group.
+%%
+%% A DB cluster group is a set of Aurora DB clusters that Amazon RDS backs
+%% up, restores, and upgrades together. After you create a DB cluster group,
+%% use `AddDBClusterToDBClusterGroup' to add DB clusters to it.
+-spec create_db_cluster_group(aws_client:aws_client(), create_db_cluster_group_message()) ->
+    {ok, create_db_cluster_group_result(), tuple()} |
+    {error, any()} |
+    {error, create_db_cluster_group_errors(), tuple()}.
+create_db_cluster_group(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    create_db_cluster_group(Client, Input, []).
+
+-spec create_db_cluster_group(aws_client:aws_client(), create_db_cluster_group_message(), proplists:proplist()) ->
+    {ok, create_db_cluster_group_result(), tuple()} |
+    {error, any()} |
+    {error, create_db_cluster_group_errors(), tuple()}.
+create_db_cluster_group(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"CreateDBClusterGroup">>, Input, Options).
+
+%% @doc Creates a snapshot of a DB cluster group.
+%%
+%% The snapshot contains a consistent snapshot of each member DB cluster.
+-spec create_db_cluster_group_snapshot(aws_client:aws_client(), create_db_cluster_group_snapshot_message()) ->
+    {ok, create_db_cluster_group_snapshot_result(), tuple()} |
+    {error, any()} |
+    {error, create_db_cluster_group_snapshot_errors(), tuple()}.
+create_db_cluster_group_snapshot(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    create_db_cluster_group_snapshot(Client, Input, []).
+
+-spec create_db_cluster_group_snapshot(aws_client:aws_client(), create_db_cluster_group_snapshot_message(), proplists:proplist()) ->
+    {ok, create_db_cluster_group_snapshot_result(), tuple()} |
+    {error, any()} |
+    {error, create_db_cluster_group_snapshot_errors(), tuple()}.
+create_db_cluster_group_snapshot(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"CreateDBClusterGroupSnapshot">>, Input, Options).
 
 %% @doc Creates a new DB cluster parameter group.
 %%
@@ -8115,6 +9267,29 @@ delete_blue_green_deployment(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"DeleteBlueGreenDeployment">>, Input, Options).
 
+%% @doc Deletes a branch.
+%%
+%% Amazon RDS sets the status of the branch to `deleting' and deletes it
+%% asynchronously.
+%%
+%% You can't delete a branch that other branches were created from.
+%% Delete those branches first.
+-spec delete_branch(aws_client:aws_client(), delete_branch_message()) ->
+    {ok, delete_branch_result(), tuple()} |
+    {error, any()} |
+    {error, delete_branch_errors(), tuple()}.
+delete_branch(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    delete_branch(Client, Input, []).
+
+-spec delete_branch(aws_client:aws_client(), delete_branch_message(), proplists:proplist()) ->
+    {ok, delete_branch_result(), tuple()} |
+    {error, any()} |
+    {error, delete_branch_errors(), tuple()}.
+delete_branch(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DeleteBranch">>, Input, Options).
+
 %% @doc Deletes a custom engine version.
 %%
 %% To run this command, make sure you meet the following prerequisites:
@@ -8153,6 +9328,28 @@ delete_custom_db_engine_version(Client, Input)
 delete_custom_db_engine_version(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"DeleteCustomDBEngineVersion">>, Input, Options).
+
+%% @doc Deletes a data group.
+%%
+%% Before you delete a data group, drop the databases in it.
+%%
+%% You can delete a data group only when its status is `active',
+%% `create-failed', or `inaccessible-encryption-credentials'.
+-spec delete_data_group(aws_client:aws_client(), delete_data_group_message()) ->
+    {ok, delete_data_group_result(), tuple()} |
+    {error, any()} |
+    {error, delete_data_group_errors(), tuple()}.
+delete_data_group(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    delete_data_group(Client, Input, []).
+
+-spec delete_data_group(aws_client:aws_client(), delete_data_group_message(), proplists:proplist()) ->
+    {ok, delete_data_group_result(), tuple()} |
+    {error, any()} |
+    {error, delete_data_group_errors(), tuple()}.
+delete_data_group(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DeleteDataGroup">>, Input, Options).
 
 %% @doc The DeleteDBCluster action deletes a previously provisioned DB
 %% cluster.
@@ -8231,6 +9428,63 @@ delete_db_cluster_endpoint(Client, Input)
 delete_db_cluster_endpoint(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"DeleteDBClusterEndpoint">>, Input, Options).
+
+%% @doc Deletes a DB cluster group.
+%%
+%% You can't delete a DB cluster group that has deletion protection
+%% enabled.
+%%
+%% Remove all DB clusters from the DB cluster group with
+%% `RemoveDBClusterFromDBClusterGroup' before you delete it.
+-spec delete_db_cluster_group(aws_client:aws_client(), delete_db_cluster_group_message()) ->
+    {ok, delete_db_cluster_group_result(), tuple()} |
+    {error, any()} |
+    {error, delete_db_cluster_group_errors(), tuple()}.
+delete_db_cluster_group(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    delete_db_cluster_group(Client, Input, []).
+
+-spec delete_db_cluster_group(aws_client:aws_client(), delete_db_cluster_group_message(), proplists:proplist()) ->
+    {ok, delete_db_cluster_group_result(), tuple()} |
+    {error, any()} |
+    {error, delete_db_cluster_group_errors(), tuple()}.
+delete_db_cluster_group(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DeleteDBClusterGroup">>, Input, Options).
+
+%% @doc Deletes the automated backups of a DB cluster group.
+-spec delete_db_cluster_group_automated_backup(aws_client:aws_client(), delete_db_cluster_group_automated_backup_message()) ->
+    {ok, delete_db_cluster_group_automated_backup_result(), tuple()} |
+    {error, any()} |
+    {error, delete_db_cluster_group_automated_backup_errors(), tuple()}.
+delete_db_cluster_group_automated_backup(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    delete_db_cluster_group_automated_backup(Client, Input, []).
+
+-spec delete_db_cluster_group_automated_backup(aws_client:aws_client(), delete_db_cluster_group_automated_backup_message(), proplists:proplist()) ->
+    {ok, delete_db_cluster_group_automated_backup_result(), tuple()} |
+    {error, any()} |
+    {error, delete_db_cluster_group_automated_backup_errors(), tuple()}.
+delete_db_cluster_group_automated_backup(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DeleteDBClusterGroupAutomatedBackup">>, Input, Options).
+
+%% @doc Deletes a DB cluster group snapshot.
+-spec delete_db_cluster_group_snapshot(aws_client:aws_client(), delete_db_cluster_group_snapshot_message()) ->
+    {ok, delete_db_cluster_group_snapshot_result(), tuple()} |
+    {error, any()} |
+    {error, delete_db_cluster_group_snapshot_errors(), tuple()}.
+delete_db_cluster_group_snapshot(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    delete_db_cluster_group_snapshot(Client, Input, []).
+
+-spec delete_db_cluster_group_snapshot(aws_client:aws_client(), delete_db_cluster_group_snapshot_message(), proplists:proplist()) ->
+    {ok, delete_db_cluster_group_snapshot_result(), tuple()} |
+    {error, any()} |
+    {error, delete_db_cluster_group_snapshot_errors(), tuple()}.
+delete_db_cluster_group_snapshot(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DeleteDBClusterGroupSnapshot">>, Input, Options).
 
 %% @doc Deletes a specified DB cluster parameter group.
 %%
@@ -8671,6 +9925,30 @@ describe_blue_green_deployments(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"DescribeBlueGreenDeployments">>, Input, Options).
 
+%% @doc Describes branches.
+%%
+%% You can describe one branch, the branches of a DB cluster, or all of your
+%% branches in the Amazon Web Services Region.
+%%
+%% Results are paginated. If more results are available, the response
+%% includes a `Marker'. To get the next page, call `DescribeBranches'
+%% again with that `Marker'.
+-spec describe_branches(aws_client:aws_client(), describe_branches_message()) ->
+    {ok, describe_branches_response(), tuple()} |
+    {error, any()} |
+    {error, describe_branches_errors(), tuple()}.
+describe_branches(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    describe_branches(Client, Input, []).
+
+-spec describe_branches(aws_client:aws_client(), describe_branches_message(), proplists:proplist()) ->
+    {ok, describe_branches_response(), tuple()} |
+    {error, any()} |
+    {error, describe_branches_errors(), tuple()}.
+describe_branches(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DescribeBranches">>, Input, Options).
+
 %% @doc Lists the set of certificate authority (CA) certificates provided by
 %% Amazon RDS for this Amazon Web Services account.
 %%
@@ -8696,6 +9974,46 @@ describe_certificates(Client, Input)
 describe_certificates(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"DescribeCertificates">>, Input, Options).
+
+%% @doc Returns the times to which you can restore a data group.
+%%
+%% Specify `DataGroupIdentifier' to return the restore windows of a data
+%% group. To return only the restore window that contains a specific time,
+%% also specify `RestoreToTime'. Or specify
+%% `DBClusterAutomatedBackupsArn' and `RestoreToTime' to return the
+%% data groups that an automated backup contains at that time.
+-spec describe_data_group_restore_windows(aws_client:aws_client(), describe_data_group_restore_windows_message()) ->
+    {ok, describe_data_group_restore_windows_response(), tuple()} |
+    {error, any()} |
+    {error, describe_data_group_restore_windows_errors(), tuple()}.
+describe_data_group_restore_windows(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    describe_data_group_restore_windows(Client, Input, []).
+
+-spec describe_data_group_restore_windows(aws_client:aws_client(), describe_data_group_restore_windows_message(), proplists:proplist()) ->
+    {ok, describe_data_group_restore_windows_response(), tuple()} |
+    {error, any()} |
+    {error, describe_data_group_restore_windows_errors(), tuple()}.
+describe_data_group_restore_windows(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DescribeDataGroupRestoreWindows">>, Input, Options).
+
+%% @doc Returns information about data groups.
+-spec describe_data_groups(aws_client:aws_client(), describe_data_groups_message()) ->
+    {ok, describe_data_groups_response(), tuple()} |
+    {error, any()} |
+    {error, describe_data_groups_errors(), tuple()}.
+describe_data_groups(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    describe_data_groups(Client, Input, []).
+
+-spec describe_data_groups(aws_client:aws_client(), describe_data_groups_message(), proplists:proplist()) ->
+    {ok, describe_data_groups_response(), tuple()} |
+    {error, any()} |
+    {error, describe_data_groups_errors(), tuple()}.
+describe_data_groups(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DescribeDataGroups">>, Input, Options).
 
 %% @doc Describes one or more DB capacity reservations.
 %%
@@ -8789,6 +10107,83 @@ describe_db_cluster_endpoints(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"DescribeDBClusterEndpoints">>, Input, Options).
 
+%% @doc Returns the DB clusters that were members of a DB cluster group at a
+%% specified point in time, from the automated backups of the DB cluster
+%% group, and the time interval during which each DB cluster was a member.
+%%
+%% Use this operation to find the DB clusters that you can restore to that
+%% point in time.
+%%
+%% You must specify `RestoreToTime', and either
+%% `DBClusterGroupIdentifier' or `DBClusterGroupResourceId'.
+-spec describe_db_cluster_group_automated_backup_members(aws_client:aws_client(), describe_db_cluster_group_automated_backup_members_message()) ->
+    {ok, describe_db_cluster_group_automated_backup_members_response(), tuple()} |
+    {error, any()} |
+    {error, describe_db_cluster_group_automated_backup_members_errors(), tuple()}.
+describe_db_cluster_group_automated_backup_members(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    describe_db_cluster_group_automated_backup_members(Client, Input, []).
+
+-spec describe_db_cluster_group_automated_backup_members(aws_client:aws_client(), describe_db_cluster_group_automated_backup_members_message(), proplists:proplist()) ->
+    {ok, describe_db_cluster_group_automated_backup_members_response(), tuple()} |
+    {error, any()} |
+    {error, describe_db_cluster_group_automated_backup_members_errors(), tuple()}.
+describe_db_cluster_group_automated_backup_members(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DescribeDBClusterGroupAutomatedBackupMembers">>, Input, Options).
+
+%% @doc Returns the automated backups of DB cluster groups, including
+%% retained automated backups of deleted DB cluster groups.
+-spec describe_db_cluster_group_automated_backups(aws_client:aws_client(), describe_db_cluster_group_automated_backups_message()) ->
+    {ok, describe_db_cluster_group_automated_backups_response(), tuple()} |
+    {error, any()} |
+    {error, describe_db_cluster_group_automated_backups_errors(), tuple()}.
+describe_db_cluster_group_automated_backups(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    describe_db_cluster_group_automated_backups(Client, Input, []).
+
+-spec describe_db_cluster_group_automated_backups(aws_client:aws_client(), describe_db_cluster_group_automated_backups_message(), proplists:proplist()) ->
+    {ok, describe_db_cluster_group_automated_backups_response(), tuple()} |
+    {error, any()} |
+    {error, describe_db_cluster_group_automated_backups_errors(), tuple()}.
+describe_db_cluster_group_automated_backups(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DescribeDBClusterGroupAutomatedBackups">>, Input, Options).
+
+%% @doc Returns information about DB cluster group snapshots.
+-spec describe_db_cluster_group_snapshots(aws_client:aws_client(), describe_db_cluster_group_snapshots_message()) ->
+    {ok, describe_db_cluster_group_snapshots_response(), tuple()} |
+    {error, any()} |
+    {error, describe_db_cluster_group_snapshots_errors(), tuple()}.
+describe_db_cluster_group_snapshots(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    describe_db_cluster_group_snapshots(Client, Input, []).
+
+-spec describe_db_cluster_group_snapshots(aws_client:aws_client(), describe_db_cluster_group_snapshots_message(), proplists:proplist()) ->
+    {ok, describe_db_cluster_group_snapshots_response(), tuple()} |
+    {error, any()} |
+    {error, describe_db_cluster_group_snapshots_errors(), tuple()}.
+describe_db_cluster_group_snapshots(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DescribeDBClusterGroupSnapshots">>, Input, Options).
+
+%% @doc Returns information about DB cluster groups.
+-spec describe_db_cluster_groups(aws_client:aws_client(), describe_db_cluster_groups_message()) ->
+    {ok, describe_db_cluster_groups_response(), tuple()} |
+    {error, any()} |
+    {error, describe_db_cluster_groups_errors(), tuple()}.
+describe_db_cluster_groups(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    describe_db_cluster_groups(Client, Input, []).
+
+-spec describe_db_cluster_groups(aws_client:aws_client(), describe_db_cluster_groups_message(), proplists:proplist()) ->
+    {ok, describe_db_cluster_groups_response(), tuple()} |
+    {error, any()} |
+    {error, describe_db_cluster_groups_errors(), tuple()}.
+describe_db_cluster_groups(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DescribeDBClusterGroups">>, Input, Options).
+
 %% @doc Returns a list of `DBClusterParameterGroup' descriptions.
 %%
 %% If a `DBClusterParameterGroupName' parameter is specified, the list
@@ -8876,6 +10271,23 @@ describe_db_cluster_snapshot_attributes(Client, Input)
 describe_db_cluster_snapshot_attributes(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"DescribeDBClusterSnapshotAttributes">>, Input, Options).
+
+%% @doc Returns information about the data groups in DB cluster snapshots.
+-spec describe_db_cluster_snapshot_data_groups(aws_client:aws_client(), describe_db_cluster_snapshot_data_groups_message()) ->
+    {ok, describe_db_cluster_snapshot_data_groups_response(), tuple()} |
+    {error, any()} |
+    {error, describe_db_cluster_snapshot_data_groups_errors(), tuple()}.
+describe_db_cluster_snapshot_data_groups(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    describe_db_cluster_snapshot_data_groups(Client, Input, []).
+
+-spec describe_db_cluster_snapshot_data_groups(aws_client:aws_client(), describe_db_cluster_snapshot_data_groups_message(), proplists:proplist()) ->
+    {ok, describe_db_cluster_snapshot_data_groups_response(), tuple()} |
+    {error, any()} |
+    {error, describe_db_cluster_snapshot_data_groups_errors(), tuple()}.
+describe_db_cluster_snapshot_data_groups(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DescribeDBClusterSnapshotDataGroups">>, Input, Options).
 
 %% @doc Returns information about DB cluster snapshots.
 %%
@@ -10041,6 +11453,28 @@ modify_custom_db_engine_version(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"ModifyCustomDBEngineVersion">>, Input, Options).
 
+%% @doc Modifies the settings of a data group.
+%%
+%% You can enable the data group endpoint, rename it, or disable it.
+%%
+%% You can modify a data group only when its status is `active'. To move
+%% a data group to another DB cluster, use `MoveDataGroup'.
+-spec modify_data_group(aws_client:aws_client(), modify_data_group_message()) ->
+    {ok, modify_data_group_result(), tuple()} |
+    {error, any()} |
+    {error, modify_data_group_errors(), tuple()}.
+modify_data_group(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    modify_data_group(Client, Input, []).
+
+-spec modify_data_group(aws_client:aws_client(), modify_data_group_message(), proplists:proplist()) ->
+    {ok, modify_data_group_result(), tuple()} |
+    {error, any()} |
+    {error, modify_data_group_errors(), tuple()}.
+modify_data_group(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"ModifyDataGroup">>, Input, Options).
+
 %% @doc Modifies a DB capacity reservation.
 %%
 %% You can change the reserved capacity in each Availability Zone of the
@@ -10125,6 +11559,23 @@ modify_db_cluster_endpoint(Client, Input)
 modify_db_cluster_endpoint(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"ModifyDBClusterEndpoint">>, Input, Options).
+
+%% @doc Modifies the settings of a DB cluster group.
+-spec modify_db_cluster_group(aws_client:aws_client(), modify_db_cluster_group_message()) ->
+    {ok, modify_db_cluster_group_result(), tuple()} |
+    {error, any()} |
+    {error, modify_db_cluster_group_errors(), tuple()}.
+modify_db_cluster_group(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    modify_db_cluster_group(Client, Input, []).
+
+-spec modify_db_cluster_group(aws_client:aws_client(), modify_db_cluster_group_message(), proplists:proplist()) ->
+    {ok, modify_db_cluster_group_result(), tuple()} |
+    {error, any()} |
+    {error, modify_db_cluster_group_errors(), tuple()}.
+modify_db_cluster_group(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"ModifyDBClusterGroup">>, Input, Options).
 
 %% @doc Modifies the parameters of a DB cluster parameter group.
 %%
@@ -10539,6 +11990,30 @@ modify_tenant_database(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"ModifyTenantDatabase">>, Input, Options).
 
+%% @doc Runs one step of moving a data group from its DB cluster to another
+%% Aurora DB cluster in the same Amazon Web Services account and Amazon Web
+%% Services Region.
+%%
+%% A move has two steps. First, run `prepare-move'. When the data group
+%% status is `ready-to-move', run `execute-move' with the same target
+%% DB cluster to complete the move. To cancel a move before you execute it,
+%% run `cancel-move'.
+-spec move_data_group(aws_client:aws_client(), move_data_group_message()) ->
+    {ok, move_data_group_result(), tuple()} |
+    {error, any()} |
+    {error, move_data_group_errors(), tuple()}.
+move_data_group(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    move_data_group(Client, Input, []).
+
+-spec move_data_group(aws_client:aws_client(), move_data_group_message(), proplists:proplist()) ->
+    {ok, move_data_group_result(), tuple()} |
+    {error, any()} |
+    {error, move_data_group_errors(), tuple()}.
+move_data_group(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"MoveDataGroup">>, Input, Options).
+
 %% @doc Promotes a read replica DB instance to a standalone DB instance.
 %%
 %% Backup duration is a function of the amount of changes to the database
@@ -10710,6 +12185,25 @@ register_db_proxy_targets(Client, Input)
 register_db_proxy_targets(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"RegisterDBProxyTargets">>, Input, Options).
+
+%% @doc Removes a DB cluster from a DB cluster group.
+%%
+%% The DB cluster continues to run as a standalone DB cluster.
+-spec remove_db_cluster_from_db_cluster_group(aws_client:aws_client(), remove_db_cluster_from_db_cluster_group_message()) ->
+    {ok, undefined, tuple()} |
+    {error, any()} |
+    {error, remove_db_cluster_from_db_cluster_group_errors(), tuple()}.
+remove_db_cluster_from_db_cluster_group(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    remove_db_cluster_from_db_cluster_group(Client, Input, []).
+
+-spec remove_db_cluster_from_db_cluster_group(aws_client:aws_client(), remove_db_cluster_from_db_cluster_group_message(), proplists:proplist()) ->
+    {ok, undefined, tuple()} |
+    {error, any()} |
+    {error, remove_db_cluster_from_db_cluster_group_errors(), tuple()}.
+remove_db_cluster_from_db_cluster_group(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"RemoveDBClusterFromDBClusterGroup">>, Input, Options).
 
 %% @doc Detaches an Aurora secondary cluster from an Aurora global database
 %% cluster.
@@ -10985,6 +12479,49 @@ restore_db_cluster_from_snapshot(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"RestoreDBClusterFromSnapshot">>, Input, Options).
 
+%% @doc Creates a new DB cluster group from a DB cluster group snapshot.
+%%
+%% Amazon RDS creates a DB cluster for each member DB cluster in the
+%% snapshot. The restored DB clusters have no DB instances. Add DB instances
+%% to them with `CreateDBInstance'.
+-spec restore_db_cluster_group_from_snapshot(aws_client:aws_client(), restore_db_cluster_group_from_snapshot_message()) ->
+    {ok, restore_db_cluster_group_from_snapshot_result(), tuple()} |
+    {error, any()} |
+    {error, restore_db_cluster_group_from_snapshot_errors(), tuple()}.
+restore_db_cluster_group_from_snapshot(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    restore_db_cluster_group_from_snapshot(Client, Input, []).
+
+-spec restore_db_cluster_group_from_snapshot(aws_client:aws_client(), restore_db_cluster_group_from_snapshot_message(), proplists:proplist()) ->
+    {ok, restore_db_cluster_group_from_snapshot_result(), tuple()} |
+    {error, any()} |
+    {error, restore_db_cluster_group_from_snapshot_errors(), tuple()}.
+restore_db_cluster_group_from_snapshot(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"RestoreDBClusterGroupFromSnapshot">>, Input, Options).
+
+%% @doc Restores a DB cluster group to a specified point in time.
+%%
+%% Amazon RDS creates a new DB cluster group and a new DB cluster for each DB
+%% cluster that was a member of the source DB cluster group at that time. The
+%% source DB cluster group is not affected. The restored DB clusters have no
+%% DB instances. Add DB instances to them with `CreateDBInstance'.
+-spec restore_db_cluster_group_to_point_in_time(aws_client:aws_client(), restore_db_cluster_group_to_point_in_time_message()) ->
+    {ok, restore_db_cluster_group_to_point_in_time_result(), tuple()} |
+    {error, any()} |
+    {error, restore_db_cluster_group_to_point_in_time_errors(), tuple()}.
+restore_db_cluster_group_to_point_in_time(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    restore_db_cluster_group_to_point_in_time(Client, Input, []).
+
+-spec restore_db_cluster_group_to_point_in_time(aws_client:aws_client(), restore_db_cluster_group_to_point_in_time_message(), proplists:proplist()) ->
+    {ok, restore_db_cluster_group_to_point_in_time_result(), tuple()} |
+    {error, any()} |
+    {error, restore_db_cluster_group_to_point_in_time_errors(), tuple()}.
+restore_db_cluster_group_to_point_in_time(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"RestoreDBClusterGroupToPointInTime">>, Input, Options).
+
 %% @doc Restores a DB cluster to an arbitrary point in time.
 %%
 %% Users can restore to any point in time before `LatestRestorableTime'
@@ -11153,6 +12690,27 @@ restore_db_instance_to_point_in_time(Client, Input)
 restore_db_instance_to_point_in_time(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"RestoreDBInstanceToPointInTime">>, Input, Options).
+
+%% @doc Resynchronizes the data in an integration with an Amazon S3 Tables
+%% target.
+%%
+%% You can resynchronize all tables in the integration, or specify individual
+%% tables to resynchronize.
+-spec resync_integration(aws_client:aws_client(), resync_integration_message()) ->
+    {ok, integration(), tuple()} |
+    {error, any()} |
+    {error, resync_integration_errors(), tuple()}.
+resync_integration(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    resync_integration(Client, Input, []).
+
+-spec resync_integration(aws_client:aws_client(), resync_integration_message(), proplists:proplist()) ->
+    {ok, integration(), tuple()} |
+    {error, any()} |
+    {error, resync_integration_errors(), tuple()}.
+resync_integration(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"ResyncIntegration">>, Input, Options).
 
 %% @doc Revokes ingress from a DBSecurityGroup for previously authorized IP
 %% ranges or EC2 or VPC security groups.

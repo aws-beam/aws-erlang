@@ -16,6 +16,8 @@
          associate_customer_gateway/4,
          associate_link/3,
          associate_link/4,
+         associate_network_scope_principal/3,
+         associate_network_scope_principal/4,
          associate_transit_gateway_connect_peer/3,
          associate_transit_gateway_connect_peer/4,
          create_connect_attachment/2,
@@ -38,6 +40,8 @@
          create_global_network/3,
          create_link/3,
          create_link/4,
+         create_network_scope/2,
+         create_network_scope/3,
          create_site/3,
          create_site/4,
          create_site_to_site_vpn_attachment/2,
@@ -74,6 +78,8 @@
          delete_global_network/4,
          delete_link/4,
          delete_link/5,
+         delete_network_scope/3,
+         delete_network_scope/4,
          delete_peering/3,
          delete_peering/4,
          delete_resource_policy/3,
@@ -97,6 +103,8 @@
          disassociate_customer_gateway/5,
          disassociate_link/3,
          disassociate_link/4,
+         disassociate_network_scope_principal/4,
+         disassociate_network_scope_principal/5,
          disassociate_transit_gateway_connect_peer/4,
          disassociate_transit_gateway_connect_peer/5,
          execute_core_network_change_set/4,
@@ -160,6 +168,9 @@
          get_network_resources/5,
          get_network_routes/3,
          get_network_routes/4,
+         get_network_scope/2,
+         get_network_scope/4,
+         get_network_scope/5,
          get_network_telemetry/2,
          get_network_telemetry/4,
          get_network_telemetry/5,
@@ -224,6 +235,8 @@
          list_contexts/2,
          list_contexts/4,
          list_contexts/5,
+         list_core_network_dry_run_routes/3,
+         list_core_network_dry_run_routes/4,
          list_core_network_policy_versions/2,
          list_core_network_policy_versions/4,
          list_core_network_policy_versions/5,
@@ -235,6 +248,12 @@
          list_core_networks/1,
          list_core_networks/3,
          list_core_networks/4,
+         list_network_scope_principals/2,
+         list_network_scope_principals/4,
+         list_network_scope_principals/5,
+         list_network_scopes/1,
+         list_network_scopes/3,
+         list_network_scopes/4,
          list_organization_service_access_status/1,
          list_organization_service_access_status/3,
          list_organization_service_access_status/4,
@@ -267,6 +286,8 @@
          remove_attachment_routing_policy_label/5,
          restore_core_network_policy_version/4,
          restore_core_network_policy_version/5,
+         start_core_network_policy_dry_run/4,
+         start_core_network_policy_dry_run/5,
          start_organization_service_access_update/2,
          start_organization_service_access_update/3,
          start_route_analysis/3,
@@ -293,6 +314,8 @@
          update_link/5,
          update_network_resource_metadata/4,
          update_network_resource_metadata/5,
+         update_network_scope/3,
+         update_network_scope/4,
          update_site/4,
          update_site/5,
          update_sse_connect/3,
@@ -320,7 +343,8 @@
 
 %% Example:
 %% access_denied_exception() :: #{
-%%   <<"Message">> => string()
+%%   <<"Message">> => string(),
+%%   <<"ReasonCode">> => list(any())
 %% }
 -type access_denied_exception() :: #{binary() => any()}.
 
@@ -392,6 +416,24 @@
 %%   <<"LinkAssociation">> => link_association()
 %% }
 -type associate_link_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% associate_network_scope_principal_request() :: #{
+%%   <<"Principal">> := string()
+%% }
+-type associate_network_scope_principal_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% associate_network_scope_principal_response() :: #{
+%%   <<"NetworkScopeId">> => string(),
+%%   <<"Principal">> => string(),
+%%   <<"PrincipalRegions">> => list(string()),
+%%   <<"State">> => list(any()),
+%%   <<"StateReason">> => network_scope_principal_state_reason()
+%% }
+-type associate_network_scope_principal_response() :: #{binary() => any()}.
 
 
 %% Example:
@@ -768,6 +810,9 @@
 %%   <<"CoreNetworkId">> => string(),
 %%   <<"CreatedAt">> => non_neg_integer(),
 %%   <<"Description">> => string(),
+%%   <<"DryRunFailureReason">> => string(),
+%%   <<"DryRunState">> => list(any()),
+%%   <<"DryRunUpdatedAt">> => non_neg_integer(),
 %%   <<"PolicyDocument">> => string(),
 %%   <<"PolicyErrors">> => list(core_network_policy_error()),
 %%   <<"PolicyVersionId">> => integer()
@@ -1041,6 +1086,24 @@
 
 
 %% Example:
+%% create_network_scope_request() :: #{
+%%   <<"AccessMode">> := list(any()),
+%%   <<"ClientToken">> => string(),
+%%   <<"Name">> := string(),
+%%   <<"NetworkScopeRegions">> := list(string()),
+%%   <<"Tags">> => list(tag())
+%% }
+-type create_network_scope_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_network_scope_response() :: #{
+%%   <<"NetworkScope">> => network_scope()
+%% }
+-type create_network_scope_response() :: #{binary() => any()}.
+
+
+%% Example:
 %% create_site_request() :: #{
 %%   <<"Description">> => string(),
 %%   <<"Location">> => location(),
@@ -1311,6 +1374,17 @@
 -type delete_link_response() :: #{binary() => any()}.
 
 %% Example:
+%% delete_network_scope_request() :: #{}
+-type delete_network_scope_request() :: #{}.
+
+
+%% Example:
+%% delete_network_scope_response() :: #{
+%%   <<"NetworkScope">> => network_scope()
+%% }
+-type delete_network_scope_response() :: #{binary() => any()}.
+
+%% Example:
 %% delete_peering_request() :: #{}
 -type delete_peering_request() :: #{}.
 
@@ -1471,6 +1545,20 @@
 %%   <<"LinkAssociation">> => link_association()
 %% }
 -type disassociate_link_response() :: #{binary() => any()}.
+
+%% Example:
+%% disassociate_network_scope_principal_request() :: #{}
+-type disassociate_network_scope_principal_request() :: #{}.
+
+
+%% Example:
+%% disassociate_network_scope_principal_response() :: #{
+%%   <<"NetworkScopeId">> => string(),
+%%   <<"Principal">> => string(),
+%%   <<"State">> => list(any()),
+%%   <<"StateReason">> => network_scope_principal_state_reason()
+%% }
+-type disassociate_network_scope_principal_response() :: #{binary() => any()}.
 
 %% Example:
 %% disassociate_transit_gateway_connect_peer_request() :: #{}
@@ -1828,6 +1916,17 @@
 %%   <<"RouteTableType">> => list(any())
 %% }
 -type get_network_routes_response() :: #{binary() => any()}.
+
+%% Example:
+%% get_network_scope_request() :: #{}
+-type get_network_scope_request() :: #{}.
+
+
+%% Example:
+%% get_network_scope_response() :: #{
+%%   <<"NetworkScope">> => network_scope()
+%% }
+-type get_network_scope_response() :: #{binary() => any()}.
 
 
 %% Example:
@@ -2212,6 +2311,36 @@
 
 
 %% Example:
+%% list_core_network_dry_run_routes_request() :: #{
+%%   <<"DestinationFilters">> => map(),
+%%   <<"DryRunChangeStates">> => list(list(any())()),
+%%   <<"EdgeLocation">> := string(),
+%%   <<"ExactCidrMatches">> => list(string()),
+%%   <<"IsOverlappingRoute">> => boolean(),
+%%   <<"LongestPrefixMatches">> => list(string()),
+%%   <<"MaxResults">> => integer(),
+%%   <<"NetworkFunctionGroupName">> => string(),
+%%   <<"NextToken">> => string(),
+%%   <<"PolicyVersionId">> := integer(),
+%%   <<"PrefixListIds">> => list(string()),
+%%   <<"SegmentName">> => string(),
+%%   <<"States">> => list(list(any())()),
+%%   <<"SubnetOfMatches">> => list(string()),
+%%   <<"SupernetOfMatches">> => list(string()),
+%%   <<"Types">> => list(list(any())())
+%% }
+-type list_core_network_dry_run_routes_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_core_network_dry_run_routes_response() :: #{
+%%   <<"NetworkRoutes">> => list(network_route()),
+%%   <<"NextToken">> => string()
+%% }
+-type list_core_network_dry_run_routes_response() :: #{binary() => any()}.
+
+
+%% Example:
 %% list_core_network_policy_versions_request() :: #{
 %%   <<"MaxResults">> => integer(),
 %%   <<"NextToken">> => string()
@@ -2285,6 +2414,39 @@
 %%   <<"NextToken">> => string()
 %% }
 -type list_core_networks_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_network_scope_principals_request() :: #{
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string(),
+%%   <<"Principals">> => list(string())
+%% }
+-type list_network_scope_principals_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_network_scope_principals_response() :: #{
+%%   <<"NetworkScopePrincipals">> => list(network_scope_principal()),
+%%   <<"NextToken">> => string()
+%% }
+-type list_network_scope_principals_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_network_scopes_request() :: #{
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string()
+%% }
+-type list_network_scopes_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_network_scopes_response() :: #{
+%%   <<"NetworkScopes">> => list(network_scope_summary()),
+%%   <<"NextToken">> => string()
+%% }
+-type list_network_scopes_response() :: #{binary() => any()}.
 
 
 %% Example:
@@ -2468,6 +2630,8 @@
 %% network_route() :: #{
 %%   <<"DestinationCidrBlock">> => string(),
 %%   <<"Destinations">> => list(network_route_destination()),
+%%   <<"DryRunChangeState">> => list(any()),
+%%   <<"IsOverlappingRoute">> => boolean(),
 %%   <<"PrefixListId">> => string(),
 %%   <<"State">> => list(any()),
 %%   <<"Type">> => list(any())
@@ -2486,6 +2650,60 @@
 %%   <<"TransitGatewayAttachmentId">> => string()
 %% }
 -type network_route_destination() :: #{binary() => any()}.
+
+
+%% Example:
+%% network_scope() :: #{
+%%   <<"AccessMode">> => list(any()),
+%%   <<"CreatedAt">> => non_neg_integer(),
+%%   <<"Name">> => string(),
+%%   <<"NetworkScopeArn">> => string(),
+%%   <<"NetworkScopeId">> => string(),
+%%   <<"NetworkScopeRegions">> => list(string()),
+%%   <<"State">> => list(any()),
+%%   <<"StateReason">> => network_scope_state_reason()
+%% }
+-type network_scope() :: #{binary() => any()}.
+
+
+%% Example:
+%% network_scope_principal() :: #{
+%%   <<"NetworkScopeId">> => string(),
+%%   <<"Principal">> => string(),
+%%   <<"PrincipalRegions">> => list(string()),
+%%   <<"State">> => list(any()),
+%%   <<"StateReason">> => network_scope_principal_state_reason()
+%% }
+-type network_scope_principal() :: #{binary() => any()}.
+
+
+%% Example:
+%% network_scope_principal_state_reason() :: #{
+%%   <<"Code">> => list(any()),
+%%   <<"Message">> => string()
+%% }
+-type network_scope_principal_state_reason() :: #{binary() => any()}.
+
+
+%% Example:
+%% network_scope_state_reason() :: #{
+%%   <<"Code">> => list(any()),
+%%   <<"Message">> => string()
+%% }
+-type network_scope_state_reason() :: #{binary() => any()}.
+
+
+%% Example:
+%% network_scope_summary() :: #{
+%%   <<"AccessMode">> => list(any()),
+%%   <<"CreatedAt">> => non_neg_integer(),
+%%   <<"Name">> => string(),
+%%   <<"NetworkScopeArn">> => string(),
+%%   <<"NetworkScopeId">> => string(),
+%%   <<"State">> => list(any()),
+%%   <<"StateReason">> => network_scope_state_reason()
+%% }
+-type network_scope_summary() :: #{binary() => any()}.
 
 
 %% Example:
@@ -2936,6 +3154,22 @@
 
 
 %% Example:
+%% start_core_network_policy_dry_run_request() :: #{
+%%   <<"ClientToken">> => string()
+%% }
+-type start_core_network_policy_dry_run_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% start_core_network_policy_dry_run_response() :: #{
+%%   <<"CoreNetworkId">> => string(),
+%%   <<"DryRunState">> => list(any()),
+%%   <<"PolicyVersionId">> => integer()
+%% }
+-type start_core_network_policy_dry_run_response() :: #{binary() => any()}.
+
+
+%% Example:
 %% start_organization_service_access_update_request() :: #{
 %%   <<"Action">> := string()
 %% }
@@ -3196,6 +3430,21 @@
 
 
 %% Example:
+%% update_network_scope_request() :: #{
+%%   <<"Name">> => string(),
+%%   <<"NetworkScopeRegions">> => list(string())
+%% }
+-type update_network_scope_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% update_network_scope_response() :: #{
+%%   <<"NetworkScope">> => network_scope()
+%% }
+-type update_network_scope_response() :: #{binary() => any()}.
+
+
+%% Example:
 %% update_site_request() :: #{
 %%   <<"Description">> => string(),
 %%   <<"Location">> => location()
@@ -3246,7 +3495,8 @@
 %% validation_exception() :: #{
 %%   <<"Fields">> => list(validation_exception_field()),
 %%   <<"Message">> => string(),
-%%   <<"Reason">> => list(any())
+%%   <<"Reason">> => list(any()),
+%%   <<"ReasonCode">> => list(any())
 %% }
 -type validation_exception() :: #{binary() => any()}.
 
@@ -3327,6 +3577,15 @@
     access_denied_exception().
 
 -type associate_link_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    service_quota_exceeded_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type associate_network_scope_principal_errors() ::
     validation_exception() | 
     throttling_exception() | 
     service_quota_exceeded_exception() | 
@@ -3425,6 +3684,14 @@
     throttling_exception() | 
     service_quota_exceeded_exception() | 
     resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type create_network_scope_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    service_quota_exceeded_exception() | 
     internal_server_exception() | 
     conflict_exception() | 
     access_denied_exception().
@@ -3578,6 +3845,14 @@
     conflict_exception() | 
     access_denied_exception().
 
+-type delete_network_scope_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
 -type delete_peering_errors() ::
     validation_exception() | 
     throttling_exception() | 
@@ -3659,6 +3934,14 @@
     access_denied_exception().
 
 -type disassociate_link_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type disassociate_network_scope_principal_errors() ::
     validation_exception() | 
     throttling_exception() | 
     resource_not_found_exception() | 
@@ -3823,6 +4106,13 @@
     internal_server_exception() | 
     access_denied_exception().
 
+-type get_network_scope_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
 -type get_network_telemetry_errors() ::
     validation_exception() | 
     throttling_exception() | 
@@ -3975,6 +4265,13 @@
     internal_server_exception() | 
     access_denied_exception().
 
+-type list_core_network_dry_run_routes_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
 -type list_core_network_policy_versions_errors() ::
     validation_exception() | 
     throttling_exception() | 
@@ -3997,6 +4294,19 @@
     access_denied_exception().
 
 -type list_core_networks_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type list_network_scope_principals_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type list_network_scopes_errors() ::
     validation_exception() | 
     throttling_exception() | 
     internal_server_exception() | 
@@ -4086,6 +4396,14 @@
     access_denied_exception().
 
 -type restore_core_network_policy_version_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type start_core_network_policy_dry_run_errors() ::
     validation_exception() | 
     throttling_exception() | 
     resource_not_found_exception() | 
@@ -4193,6 +4511,14 @@
     access_denied_exception().
 
 -type update_network_resource_metadata_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type update_network_scope_errors() ::
     validation_exception() | 
     throttling_exception() | 
     resource_not_found_exception() | 
@@ -4422,6 +4748,49 @@ associate_link(Client, GlobalNetworkId, Input) ->
 associate_link(Client, GlobalNetworkId, Input0, Options0) ->
     Method = post,
     Path = ["/global-networks/", aws_util:encode_uri(GlobalNetworkId), "/link-associations"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Associates an AWS account with a network scope as a principal.
+%%
+%% The network scope must be in the `AVAILABLE' state, and the account
+%% can't already be a principal of the network scope in any state. To
+%% associate a principal again, disassociate it and wait until
+%% `ListNetworkScopePrincipals' no longer returns it. The principal is
+%% returned in a transitional state. To track it, call
+%% `ListNetworkScopePrincipals'. An association becomes `ASSOCIATED'
+%% or `FAILED'. A disassociated principal is removed and is no longer
+%% returned.
+-spec associate_network_scope_principal(aws_client:aws_client(), binary() | list(), associate_network_scope_principal_request()) ->
+    {ok, associate_network_scope_principal_response(), tuple()} |
+    {error, any()} |
+    {error, associate_network_scope_principal_errors(), tuple()}.
+associate_network_scope_principal(Client, NetworkScopeId, Input) ->
+    associate_network_scope_principal(Client, NetworkScopeId, Input, []).
+
+-spec associate_network_scope_principal(aws_client:aws_client(), binary() | list(), associate_network_scope_principal_request(), proplists:proplist()) ->
+    {ok, associate_network_scope_principal_response(), tuple()} |
+    {error, any()} |
+    {error, associate_network_scope_principal_errors(), tuple()}.
+associate_network_scope_principal(Client, NetworkScopeId, Input0, Options0) ->
+    Method = post,
+    Path = ["/network-scopes/", aws_util:encode_uri(NetworkScopeId), "/principals"],
     SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
@@ -4836,6 +5205,48 @@ create_link(Client, GlobalNetworkId, Input) ->
 create_link(Client, GlobalNetworkId, Input0, Options0) ->
     Method = post,
     Path = ["/global-networks/", aws_util:encode_uri(GlobalNetworkId), "/links"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Creates a network scope for AWS Ops Agent for networking.
+%%
+%% A network scope defines the AWS accounts and Regions that AWS Ops Agent
+%% for networking analyzes.
+%%
+%% The network scope starts in the `PENDING' state and moves to
+%% `AVAILABLE' when it's ready, or to `FAILED' if a prerequisite
+%% is missing. To associate accounts with it, call
+%% `AssociateNetworkScopePrincipal'.
+-spec create_network_scope(aws_client:aws_client(), create_network_scope_request()) ->
+    {ok, create_network_scope_response(), tuple()} |
+    {error, any()} |
+    {error, create_network_scope_errors(), tuple()}.
+create_network_scope(Client, Input) ->
+    create_network_scope(Client, Input, []).
+
+-spec create_network_scope(aws_client:aws_client(), create_network_scope_request(), proplists:proplist()) ->
+    {ok, create_network_scope_response(), tuple()} |
+    {error, any()} |
+    {error, create_network_scope_errors(), tuple()}.
+create_network_scope(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/network-scopes"],
     SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
@@ -5515,6 +5926,49 @@ delete_link(Client, GlobalNetworkId, LinkId, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
+%% @doc Deletes a network scope.
+%%
+%% You can delete a network scope that is in the `AVAILABLE',
+%% `UPDATING', or `FAILED' state. The response returns the network
+%% scope in the `DELETING' state. `GetNetworkScope' and
+%% `ListNetworkScopes' return the network scope while it's being
+%% deleted and for 2 hours after it's deleted. This operation is
+%% idempotent: if the network scope is already `DELETING', or it became
+%% `DELETED' less than 2 hours ago, the operation returns it unchanged.
+%% After that, the operation returns `ResourceNotFoundException'.
+-spec delete_network_scope(aws_client:aws_client(), binary() | list(), delete_network_scope_request()) ->
+    {ok, delete_network_scope_response(), tuple()} |
+    {error, any()} |
+    {error, delete_network_scope_errors(), tuple()}.
+delete_network_scope(Client, NetworkScopeId, Input) ->
+    delete_network_scope(Client, NetworkScopeId, Input, []).
+
+-spec delete_network_scope(aws_client:aws_client(), binary() | list(), delete_network_scope_request(), proplists:proplist()) ->
+    {ok, delete_network_scope_response(), tuple()} |
+    {error, any()} |
+    {error, delete_network_scope_errors(), tuple()}.
+delete_network_scope(Client, NetworkScopeId, Input0, Options0) ->
+    Method = delete,
+    Path = ["/network-scopes/", aws_util:encode_uri(NetworkScopeId), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
 %% @doc Deletes an existing peering connection.
 -spec delete_peering(aws_client:aws_client(), binary() | list(), delete_peering_request()) ->
     {ok, delete_peering_response(), tuple()} |
@@ -5930,6 +6384,49 @@ disassociate_link(Client, GlobalNetworkId, Input0, Options0) ->
                      {<<"linkId">>, <<"LinkId">>}
                    ],
     {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Disassociates a principal from a network scope.
+%%
+%% The network scope must be in the `AVAILABLE' state. This operation is
+%% idempotent: if the principal is already `DISASSOCIATING', the
+%% operation returns it unchanged. When the removal is complete, the
+%% principal is deleted, and later requests return
+%% `ResourceNotFoundException'. The principal is returned in a
+%% transitional state. To track it, call `ListNetworkScopePrincipals'. An
+%% association becomes `ASSOCIATED' or `FAILED'. A disassociated
+%% principal is removed and is no longer returned.
+-spec disassociate_network_scope_principal(aws_client:aws_client(), binary() | list(), binary() | list(), disassociate_network_scope_principal_request()) ->
+    {ok, disassociate_network_scope_principal_response(), tuple()} |
+    {error, any()} |
+    {error, disassociate_network_scope_principal_errors(), tuple()}.
+disassociate_network_scope_principal(Client, NetworkScopeId, Principal, Input) ->
+    disassociate_network_scope_principal(Client, NetworkScopeId, Principal, Input, []).
+
+-spec disassociate_network_scope_principal(aws_client:aws_client(), binary() | list(), binary() | list(), disassociate_network_scope_principal_request(), proplists:proplist()) ->
+    {ok, disassociate_network_scope_principal_response(), tuple()} |
+    {error, any()} |
+    {error, disassociate_network_scope_principal_errors(), tuple()}.
+disassociate_network_scope_principal(Client, NetworkScopeId, Principal, Input0, Options0) ->
+    Method = delete,
+    Path = ["/network-scopes/", aws_util:encode_uri(NetworkScopeId), "/principals/", aws_util:encode_uri(Principal), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
 %% @doc Disassociates a transit gateway Connect peer from a device and link.
@@ -6849,6 +7346,43 @@ get_network_routes(Client, GlobalNetworkId, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
+%% @doc Returns information about a network scope.
+-spec get_network_scope(aws_client:aws_client(), binary() | list()) ->
+    {ok, get_network_scope_response(), tuple()} |
+    {error, any()} |
+    {error, get_network_scope_errors(), tuple()}.
+get_network_scope(Client, NetworkScopeId)
+  when is_map(Client) ->
+    get_network_scope(Client, NetworkScopeId, #{}, #{}).
+
+-spec get_network_scope(aws_client:aws_client(), binary() | list(), map(), map()) ->
+    {ok, get_network_scope_response(), tuple()} |
+    {error, any()} |
+    {error, get_network_scope_errors(), tuple()}.
+get_network_scope(Client, NetworkScopeId, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    get_network_scope(Client, NetworkScopeId, QueryMap, HeadersMap, []).
+
+-spec get_network_scope(aws_client:aws_client(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, get_network_scope_response(), tuple()} |
+    {error, any()} |
+    {error, get_network_scope_errors(), tuple()}.
+get_network_scope(Client, NetworkScopeId, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/network-scopes/", aws_util:encode_uri(NetworkScopeId), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query_ = [],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
 %% @doc Gets the network telemetry of the specified global network.
 -spec get_network_telemetry(aws_client:aws_client(), binary() | list()) ->
     {ok, get_network_telemetry_response(), tuple()} |
@@ -7755,6 +8289,50 @@ list_contexts(Client, ContextStoreId, QueryMap, HeadersMap, Options0)
 
     request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
 
+%% @doc Returns the routes that a core network policy version produces in a
+%% segment or network function group at an edge location.
+%%
+%% Each route shows how it changes compared to the current routes of the core
+%% network.
+%%
+%% Before you call this operation, use `StartCoreNetworkPolicyDryRun' to
+%% start a dry run of the policy version, and wait for the dry run to reach
+%% the `AVAILABLE' state.
+-spec list_core_network_dry_run_routes(aws_client:aws_client(), binary() | list(), list_core_network_dry_run_routes_request()) ->
+    {ok, list_core_network_dry_run_routes_response(), tuple()} |
+    {error, any()} |
+    {error, list_core_network_dry_run_routes_errors(), tuple()}.
+list_core_network_dry_run_routes(Client, CoreNetworkId, Input) ->
+    list_core_network_dry_run_routes(Client, CoreNetworkId, Input, []).
+
+-spec list_core_network_dry_run_routes(aws_client:aws_client(), binary() | list(), list_core_network_dry_run_routes_request(), proplists:proplist()) ->
+    {ok, list_core_network_dry_run_routes_response(), tuple()} |
+    {error, any()} |
+    {error, list_core_network_dry_run_routes_errors(), tuple()}.
+list_core_network_dry_run_routes(Client, CoreNetworkId, Input0, Options0) ->
+    Method = post,
+    Path = ["/core-networks/", aws_util:encode_uri(CoreNetworkId), "/core-network-dry-run-routes"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    QueryMapping = [
+                     {<<"maxResults">>, <<"MaxResults">>},
+                     {<<"nextToken">>, <<"NextToken">>}
+                   ],
+    {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
 %% @doc Returns a list of core network policy versions.
 -spec list_core_network_policy_versions(aws_client:aws_client(), binary() | list()) ->
     {ok, list_core_network_policy_versions_response(), tuple()} |
@@ -7901,6 +8479,98 @@ list_core_networks(Client, QueryMap, HeadersMap)
 list_core_networks(Client, QueryMap, HeadersMap, Options0)
   when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
     Path = ["/core-networks"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query0_ =
+      [
+        {<<"maxResults">>, maps:get(<<"maxResults">>, QueryMap, undefined)},
+        {<<"nextToken">>, maps:get(<<"nextToken">>, QueryMap, undefined)}
+      ],
+    Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Lists the principals associated with a network scope.
+%%
+%% Results are paginated. To get the next page of results, use
+%% `NextToken'.
+-spec list_network_scope_principals(aws_client:aws_client(), binary() | list()) ->
+    {ok, list_network_scope_principals_response(), tuple()} |
+    {error, any()} |
+    {error, list_network_scope_principals_errors(), tuple()}.
+list_network_scope_principals(Client, NetworkScopeId)
+  when is_map(Client) ->
+    list_network_scope_principals(Client, NetworkScopeId, #{}, #{}).
+
+-spec list_network_scope_principals(aws_client:aws_client(), binary() | list(), map(), map()) ->
+    {ok, list_network_scope_principals_response(), tuple()} |
+    {error, any()} |
+    {error, list_network_scope_principals_errors(), tuple()}.
+list_network_scope_principals(Client, NetworkScopeId, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    list_network_scope_principals(Client, NetworkScopeId, QueryMap, HeadersMap, []).
+
+-spec list_network_scope_principals(aws_client:aws_client(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, list_network_scope_principals_response(), tuple()} |
+    {error, any()} |
+    {error, list_network_scope_principals_errors(), tuple()}.
+list_network_scope_principals(Client, NetworkScopeId, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/network-scopes/", aws_util:encode_uri(NetworkScopeId), "/principals"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query0_ =
+      [
+        {<<"maxResults">>, maps:get(<<"maxResults">>, QueryMap, undefined)},
+        {<<"nextToken">>, maps:get(<<"nextToken">>, QueryMap, undefined)},
+        {<<"principals">>, maps:get(<<"principals">>, QueryMap, undefined)}
+      ],
+    Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Lists the network scopes owned by your AWS account in the current
+%% Region.
+%%
+%% Results are paginated. To get the next page of results, use
+%% `NextToken'.
+-spec list_network_scopes(aws_client:aws_client()) ->
+    {ok, list_network_scopes_response(), tuple()} |
+    {error, any()} |
+    {error, list_network_scopes_errors(), tuple()}.
+list_network_scopes(Client)
+  when is_map(Client) ->
+    list_network_scopes(Client, #{}, #{}).
+
+-spec list_network_scopes(aws_client:aws_client(), map(), map()) ->
+    {ok, list_network_scopes_response(), tuple()} |
+    {error, any()} |
+    {error, list_network_scopes_errors(), tuple()}.
+list_network_scopes(Client, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    list_network_scopes(Client, QueryMap, HeadersMap, []).
+
+-spec list_network_scopes(aws_client:aws_client(), map(), map(), proplists:proplist()) ->
+    {ok, list_network_scopes_response(), tuple()} |
+    {error, any()} |
+    {error, list_network_scopes_errors(), tuple()}.
+list_network_scopes(Client, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/network-scopes"],
     SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
@@ -8438,6 +9108,50 @@ restore_core_network_policy_version(Client, CoreNetworkId, PolicyVersionId, Inpu
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
+%% @doc Starts a dry run of a core network policy version.
+%%
+%% A dry run calculates the routes that the policy version produces, without
+%% applying the policy version to your core network. Use
+%% `ListCoreNetworkDryRunRoutes' to compare these routes to the current
+%% routes of your core network.
+%%
+%% The dry run is in the `PENDING' state when it starts, and changes to
+%% `AVAILABLE' when its results are ready. To check the state of a dry
+%% run, call `GetCoreNetworkPolicy' and check the `DryRunState' of
+%% the policy version.
+-spec start_core_network_policy_dry_run(aws_client:aws_client(), binary() | list(), binary() | list(), start_core_network_policy_dry_run_request()) ->
+    {ok, start_core_network_policy_dry_run_response(), tuple()} |
+    {error, any()} |
+    {error, start_core_network_policy_dry_run_errors(), tuple()}.
+start_core_network_policy_dry_run(Client, CoreNetworkId, PolicyVersionId, Input) ->
+    start_core_network_policy_dry_run(Client, CoreNetworkId, PolicyVersionId, Input, []).
+
+-spec start_core_network_policy_dry_run(aws_client:aws_client(), binary() | list(), binary() | list(), start_core_network_policy_dry_run_request(), proplists:proplist()) ->
+    {ok, start_core_network_policy_dry_run_response(), tuple()} |
+    {error, any()} |
+    {error, start_core_network_policy_dry_run_errors(), tuple()}.
+start_core_network_policy_dry_run(Client, CoreNetworkId, PolicyVersionId, Input0, Options0) ->
+    Method = post,
+    Path = ["/core-networks/", aws_util:encode_uri(CoreNetworkId), "/core-network-policy-versions/", aws_util:encode_uri(PolicyVersionId), "/dry-run"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
 %% @doc Enables the Network Manager service for an Amazon Web Services
 %% Organization.
 %%
@@ -8899,6 +9613,48 @@ update_network_resource_metadata(Client, GlobalNetworkId, ResourceArn, Input) ->
 update_network_resource_metadata(Client, GlobalNetworkId, ResourceArn, Input0, Options0) ->
     Method = patch,
     Path = ["/global-networks/", aws_util:encode_uri(GlobalNetworkId), "/network-resources/", aws_util:encode_uri(ResourceArn), "/metadata"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Updates the name or the Regions of a network scope.
+%%
+%% You must specify at least one of `Name' or `NetworkScopeRegions'.
+%% The network scope must be in the `AVAILABLE' state. You can't
+%% change the access mode of a network scope.
+%%
+%% A change to the Regions takes effect asynchronously, and the network scope
+%% is in the `UPDATING' state until the change is complete. A change to
+%% the name only takes effect immediately.
+-spec update_network_scope(aws_client:aws_client(), binary() | list(), update_network_scope_request()) ->
+    {ok, update_network_scope_response(), tuple()} |
+    {error, any()} |
+    {error, update_network_scope_errors(), tuple()}.
+update_network_scope(Client, NetworkScopeId, Input) ->
+    update_network_scope(Client, NetworkScopeId, Input, []).
+
+-spec update_network_scope(aws_client:aws_client(), binary() | list(), update_network_scope_request(), proplists:proplist()) ->
+    {ok, update_network_scope_response(), tuple()} |
+    {error, any()} |
+    {error, update_network_scope_errors(), tuple()}.
+update_network_scope(Client, NetworkScopeId, Input0, Options0) ->
+    Method = patch,
+    Path = ["/network-scopes/", aws_util:encode_uri(NetworkScopeId), ""],
     SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),

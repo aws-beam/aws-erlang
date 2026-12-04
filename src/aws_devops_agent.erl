@@ -194,6 +194,23 @@
 
 
 %% Example:
+%% agent_space_configuration() :: #{
+%%   <<"relationshipType">> => list(any()),
+%%   <<"targetAgentSpaceArn">> => string(),
+%%   <<"targetAgentSpaceDescription">> => string(),
+%%   <<"targetAgentSpaceName">> => string()
+%% }
+-type agent_space_configuration() :: #{binary() => any()}.
+
+
+%% Example:
+%% agent_space_service_details() :: #{
+%%   <<"assumableRoleArn">> => string()
+%% }
+-type agent_space_service_details() :: #{binary() => any()}.
+
+
+%% Example:
 %% approval_action() :: #{
 %%   <<"action">> => list(any()),
 %%   <<"approvalId">> => string(),
@@ -1689,6 +1706,13 @@
 %%   <<"tags">> => map()
 %% }
 -type register_service_output() :: #{binary() => any()}.
+
+
+%% Example:
+%% registered_agent_space_service_details() :: #{
+%%   <<"assumableRoleArn">> => string()
+%% }
+-type registered_agent_space_service_details() :: #{binary() => any()}.
 
 
 %% Example:
