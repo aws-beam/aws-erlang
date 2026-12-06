@@ -193,6 +193,7 @@
 %%   <<"BuyerIdentifier">> := string(),
 %%   <<"ClientToken">> => string(),
 %%   <<"Contacts">> := list(contact()),
+%%   <<"EinvoiceDeliveryEmail">> => string(),
 %%   <<"EinvoiceDeliveryEnabled">> := [boolean()],
 %%   <<"EinvoiceDeliveryPreference">> => einvoice_delivery_preference(),
 %%   <<"MarketplacePunchOutEnabled">> => [boolean()],
@@ -575,6 +576,7 @@
 %%   <<"BuyerIdentifier">> => string(),
 %%   <<"Contacts">> => list(contact()),
 %%   <<"CreateDate">> => [non_neg_integer()],
+%%   <<"EinvoiceDeliveryEmail">> => string(),
 %%   <<"EinvoiceDeliveryEnabled">> => [boolean()],
 %%   <<"EinvoiceDeliveryPreference">> => einvoice_delivery_preference(),
 %%   <<"EinvoiceDeliveryPreferenceStatus">> => list(any()),
@@ -755,6 +757,7 @@
 %% test_env_preference() :: #{
 %%   <<"BuyerDomain">> => list(any()),
 %%   <<"BuyerIdentifier">> => string(),
+%%   <<"EinvoiceDeliveryEmail">> => string(),
 %%   <<"ProcurementPortalInstanceEndpoint">> => string(),
 %%   <<"ProcurementPortalSharedSecret">> => string(),
 %%   <<"PurchaseOrderRetrievalEndpoint">> => string(),
@@ -767,6 +770,7 @@
 %% test_env_preference_input() :: #{
 %%   <<"BuyerDomain">> => list(any()),
 %%   <<"BuyerIdentifier">> => string(),
+%%   <<"EinvoiceDeliveryEmail">> => string(),
 %%   <<"ProcurementPortalInstanceEndpoint">> => string(),
 %%   <<"ProcurementPortalSharedSecret">> => string(),
 %%   <<"SupplierDomain">> => list(any()),
@@ -1242,10 +1246,11 @@ list_procurement_portal_preferences(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"ListProcurementPortalPreferences">>, Input, Options).
 
-%% @doc Returns the suppliers configured for a specified procurement portal,
+%% @doc Returns the allowlisted suppliers for a specified procurement portal,
 %% including supplier identifiers and associated metadata.
 %%
-%% For faster, more reliable responses, use pagination.
+%% Use this operation to select a supplier identifier for every portal except
+%% Coupa. For faster, more reliable responses, use pagination.
 -spec list_procurement_portal_suppliers(aws_client:aws_client(), list_procurement_portal_suppliers_request()) ->
     {ok, list_procurement_portal_suppliers_response(), tuple()} |
     {error, any()} |

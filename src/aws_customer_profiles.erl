@@ -43,6 +43,8 @@
          create_domain/4,
          create_domain_layout/4,
          create_domain_layout/5,
+         create_domain_replica_definition/3,
+         create_domain_replica_definition/4,
          create_event_stream/4,
          create_event_stream/5,
          create_event_trigger/4,
@@ -122,6 +124,9 @@
          get_domain_object_type/3,
          get_domain_object_type/5,
          get_domain_object_type/6,
+         get_domain_replica_definition/3,
+         get_domain_replica_definition/5,
+         get_domain_replica_definition/6,
          get_event_stream/3,
          get_event_stream/5,
          get_event_stream/6,
@@ -206,6 +211,9 @@
          list_domain_object_types/2,
          list_domain_object_types/4,
          list_domain_object_types/5,
+         list_domain_replica_definitions/2,
+         list_domain_replica_definitions/4,
+         list_domain_replica_definitions/5,
          list_domains/1,
          list_domains/3,
          list_domains/4,
@@ -308,6 +316,8 @@
          update_domain/4,
          update_domain_layout/4,
          update_domain_layout/5,
+         update_domain_replica_definition/4,
+         update_domain_replica_definition/5,
          update_event_trigger/4,
          update_event_trigger/5,
          update_profile/3,
@@ -673,6 +683,15 @@
 
 
 %% Example:
+%% conflict_exception() :: #{
+%%   <<"Message">> => string(),
+%%   <<"ResourceId">> => string(),
+%%   <<"ResourceType">> => string()
+%% }
+-type conflict_exception() :: #{binary() => any()}.
+
+
+%% Example:
 %% conflict_resolution() :: #{
 %%   <<"ConflictResolvingModel">> => list(any()),
 %%   <<"SourceName">> => string()
@@ -767,6 +786,22 @@
 %%   <<"Version">> => string()
 %% }
 -type create_domain_layout_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_domain_replica_definition_request() :: #{
+%%   <<"DeadLetterQueueUrl">> => string(),
+%%   <<"KmsKey">> := string(),
+%%   <<"Region">> := string()
+%% }
+-type create_domain_replica_definition_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_domain_replica_definition_response() :: #{
+%%   <<"DomainReplicaDefinition">> => domain_replica_definition()
+%% }
+-type create_domain_replica_definition_response() :: #{binary() => any()}.
 
 
 %% Example:
@@ -1329,6 +1364,17 @@
 
 
 %% Example:
+%% domain_replica_definition() :: #{
+%%   <<"CreatedAt">> => non_neg_integer(),
+%%   <<"DeadLetterQueueUrl">> => string(),
+%%   <<"KmsKey">> => string(),
+%%   <<"LastUpdatedAt">> => non_neg_integer(),
+%%   <<"Region">> => string()
+%% }
+-type domain_replica_definition() :: #{binary() => any()}.
+
+
+%% Example:
 %% domain_stats() :: #{
 %%   <<"MeteringProfileCount">> => float(),
 %%   <<"ObjectCount">> => float(),
@@ -1614,6 +1660,17 @@
 %%   <<"Tags">> => map()
 %% }
 -type get_domain_object_type_response() :: #{binary() => any()}.
+
+%% Example:
+%% get_domain_replica_definition_request() :: #{}
+-type get_domain_replica_definition_request() :: #{}.
+
+
+%% Example:
+%% get_domain_replica_definition_response() :: #{
+%%   <<"DomainReplicaDefinition">> => domain_replica_definition()
+%% }
+-type get_domain_replica_definition_response() :: #{binary() => any()}.
 
 %% Example:
 %% get_domain_request() :: #{}
@@ -2397,6 +2454,22 @@
 %%   <<"NextToken">> => string()
 %% }
 -type list_domain_object_types_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_domain_replica_definitions_request() :: #{
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string()
+%% }
+-type list_domain_replica_definitions_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_domain_replica_definitions_response() :: #{
+%%   <<"DomainReplicaDefinitions">> => list(domain_replica_definition()),
+%%   <<"NextToken">> => string()
+%% }
+-type list_domain_replica_definitions_response() :: #{binary() => any()}.
 
 
 %% Example:
@@ -3795,6 +3868,20 @@
 
 
 %% Example:
+%% update_domain_replica_definition_request() :: #{
+%%   <<"DeadLetterQueueUrl">> := string()
+%% }
+-type update_domain_replica_definition_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% update_domain_replica_definition_response() :: #{
+%%   <<"DomainReplicaDefinition">> => domain_replica_definition()
+%% }
+-type update_domain_replica_definition_response() :: #{binary() => any()}.
+
+
+%% Example:
 %% update_domain_request() :: #{
 %%   <<"DataStore">> => data_store_request(),
 %%   <<"DeadLetterQueueUrl">> => string(),
@@ -4028,6 +4115,14 @@
     throttling_exception() | 
     resource_not_found_exception() | 
     internal_server_exception() | 
+    bad_request_exception() | 
+    access_denied_exception().
+
+-type create_domain_replica_definition_errors() ::
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
     bad_request_exception() | 
     access_denied_exception().
 
@@ -4290,6 +4385,13 @@
     bad_request_exception() | 
     access_denied_exception().
 
+-type get_domain_replica_definition_errors() ::
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    bad_request_exception() | 
+    access_denied_exception().
+
 -type get_event_stream_errors() ::
     throttling_exception() | 
     resource_not_found_exception() | 
@@ -4494,6 +4596,13 @@
     access_denied_exception().
 
 -type list_domain_object_types_errors() ::
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    bad_request_exception() | 
+    access_denied_exception().
+
+-type list_domain_replica_definitions_errors() ::
     throttling_exception() | 
     resource_not_found_exception() | 
     internal_server_exception() | 
@@ -4772,6 +4881,13 @@
     access_denied_exception().
 
 -type update_domain_layout_errors() ::
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    bad_request_exception() | 
+    access_denied_exception().
+
+-type update_domain_replica_definition_errors() ::
     throttling_exception() | 
     resource_not_found_exception() | 
     internal_server_exception() | 
@@ -5182,6 +5298,63 @@ create_domain_layout(Client, DomainName, LayoutDefinitionName, Input) ->
 create_domain_layout(Client, DomainName, LayoutDefinitionName, Input0, Options0) ->
     Method = post,
     Path = ["/domains/", aws_util:encode_uri(DomainName), "/layouts/", aws_util:encode_uri(LayoutDefinitionName), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Creates a replica definition for a domain.
+%%
+%% The replica definition enables replication of
+%% the domain's Customer Profiles configuration to the specified replica
+%% Region.
+%%
+%% This API is available only to Amazon Connect Global Resiliency customers.
+%% To onboard Customer Profiles to Amazon Connect
+%% Global Resiliency, contact AWS Support.
+%%
+%% A domain can have only one replica definition. Replication is supported
+%% between US East
+%% (N. Virginia) and US West (Oregon), so the replica Region is the other
+%% Region of this pair.
+%% You can create a replica definition only for a domain that contains no
+%% profiles, and you
+%% cannot create one for a domain that was itself created by replication.
+%% After you create a
+%% replica definition, you cannot change its `KmsKey'.
+%%
+%% If the domain is associated with an Amazon Connect instance, it must be an
+%% Amazon Connect Customer
+%% instance, and the caller must have permission to call
+%% `connect:DescribeInstanceAttribute' on it.
+-spec create_domain_replica_definition(aws_client:aws_client(), binary() | list(), create_domain_replica_definition_request()) ->
+    {ok, create_domain_replica_definition_response(), tuple()} |
+    {error, any()} |
+    {error, create_domain_replica_definition_errors(), tuple()}.
+create_domain_replica_definition(Client, DomainName, Input) ->
+    create_domain_replica_definition(Client, DomainName, Input, []).
+
+-spec create_domain_replica_definition(aws_client:aws_client(), binary() | list(), create_domain_replica_definition_request(), proplists:proplist()) ->
+    {ok, create_domain_replica_definition_response(), tuple()} |
+    {error, any()} |
+    {error, create_domain_replica_definition_errors(), tuple()}.
+create_domain_replica_definition(Client, DomainName, Input0, Options0) ->
+    Method = post,
+    Path = ["/domains/", aws_util:encode_uri(DomainName), "/replica-definitions"],
     SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
@@ -6565,6 +6738,48 @@ get_domain_object_type(Client, DomainName, ObjectTypeName, QueryMap, HeadersMap,
 
     request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
 
+%% @doc Returns the replica definition of a domain for the specified replica
+%% Region.
+%%
+%% This API is available only to Amazon Connect Global Resiliency customers.
+%% To onboard Customer Profiles to Amazon Connect
+%% Global Resiliency, contact AWS Support.
+-spec get_domain_replica_definition(aws_client:aws_client(), binary() | list(), binary() | list()) ->
+    {ok, get_domain_replica_definition_response(), tuple()} |
+    {error, any()} |
+    {error, get_domain_replica_definition_errors(), tuple()}.
+get_domain_replica_definition(Client, DomainName, Region)
+  when is_map(Client) ->
+    get_domain_replica_definition(Client, DomainName, Region, #{}, #{}).
+
+-spec get_domain_replica_definition(aws_client:aws_client(), binary() | list(), binary() | list(), map(), map()) ->
+    {ok, get_domain_replica_definition_response(), tuple()} |
+    {error, any()} |
+    {error, get_domain_replica_definition_errors(), tuple()}.
+get_domain_replica_definition(Client, DomainName, Region, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    get_domain_replica_definition(Client, DomainName, Region, QueryMap, HeadersMap, []).
+
+-spec get_domain_replica_definition(aws_client:aws_client(), binary() | list(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, get_domain_replica_definition_response(), tuple()} |
+    {error, any()} |
+    {error, get_domain_replica_definition_errors(), tuple()}.
+get_domain_replica_definition(Client, DomainName, Region, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/domains/", aws_util:encode_uri(DomainName), "/replica-definitions/", aws_util:encode_uri(Region), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query_ = [],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
 %% @doc Returns information about the specified event stream in a specific
 %% domain.
 -spec get_event_stream(aws_client:aws_client(), binary() | list(), binary() | list()) ->
@@ -7779,6 +7994,52 @@ list_domain_object_types(Client, DomainName, QueryMap, HeadersMap)
 list_domain_object_types(Client, DomainName, QueryMap, HeadersMap, Options0)
   when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
     Path = ["/domains/", aws_util:encode_uri(DomainName), "/domain-object-types"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query0_ =
+      [
+        {<<"max-results">>, maps:get(<<"max-results">>, QueryMap, undefined)},
+        {<<"next-token">>, maps:get(<<"next-token">>, QueryMap, undefined)}
+      ],
+    Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Returns the replica definitions of a domain.
+%%
+%% This API is available only to Amazon Connect Global Resiliency customers.
+%% To onboard Customer Profiles to Amazon Connect
+%% Global Resiliency, contact AWS Support.
+-spec list_domain_replica_definitions(aws_client:aws_client(), binary() | list()) ->
+    {ok, list_domain_replica_definitions_response(), tuple()} |
+    {error, any()} |
+    {error, list_domain_replica_definitions_errors(), tuple()}.
+list_domain_replica_definitions(Client, DomainName)
+  when is_map(Client) ->
+    list_domain_replica_definitions(Client, DomainName, #{}, #{}).
+
+-spec list_domain_replica_definitions(aws_client:aws_client(), binary() | list(), map(), map()) ->
+    {ok, list_domain_replica_definitions_response(), tuple()} |
+    {error, any()} |
+    {error, list_domain_replica_definitions_errors(), tuple()}.
+list_domain_replica_definitions(Client, DomainName, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    list_domain_replica_definitions(Client, DomainName, QueryMap, HeadersMap, []).
+
+-spec list_domain_replica_definitions(aws_client:aws_client(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, list_domain_replica_definitions_response(), tuple()} |
+    {error, any()} |
+    {error, list_domain_replica_definitions_errors(), tuple()}.
+list_domain_replica_definitions(Client, DomainName, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/domains/", aws_util:encode_uri(DomainName), "/replica-definitions"],
     SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
@@ -9547,6 +9808,54 @@ update_domain_layout(Client, DomainName, LayoutDefinitionName, Input) ->
 update_domain_layout(Client, DomainName, LayoutDefinitionName, Input0, Options0) ->
     Method = put,
     Path = ["/domains/", aws_util:encode_uri(DomainName), "/layouts/", aws_util:encode_uri(LayoutDefinitionName), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Updates the replica definition of a domain for the specified replica
+%% Region.
+%%
+%% Only
+%% `DeadLetterQueueUrl' can be updated. `Region' and `KmsKey'
+%% cannot be changed.
+%%
+%% If the domain is associated with an Amazon Connect instance, it must be an
+%% Amazon Connect Customer
+%% instance, and the caller must have permission to call
+%% `connect:DescribeInstanceAttribute' on it.
+%%
+%% This API is available only to Amazon Connect Global Resiliency customers.
+%% To onboard Customer Profiles to Amazon Connect
+%% Global Resiliency, contact AWS Support.
+-spec update_domain_replica_definition(aws_client:aws_client(), binary() | list(), binary() | list(), update_domain_replica_definition_request()) ->
+    {ok, update_domain_replica_definition_response(), tuple()} |
+    {error, any()} |
+    {error, update_domain_replica_definition_errors(), tuple()}.
+update_domain_replica_definition(Client, DomainName, Region, Input) ->
+    update_domain_replica_definition(Client, DomainName, Region, Input, []).
+
+-spec update_domain_replica_definition(aws_client:aws_client(), binary() | list(), binary() | list(), update_domain_replica_definition_request(), proplists:proplist()) ->
+    {ok, update_domain_replica_definition_response(), tuple()} |
+    {error, any()} |
+    {error, update_domain_replica_definition_errors(), tuple()}.
+update_domain_replica_definition(Client, DomainName, Region, Input0, Options0) ->
+    Method = post,
+    Path = ["/domains/", aws_util:encode_uri(DomainName), "/replica-definitions/", aws_util:encode_uri(Region), ""],
     SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),

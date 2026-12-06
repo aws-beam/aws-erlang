@@ -1,7 +1,8 @@
 %% WARNING: DO NOT EDIT, AUTO-GENERATED CODE!
 %% See https://github.com/aws-beam/aws-codegen for more details.
 
-%% @doc Amazon Web Services AppFabric quickly connects software as a service
+%% @doc
+%% Amazon Web Services AppFabric quickly connects software as a service
 %% (SaaS) applications across your
 %% organization.
 %%
@@ -12,8 +13,8 @@
 %% tasks, such as
 %% setting up audit log ingestions or viewing user access. For more
 %% information about AppFabric,
-%% including the required permissions to use the service, see the Amazon Web
-%% Services AppFabric Administration Guide:
+%% including the required permissions to use the service, see the
+%% Amazon Web Services AppFabric Administration Guide:
 %% https://docs.aws.amazon.com/appfabric/latest/adminguide/. For more
 %% information about using the Command Line Interface (CLI) to manage your
 %% AppFabric resources, see the AppFabric section of the CLI

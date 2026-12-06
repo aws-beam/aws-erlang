@@ -33209,9 +33209,12 @@ update_workspace_theme(Client, InstanceId, WorkspaceId, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Updates the visibility setting of a workspace, controlling whether it
-%% is available to all users, assigned users
-%% only, or none.
+%% @doc Updates the visibility setting of a workspace.
+%%
+%% The setting controls whether the workspace is available to all
+%% users, only to assigned users and routing profiles, to end customers who
+%% sign in with a customer profile, or to no
+%% one.
 -spec update_workspace_visibility(aws_client:aws_client(), binary() | list(), binary() | list(), update_workspace_visibility_request()) ->
     {ok, update_workspace_visibility_response(), tuple()} |
     {error, any()} |

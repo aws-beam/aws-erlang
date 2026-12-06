@@ -135,6 +135,9 @@
          get_security_group/3,
          get_security_group/5,
          get_security_group/6,
+         get_serverless_data_retention_resources/2,
+         get_serverless_data_retention_resources/4,
+         get_serverless_data_retention_resources/5,
          get_user/3,
          get_user/5,
          get_user/6,
@@ -162,15 +165,30 @@
          list_security_groups/2,
          list_security_groups/4,
          list_security_groups/5,
+         list_tags_for_resource/2,
+         list_tags_for_resource/4,
+         list_tags_for_resource/5,
          list_users/2,
          list_users/4,
          list_users/5,
+         put_serverless_data_retention_resources/3,
+         put_serverless_data_retention_resources/4,
          register_oidc_config/3,
          register_oidc_config/4,
          register_oidc_config_test/3,
          register_oidc_config_test/4,
          register_opentdf_config/3,
          register_opentdf_config/4,
+         register_serverless_data_retention_portfolio/3,
+         register_serverless_data_retention_portfolio/4,
+         start_serverless_data_retention_bot_device/3,
+         start_serverless_data_retention_bot_device/4,
+         stop_data_retention_bot_device/3,
+         stop_data_retention_bot_device/4,
+         tag_resource/3,
+         tag_resource/4,
+         untag_resource/3,
+         untag_resource/4,
          update_bot/4,
          update_bot/5,
          update_data_retention/3,
@@ -469,9 +487,11 @@
 %% Example:
 %% create_network_request() :: #{
 %%   <<"accessLevel">> := list(any()),
+%%   <<"clientToken">> => string(),
 %%   <<"enablePremiumFreeTrial">> => [boolean()],
 %%   <<"encryptionKeyArn">> => string(),
-%%   <<"networkName">> := string()
+%%   <<"networkName">> := string(),
+%%   <<"tags">> => map()
 %% }
 -type create_network_request() :: #{binary() => any()}.
 
@@ -639,7 +659,8 @@
 %%   <<"networkArn">> => string(),
 %%   <<"networkId">> => string(),
 %%   <<"networkName">> => string(),
-%%   <<"standing">> => [integer()]
+%%   <<"standing">> => [integer()],
+%%   <<"tags">> => map()
 %% }
 -type get_network_response() :: #{binary() => any()}.
 
@@ -700,6 +721,19 @@
 %%   <<"securityGroup">> => security_group()
 %% }
 -type get_security_group_response() :: #{binary() => any()}.
+
+%% Example:
+%% get_serverless_data_retention_resources_request() :: #{}
+-type get_serverless_data_retention_resources_request() :: #{}.
+
+
+%% Example:
+%% get_serverless_data_retention_resources_response() :: #{
+%%   <<"kmsKeyArn">> => string(),
+%%   <<"passwordRecoveryKmsKeyArn">> => string(),
+%%   <<"s3BucketName">> => string()
+%% }
+-type get_serverless_data_retention_resources_response() :: #{binary() => any()}.
 
 
 %% Example:
@@ -898,6 +932,17 @@
 %% }
 -type list_security_groups_response() :: #{binary() => any()}.
 
+%% Example:
+%% list_tags_for_resource_request() :: #{}
+-type list_tags_for_resource_request() :: #{}.
+
+
+%% Example:
+%% list_tags_for_resource_response() :: #{
+%%   <<"tags">> => map()
+%% }
+-type list_tags_for_resource_response() :: #{binary() => any()}.
+
 
 %% Example:
 %% list_users_request() :: #{
@@ -932,7 +977,8 @@
 %%   <<"networkArn">> => string(),
 %%   <<"networkId">> => string(),
 %%   <<"networkName">> => string(),
-%%   <<"standing">> => [integer()]
+%%   <<"standing">> => [integer()],
+%%   <<"tags">> => map()
 %% }
 -type network() :: #{binary() => any()}.
 
@@ -998,6 +1044,22 @@
 %%   <<"networkId">> => string()
 %% }
 -type permitted_wickr_enterprise_network() :: #{binary() => any()}.
+
+
+%% Example:
+%% put_serverless_data_retention_resources_request() :: #{
+%%   <<"kmsKeyArn">> := string(),
+%%   <<"passwordRecoveryKmsKeyArn">> => string(),
+%%   <<"s3BucketName">> := string()
+%% }
+-type put_serverless_data_retention_resources_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% put_serverless_data_retention_resources_response() :: #{
+%%   <<"message">> => string()
+%% }
+-type put_serverless_data_retention_resources_response() :: #{binary() => any()}.
 
 
 %% Example:
@@ -1096,6 +1158,17 @@
 %% }
 -type register_opentdf_config_response() :: #{binary() => any()}.
 
+%% Example:
+%% register_serverless_data_retention_portfolio_request() :: #{}
+-type register_serverless_data_retention_portfolio_request() :: #{}.
+
+
+%% Example:
+%% register_serverless_data_retention_portfolio_response() :: #{
+%%   <<"portfolioId">> => string()
+%% }
+-type register_serverless_data_retention_portfolio_response() :: #{binary() => any()}.
+
 
 %% Example:
 %% resource_not_found_error() :: #{
@@ -1190,12 +1263,51 @@
 %% }
 -type shredder_settings() :: #{binary() => any()}.
 
+%% Example:
+%% start_serverless_data_retention_bot_device_request() :: #{}
+-type start_serverless_data_retention_bot_device_request() :: #{}.
+
+
+%% Example:
+%% start_serverless_data_retention_bot_device_response() :: #{
+%%   <<"message">> => string()
+%% }
+-type start_serverless_data_retention_bot_device_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% stop_data_retention_bot_device_request() :: #{
+%%   <<"dataRetentionType">> := string()
+%% }
+-type stop_data_retention_bot_device_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% stop_data_retention_bot_device_response() :: #{
+%%   <<"message">> => string()
+%% }
+-type stop_data_retention_bot_device_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% tag_resource_request() :: #{
+%%   <<"tags">> := map()
+%% }
+-type tag_resource_request() :: #{binary() => any()}.
+
 
 %% Example:
 %% unauthorized_error() :: #{
 %%   <<"message">> => string()
 %% }
 -type unauthorized_error() :: #{binary() => any()}.
+
+
+%% Example:
+%% untag_resource_request() :: #{
+%%   <<"tagKeys">> := list(string())
+%% }
+-type untag_resource_request() :: #{binary() => any()}.
 
 
 %% Example:
@@ -1583,6 +1695,15 @@
     forbidden_error() | 
     bad_request_error().
 
+-type get_serverless_data_retention_resources_errors() ::
+    validation_error() | 
+    unauthorized_error() | 
+    resource_not_found_error() | 
+    rate_limit_error() | 
+    internal_server_error() | 
+    forbidden_error() | 
+    bad_request_error().
+
 -type get_user_errors() ::
     validation_error() | 
     unauthorized_error() | 
@@ -1663,7 +1784,25 @@
     forbidden_error() | 
     bad_request_error().
 
+-type list_tags_for_resource_errors() ::
+    validation_error() | 
+    unauthorized_error() | 
+    resource_not_found_error() | 
+    rate_limit_error() | 
+    internal_server_error() | 
+    forbidden_error() | 
+    bad_request_error().
+
 -type list_users_errors() ::
+    validation_error() | 
+    unauthorized_error() | 
+    resource_not_found_error() | 
+    rate_limit_error() | 
+    internal_server_error() | 
+    forbidden_error() | 
+    bad_request_error().
+
+-type put_serverless_data_retention_resources_errors() ::
     validation_error() | 
     unauthorized_error() | 
     resource_not_found_error() | 
@@ -1691,6 +1830,51 @@
     bad_request_error().
 
 -type register_opentdf_config_errors() ::
+    validation_error() | 
+    unauthorized_error() | 
+    resource_not_found_error() | 
+    rate_limit_error() | 
+    internal_server_error() | 
+    forbidden_error() | 
+    bad_request_error().
+
+-type register_serverless_data_retention_portfolio_errors() ::
+    validation_error() | 
+    unauthorized_error() | 
+    resource_not_found_error() | 
+    rate_limit_error() | 
+    internal_server_error() | 
+    forbidden_error() | 
+    bad_request_error().
+
+-type start_serverless_data_retention_bot_device_errors() ::
+    validation_error() | 
+    unauthorized_error() | 
+    resource_not_found_error() | 
+    rate_limit_error() | 
+    internal_server_error() | 
+    forbidden_error() | 
+    bad_request_error().
+
+-type stop_data_retention_bot_device_errors() ::
+    validation_error() | 
+    unauthorized_error() | 
+    resource_not_found_error() | 
+    rate_limit_error() | 
+    internal_server_error() | 
+    forbidden_error() | 
+    bad_request_error().
+
+-type tag_resource_errors() ::
+    validation_error() | 
+    unauthorized_error() | 
+    resource_not_found_error() | 
+    rate_limit_error() | 
+    internal_server_error() | 
+    forbidden_error() | 
+    bad_request_error().
+
+-type untag_resource_errors() ::
     validation_error() | 
     unauthorized_error() | 
     resource_not_found_error() | 
@@ -2148,8 +2332,10 @@ create_network(Client, Input0, Options0) ->
                {append_sha256_content_hash, false}
                | Options2],
 
-    Headers = [],
-    Input1 = Input0,
+    HeadersMapping = [
+                       {<<"X-Client-Token">>, <<"clientToken">>}
+                     ],
+    {Headers, Input1} = aws_request:build_headers(HeadersMapping, Input0),
 
     CustomHeaders = [],
     Input2 = Input1,
@@ -2579,8 +2765,7 @@ get_network_settings(Client, NetworkId, QueryMap, HeadersMap, Options0)
     request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
 
 %% @doc Retrieves the OpenID Connect (OIDC) configuration for a Wickr
-%% network, including SSO settings and optional token information if access
-%% token parameters are provided.
+%% network, including SSO settings.
 -spec get_oidc_info(aws_client:aws_client(), binary() | list()) ->
     {ok, get_oidc_info_response(), tuple()} |
     {error, any()} |
@@ -2690,6 +2875,45 @@ get_security_group(Client, GroupId, NetworkId, QueryMap, HeadersMap)
 get_security_group(Client, GroupId, NetworkId, QueryMap, HeadersMap, Options0)
   when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
     Path = ["/networks/", aws_util:encode_uri(NetworkId), "/security-groups/", aws_util:encode_uri(GroupId), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query_ = [],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Retrieves the serverless data retention resources configured for a
+%% Wickr network, including the Amazon S3 bucket and Amazon Web Services KMS
+%% keys.
+-spec get_serverless_data_retention_resources(aws_client:aws_client(), binary() | list()) ->
+    {ok, get_serverless_data_retention_resources_response(), tuple()} |
+    {error, any()} |
+    {error, get_serverless_data_retention_resources_errors(), tuple()}.
+get_serverless_data_retention_resources(Client, NetworkId)
+  when is_map(Client) ->
+    get_serverless_data_retention_resources(Client, NetworkId, #{}, #{}).
+
+-spec get_serverless_data_retention_resources(aws_client:aws_client(), binary() | list(), map(), map()) ->
+    {ok, get_serverless_data_retention_resources_response(), tuple()} |
+    {error, any()} |
+    {error, get_serverless_data_retention_resources_errors(), tuple()}.
+get_serverless_data_retention_resources(Client, NetworkId, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    get_serverless_data_retention_resources(Client, NetworkId, QueryMap, HeadersMap, []).
+
+-spec get_serverless_data_retention_resources(aws_client:aws_client(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, get_serverless_data_retention_resources_response(), tuple()} |
+    {error, any()} |
+    {error, get_serverless_data_retention_resources_errors(), tuple()}.
+get_serverless_data_retention_resources(Client, NetworkId, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/networks/", aws_util:encode_uri(NetworkId), "/data-retention-bots/serverless/resources"],
     SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
@@ -3121,6 +3345,43 @@ list_security_groups(Client, NetworkId, QueryMap, HeadersMap, Options0)
 
     request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
 
+%% @doc Lists the tags associated with a specified Wickr network.
+-spec list_tags_for_resource(aws_client:aws_client(), binary() | list()) ->
+    {ok, list_tags_for_resource_response(), tuple()} |
+    {error, any()} |
+    {error, list_tags_for_resource_errors(), tuple()}.
+list_tags_for_resource(Client, Arn)
+  when is_map(Client) ->
+    list_tags_for_resource(Client, Arn, #{}, #{}).
+
+-spec list_tags_for_resource(aws_client:aws_client(), binary() | list(), map(), map()) ->
+    {ok, list_tags_for_resource_response(), tuple()} |
+    {error, any()} |
+    {error, list_tags_for_resource_errors(), tuple()}.
+list_tags_for_resource(Client, Arn, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    list_tags_for_resource(Client, Arn, QueryMap, HeadersMap, []).
+
+-spec list_tags_for_resource(aws_client:aws_client(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, list_tags_for_resource_response(), tuple()} |
+    {error, any()} |
+    {error, list_tags_for_resource_errors(), tuple()}.
+list_tags_for_resource(Client, Arn, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/tags/", aws_util:encode_uri(Arn), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query_ = [],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
 %% @doc Retrieves a paginated list of users in a specified Wickr network.
 %%
 %% You can filter and sort the results based on various criteria such as
@@ -3172,6 +3433,42 @@ list_users(Client, NetworkId, QueryMap, HeadersMap, Options0)
     Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
 
     request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Configures the serverless data retention resources for a Wickr
+%% network, including the Amazon S3 bucket and Amazon Web Services KMS key
+%% used to store retained data.
+-spec put_serverless_data_retention_resources(aws_client:aws_client(), binary() | list(), put_serverless_data_retention_resources_request()) ->
+    {ok, put_serverless_data_retention_resources_response(), tuple()} |
+    {error, any()} |
+    {error, put_serverless_data_retention_resources_errors(), tuple()}.
+put_serverless_data_retention_resources(Client, NetworkId, Input) ->
+    put_serverless_data_retention_resources(Client, NetworkId, Input, []).
+
+-spec put_serverless_data_retention_resources(aws_client:aws_client(), binary() | list(), put_serverless_data_retention_resources_request(), proplists:proplist()) ->
+    {ok, put_serverless_data_retention_resources_response(), tuple()} |
+    {error, any()} |
+    {error, put_serverless_data_retention_resources_errors(), tuple()}.
+put_serverless_data_retention_resources(Client, NetworkId, Input0, Options0) ->
+    Method = put,
+    Path = ["/networks/", aws_util:encode_uri(NetworkId), "/data-retention-bots/serverless/resources"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
 %% @doc Registers and saves an OpenID Connect (OIDC) configuration for a
 %% Wickr network, enabling Single Sign-On (SSO) authentication through an
@@ -3278,6 +3575,182 @@ register_opentdf_config(Client, NetworkId, Input0, Options0) ->
 
     QueryMapping = [
                      {<<"dryRun">>, <<"dryRun">>}
+                   ],
+    {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Registers a Wickr network for serverless data retention by
+%% associating the network with a Service Catalog portfolio, and returns the
+%% portfolio identifier.
+-spec register_serverless_data_retention_portfolio(aws_client:aws_client(), binary() | list(), register_serverless_data_retention_portfolio_request()) ->
+    {ok, register_serverless_data_retention_portfolio_response(), tuple()} |
+    {error, any()} |
+    {error, register_serverless_data_retention_portfolio_errors(), tuple()}.
+register_serverless_data_retention_portfolio(Client, NetworkId, Input) ->
+    register_serverless_data_retention_portfolio(Client, NetworkId, Input, []).
+
+-spec register_serverless_data_retention_portfolio(aws_client:aws_client(), binary() | list(), register_serverless_data_retention_portfolio_request(), proplists:proplist()) ->
+    {ok, register_serverless_data_retention_portfolio_response(), tuple()} |
+    {error, any()} |
+    {error, register_serverless_data_retention_portfolio_errors(), tuple()}.
+register_serverless_data_retention_portfolio(Client, NetworkId, Input0, Options0) ->
+    Method = post,
+    Path = ["/networks/", aws_util:encode_uri(NetworkId), "/data-retention-bots/serverless/portfolio"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Starts the serverless data retention bot device for a Wickr network.
+-spec start_serverless_data_retention_bot_device(aws_client:aws_client(), binary() | list(), start_serverless_data_retention_bot_device_request()) ->
+    {ok, start_serverless_data_retention_bot_device_response(), tuple()} |
+    {error, any()} |
+    {error, start_serverless_data_retention_bot_device_errors(), tuple()}.
+start_serverless_data_retention_bot_device(Client, NetworkId, Input) ->
+    start_serverless_data_retention_bot_device(Client, NetworkId, Input, []).
+
+-spec start_serverless_data_retention_bot_device(aws_client:aws_client(), binary() | list(), start_serverless_data_retention_bot_device_request(), proplists:proplist()) ->
+    {ok, start_serverless_data_retention_bot_device_response(), tuple()} |
+    {error, any()} |
+    {error, start_serverless_data_retention_bot_device_errors(), tuple()}.
+start_serverless_data_retention_bot_device(Client, NetworkId, Input0, Options0) ->
+    Method = post,
+    Path = ["/networks/", aws_util:encode_uri(NetworkId), "/data-retention-bots/device/start"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Stops the data retention bot device for a Wickr network.
+-spec stop_data_retention_bot_device(aws_client:aws_client(), binary() | list(), stop_data_retention_bot_device_request()) ->
+    {ok, stop_data_retention_bot_device_response(), tuple()} |
+    {error, any()} |
+    {error, stop_data_retention_bot_device_errors(), tuple()}.
+stop_data_retention_bot_device(Client, NetworkId, Input) ->
+    stop_data_retention_bot_device(Client, NetworkId, Input, []).
+
+-spec stop_data_retention_bot_device(aws_client:aws_client(), binary() | list(), stop_data_retention_bot_device_request(), proplists:proplist()) ->
+    {ok, stop_data_retention_bot_device_response(), tuple()} |
+    {error, any()} |
+    {error, stop_data_retention_bot_device_errors(), tuple()}.
+stop_data_retention_bot_device(Client, NetworkId, Input0, Options0) ->
+    Method = post,
+    Path = ["/networks/", aws_util:encode_uri(NetworkId), "/data-retention-bots/device/stop"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Adds or updates tags for a specified Wickr network.
+%%
+%% If a tag key is already associated with the network, this operation
+%% replaces its value.
+-spec tag_resource(aws_client:aws_client(), binary() | list(), tag_resource_request()) ->
+    {ok, undefined, tuple()} |
+    {error, any()} |
+    {error, tag_resource_errors(), tuple()}.
+tag_resource(Client, Arn, Input) ->
+    tag_resource(Client, Arn, Input, []).
+
+-spec tag_resource(aws_client:aws_client(), binary() | list(), tag_resource_request(), proplists:proplist()) ->
+    {ok, undefined, tuple()} |
+    {error, any()} |
+    {error, tag_resource_errors(), tuple()}.
+tag_resource(Client, Arn, Input0, Options0) ->
+    Method = post,
+    Path = ["/tags/", aws_util:encode_uri(Arn), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Removes the specified tag keys from a Wickr network.
+-spec untag_resource(aws_client:aws_client(), binary() | list(), untag_resource_request()) ->
+    {ok, undefined, tuple()} |
+    {error, any()} |
+    {error, untag_resource_errors(), tuple()}.
+untag_resource(Client, Arn, Input) ->
+    untag_resource(Client, Arn, Input, []).
+
+-spec untag_resource(aws_client:aws_client(), binary() | list(), untag_resource_request(), proplists:proplist()) ->
+    {ok, undefined, tuple()} |
+    {error, any()} |
+    {error, untag_resource_errors(), tuple()}.
+untag_resource(Client, Arn, Input0, Options0) ->
+    Method = delete,
+    Path = ["/tags/", aws_util:encode_uri(Arn), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    QueryMapping = [
+                     {<<"tagKeys">>, <<"tagKeys">>}
                    ],
     {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).

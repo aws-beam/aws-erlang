@@ -322,10 +322,26 @@
 %% Example:
 %% ab_watermarking_custom_profile() :: #{
 %%   <<"EmbeddingFrequency">> => float(),
+%%   <<"FrequencyMode">> => list(any()),
+%%   <<"InitialOffset">> => integer(),
 %%   <<"SceneCut">> => float(),
 %%   <<"TargetPsnr">> => float()
 %% }
 -type ab_watermarking_custom_profile() :: #{binary() => any()}.
+
+
+%% Example:
+%% ab_watermarking_vmask_profile() :: #{
+%%   <<"EmbeddingFrequency">> => float(),
+%%   <<"FrequencyMode">> => list(any()),
+%%   <<"InitialOffset">> => integer(),
+%%   <<"Preset">> => list(any()),
+%%   <<"PsnrHf">> => float(),
+%%   <<"PsnrLf">> => float(),
+%%   <<"SceneCut">> => float(),
+%%   <<"Strength">> => float()
+%% }
+-type ab_watermarking_vmask_profile() :: #{binary() => any()}.
 
 
 %% Example:
@@ -1135,6 +1151,7 @@
 %%   <<"OperatorId">> => integer(),
 %%   <<"PolyPeriod">> => integer(),
 %%   <<"Profile">> => list(any()),
+%%   <<"VmaskProfile">> => ab_watermarking_vmask_profile(),
 %%   <<"WatermarkIdLength">> => list(any())
 %% }
 -type cmaf_ingest_ab_watermarker_irdeto_settings() :: #{binary() => any()}.
@@ -2320,6 +2337,10 @@
 %% dolby_vision81_settings() :: #{}
 -type dolby_vision81_settings() :: #{}.
 
+%% Example:
+%% dolby_vision84_settings() :: #{}
+-type dolby_vision84_settings() :: #{}.
+
 
 %% Example:
 %% dvb_nit_settings() :: #{
@@ -2856,6 +2877,7 @@
 %% h265_color_space_settings() :: #{
 %%   <<"ColorSpacePassthroughSettings">> => color_space_passthrough_settings(),
 %%   <<"DolbyVision81Settings">> => dolby_vision81_settings(),
+%%   <<"DolbyVision84Settings">> => dolby_vision84_settings(),
 %%   <<"Hdr10Settings">> => hdr10_settings(),
 %%   <<"Hlg2020Settings">> => hlg2020_settings(),
 %%   <<"Rec601Settings">> => rec601_settings(),
@@ -4172,6 +4194,7 @@
 %%   <<"OperatorId">> => integer(),
 %%   <<"PolyPeriod">> => integer(),
 %%   <<"Profile">> => list(any()),
+%%   <<"VmaskProfile">> => ab_watermarking_vmask_profile(),
 %%   <<"WatermarkIdLength">> => list(any())
 %% }
 -type media_package_v2_ab_watermarker_irdeto_settings() :: #{binary() => any()}.
