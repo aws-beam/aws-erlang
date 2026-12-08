@@ -908,6 +908,8 @@
          update_space/3,
          update_training_job/2,
          update_training_job/3,
+         update_training_plan/2,
+         update_training_plan/3,
          update_trial/2,
          update_trial/3,
          update_trial_component/2,
@@ -7070,6 +7072,7 @@
 %% Example:
 %% describe_reserved_capacity_response() :: #{
 %%   <<"AvailabilityZone">> => string(),
+%%   <<"AvailabilityZoneId">> => string(),
 %%   <<"AvailableInstanceCount">> => integer(),
 %%   <<"DurationHours">> => float(),
 %%   <<"DurationMinutes">> => float(),
@@ -7248,6 +7251,7 @@
 %%   <<"EndTime">> => non_neg_integer(),
 %%   <<"InUseInstanceCount">> => integer(),
 %%   <<"ReservedCapacitySummaries">> => list(reserved_capacity_summary()),
+%%   <<"ResourceAssociations">> => list(resource_association()),
 %%   <<"StartTime">> => non_neg_integer(),
 %%   <<"Status">> => list(any()),
 %%   <<"StatusMessage">> => string(),
@@ -13897,6 +13901,7 @@
 %% Example:
 %% reserved_capacity_offering() :: #{
 %%   <<"AvailabilityZone">> => string(),
+%%   <<"AvailabilityZoneId">> => string(),
 %%   <<"DurationHours">> => float(),
 %%   <<"DurationMinutes">> => float(),
 %%   <<"EndTime">> => non_neg_integer(),
@@ -13942,6 +13947,13 @@
 %%   <<"Message">> => string()
 %% }
 -type resource_already_exists() :: #{binary() => any()}.
+
+%% Example:
+%% resource_association() :: #{
+%%   <<"Status">> => list(any()),
+%%   <<"TargetResource">> => list(any())
+%% }
+-type resource_association() :: #{binary() => any()}.
 
 %% Example:
 %% resource_catalog() :: #{
@@ -15148,6 +15160,7 @@
 %%   <<"CurrencyCode">> => string(),
 %%   <<"DurationHours">> => float(),
 %%   <<"DurationMinutes">> => float(),
+%%   <<"EligibleResources">> => list(list(any())()),
 %%   <<"RequestedEndTimeBefore">> => non_neg_integer(),
 %%   <<"RequestedStartTimeAfter">> => non_neg_integer(),
 %%   <<"ReservedCapacityOfferings">> => list(reserved_capacity_offering()),
@@ -16317,6 +16330,22 @@
 %%   <<"TrainingJobArn">> => string()
 %% }
 -type update_training_job_response() :: #{binary() => any()}.
+
+%% Example:
+%% update_training_plan_request() :: #{
+%%   <<"TargetResources">> := list(list(any())()),
+%%   <<"TrainingPlanArn">> := string()
+%% }
+-type update_training_plan_request() :: #{binary() => any()}.
+
+%% Example:
+%% update_training_plan_response() :: #{
+%%   <<"ResourceAssociations">> => list(resource_association()),
+%%   <<"Status">> => list(any()),
+%%   <<"TargetResources">> => list(list(any())()),
+%%   <<"TrainingPlanArn">> => string()
+%% }
+-type update_training_plan_response() :: #{binary() => any()}.
 
 %% Example:
 %% update_trial_component_request() :: #{
@@ -17700,6 +17729,10 @@
 -type update_training_job_errors() ::
     resource_not_found() | 
     resource_limit_exceeded().
+
+-type update_training_plan_errors() ::
+    resource_not_found() | 
+    conflict_exception().
 
 -type update_trial_errors() ::
     resource_not_found() | 
@@ -20195,6 +20228,11 @@ create_training_job(Client, Input, Options)
 %% Jobs or SageMaker HyperPod clusters, automatically provisioning resources,
 %% setting up infrastructure, executing workloads, and handling
 %% infrastructure failures.
+%%
+%% After you create a plan, you can associate it with more target resources
+%% by using UpdateTrainingPlan:
+%% https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html,
+%% so that several types of workloads can use one plan's capacity.
 %%
 %% Plan creation workflow
 %%
@@ -27448,6 +27486,51 @@ update_training_job(Client, Input)
 update_training_job(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"UpdateTrainingJob">>, Input, Options).
+
+%% @doc Use this operation to update a training plan.
+%%
+%% You can update the target resources that the plan is associated with: add
+%% a target resource so that more than one type of workload can use the
+%% plan's capacity, or remove one. Specify the complete list of target
+%% resources that you want the plan to have. Your list must differ from the
+%% plan's current list by exactly one target resource.
+%%
+%% When you add a target resource, the status of its association is
+%% `Pending' until the target resource can use the plan's capacity,
+%% and then `Active'. If the association fails, its status is
+%% `Failed'. To try again, call UpdateTrainingPlan with the same list. To
+%% check the status, call DescribeTrainingPlan:
+%% https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeTrainingPlan.html
+%% and look at `ResourceAssociations'. To find which target resources a
+%% training plan offering supports, see `EligibleResources' in the
+%% response of SearchTrainingPlanOfferings:
+%% https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_SearchTrainingPlanOfferings.html.
+%%
+%% The following rules apply:
+%%
+%% Only the account that owns the training plan can update it.
+%%
+%% The plan's status must be `Scheduled' (bought, and waiting for its
+%% start time) or `Active' (its capacity is available now).
+%%
+%% You can't remove the target resource that the plan was bought for.
+%%
+%% You can't change the target resources of an UltraServer plan.
+-spec update_training_plan(aws_client:aws_client(), update_training_plan_request()) ->
+    {ok, update_training_plan_response(), tuple()} |
+    {error, any()} |
+    {error, update_training_plan_errors(), tuple()}.
+update_training_plan(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    update_training_plan(Client, Input, []).
+
+-spec update_training_plan(aws_client:aws_client(), update_training_plan_request(), proplists:proplist()) ->
+    {ok, update_training_plan_response(), tuple()} |
+    {error, any()} |
+    {error, update_training_plan_errors(), tuple()}.
+update_training_plan(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"UpdateTrainingPlan">>, Input, Options).
 
 %% @doc Updates the display name of a trial.
 -spec update_trial(aws_client:aws_client(), update_trial_request()) ->

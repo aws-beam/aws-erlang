@@ -151,7 +151,7 @@
 %%   <<"PolicyArns">> => list(policy_descriptor_type()),
 %%   <<"ProviderId">> => string(),
 %%   <<"RoleArn">> := string(),
-%%   <<"RoleSessionName">> := string(),
+%%   <<"RoleSessionName">> => string(),
 %%   <<"WebIdentityToken">> := string()
 %% }
 -type assume_role_with_web_identity_request() :: #{binary() => any()}.

@@ -398,6 +398,7 @@
 
 %% Example:
 %% dataflow_detail() :: #{
+%%   <<"dataflowId">> => string(),
 %%   <<"destination">> => destination(),
 %%   <<"errorMessage">> => [string()],
 %%   <<"source">> => source()
@@ -1427,6 +1428,7 @@
 
 %% Example:
 %% uplink_spectrum_config() :: #{
+%%   <<"bandwidth">> => frequency_bandwidth(),
 %%   <<"centerFrequency">> => frequency(),
 %%   <<"polarization">> => list(any())
 %% }
@@ -1683,6 +1685,9 @@ cancel_contact(Client, ContactId, Input0, Options0) ->
 
 %% @doc Creates a `Config' with the specified `configData'
 %% parameters.
+%%
+%% If you omit `bandwidth' from an `antennaUplinkConfig', AWS Ground
+%% Station uses an effective bandwidth of 15 MHz for provisioning.
 %%
 %% Only one type of `configData' can be specified.
 -spec create_config(aws_client:aws_client(), create_config_request()) ->

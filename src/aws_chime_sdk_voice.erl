@@ -1993,6 +1993,7 @@
     service_failure_exception() | 
     not_found_exception() | 
     forbidden_exception() | 
+    conflict_exception() | 
     bad_request_exception() | 
     access_denied_exception().
 
@@ -2175,6 +2176,7 @@
     service_failure_exception() | 
     not_found_exception() | 
     forbidden_exception() | 
+    conflict_exception() | 
     bad_request_exception().
 
 -type delete_voice_connector_external_systems_configuration_errors() ::
@@ -2184,6 +2186,7 @@
     service_failure_exception() | 
     not_found_exception() | 
     forbidden_exception() | 
+    conflict_exception() | 
     bad_request_exception().
 
 -type delete_voice_connector_group_errors() ::
@@ -2203,6 +2206,7 @@
     service_failure_exception() | 
     not_found_exception() | 
     forbidden_exception() | 
+    conflict_exception() | 
     bad_request_exception().
 
 -type delete_voice_connector_proxy_errors() ::
@@ -2221,6 +2225,7 @@
     service_failure_exception() | 
     not_found_exception() | 
     forbidden_exception() | 
+    conflict_exception() | 
     bad_request_exception().
 
 -type delete_voice_connector_termination_errors() ::
@@ -2230,6 +2235,7 @@
     service_failure_exception() | 
     not_found_exception() | 
     forbidden_exception() | 
+    conflict_exception() | 
     bad_request_exception().
 
 -type delete_voice_connector_termination_credentials_errors() ::
@@ -2239,6 +2245,7 @@
     service_failure_exception() | 
     not_found_exception() | 
     forbidden_exception() | 
+    conflict_exception() | 
     bad_request_exception().
 
 -type delete_voice_profile_errors() ::
@@ -2270,6 +2277,7 @@
     service_failure_exception() | 
     not_found_exception() | 
     forbidden_exception() | 
+    conflict_exception() | 
     bad_request_exception().
 
 -type disassociate_phone_numbers_from_voice_connector_group_errors() ::
@@ -2630,6 +2638,7 @@
     service_failure_exception() | 
     not_found_exception() | 
     forbidden_exception() | 
+    conflict_exception() | 
     bad_request_exception().
 
 -type put_voice_connector_external_systems_configuration_errors() ::
@@ -2649,6 +2658,7 @@
     service_failure_exception() | 
     not_found_exception() | 
     forbidden_exception() | 
+    conflict_exception() | 
     bad_request_exception().
 
 -type put_voice_connector_origination_errors() ::
@@ -2658,6 +2668,7 @@
     service_failure_exception() | 
     not_found_exception() | 
     forbidden_exception() | 
+    conflict_exception() | 
     bad_request_exception() | 
     access_denied_exception().
 
@@ -2678,6 +2689,7 @@
     service_failure_exception() | 
     not_found_exception() | 
     forbidden_exception() | 
+    conflict_exception() | 
     bad_request_exception().
 
 -type put_voice_connector_termination_errors() ::
@@ -2687,6 +2699,7 @@
     service_failure_exception() | 
     not_found_exception() | 
     forbidden_exception() | 
+    conflict_exception() | 
     bad_request_exception() | 
     access_denied_exception().
 
@@ -2697,6 +2710,7 @@
     service_failure_exception() | 
     not_found_exception() | 
     forbidden_exception() | 
+    conflict_exception() | 
     bad_request_exception().
 
 -type restore_phone_number_errors() ::
@@ -2860,6 +2874,7 @@
     service_failure_exception() | 
     not_found_exception() | 
     forbidden_exception() | 
+    conflict_exception() | 
     bad_request_exception().
 
 -type update_voice_connector_group_errors() ::

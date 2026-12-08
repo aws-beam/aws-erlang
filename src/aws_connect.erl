@@ -9243,6 +9243,7 @@
 %% Example:
 %% replication_status_summary() :: #{
 %%   <<"Region">> => string(),
+%%   <<"RegionalAccessUrl">> => string(),
 %%   <<"ReplicationStatus">> => list(any()),
 %%   <<"ReplicationStatusReason">> => string()
 %% }

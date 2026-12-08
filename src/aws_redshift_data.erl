@@ -587,6 +587,15 @@
 %% permission to call the `redshift:GetClusterCredentials' operation is
 %% required.
 %%
+%% Express configuration - to run SQL on Amazon Redshift Serverless with
+%% express configuration, omit `ClusterIdentifier' and
+%% `WorkgroupName', or set `WorkgroupName' to `express-default'.
+%% The Data API signs in with your IAM identity. Also, permission to call the
+%% `redshift-serverless:GetCredentials' operation is required.
+%% `SecretArn' isn't supported. Omit `Database' to use `dev',
+%% or specify `dev' or an external database in the format
+%% `database@catalog'.
+%%
 %% For more information about the Amazon Redshift Data API and CLI usage
 %% examples, see Using the Amazon Redshift Data API:
 %% https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html in the
@@ -693,6 +702,14 @@ describe_statement(Client, Input, Options)
 %% permission to call the `redshift:GetClusterCredentials' operation is
 %% required.
 %%
+%% Express configuration - to look up schemas, tables, or columns in Amazon
+%% Redshift Serverless with express configuration, set `Database' to the
+%% database that contains them, and omit `ClusterIdentifier' and
+%% `WorkgroupName' or set `WorkgroupName' to `express-default'.
+%% Access uses your IAM identity. Also, permission to call the
+%% `redshift-serverless:GetCredentials' operation is required.
+%% `SecretArn' and `ConnectedDatabase' aren't supported.
+%%
 %% For more information about the Amazon Redshift Data API and CLI usage
 %% examples, see Using the Amazon Redshift Data API:
 %% https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html in the
@@ -748,6 +765,15 @@ describe_table(Client, Input, Options)
 %% identifier, the database name, and the database user name. Also,
 %% permission to call the `redshift:GetClusterCredentials' operation is
 %% required.
+%%
+%% Express configuration - to run SQL on Amazon Redshift Serverless with
+%% express configuration, omit `ClusterIdentifier' and
+%% `WorkgroupName', or set `WorkgroupName' to `express-default'.
+%% The Data API signs in with your IAM identity. Also, permission to call the
+%% `redshift-serverless:GetCredentials' operation is required.
+%% `SecretArn' isn't supported. Omit `Database' to use `dev',
+%% or specify `dev' or an external database in the format
+%% `database@catalog'.
 %%
 %% For more information about the Amazon Redshift Data API and CLI usage
 %% examples, see Using the Amazon Redshift Data API:
@@ -859,6 +885,13 @@ get_statement_result_v2(Client, Input, Options)
 %% permission to call the `redshift:GetClusterCredentials' operation is
 %% required.
 %%
+%% Express configuration - to list the databases in Amazon Redshift
+%% Serverless with express configuration, omit `ClusterIdentifier',
+%% `WorkgroupName', and `Database', or set only `WorkgroupName'
+%% to `express-default'. The Data API uses your IAM identity, and
+%% `SecretArn' isn't supported. Also, permission to call the
+%% `redshift-serverless:GetCredentials' operation is required.
+%%
 %% For more information about the Amazon Redshift Data API and CLI usage
 %% examples, see Using the Amazon Redshift Data API:
 %% https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html in the
@@ -913,6 +946,14 @@ list_databases(Client, Input, Options)
 %% identifier, the database name, and the database user name. Also,
 %% permission to call the `redshift:GetClusterCredentials' operation is
 %% required.
+%%
+%% Express configuration - to look up schemas, tables, or columns in Amazon
+%% Redshift Serverless with express configuration, set `Database' to the
+%% database that contains them, and omit `ClusterIdentifier' and
+%% `WorkgroupName' or set `WorkgroupName' to `express-default'.
+%% Access uses your IAM identity. Also, permission to call the
+%% `redshift-serverless:GetCredentials' operation is required.
+%% `SecretArn' and `ConnectedDatabase' aren't supported.
 %%
 %% For more information about the Amazon Redshift Data API and CLI usage
 %% examples, see Using the Amazon Redshift Data API:
@@ -1032,6 +1073,14 @@ list_statements(Client, Input, Options)
 %% identifier, the database name, and the database user name. Also,
 %% permission to call the `redshift:GetClusterCredentials' operation is
 %% required.
+%%
+%% Express configuration - to look up schemas, tables, or columns in Amazon
+%% Redshift Serverless with express configuration, set `Database' to the
+%% database that contains them, and omit `ClusterIdentifier' and
+%% `WorkgroupName' or set `WorkgroupName' to `express-default'.
+%% Access uses your IAM identity. Also, permission to call the
+%% `redshift-serverless:GetCredentials' operation is required.
+%% `SecretArn' and `ConnectedDatabase' aren't supported.
 %%
 %% For more information about the Amazon Redshift Data API and CLI usage
 %% examples, see Using the Amazon Redshift Data API:

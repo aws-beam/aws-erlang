@@ -286,6 +286,8 @@
          register_delegated_administrator/3,
          remove_account_from_organization/2,
          remove_account_from_organization/3,
+         resend_one_time_passcode/2,
+         resend_one_time_passcode/3,
          tag_resource/2,
          tag_resource/3,
          terminate_responsibility_transfer/2,
@@ -307,7 +309,8 @@
 
 %% Example:
 %% accept_handshake_request() :: #{
-%%   <<"HandshakeId">> := string()
+%%   <<"HandshakeId">> := string(),
+%%   <<"OneTimePasscode">> => string()
 %% }
 -type accept_handshake_request() :: #{binary() => any()}.
 
@@ -1245,6 +1248,13 @@
 -type move_account_request() :: #{binary() => any()}.
 
 %% Example:
+%% one_time_passcode_resend_cooldown_exception() :: #{
+%%   <<"Message">> => string(),
+%%   <<"NextPasscodeAvailableAt">> => non_neg_integer()
+%% }
+-type one_time_passcode_resend_cooldown_exception() :: #{binary() => any()}.
+
+%% Example:
 %% organization() :: #{
 %%   <<"Arn">> => string(),
 %%   <<"AvailablePolicyTypes">> => list(policy_type_summary()),
@@ -1397,6 +1407,18 @@
 %%   <<"AccountId">> := string()
 %% }
 -type remove_account_from_organization_request() :: #{binary() => any()}.
+
+%% Example:
+%% resend_one_time_passcode_request() :: #{
+%%   <<"ResourceId">> := string()
+%% }
+-type resend_one_time_passcode_request() :: #{binary() => any()}.
+
+%% Example:
+%% resend_one_time_passcode_response() :: #{
+%%   <<"PasscodesRemaining">> => integer()
+%% }
+-type resend_one_time_passcode_response() :: #{binary() => any()}.
 
 %% Example:
 %% resource_policy() :: #{
@@ -2147,6 +2169,17 @@
     account_not_found_exception() | 
     access_denied_exception().
 
+-type resend_one_time_passcode_errors() ::
+    unsupported_api_endpoint_exception() | 
+    too_many_requests_exception() | 
+    service_exception() | 
+    one_time_passcode_resend_cooldown_exception() | 
+    invalid_input_exception() | 
+    handshake_not_found_exception() | 
+    constraint_violation_exception() | 
+    concurrent_modification_exception() | 
+    access_denied_exception().
+
 -type tag_resource_errors() ::
     too_many_requests_exception() | 
     target_not_found_exception() | 
@@ -2252,6 +2285,17 @@
 %% and Enabling all features:
 %% https://docs.aws.amazon.com/organizations/latest/userguide/manage-begin-all-features-standard-migration.html#manage-approve-all-features-invite
 %% in the Organizations User Guide.
+%%
+%% Some invitation handshakes require a one-time passcode to join an
+%% organization. For
+%% these invitations, the handshake's `Resources' includes a
+%% `VERIFICATION_METHOD' entry with the value `ONE_TIME_PASSCODE',
+%% and we send a one-time passcode to the primary email address of the
+%% invited account.
+%% To accept the invitation, specify the passcode in the
+%% `OneTimePasscode'
+%% parameter. A passcode is valid for 15 minutes. To get a new passcode, call
+%% `ResendOneTimePasscode'.
 %%
 %% When a handshake is accepted, Organizations logs membership events in
 %% CloudTrail, available
@@ -4492,6 +4536,38 @@ remove_account_from_organization(Client, Input)
 remove_account_from_organization(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"RemoveAccountFromOrganization">>, Input, Options).
+
+%% @doc Sends a new one-time passcode for a resource that requires one.
+%%
+%% We send the
+%% passcode to the primary email address of the account. The new passcode
+%% replaces the
+%% previous one, which no longer works. The new passcode is valid for 15
+%% minutes.
+%%
+%% You can request up to three new passcodes for each resource. If you
+%% request one too
+%% soon after the previous one was sent, the operation fails with
+%% `OneTimePasscodeResendCooldownException', which tells you when you can
+%% request the next passcode.
+%%
+%% Only the account that receives the one-time passcode can call this
+%% operation.
+-spec resend_one_time_passcode(aws_client:aws_client(), resend_one_time_passcode_request()) ->
+    {ok, resend_one_time_passcode_response(), tuple()} |
+    {error, any()} |
+    {error, resend_one_time_passcode_errors(), tuple()}.
+resend_one_time_passcode(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    resend_one_time_passcode(Client, Input, []).
+
+-spec resend_one_time_passcode(aws_client:aws_client(), resend_one_time_passcode_request(), proplists:proplist()) ->
+    {ok, resend_one_time_passcode_response(), tuple()} |
+    {error, any()} |
+    {error, resend_one_time_passcode_errors(), tuple()}.
+resend_one_time_passcode(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"ResendOneTimePasscode">>, Input, Options).
 
 %% @doc Adds one or more tags to the specified resource.
 %%
