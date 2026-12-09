@@ -4266,6 +4266,7 @@
 %% Example:
 %% motion_graphics_activate_schedule_action_settings() :: #{
 %%   <<"Duration">> => float(),
+%%   <<"Overlays">> => list(motion_graphics_overlay_activate_settings()),
 %%   <<"PasswordParam">> => string(),
 %%   <<"Url">> => string(),
 %%   <<"Username">> => string()
@@ -4276,6 +4277,7 @@
 %% Example:
 %% motion_graphics_configuration() :: #{
 %%   <<"MotionGraphicsInsertion">> => list(any()),
+%%   <<"MotionGraphicsOverlays">> => list(motion_graphics_overlay()),
 %%   <<"MotionGraphicsSettings">> => motion_graphics_settings()
 %% }
 -type motion_graphics_configuration() :: #{binary() => any()}.
@@ -4283,6 +4285,24 @@
 %% Example:
 %% motion_graphics_deactivate_schedule_action_settings() :: #{}
 -type motion_graphics_deactivate_schedule_action_settings() :: #{}.
+
+
+%% Example:
+%% motion_graphics_overlay() :: #{
+%%   <<"Name">> => string(),
+%%   <<"VideoDescriptionNames">> => list(string())
+%% }
+-type motion_graphics_overlay() :: #{binary() => any()}.
+
+
+%% Example:
+%% motion_graphics_overlay_activate_settings() :: #{
+%%   <<"Name">> => string(),
+%%   <<"PasswordParam">> => string(),
+%%   <<"Url">> => string(),
+%%   <<"Username">> => string()
+%% }
+-type motion_graphics_overlay_activate_settings() :: #{binary() => any()}.
 
 
 %% Example:

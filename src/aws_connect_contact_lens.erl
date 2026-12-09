@@ -45,7 +45,17 @@
 
 
 %% Example:
+%% automated_interaction_summary() :: #{
+%%   <<"Content">> => string(),
+%%   <<"FailureCode">> => list(any()),
+%%   <<"Status">> => list(any())
+%% }
+-type automated_interaction_summary() :: #{binary() => any()}.
+
+
+%% Example:
 %% categories() :: #{
+%%   <<"InteractionStage">> => list(any()),
 %%   <<"MatchedCategories">> => list(string()),
 %%   <<"MatchedDetails">> => map()
 %% }
@@ -90,7 +100,8 @@
 %%   <<"ExtractionDefinitionDisplayLabel">> => string(),
 %%   <<"ExtractionDefinitionId">> => string(),
 %%   <<"ExtractionDefinitionName">> => string(),
-%%   <<"FailureCode">> => list(any())
+%%   <<"FailureCode">> => list(any()),
+%%   <<"InteractionStage">> => list(any())
 %% }
 -type extracted_information() :: #{binary() => any()}.
 
@@ -169,6 +180,7 @@
 
 %% Example:
 %% realtime_contact_analysis_segment() :: #{
+%%   <<"AutomatedInteractionSummary">> => automated_interaction_summary(),
 %%   <<"Categories">> => categories(),
 %%   <<"ExtractedInformation">> => extracted_information(),
 %%   <<"PostContactSummary">> => post_contact_summary(),
@@ -206,6 +218,8 @@
 %%   <<"Content">> => string(),
 %%   <<"EndOffsetMillis">> => integer(),
 %%   <<"Id">> => string(),
+%%   <<"InputType">> => list(any()),
+%%   <<"InteractionStage">> => list(any()),
 %%   <<"IssuesDetected">> => list(issue_detected()),
 %%   <<"LanguageCode">> => string(),
 %%   <<"ParticipantId">> => string(),

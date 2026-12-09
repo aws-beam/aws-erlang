@@ -60,6 +60,11 @@
          get_policy/2,
          get_policy/4,
          get_policy/5,
+         get_resilience_score/2,
+         get_resilience_score/3,
+         get_scoring_configuration/1,
+         get_scoring_configuration/3,
+         get_scoring_configuration/4,
          get_service/2,
          get_service/4,
          get_service/5,
@@ -118,6 +123,9 @@
          list_service_functions/2,
          list_service_functions/4,
          list_service_functions/5,
+         list_service_score_events/2,
+         list_service_score_events/4,
+         list_service_score_events/5,
          list_service_topology_edges/2,
          list_service_topology_edges/4,
          list_service_topology_edges/5,
@@ -160,6 +168,8 @@
          list_user_journeys/2,
          list_user_journeys/4,
          list_user_journeys/5,
+         put_scoring_configuration/2,
+         put_scoring_configuration/3,
          put_test_sources/2,
          put_test_sources/3,
          start_dependency_insights/2,
@@ -814,6 +824,61 @@
 
 
 %% Example:
+%% failure_mode_assessment_recency_signal() :: #{
+%%   <<"stalenessThresholdDays">> => integer(),
+%%   <<"status">> => list(any()),
+%%   <<"weight">> => integer()
+%% }
+-type failure_mode_assessment_recency_signal() :: #{binary() => any()}.
+
+
+%% Example:
+%% failure_mode_assessment_signals() :: #{
+%%   <<"failureModeAssessmentRecency">> => failure_mode_assessment_recency_signal(),
+%%   <<"failureModeFindingResolutionRate">> => failure_mode_finding_resolution_rate_signal(),
+%%   <<"failureModeFindingSeverity">> => failure_mode_finding_severity_signal(),
+%%   <<"policyAchievability">> => policy_achievability_signal()
+%% }
+-type failure_mode_assessment_signals() :: #{binary() => any()}.
+
+
+%% Example:
+%% failure_mode_finding_resolution_rate_details() :: #{
+%%   <<"openFindingCount">> => [integer()],
+%%   <<"resolvedFindingCount">> => [integer()],
+%%   <<"totalOpenDays">> => [integer()],
+%%   <<"totalResolutionDays">> => [integer()]
+%% }
+-type failure_mode_finding_resolution_rate_details() :: #{binary() => any()}.
+
+
+%% Example:
+%% failure_mode_finding_resolution_rate_signal() :: #{
+%%   <<"resolutionTargetDays">> => integer(),
+%%   <<"status">> => list(any()),
+%%   <<"weight">> => integer()
+%% }
+-type failure_mode_finding_resolution_rate_signal() :: #{binary() => any()}.
+
+
+%% Example:
+%% failure_mode_finding_severity_details() :: #{
+%%   <<"openHighFindingCount">> => [integer()],
+%%   <<"openLowFindingCount">> => [integer()],
+%%   <<"openMediumFindingCount">> => [integer()]
+%% }
+-type failure_mode_finding_severity_details() :: #{binary() => any()}.
+
+
+%% Example:
+%% failure_mode_finding_severity_signal() :: #{
+%%   <<"status">> => list(any()),
+%%   <<"weight">> => integer()
+%% }
+-type failure_mode_finding_severity_signal() :: #{binary() => any()}.
+
+
+%% Example:
 %% finding() :: #{
 %%   <<"comment">> => [string()],
 %%   <<"description">> => string(),
@@ -896,6 +961,34 @@
 %%   <<"policy">> => policy()
 %% }
 -type get_policy_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% get_resilience_score_request() :: #{
+%%   <<"scoreThresholds">> => score_thresholds(),
+%%   <<"serviceArn">> := string(),
+%%   <<"signals">> => scoring_signals()
+%% }
+-type get_resilience_score_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% get_resilience_score_response() :: #{
+%%   <<"resilienceScore">> => resilience_score(),
+%%   <<"serviceArn">> => string()
+%% }
+-type get_resilience_score_response() :: #{binary() => any()}.
+
+%% Example:
+%% get_scoring_configuration_request() :: #{}
+-type get_scoring_configuration_request() :: #{}.
+
+
+%% Example:
+%% get_scoring_configuration_response() :: #{
+%%   <<"scoringConfiguration">> => scoring_configuration()
+%% }
+-type get_scoring_configuration_response() :: #{binary() => any()}.
 
 
 %% Example:
@@ -1292,6 +1385,25 @@
 
 
 %% Example:
+%% list_service_score_events_request() :: #{
+%%   <<"endTime">> => [non_neg_integer()],
+%%   <<"maxResults">> => integer(),
+%%   <<"nextToken">> => string(),
+%%   <<"serviceArn">> := string(),
+%%   <<"startTime">> => [non_neg_integer()]
+%% }
+-type list_service_score_events_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_service_score_events_response() :: #{
+%%   <<"events">> => list(service_score_event()),
+%%   <<"nextToken">> => string()
+%% }
+-type list_service_score_events_response() :: #{binary() => any()}.
+
+
+%% Example:
 %% list_service_topology_edges_request() :: #{
 %%   <<"maxResults">> => integer(),
 %%   <<"nextToken">> => string(),
@@ -1617,6 +1729,14 @@
 
 
 %% Example:
+%% policy_achievability_signal() :: #{
+%%   <<"status">> => list(any()),
+%%   <<"weight">> => integer()
+%% }
+-type policy_achievability_signal() :: #{binary() => any()}.
+
+
+%% Example:
 %% policy_attached_to_service_metadata() :: #{
 %%   <<"accountId">> => string(),
 %%   <<"serviceArn">> => string()
@@ -1685,6 +1805,23 @@
 
 
 %% Example:
+%% put_scoring_configuration_request() :: #{
+%%   <<"scope">> := list(any()),
+%%   <<"scoreThresholds">> => score_thresholds(),
+%%   <<"signals">> => scoring_signals(),
+%%   <<"status">> := list(any())
+%% }
+-type put_scoring_configuration_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% put_scoring_configuration_response() :: #{
+%%   <<"scoringConfiguration">> => scoring_configuration()
+%% }
+-type put_scoring_configuration_response() :: #{binary() => any()}.
+
+
+%% Example:
 %% put_test_sources_request() :: #{
 %%   <<"serviceArn">> := string(),
 %%   <<"testId">> := string(),
@@ -1727,6 +1864,30 @@
 %%   <<"testTemplateArn">> => string()
 %% }
 -type report_generation_result() :: #{binary() => any()}.
+
+
+%% Example:
+%% resilience_score() :: #{
+%%   <<"band">> => list(any()),
+%%   <<"score">> => [float()],
+%%   <<"signals">> => list(score_signal())
+%% }
+-type resilience_score() :: #{binary() => any()}.
+
+
+%% Example:
+%% resilience_score_summary() :: #{
+%%   <<"band">> => list(any()),
+%%   <<"score">> => [float()]
+%% }
+-type resilience_score_summary() :: #{binary() => any()}.
+
+
+%% Example:
+%% resilience_testing_signals() :: #{
+%%   <<"testRunSuccessRate">> => test_run_success_rate_signal()
+%% }
+-type resilience_testing_signals() :: #{binary() => any()}.
 
 
 %% Example:
@@ -1795,6 +1956,45 @@
 
 
 %% Example:
+%% score_signal() :: #{
+%%   <<"details">> => list(),
+%%   <<"name">> => list(any()),
+%%   <<"status">> => list(any()),
+%%   <<"subScore">> => [float()],
+%%   <<"weight">> => [integer()]
+%% }
+-type score_signal() :: #{binary() => any()}.
+
+
+%% Example:
+%% score_thresholds() :: #{
+%%   <<"fair">> => [integer()],
+%%   <<"good">> => [integer()]
+%% }
+-type score_thresholds() :: #{binary() => any()}.
+
+
+%% Example:
+%% scoring_configuration() :: #{
+%%   <<"scope">> => list(any()),
+%%   <<"scoreThresholds">> => score_thresholds(),
+%%   <<"signals">> => scoring_signals(),
+%%   <<"source">> => list(any()),
+%%   <<"status">> => list(any()),
+%%   <<"updatedAt">> => [non_neg_integer()]
+%% }
+-type scoring_configuration() :: #{binary() => any()}.
+
+
+%% Example:
+%% scoring_signals() :: #{
+%%   <<"failureModeAssessment">> => failure_mode_assessment_signals(),
+%%   <<"resilienceTesting">> => resilience_testing_signals()
+%% }
+-type scoring_signals() :: #{binary() => any()}.
+
+
+%% Example:
 %% service() :: #{
 %%   <<"accountId">> => string(),
 %%   <<"achievability">> => achievability(),
@@ -1816,6 +2016,7 @@
 %%   <<"regions">> => list(string()),
 %%   <<"reportConfiguration">> => service_report_configuration(),
 %%   <<"rerunAssessment">> => [boolean()],
+%%   <<"resilienceScore">> => resilience_score(),
 %%   <<"resolvedFindingsCount">> => [integer()],
 %%   <<"resourceDiscovery">> => resource_discovery_status(),
 %%   <<"serviceArn">> => string(),
@@ -1829,6 +2030,7 @@
 %% service_achievability_updated_metadata() :: #{
 %%   <<"assessmentId">> => [string()],
 %%   <<"availabilitySlo">> => [string()],
+%%   <<"dataRecoveryTimeBetweenBackups">> => [string()],
 %%   <<"multiAzRtoRpo">> => [string()],
 %%   <<"multiRegionRtoRpo">> => [string()]
 %% }
@@ -2004,6 +2206,28 @@
 
 
 %% Example:
+%% service_score_event() :: #{
+%%   <<"band">> => list(any()),
+%%   <<"eventDetails">> => service_score_event_details(),
+%%   <<"eventId">> => string(),
+%%   <<"eventType">> => list(any()),
+%%   <<"newScore">> => [float()],
+%%   <<"oldScore">> => [float()],
+%%   <<"serviceArn">> => string(),
+%%   <<"timestamp">> => [non_neg_integer()]
+%% }
+-type service_score_event() :: #{binary() => any()}.
+
+
+%% Example:
+%% service_score_event_details() :: #{
+%%   <<"description">> => [string()],
+%%   <<"title">> => [string()]
+%% }
+-type service_score_event_details() :: #{binary() => any()}.
+
+
+%% Example:
 %% service_summary() :: #{
 %%   <<"accountId">> => string(),
 %%   <<"achievability">> => achievability(),
@@ -2019,6 +2243,7 @@
 %%   <<"ouId">> => string(),
 %%   <<"policyArn">> => string(),
 %%   <<"regions">> => list(string()),
+%%   <<"resilienceScore">> => resilience_score_summary(),
 %%   <<"resolvedFindingsCount">> => [integer()],
 %%   <<"serviceArn">> => string(),
 %%   <<"updatedAt">> => [non_neg_integer()]
@@ -2353,6 +2578,7 @@
 %%   <<"parameters">> => map(),
 %%   <<"permissionModel">> => permission_model(),
 %%   <<"policy">> => test_run_policy_snapshot(),
+%%   <<"reasonCode">> => list(any()),
 %%   <<"regionSwitchExecutionId">> => string(),
 %%   <<"regionSwitchPlanArn">> => string(),
 %%   <<"regions">> => list(string()),
@@ -2469,10 +2695,27 @@
 
 
 %% Example:
+%% test_run_success_rate_details() :: #{
+%%   <<"passedTestRunCount">> => [integer()],
+%%   <<"totalTestRunCount">> => [integer()]
+%% }
+-type test_run_success_rate_details() :: #{binary() => any()}.
+
+
+%% Example:
+%% test_run_success_rate_signal() :: #{
+%%   <<"status">> => list(any()),
+%%   <<"weight">> => integer()
+%% }
+-type test_run_success_rate_signal() :: #{binary() => any()}.
+
+
+%% Example:
 %% test_run_summary() :: #{
 %%   <<"accountTargeting">> => list(any()),
 %%   <<"endedAt">> => [non_neg_integer()],
 %%   <<"errorMessage">> => [string()],
+%%   <<"reasonCode">> => list(any()),
 %%   <<"serviceArn">> => string(),
 %%   <<"startedAt">> => [non_neg_integer()],
 %%   <<"status">> => list(any()),
@@ -2932,6 +3175,18 @@
     internal_server_exception() | 
     access_denied_exception().
 
+-type get_resilience_score_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type get_scoring_configuration_errors() ::
+    validation_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
 -type get_service_errors() ::
     validation_exception() | 
     resource_not_found_exception() | 
@@ -3057,6 +3312,12 @@
     internal_server_exception() | 
     access_denied_exception().
 
+-type list_service_score_events_errors() ::
+    validation_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
 -type list_service_topology_edges_errors() ::
     validation_exception() | 
     internal_server_exception() | 
@@ -3136,6 +3397,11 @@
 -type list_user_journeys_errors() ::
     validation_exception() | 
     resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type put_scoring_configuration_errors() ::
+    validation_exception() | 
     internal_server_exception() | 
     access_denied_exception().
 
@@ -4079,6 +4345,79 @@ get_policy(Client, PolicyArn, QueryMap, HeadersMap, Options0)
 
     request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
 
+%% @doc Retrieves the resilience score of a service, or previews it under a
+%% proposed scoring configuration.
+-spec get_resilience_score(aws_client:aws_client(), get_resilience_score_request()) ->
+    {ok, get_resilience_score_response(), tuple()} |
+    {error, any()} |
+    {error, get_resilience_score_errors(), tuple()}.
+get_resilience_score(Client, Input) ->
+    get_resilience_score(Client, Input, []).
+
+-spec get_resilience_score(aws_client:aws_client(), get_resilience_score_request(), proplists:proplist()) ->
+    {ok, get_resilience_score_response(), tuple()} |
+    {error, any()} |
+    {error, get_resilience_score_errors(), tuple()}.
+get_resilience_score(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/v2/get-resilience-score"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Retrieves the active resilience scoring configuration for your
+%% account.
+-spec get_scoring_configuration(aws_client:aws_client()) ->
+    {ok, get_scoring_configuration_response(), tuple()} |
+    {error, any()} |
+    {error, get_scoring_configuration_errors(), tuple()}.
+get_scoring_configuration(Client)
+  when is_map(Client) ->
+    get_scoring_configuration(Client, #{}, #{}).
+
+-spec get_scoring_configuration(aws_client:aws_client(), map(), map()) ->
+    {ok, get_scoring_configuration_response(), tuple()} |
+    {error, any()} |
+    {error, get_scoring_configuration_errors(), tuple()}.
+get_scoring_configuration(Client, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    get_scoring_configuration(Client, QueryMap, HeadersMap, []).
+
+-spec get_scoring_configuration(aws_client:aws_client(), map(), map(), proplists:proplist()) ->
+    {ok, get_scoring_configuration_response(), tuple()} |
+    {error, any()} |
+    {error, get_scoring_configuration_errors(), tuple()}.
+get_scoring_configuration(Client, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/v2/get-scoring-configuration"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query_ = [],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
 %% @doc Retrieves a service by ARN.
 -spec get_service(aws_client:aws_client(), binary() | list()) ->
     {ok, get_service_response(), tuple()} |
@@ -4945,6 +5284,51 @@ list_service_functions(Client, ServiceArn, QueryMap, HeadersMap, Options0)
 
     request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
 
+%% @doc Lists score events for a service.
+-spec list_service_score_events(aws_client:aws_client(), binary() | list()) ->
+    {ok, list_service_score_events_response(), tuple()} |
+    {error, any()} |
+    {error, list_service_score_events_errors(), tuple()}.
+list_service_score_events(Client, ServiceArn)
+  when is_map(Client) ->
+    list_service_score_events(Client, ServiceArn, #{}, #{}).
+
+-spec list_service_score_events(aws_client:aws_client(), binary() | list(), map(), map()) ->
+    {ok, list_service_score_events_response(), tuple()} |
+    {error, any()} |
+    {error, list_service_score_events_errors(), tuple()}.
+list_service_score_events(Client, ServiceArn, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    list_service_score_events(Client, ServiceArn, QueryMap, HeadersMap, []).
+
+-spec list_service_score_events(aws_client:aws_client(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, list_service_score_events_response(), tuple()} |
+    {error, any()} |
+    {error, list_service_score_events_errors(), tuple()}.
+list_service_score_events(Client, ServiceArn, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/v2/list-service-score-events"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query0_ =
+      [
+        {<<"endTime">>, maps:get(<<"endTime">>, QueryMap, undefined)},
+        {<<"maxResults">>, maps:get(<<"maxResults">>, QueryMap, undefined)},
+        {<<"nextToken">>, maps:get(<<"nextToken">>, QueryMap, undefined)},
+        {<<"serviceArn">>, ServiceArn},
+        {<<"startTime">>, maps:get(<<"startTime">>, QueryMap, undefined)}
+      ],
+    Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
 %% @doc Lists topology edges for a service.
 -spec list_service_topology_edges(aws_client:aws_client(), binary() | list()) ->
     {ok, list_service_topology_edges_response(), tuple()} |
@@ -5565,6 +5949,40 @@ list_user_journeys(Client, SystemArn, QueryMap, HeadersMap, Options0)
     Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
 
     request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Sets the resilience scoring configuration for your account.
+-spec put_scoring_configuration(aws_client:aws_client(), put_scoring_configuration_request()) ->
+    {ok, put_scoring_configuration_response(), tuple()} |
+    {error, any()} |
+    {error, put_scoring_configuration_errors(), tuple()}.
+put_scoring_configuration(Client, Input) ->
+    put_scoring_configuration(Client, Input, []).
+
+-spec put_scoring_configuration(aws_client:aws_client(), put_scoring_configuration_request(), proplists:proplist()) ->
+    {ok, put_scoring_configuration_response(), tuple()} |
+    {error, any()} |
+    {error, put_scoring_configuration_errors(), tuple()}.
+put_scoring_configuration(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/v2/put-scoring-configuration"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
 %% @doc Adds or updates the monitoring sources on a test.
 %%

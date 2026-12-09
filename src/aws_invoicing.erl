@@ -40,6 +40,11 @@
 %% live transactions, and manage contact information for portal setup and
 %% support.
 %%
+%% If you don't use a supported procurement portal, you can create a
+%% `CUSTOM' procurement portal preference. Amazon Web Services then sends
+%% an Amazon EventBridge event to your account each time it issues a matching
+%% e-invoice, so you can build your own e-invoice integration.
+%%
 %% Administrative users should understand that billing read-only policies
 %% will show all procurement portal connection details. Review your IAM
 %% policies to ensure appropriate access controls are in place for
@@ -80,6 +85,8 @@
          delete_invoice_unit/3,
          delete_procurement_portal_preference/2,
          delete_procurement_portal_preference/3,
+         get_einvoice_document/2,
+         get_einvoice_document/3,
          get_invoice_p_d_f/2,
          get_invoice_p_d_f/3,
          get_invoice_unit/2,
@@ -192,7 +199,7 @@
 %%   <<"BuyerDomain">> := list(any()),
 %%   <<"BuyerIdentifier">> := string(),
 %%   <<"ClientToken">> => string(),
-%%   <<"Contacts">> := list(contact()),
+%%   <<"Contacts">> => list(contact()),
 %%   <<"EinvoiceDeliveryEmail">> => string(),
 %%   <<"EinvoiceDeliveryEnabled">> := [boolean()],
 %%   <<"EinvoiceDeliveryPreference">> => einvoice_delivery_preference(),
@@ -319,6 +326,21 @@
 %%   <<"Names">> => list(string())
 %% }
 -type filters() :: #{binary() => any()}.
+
+%% Example:
+%% get_einvoice_document_request() :: #{
+%%   <<"DocumentFormat">> := list(any()),
+%%   <<"EinvoiceId">> := string()
+%% }
+-type get_einvoice_document_request() :: #{binary() => any()}.
+
+%% Example:
+%% get_einvoice_document_response() :: #{
+%%   <<"Document">> => string(),
+%%   <<"DocumentFormat">> => list(any()),
+%%   <<"EinvoiceId">> => string()
+%% }
+-type get_einvoice_document_response() :: #{binary() => any()}.
 
 %% Example:
 %% get_invoice_p_d_f_request() :: #{
@@ -649,7 +671,7 @@
 %% Example:
 %% put_procurement_portal_preference_request() :: #{
 %%   <<"ClientToken">> => string(),
-%%   <<"Contacts">> := list(contact()),
+%%   <<"Contacts">> => list(contact()),
 %%   <<"EinvoiceDeliveryEnabled">> := [boolean()],
 %%   <<"EinvoiceDeliveryPreference">> => einvoice_delivery_preference(),
 %%   <<"MarketplacePunchOutEnabled">> => [boolean()],
@@ -897,6 +919,13 @@
     conflict_exception() | 
     access_denied_exception().
 
+-type get_einvoice_document_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
 -type get_invoice_p_d_f_errors() ::
     validation_exception() | 
     throttling_exception() | 
@@ -1065,6 +1094,18 @@ create_invoice_unit(Client, Input, Options)
 %% delivery and purchase order retrieval. This preference defines how
 %% invoices are delivered to a procurement portal and how purchase orders are
 %% retrieved.
+%%
+%% A `CUSTOM' preference doesn't connect to a procurement portal.
+%% When Amazon Web Services issues an e-invoice that matches the preference,
+%% Amazon Web Services sends an `Einvoice Issued' event to the default
+%% Amazon EventBridge event bus in your account in the US East (N. Virginia)
+%% Region. A `CUSTOM' preference supports e-invoice delivery only. Some
+%% required members don't apply to `CUSTOM' and take placeholder
+%% values, as described for each member. A `CUSTOM' preference
+%% doesn't support Marketplace PunchOut. If you set
+%% `MarketplacePunchOutEnabled' to `true' or specify
+%% `MarketplacePunchOutPreference', the request fails with a
+%% `ValidationException'.
 -spec create_procurement_portal_preference(aws_client:aws_client(), create_procurement_portal_preference_request()) ->
     {ok, create_procurement_portal_preference_response(), tuple()} |
     {error, any()} |
@@ -1121,6 +1162,38 @@ delete_procurement_portal_preference(Client, Input)
 delete_procurement_portal_preference(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"DeleteProcurementPortalPreference">>, Input, Options).
+
+%% @doc This feature API is subject to changing at any time.
+%%
+%% For more information, see the Amazon Web Services Service Terms:
+%% https://aws.amazon.com/service-terms/ (Betas and Previews).
+%%
+%% Returns one of your e-invoices as a document in a standard e-invoicing
+%% format. You can import the document into procurement or accounts payable
+%% systems that accept Universal Business Language (UBL) 2.1 or Commerce
+%% eXtensible Markup Language (cXML) 1.2. These systems can then process your
+%% Amazon Web Services invoices without manual data entry.
+%%
+%% You can get only the e-invoices that belong to the Amazon Web Services
+%% account that makes the request. If the e-invoice doesn't exist or
+%% belongs to another account, you receive a `ResourceNotFoundException'.
+%% E-invoices for billing periods that start before January 1, 2024 (UTC)
+%% aren't supported, and you receive a `ValidationException'.
+-spec get_einvoice_document(aws_client:aws_client(), get_einvoice_document_request()) ->
+    {ok, get_einvoice_document_response(), tuple()} |
+    {error, any()} |
+    {error, get_einvoice_document_errors(), tuple()}.
+get_einvoice_document(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    get_einvoice_document(Client, Input, []).
+
+-spec get_einvoice_document(aws_client:aws_client(), get_einvoice_document_request(), proplists:proplist()) ->
+    {ok, get_einvoice_document_response(), tuple()} |
+    {error, any()} |
+    {error, get_einvoice_document_errors(), tuple()}.
+get_einvoice_document(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"GetEinvoiceDocument">>, Input, Options).
 
 %% @doc Returns a URL to download the invoice document and supplemental
 %% documents associated with an invoice.

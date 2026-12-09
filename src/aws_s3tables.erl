@@ -1224,7 +1224,8 @@
 
 %% Example:
 %% replication_destination() :: #{
-%%   <<"destinationTableBucketARN">> => string()
+%%   <<"destinationTableBucketARN">> => string(),
+%%   <<"metrics">> => replication_metrics()
 %% }
 -type replication_destination() :: #{binary() => any()}.
 
@@ -1245,6 +1246,13 @@
 %%   <<"sourceTableARN">> => string()
 %% }
 -type replication_information() :: #{binary() => any()}.
+
+
+%% Example:
+%% replication_metrics() :: #{
+%%   <<"status">> => list(any())
+%% }
+-type replication_metrics() :: #{binary() => any()}.
 
 
 %% Example:
@@ -4185,7 +4193,7 @@ list_tags_for_resource(Client, ResourceArn, QueryMap, HeadersMap, Options0)
 %% The maximum payload size is 50 MiB (52,428,800 bytes). If the payload is
 %% larger, the request fails with a `BadRequestException' error.
 %%
-%% The maximum number of rows in a payload is 500,000. If the payload
+%% The maximum number of rows in a payload is 100,000. If the payload
 %% contains more rows, the request fails with a `BadRequestException'
 %% error.
 %%
