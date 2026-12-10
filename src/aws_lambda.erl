@@ -105,6 +105,8 @@
          create_function/3,
          create_function_url_config/3,
          create_function_url_config/4,
+         create_layer/2,
+         create_layer/3,
          delete_alias/4,
          delete_alias/5,
          delete_capacity_provider/3,
@@ -125,6 +127,8 @@
          delete_function_event_invoke_config/4,
          delete_function_url_config/3,
          delete_function_url_config/4,
+         delete_layer/3,
+         delete_layer/4,
          delete_layer_version/4,
          delete_layer_version/5,
          delete_provisioned_concurrency_config/3,
@@ -179,6 +183,9 @@
          get_function_url_config/2,
          get_function_url_config/4,
          get_function_url_config/5,
+         get_layer/2,
+         get_layer/4,
+         get_layer/5,
          get_layer_version/3,
          get_layer_version/5,
          get_layer_version/6,
@@ -306,7 +313,9 @@
          update_function_event_invoke_config/3,
          update_function_event_invoke_config/4,
          update_function_url_config/3,
-         update_function_url_config/4]).
+         update_function_url_config/4,
+         update_layer/3,
+         update_layer/4]).
 
 -include_lib("hackney/include/hackney_lib.hrl").
 
@@ -894,6 +903,31 @@
 
 
 %% Example:
+%% create_layer_request() :: #{
+%%   <<"Description">> => string(),
+%%   <<"LayerName">> := string(),
+%%   <<"Tags">> => map()
+%% }
+-type create_layer_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_layer_response() :: #{
+%%   <<"Description">> => string(),
+%%   <<"LastModified">> => string(),
+%%   <<"LastUpdateStatus">> => list(any()),
+%%   <<"LastUpdateStatusReason">> => string(),
+%%   <<"LastUpdateStatusReasonCode">> => list(any()),
+%%   <<"LayerArn">> => string(),
+%%   <<"LayerName">> => string(),
+%%   <<"State">> => list(any()),
+%%   <<"StateReason">> => string(),
+%%   <<"StateReasonCode">> => list(any())
+%% }
+-type create_layer_response() :: #{binary() => any()}.
+
+
+%% Example:
 %% dead_letter_config() :: #{
 %%   <<"TargetArn">> => string()
 %% }
@@ -972,6 +1006,21 @@
 %%   <<"Qualifier">> => string()
 %% }
 -type delete_function_url_config_request() :: #{binary() => any()}.
+
+%% Example:
+%% delete_layer_request() :: #{}
+-type delete_layer_request() :: #{}.
+
+
+%% Example:
+%% delete_layer_response() :: #{
+%%   <<"Description">> => string(),
+%%   <<"LastModified">> => string(),
+%%   <<"LayerArn">> => string(),
+%%   <<"LayerName">> => string(),
+%%   <<"State">> => list(any())
+%% }
+-type delete_layer_response() :: #{binary() => any()}.
 
 %% Example:
 %% delete_layer_version_request() :: #{}
@@ -1719,6 +1768,26 @@
 %% }
 -type get_function_url_config_response() :: #{binary() => any()}.
 
+%% Example:
+%% get_layer_request() :: #{}
+-type get_layer_request() :: #{}.
+
+
+%% Example:
+%% get_layer_response() :: #{
+%%   <<"Description">> => string(),
+%%   <<"LastModified">> => string(),
+%%   <<"LastUpdateStatus">> => list(any()),
+%%   <<"LastUpdateStatusReason">> => string(),
+%%   <<"LastUpdateStatusReasonCode">> => list(any()),
+%%   <<"LayerArn">> => string(),
+%%   <<"LayerName">> => string(),
+%%   <<"State">> => list(any()),
+%%   <<"StateReason">> => string(),
+%%   <<"StateReasonCode">> => list(any())
+%% }
+-type get_layer_response() :: #{binary() => any()}.
+
 
 %% Example:
 %% get_layer_version_by_arn_request() :: #{
@@ -2111,9 +2180,11 @@
 
 %% Example:
 %% layers_list_item() :: #{
+%%   <<"Description">> => string(),
 %%   <<"LatestMatchingVersion">> => layer_versions_list_item(),
 %%   <<"LayerArn">> => string(),
-%%   <<"LayerName">> => string()
+%%   <<"LayerName">> => string(),
+%%   <<"State">> => list(any())
 %% }
 -type layers_list_item() :: #{binary() => any()}.
 
@@ -2314,7 +2385,8 @@
 %%   <<"CompatibleArchitecture">> => list(any()),
 %%   <<"CompatibleRuntime">> => list(any()),
 %%   <<"Marker">> => string(),
-%%   <<"MaxItems">> => integer()
+%%   <<"MaxItems">> => integer(),
+%%   <<"States">> => list(list(any())())
 %% }
 -type list_layers_request() :: #{binary() => any()}.
 
@@ -3255,6 +3327,29 @@
 
 
 %% Example:
+%% update_layer_request() :: #{
+%%   <<"Description">> => string()
+%% }
+-type update_layer_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% update_layer_response() :: #{
+%%   <<"Description">> => string(),
+%%   <<"LastModified">> => string(),
+%%   <<"LastUpdateStatus">> => list(any()),
+%%   <<"LastUpdateStatusReason">> => string(),
+%%   <<"LastUpdateStatusReasonCode">> => list(any()),
+%%   <<"LayerArn">> => string(),
+%%   <<"LayerName">> => string(),
+%%   <<"State">> => list(any()),
+%%   <<"StateReason">> => string(),
+%%   <<"StateReasonCode">> => list(any())
+%% }
+-type update_layer_response() :: #{binary() => any()}.
+
+
+%% Example:
 %% vpc_config() :: #{
 %%   <<"Ipv6AllowedForDualStack">> => boolean(),
 %%   <<"SecurityGroupIds">> => list(string()),
@@ -3381,6 +3476,12 @@
     resource_conflict_exception() | 
     invalid_parameter_value_exception().
 
+-type create_layer_errors() ::
+    too_many_requests_exception() | 
+    service_exception() | 
+    resource_conflict_exception() | 
+    invalid_parameter_value_exception().
+
 -type delete_alias_errors() ::
     too_many_requests_exception() | 
     service_exception() | 
@@ -3446,6 +3547,13 @@
     invalid_parameter_value_exception().
 
 -type delete_function_url_config_errors() ::
+    too_many_requests_exception() | 
+    service_exception() | 
+    resource_not_found_exception() | 
+    resource_conflict_exception() | 
+    invalid_parameter_value_exception().
+
+-type delete_layer_errors() ::
     too_many_requests_exception() | 
     service_exception() | 
     resource_not_found_exception() | 
@@ -3574,6 +3682,12 @@
     invalid_parameter_value_exception().
 
 -type get_function_url_config_errors() ::
+    too_many_requests_exception() | 
+    service_exception() | 
+    resource_not_found_exception() | 
+    invalid_parameter_value_exception().
+
+-type get_layer_errors() ::
     too_many_requests_exception() | 
     service_exception() | 
     resource_not_found_exception() | 
@@ -4056,6 +4170,13 @@
     invalid_parameter_value_exception().
 
 -type update_function_url_config_errors() ::
+    too_many_requests_exception() | 
+    service_exception() | 
+    resource_not_found_exception() | 
+    resource_conflict_exception() | 
+    invalid_parameter_value_exception().
+
+-type update_layer_errors() ::
     too_many_requests_exception() | 
     service_exception() | 
     resource_not_found_exception() | 
@@ -4582,6 +4703,52 @@ create_function_url_config(Client, FunctionName, Input0, Options0) ->
     {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
+%% @doc Creates an Lambda layer:
+%% https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html
+%% resource.
+%%
+%% You can add a description and tags to the layer. You can use tags with
+%% attribute-based access control (ABAC) to control access to the layer and
+%% its versions. For more information, see Define permissions based on
+%% attributes with ABAC authorization:
+%% https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_attribute-based-access-control.html.
+%% To add a version to the layer, use `PublishLayerVersion'.
+%%
+%% The layer's `State' is `Pending' until the layer is ready. Use
+%% `GetLayer' to check when the `State' is `Active'.
+-spec create_layer(aws_client:aws_client(), create_layer_request()) ->
+    {ok, create_layer_response(), tuple()} |
+    {error, any()} |
+    {error, create_layer_errors(), tuple()}.
+create_layer(Client, Input) ->
+    create_layer(Client, Input, []).
+
+-spec create_layer(aws_client:aws_client(), create_layer_request(), proplists:proplist()) ->
+    {ok, create_layer_response(), tuple()} |
+    {error, any()} |
+    {error, create_layer_errors(), tuple()}.
+create_layer(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/2018-10-31/layers"],
+    SuccessStatusCode = 202,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
 %% @doc Deletes a Lambda Event Function alias:
 %% https://docs.aws.amazon.com/lambda/latest/dg/configuration-aliases.html.
 -spec delete_alias(aws_client:aws_client(), binary() | list(), binary() | list(), delete_alias_request()) ->
@@ -4966,6 +5133,50 @@ delete_function_url_config(Client, FunctionName, Input0, Options0) ->
                      {<<"Qualifier">>, <<"Qualifier">>}
                    ],
     {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Deletes an Lambda layer:
+%% https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html
+%% resource and all of its versions.
+%%
+%% Lambda also deletes the permissions of each version and the tags of the
+%% layer.
+%%
+%% The layer enters the `Deleting' state and might not be deleted
+%% immediately. You can't recover a deleted layer. If the layer name has
+%% versions but no layer resource, `DeleteLayer' returns
+%% `ResourceNotFoundException'.
+-spec delete_layer(aws_client:aws_client(), binary() | list(), delete_layer_request()) ->
+    {ok, delete_layer_response(), tuple()} |
+    {error, any()} |
+    {error, delete_layer_errors(), tuple()}.
+delete_layer(Client, LayerName, Input) ->
+    delete_layer(Client, LayerName, Input, []).
+
+-spec delete_layer(aws_client:aws_client(), binary() | list(), delete_layer_request(), proplists:proplist()) ->
+    {ok, delete_layer_response(), tuple()} |
+    {error, any()} |
+    {error, delete_layer_errors(), tuple()}.
+delete_layer(Client, LayerName, Input0, Options0) ->
+    Method = delete,
+    Path = ["/2018-10-31/layers/", aws_util:encode_uri(LayerName), ""],
+    SuccessStatusCode = 202,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
 %% @doc Deletes a version of an Lambda layer:
@@ -5760,6 +5971,52 @@ get_function_url_config(Client, FunctionName, QueryMap, HeadersMap, Options0)
         {<<"Qualifier">>, maps:get(<<"Qualifier">>, QueryMap, undefined)}
       ],
     Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Gets information about an Lambda layer:
+%% https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html
+%% resource, including its state and description.
+%%
+%% To get information about a version of the layer, use
+%% `GetLayerVersion'.
+%%
+%% If the layer name has versions but no layer resource, GetLayer returns
+%% `ResourceNotFoundException'. To get information about those versions,
+%% use `ListLayerVersions' and `GetLayerVersion'.
+-spec get_layer(aws_client:aws_client(), binary() | list()) ->
+    {ok, get_layer_response(), tuple()} |
+    {error, any()} |
+    {error, get_layer_errors(), tuple()}.
+get_layer(Client, LayerName)
+  when is_map(Client) ->
+    get_layer(Client, LayerName, #{}, #{}).
+
+-spec get_layer(aws_client:aws_client(), binary() | list(), map(), map()) ->
+    {ok, get_layer_response(), tuple()} |
+    {error, any()} |
+    {error, get_layer_errors(), tuple()}.
+get_layer(Client, LayerName, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    get_layer(Client, LayerName, QueryMap, HeadersMap, []).
+
+-spec get_layer(aws_client:aws_client(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, get_layer_response(), tuple()} |
+    {error, any()} |
+    {error, get_layer_errors(), tuple()}.
+get_layer(Client, LayerName, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/2018-10-31/layers/", aws_util:encode_uri(LayerName), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query_ = [],
 
     request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
 
@@ -6852,7 +7109,8 @@ list_layers(Client, QueryMap, HeadersMap, Options0)
         {<<"CompatibleArchitecture">>, maps:get(<<"CompatibleArchitecture">>, QueryMap, undefined)},
         {<<"CompatibleRuntime">>, maps:get(<<"CompatibleRuntime">>, QueryMap, undefined)},
         {<<"Marker">>, maps:get(<<"Marker">>, QueryMap, undefined)},
-        {<<"MaxItems">>, maps:get(<<"MaxItems">>, QueryMap, undefined)}
+        {<<"MaxItems">>, maps:get(<<"MaxItems">>, QueryMap, undefined)},
+        {<<"States">>, maps:get(<<"States">>, QueryMap, undefined)}
       ],
     Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
 
@@ -6901,9 +7159,10 @@ list_provisioned_concurrency_configs(Client, FunctionName, QueryMap, HeadersMap,
 
     request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
 
-%% @doc Returns a function, event source mapping, or code signing
-%% configuration's tags:
-%% https://docs.aws.amazon.com/lambda/latest/dg/tagging.html.
+%% @doc Returns the tags:
+%% https://docs.aws.amazon.com/lambda/latest/dg/tagging.html of a function,
+%% event source mapping, code signing configuration, capacity provider,
+%% network connector, customer-managed runtime, or layer.
 %%
 %% You can also view function tags with `GetFunction'.
 -spec list_tags(aws_client:aws_client(), binary() | list()) ->
@@ -7759,7 +8018,8 @@ stop_durable_execution(Client, DurableExecutionArn, Input0, Options0) ->
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
 %% @doc Adds tags: https://docs.aws.amazon.com/lambda/latest/dg/tagging.html
-%% to a function, event source mapping, or code signing configuration.
+%% to a function, event source mapping, code signing configuration, capacity
+%% provider, network connector, customer-managed runtime, or layer.
 -spec tag_resource(aws_client:aws_client(), binary() | list(), tag_resource_request()) ->
     {ok, undefined, tuple()} |
     {error, any()} |
@@ -7795,7 +8055,8 @@ tag_resource(Client, Resource, Input0, Options0) ->
 
 %% @doc Removes tags:
 %% https://docs.aws.amazon.com/lambda/latest/dg/tagging.html from a function,
-%% event source mapping, or code signing configuration.
+%% event source mapping, code signing configuration, capacity provider,
+%% network connector, customer-managed runtime, or layer.
 -spec untag_resource(aws_client:aws_client(), binary() | list(), untag_resource_request()) ->
     {ok, undefined, tuple()} |
     {error, any()} |
@@ -8231,6 +8492,49 @@ update_function_url_config(Client, FunctionName, Input0, Options0) ->
                      {<<"Qualifier">>, <<"Qualifier">>}
                    ],
     {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Updates the description of an Lambda layer:
+%% https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html
+%% resource.
+%%
+%% The layer must be in the `Active' state. To change the layer's
+%% tags, use `TagResource'.
+%%
+%% The layer's `LastUpdateStatus' is `InProgress' until the
+%% update finishes. Use `GetLayer' to check when the
+%% `LastUpdateStatus' is `Successful'.
+-spec update_layer(aws_client:aws_client(), binary() | list(), update_layer_request()) ->
+    {ok, update_layer_response(), tuple()} |
+    {error, any()} |
+    {error, update_layer_errors(), tuple()}.
+update_layer(Client, LayerName, Input) ->
+    update_layer(Client, LayerName, Input, []).
+
+-spec update_layer(aws_client:aws_client(), binary() | list(), update_layer_request(), proplists:proplist()) ->
+    {ok, update_layer_response(), tuple()} |
+    {error, any()} |
+    {error, update_layer_errors(), tuple()}.
+update_layer(Client, LayerName, Input0, Options0) ->
+    Method = put,
+    Path = ["/2018-10-31/layers/", aws_util:encode_uri(LayerName), ""],
+    SuccessStatusCode = 202,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
 %%====================================================================

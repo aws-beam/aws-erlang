@@ -234,6 +234,7 @@
 %%   <<"DurationMillis">> => float(),
 %%   <<"LiveSourceName">> => string(),
 %%   <<"ScheduledStartTimeMillis">> => float(),
+%%   <<"Scte35Markers">> => scte35_markers(),
 %%   <<"SourceLocationName">> => string(),
 %%   <<"VodSourceName">> => string()
 %% }
@@ -479,6 +480,7 @@
 %%   <<"AudienceMedia">> => list(audience_media()),
 %%   <<"LiveSourceName">> => string(),
 %%   <<"ScheduleConfiguration">> := schedule_configuration(),
+%%   <<"Scte35Markers">> => scte35_markers(),
 %%   <<"SourceLocationName">> := string(),
 %%   <<"Tags">> => map(),
 %%   <<"VodSourceName">> => string()
@@ -498,6 +500,7 @@
 %%   <<"LiveSourceName">> => string(),
 %%   <<"ProgramName">> => string(),
 %%   <<"ScheduledStartTime">> => non_neg_integer(),
+%%   <<"Scte35Markers">> => scte35_markers(),
 %%   <<"SourceLocationName">> => string(),
 %%   <<"Tags">> => map(),
 %%   <<"VodSourceName">> => string()
@@ -723,6 +726,7 @@
 %%   <<"LiveSourceName">> => string(),
 %%   <<"ProgramName">> => string(),
 %%   <<"ScheduledStartTime">> => non_neg_integer(),
+%%   <<"Scte35Markers">> => scte35_markers(),
 %%   <<"SourceLocationName">> => string(),
 %%   <<"Tags">> => map(),
 %%   <<"VodSourceName">> => string()
@@ -1268,6 +1272,14 @@
 
 
 %% Example:
+%% program_start_end_markers() :: #{
+%%   <<"SegmentationUpid">> => string(),
+%%   <<"SegmentationUpidType">> => integer()
+%% }
+-type program_start_end_markers() :: #{binary() => any()}.
+
+
+%% Example:
 %% put_channel_policy_request() :: #{
 %%   <<"Policy">> := string()
 %% }
@@ -1455,10 +1467,18 @@
 %%   <<"ProgramName">> => string(),
 %%   <<"ScheduleAdBreaks">> => list(schedule_ad_break()),
 %%   <<"ScheduleEntryType">> => list(any()),
+%%   <<"Scte35Markers">> => scte35_markers(),
 %%   <<"SourceLocationName">> => string(),
 %%   <<"VodSourceName">> => string()
 %% }
 -type schedule_entry() :: #{binary() => any()}.
+
+
+%% Example:
+%% scte35_markers() :: #{
+%%   <<"ProgramStartEndMarkers">> => program_start_end_markers()
+%% }
+-type scte35_markers() :: #{binary() => any()}.
 
 
 %% Example:
@@ -1657,7 +1677,8 @@
 %% update_program_request() :: #{
 %%   <<"AdBreaks">> => list(ad_break()),
 %%   <<"AudienceMedia">> => list(audience_media()),
-%%   <<"ScheduleConfiguration">> := update_program_schedule_configuration()
+%%   <<"ScheduleConfiguration">> := update_program_schedule_configuration(),
+%%   <<"Scte35Markers">> => scte35_markers()
 %% }
 -type update_program_request() :: #{binary() => any()}.
 
@@ -1674,6 +1695,7 @@
 %%   <<"LiveSourceName">> => string(),
 %%   <<"ProgramName">> => string(),
 %%   <<"ScheduledStartTime">> => non_neg_integer(),
+%%   <<"Scte35Markers">> => scte35_markers(),
 %%   <<"SourceLocationName">> => string(),
 %%   <<"Tags">> => map(),
 %%   <<"VodSourceName">> => string()

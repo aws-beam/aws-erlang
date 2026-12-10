@@ -288,7 +288,10 @@
 %%   <<"findingsInvestigatedInProgress">> => [float()],
 %%   <<"findingsTriaged">> => [float()],
 %%   <<"findingsTriagedFalsePositive">> => [float()],
-%%   <<"findingsTruePositive">> => [float()]
+%%   <<"findingsTriagedInProgress">> => [float()],
+%%   <<"findingsTruePositive">> => [float()],
+%%   <<"postureFindings">> => [float()],
+%%   <<"totalFindingsInvestigated">> => [float()]
 %% }
 -type get_finding_metrics_response() :: #{binary() => any()}.
 
@@ -792,6 +795,9 @@ batch_get_member_account_details(Client, MembershipId, Input0, Options0) ->
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
 %% @doc Cancels an existing membership.
+%%
+%% When you cancel a membership, it will be closed immediately. You will lose
+%% access to all membership features and services right away.
 -spec cancel_membership(aws_client:aws_client(), binary() | list(), cancel_membership_request()) ->
     {ok, cancel_membership_response(), tuple()} |
     {error, any()}.
@@ -1051,7 +1057,14 @@ get_case_attachment_upload_url(Client, CaseId, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Returns finding-lifecycle metrics for a membership over a date range.
+%% @doc Returns finding-lifecycle metrics for a membership over a specified
+%% date range.
+%%
+%% This read-only operation provides aggregate counts that describe how
+%% security findings progressed through the finding lifecycle, from ingestion
+%% through triage, investigation, and escalation, including false-positive,
+%% true-positive, and in-progress counts. The metrics are scoped to a single
+%% membership and to a day-aligned UTC date range.
 -spec get_finding_metrics(aws_client:aws_client(), binary() | list(), binary() | list(), binary() | list()) ->
     {ok, get_finding_metrics_response(), tuple()} |
     {error, any()}.
@@ -1220,7 +1233,11 @@ list_comments(Client, CaseId, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Investigation performed by an agent for a security incident...
+%% @doc Lists all investigations associated with cases that the requester has
+%% access to.
+%%
+%% Investigations are performed by agents to analyze and respond to security
+%% incidents.
 -spec list_investigations(aws_client:aws_client(), binary() | list()) ->
     {ok, list_investigations_response(), tuple()} |
     {error, any()}.
@@ -1328,7 +1345,10 @@ list_tags_for_resource(Client, ResourceArn, QueryMap, HeadersMap, Options0)
 
     request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
 
-%% @doc Send feedback based on response investigation action
+%% @doc Submits feedback about an investigation action or result.
+%%
+%% This operation allows users to provide usefulness ratings and comments to
+%% help improve the quality of investigation recommendations and actions.
 -spec send_feedback(aws_client:aws_client(), binary() | list(), binary() | list(), send_feedback_request()) ->
     {ok, send_feedback_response(), tuple()} |
     {error, any()}.
@@ -1499,6 +1519,10 @@ update_case_comment(Client, CaseId, CommentId, Input0, Options0) ->
 %%
 %% Submitted → Detection and Analysis
 %%
+%% Submitted → Post-incident Activities
+%%
+%% Submitted → Containment, Eradication, and Recovery
+%%
 %% Detection and Analysis → Containment, Eradication, and Recovery
 %%
 %% Detection and Analysis → Post-incident Activities
@@ -1579,7 +1603,9 @@ update_membership(Client, MembershipId, Input0, Options0) ->
 
 %% @doc Updates the resolver type for a case.
 %%
-%% This is a one-way action and cannot be reversed.
+%% This operation only supports changing a case from Self-managed to
+%% AWS-supported resolution. Once a case is changed to AWS-supported, it
+%% cannot be changed back to Self-managed.
 -spec update_resolver_type(aws_client:aws_client(), binary() | list(), update_resolver_type_request()) ->
     {ok, update_resolver_type_response(), tuple()} |
     {error, any()}.

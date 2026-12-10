@@ -1104,6 +1104,10 @@
          disable_application_status_check_suppression/3,
          disable_aws_network_performance_metric_subscription/2,
          disable_aws_network_performance_metric_subscription/3,
+         disable_aws_organizations_feature/2,
+         disable_aws_organizations_feature/3,
+         disable_aws_organizations_management/2,
+         disable_aws_organizations_management/3,
          disable_capacity_manager/2,
          disable_capacity_manager/3,
          disable_ebs_encryption_by_default/2,
@@ -1190,6 +1194,10 @@
          enable_application_status_check_suppression/3,
          enable_aws_network_performance_metric_subscription/2,
          enable_aws_network_performance_metric_subscription/3,
+         enable_aws_organizations_feature/2,
+         enable_aws_organizations_feature/3,
+         enable_aws_organizations_management/2,
+         enable_aws_organizations_management/3,
          enable_capacity_manager/2,
          enable_capacity_manager/3,
          enable_ebs_encryption_by_default/2,
@@ -1254,6 +1262,8 @@
          get_associated_ipv6_pool_cidrs/3,
          get_aws_network_performance_data/2,
          get_aws_network_performance_data/3,
+         get_aws_organizations_feature_state/2,
+         get_aws_organizations_feature_state/3,
          get_capacity_manager_attributes/2,
          get_capacity_manager_attributes/3,
          get_capacity_manager_metric_data/2,
@@ -12149,6 +12159,31 @@
 -type disable_aws_network_performance_metric_subscription_result() :: #{binary() => any()}.
 
 %% Example:
+%% disable_aws_organizations_feature_request() :: #{
+%%   <<"DryRun">> => boolean(),
+%%   <<"Feature">> := list(any())
+%% }
+-type disable_aws_organizations_feature_request() :: #{binary() => any()}.
+
+%% Example:
+%% disable_aws_organizations_feature_result() :: #{
+%%   <<"Return">> => boolean()
+%% }
+-type disable_aws_organizations_feature_result() :: #{binary() => any()}.
+
+%% Example:
+%% disable_aws_organizations_management_request() :: #{
+%%   <<"DryRun">> => boolean()
+%% }
+-type disable_aws_organizations_management_request() :: #{binary() => any()}.
+
+%% Example:
+%% disable_aws_organizations_management_result() :: #{
+%%   <<"Return">> => boolean()
+%% }
+-type disable_aws_organizations_management_result() :: #{binary() => any()}.
+
+%% Example:
 %% disable_capacity_manager_request() :: #{
 %%   <<"ClientToken">> => string(),
 %%   <<"DryRun">> => boolean()
@@ -13067,6 +13102,32 @@
 %%   <<"Output">> => boolean()
 %% }
 -type enable_aws_network_performance_metric_subscription_result() :: #{binary() => any()}.
+
+%% Example:
+%% enable_aws_organizations_feature_request() :: #{
+%%   <<"DryRun">> => boolean(),
+%%   <<"Feature">> := list(any())
+%% }
+-type enable_aws_organizations_feature_request() :: #{binary() => any()}.
+
+%% Example:
+%% enable_aws_organizations_feature_result() :: #{
+%%   <<"Return">> => boolean()
+%% }
+-type enable_aws_organizations_feature_result() :: #{binary() => any()}.
+
+%% Example:
+%% enable_aws_organizations_management_request() :: #{
+%%   <<"DryRun">> => boolean(),
+%%   <<"Features">> => list(list(any())())
+%% }
+-type enable_aws_organizations_management_request() :: #{binary() => any()}.
+
+%% Example:
+%% enable_aws_organizations_management_result() :: #{
+%%   <<"Return">> => boolean()
+%% }
+-type enable_aws_organizations_management_result() :: #{binary() => any()}.
 
 %% Example:
 %% enable_capacity_manager_request() :: #{
@@ -14167,6 +14228,20 @@
 %%   <<"NextToken">> => string()
 %% }
 -type get_aws_network_performance_data_result() :: #{binary() => any()}.
+
+%% Example:
+%% get_aws_organizations_feature_state_request() :: #{
+%%   <<"DryRun">> => boolean(),
+%%   <<"Feature">> := list(any())
+%% }
+-type get_aws_organizations_feature_state_request() :: #{binary() => any()}.
+
+%% Example:
+%% get_aws_organizations_feature_state_result() :: #{
+%%   <<"Feature">> => list(any()),
+%%   <<"State">> => list(any())
+%% }
+-type get_aws_organizations_feature_state_result() :: #{binary() => any()}.
 
 %% Example:
 %% get_capacity_manager_attributes_request() :: #{
@@ -15722,6 +15797,7 @@
 %%   <<"LastLaunchedTime">> => string(),
 %%   <<"Name">> => string(),
 %%   <<"OwnerId">> => string(),
+%%   <<"OwnerOrganizationPaths">> => list(owner_organization_path()),
 %%   <<"Platform">> => list(any()),
 %%   <<"PlatformDetails">> => string(),
 %%   <<"ProductCodes">> => list(product_code()),
@@ -20792,6 +20868,12 @@
 %%   <<"Tags">> => list(tag())
 %% }
 -type outpost_lag() :: #{binary() => any()}.
+
+%% Example:
+%% owner_organization_path() :: #{
+%%   <<"Path">> => string()
+%% }
+-type owner_organization_path() :: #{binary() => any()}.
 
 %% Example:
 %% packet_header_statement() :: #{
@@ -35405,6 +35487,17 @@ describe_instance_sql_ha_states(Client, Input, Options)
 %% applications
 %% running on the instance are functioning properly.
 %%
+%% Performance status checks - Amazon EC2 monitors
+%% for hardware issues that affect the performance of accelerated computing
+%% instances
+%% without making the instance unreachable. Performance status checks run
+%% only on
+%% supported accelerated instance types. For more information, see Status
+%% checks for your instances:
+%% https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html
+%% in the Amazon EC2 User
+%% Guide.
+%%
 %% Scheduled events - Amazon EC2 can schedule
 %% events (such as reboot, stop, or terminate) for your instances related to
 %% hardware issues, software updates, or system maintenance. For more
@@ -38656,6 +38749,67 @@ disable_aws_network_performance_metric_subscription(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"DisableAwsNetworkPerformanceMetricSubscription">>, Input, Options).
 
+%% @doc Disables the specified feature of the Amazon EC2 integration with
+%% Amazon Web Services Organizations for your
+%% organization in the specified Amazon Web Services Region.
+%%
+%% Call this operation from the management account
+%% or the delegated administrator for Amazon EC2.
+%%
+%% Disabling image organization path stamping stops Amazon EC2 from recording
+%% the organization
+%% path on new AMIs. AMIs that already have an organization path keep it.
+%%
+%% For more information, see Manage image organization path stamping:
+%% https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html#ec2-organizations-manage-features
+%% in the
+%% Amazon EC2 User Guide.
+-spec disable_aws_organizations_feature(aws_client:aws_client(), disable_aws_organizations_feature_request()) ->
+    {ok, disable_aws_organizations_feature_result(), tuple()} |
+    {error, any()}.
+disable_aws_organizations_feature(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    disable_aws_organizations_feature(Client, Input, []).
+
+-spec disable_aws_organizations_feature(aws_client:aws_client(), disable_aws_organizations_feature_request(), proplists:proplist()) ->
+    {ok, disable_aws_organizations_feature_result(), tuple()} |
+    {error, any()}.
+disable_aws_organizations_feature(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DisableAwsOrganizationsFeature">>, Input, Options).
+
+%% @doc Disables the Amazon EC2 integration with Amazon Web Services
+%% Organizations for your organization in the
+%% specified Amazon Web Services Region.
+%%
+%% Call this operation from the management account. You must first
+%% disable every feature of the integration with
+%% DisableAwsOrganizationsFeature:
+%% https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DisableAwsOrganizationsFeature.html.
+%% While any feature is enabled, this operation
+%% returns `OperationNotPermitted'.
+%%
+%% After you turn off the integration, Amazon EC2 no longer reads your
+%% organization's structure
+%% in that Region. AMIs that already have an organization path keep it.
+%%
+%% For more information, see Turn off the integration:
+%% https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html#ec2-organizations-disable
+%% in the Amazon EC2 User Guide.
+-spec disable_aws_organizations_management(aws_client:aws_client(), disable_aws_organizations_management_request()) ->
+    {ok, disable_aws_organizations_management_result(), tuple()} |
+    {error, any()}.
+disable_aws_organizations_management(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    disable_aws_organizations_management(Client, Input, []).
+
+-spec disable_aws_organizations_management(aws_client:aws_client(), disable_aws_organizations_management_request(), proplists:proplist()) ->
+    {ok, disable_aws_organizations_management_result(), tuple()} |
+    {error, any()}.
+disable_aws_organizations_management(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DisableAwsOrganizationsManagement">>, Input, Options).
+
 %% @doc
 %% Disables EC2 Capacity Manager for your account.
 %%
@@ -39684,6 +39838,76 @@ enable_aws_network_performance_metric_subscription(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"EnableAwsNetworkPerformanceMetricSubscription">>, Input, Options).
 
+%% @doc Enables the specified feature of the Amazon EC2 integration with
+%% Amazon Web Services Organizations for your
+%% organization in the specified Amazon Web Services Region.
+%%
+%% Feature enablement is per Region, so enable the
+%% feature in each Region where you want it to apply. Call this operation
+%% from the management
+%% account or the delegated administrator for Amazon EC2. You must first turn
+%% on the integration
+%% with EnableAwsOrganizationsManagement:
+%% https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_EnableAwsOrganizationsManagement.html.
+%%
+%% After you enable image organization path stamping, you can see the
+%% organization path of
+%% the owning account on AMIs that accounts in your organization create in
+%% that Region.
+%%
+%% For more information, see Manage image organization path stamping:
+%% https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html#ec2-organizations-manage-features
+%% in the
+%% Amazon EC2 User Guide.
+-spec enable_aws_organizations_feature(aws_client:aws_client(), enable_aws_organizations_feature_request()) ->
+    {ok, enable_aws_organizations_feature_result(), tuple()} |
+    {error, any()}.
+enable_aws_organizations_feature(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    enable_aws_organizations_feature(Client, Input, []).
+
+-spec enable_aws_organizations_feature(aws_client:aws_client(), enable_aws_organizations_feature_request(), proplists:proplist()) ->
+    {ok, enable_aws_organizations_feature_result(), tuple()} |
+    {error, any()}.
+enable_aws_organizations_feature(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"EnableAwsOrganizationsFeature">>, Input, Options).
+
+%% @doc Enables the Amazon EC2 integration with Amazon Web Services
+%% Organizations for your organization in the
+%% specified Amazon Web Services Region.
+%%
+%% Call this operation from the management account, after you enable
+%% trusted access for the service principal
+%% `organizations.ec2.amazonaws.com' in
+%% Amazon Web Services Organizations.
+%%
+%% This operation creates the service-linked role
+%% `AWSServiceRoleForEC2Organizations' in the management account if it
+%% doesn't
+%% exist yet. No feature is enabled by default. To enable image organization
+%% path stamping in
+%% the same call, pass `image-organization-path-stamping' in the
+%% `Features' parameter.
+%%
+%% For more information, see Set up the Amazon EC2 integration
+%% with Amazon Web Services Organizations:
+%% https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html
+%% in the Amazon EC2 User Guide.
+-spec enable_aws_organizations_management(aws_client:aws_client(), enable_aws_organizations_management_request()) ->
+    {ok, enable_aws_organizations_management_result(), tuple()} |
+    {error, any()}.
+enable_aws_organizations_management(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    enable_aws_organizations_management(Client, Input, []).
+
+-spec enable_aws_organizations_management(aws_client:aws_client(), enable_aws_organizations_management_request(), proplists:proplist()) ->
+    {ok, enable_aws_organizations_management_result(), tuple()} |
+    {error, any()}.
+enable_aws_organizations_management(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"EnableAwsOrganizationsManagement">>, Input, Options).
+
 %% @doc
 %% Enables EC2 Capacity Manager for your account.
 %%
@@ -40464,6 +40688,31 @@ get_aws_network_performance_data(Client, Input)
 get_aws_network_performance_data(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"GetAwsNetworkPerformanceData">>, Input, Options).
+
+%% @doc Gets the state of the specified feature of the Amazon EC2 integration
+%% with Amazon Web Services Organizations
+%% for your organization in the specified Amazon Web Services Region.
+%%
+%% Call this operation from the management
+%% account or the delegated administrator for Amazon EC2.
+%%
+%% For more information, see Manage image organization path stamping:
+%% https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html#ec2-organizations-manage-features
+%% in the
+%% Amazon EC2 User Guide.
+-spec get_aws_organizations_feature_state(aws_client:aws_client(), get_aws_organizations_feature_state_request()) ->
+    {ok, get_aws_organizations_feature_state_result(), tuple()} |
+    {error, any()}.
+get_aws_organizations_feature_state(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    get_aws_organizations_feature_state(Client, Input, []).
+
+-spec get_aws_organizations_feature_state(aws_client:aws_client(), get_aws_organizations_feature_state_request(), proplists:proplist()) ->
+    {ok, get_aws_organizations_feature_state_result(), tuple()} |
+    {error, any()}.
+get_aws_organizations_feature_state(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"GetAwsOrganizationsFeatureState">>, Input, Options).
 
 %% @doc
 %% Retrieves the current configuration and status of EC2 Capacity Manager for
@@ -44825,7 +45074,7 @@ move_capacity_reservation_instances(Client, Input, Options)
 %% range.
 %% For the Amazon Web Services GovCloud (US) Regions, authorize only ASN
 %% 8987. For the Amazon Web Services
-%% European Sovereign Cloud, authorize ASNs 16509 and 214101.
+%% European Sovereign Cloud, authorize only ASN 214101.
 %% For more information, see Bring your own IP addresses (BYOIP):
 %% https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-byoip.html in the
 %% Amazon EC2 User Guide.

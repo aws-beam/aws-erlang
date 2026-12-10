@@ -2131,6 +2131,16 @@
 
 
 %% Example:
+%% message_threading() :: #{
+%%   <<"ReplyRuleSetArn">> => string(),
+%%   <<"ReplyToDisplayName">> => string(),
+%%   <<"ReplyToLocalPartPrefix">> => string(),
+%%   <<"Status">> => list(any())
+%% }
+-type message_threading() :: #{binary() => any()}.
+
+
+%% Example:
 %% metric_data_error() :: #{
 %%   <<"Code">> => list(any()),
 %%   <<"Id">> => string(),
@@ -2932,7 +2942,8 @@
 %% Example:
 %% tracking_options() :: #{
 %%   <<"CustomRedirectDomain">> => string(),
-%%   <<"HttpsPolicy">> => list(any())
+%%   <<"HttpsPolicy">> => list(any()),
+%%   <<"MessageThreading">> => message_threading()
 %% }
 -type tracking_options() :: #{binary() => any()}.
 
@@ -2963,7 +2974,8 @@
 %% Example:
 %% update_configuration_set_request() :: #{
 %%   <<"ConfigurationSetName">> := string(),
-%%   <<"MessageSecurityOptions">> => message_security_options()
+%%   <<"MessageSecurityOptions">> => message_security_options(),
+%%   <<"TrackingOptions">> => tracking_options()
 %% }
 -type update_configuration_set_request() :: #{binary() => any()}.
 

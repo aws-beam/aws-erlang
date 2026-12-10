@@ -191,6 +191,20 @@
 -type address_list() :: #{binary() => any()}.
 
 %% Example:
+%% agent_core_harness_reply_engine() :: #{
+%%   <<"AgentHarnessArn">> => string(),
+%%   <<"HarnessQualifier">> => string()
+%% }
+-type agent_core_harness_reply_engine() :: #{binary() => any()}.
+
+%% Example:
+%% agent_core_runtime_reply_engine() :: #{
+%%   <<"AgentRuntimeArn">> => string(),
+%%   <<"RuntimeQualifier">> => string()
+%% }
+-type agent_core_runtime_reply_engine() :: #{binary() => any()}.
+
+%% Example:
 %% analysis() :: #{
 %%   <<"Analyzer">> => string(),
 %%   <<"ResultField">> => string()
@@ -228,12 +242,28 @@
 -type archive_filters() :: #{binary() => any()}.
 
 %% Example:
+%% archive_message_thread() :: #{
+%%   <<"Messages">> => list(archive_thread_message()),
+%%   <<"Status">> => list(any())
+%% }
+-type archive_message_thread() :: #{binary() => any()}.
+
+%% Example:
 %% archive_string_expression() :: #{
 %%   <<"Evaluate">> => list(),
 %%   <<"Operator">> => list(any()),
 %%   <<"Values">> => list(string())
 %% }
 -type archive_string_expression() :: #{binary() => any()}.
+
+%% Example:
+%% archive_thread_message() :: #{
+%%   <<"ArchivedMessageId">> => string(),
+%%   <<"LinkState">> => list(any()),
+%%   <<"ParentArchivedMessageId">> => string(),
+%%   <<"ReceivedTimestamp">> => [non_neg_integer()]
+%% }
+-type archive_thread_message() :: #{binary() => any()}.
 
 %% Example:
 %% bounce_action() :: #{
@@ -660,7 +690,8 @@
 %% get_archive_message_response() :: #{
 %%   <<"Envelope">> => envelope(),
 %%   <<"MessageDownloadLink">> => string(),
-%%   <<"Metadata">> => metadata()
+%%   <<"Metadata">> => metadata(),
+%%   <<"Thread">> => archive_message_thread()
 %% }
 -type get_archive_message_response() :: #{binary() => any()}.
 
@@ -871,7 +902,9 @@
 %%   <<"ARecord">> => string(),
 %%   <<"IngressPointId">> => string(),
 %%   <<"IngressPointName">> => string(),
+%%   <<"RuleSetId">> => string(),
 %%   <<"Status">> => list(any()),
+%%   <<"TrafficPolicyId">> => string(),
 %%   <<"Type">> => list(any())
 %% }
 -type ingress_point() :: #{binary() => any()}.
@@ -917,6 +950,12 @@
 %%   <<"RoleArn">> => string()
 %% }
 -type invoke_lambda_action() :: #{binary() => any()}.
+
+%% Example:
+%% lambda_reply_engine() :: #{
+%%   <<"FunctionArn">> => string()
+%% }
+-type lambda_reply_engine() :: #{binary() => any()}.
 
 %% Example:
 %% list_addon_instances_request() :: #{
@@ -1065,6 +1104,7 @@
 
 %% Example:
 %% list_rule_sets_request() :: #{
+%%   <<"Filter">> => map(),
 %%   <<"NextToken">> => string(),
 %%   <<"PageSize">> => integer()
 %% }
@@ -1190,6 +1230,17 @@
 -type replace_recipient_action() :: #{binary() => any()}.
 
 %% Example:
+%% reply_action() :: #{
+%%   <<"ActionFailurePolicy">> => list(any()),
+%%   <<"ConfigurationSetName">> => string(),
+%%   <<"Engine">> => list(),
+%%   <<"FromEmailAddress">> => string(),
+%%   <<"RetryTimeMinutes">> => integer(),
+%%   <<"RoleArn">> => string()
+%% }
+-type reply_action() :: #{binary() => any()}.
+
+%% Example:
 %% resource_not_found_exception() :: #{
 %%   <<"Message">> => string()
 %% }
@@ -1208,6 +1259,8 @@
 %%   <<"MessageId">> => [string()],
 %%   <<"ReceivedHeaders">> => list([string()]()),
 %%   <<"ReceivedTimestamp">> => [non_neg_integer()],
+%%   <<"References">> => list([string()]()),
+%%   <<"ReplyTo">> => list([string()]()),
 %%   <<"SenderHostname">> => [string()],
 %%   <<"SenderIpAddress">> => string(),
 %%   <<"SourceArn">> => [string()],
@@ -1574,7 +1627,8 @@
 
 %% Example:
 %% validation_exception() :: #{
-%%   <<"Message">> => string()
+%%   <<"Message">> => string(),
+%%   <<"Reason">> => list(any())
 %% }
 -type validation_exception() :: #{binary() => any()}.
 

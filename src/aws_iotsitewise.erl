@@ -99,6 +99,8 @@
          delete_gateway/4,
          delete_pipeline/4,
          delete_pipeline/5,
+         delete_pipeline_execution_artifacts/5,
+         delete_pipeline_execution_artifacts/6,
          delete_portal/3,
          delete_portal/4,
          delete_project/3,
@@ -343,6 +345,8 @@
          put_logging_options/3,
          put_storage_configuration/2,
          put_storage_configuration/3,
+         redrive_pipeline_execution/5,
+         redrive_pipeline_execution/6,
          start_pipeline_execution/4,
          start_pipeline_execution/5,
          start_query/3,
@@ -479,6 +483,13 @@
 %%   <<"workspaceName">> => string()
 %% }
 -type application_summary() :: #{binary() => any()}.
+
+
+%% Example:
+%% artifacts_persistence_configuration() :: #{
+%%   <<"failedExecutionRetentionInHours">> => integer()
+%% }
+-type artifacts_persistence_configuration() :: #{binary() => any()}.
 
 
 %% Example:
@@ -1344,6 +1355,7 @@
 
 %% Example:
 %% compute_node_execution_details() :: #{
+%%   <<"attemptNumber">> => integer(),
 %%   <<"computeNodeName">> => string(),
 %%   <<"dependsOn">> => list(string()),
 %%   <<"endTime">> => non_neg_integer(),
@@ -1685,6 +1697,7 @@
 
 %% Example:
 %% create_pipeline_request() :: #{
+%%   <<"artifactsPersistenceConfiguration">> => artifacts_persistence_configuration(),
 %%   <<"clientToken">> => string(),
 %%   <<"computations">> := list(compute_node()),
 %%   <<"description">> => string(),
@@ -2090,6 +2103,17 @@
 %% Example:
 %% delete_gateway_request() :: #{}
 -type delete_gateway_request() :: #{}.
+
+%% Example:
+%% delete_pipeline_execution_artifacts_request() :: #{}
+-type delete_pipeline_execution_artifacts_request() :: #{}.
+
+
+%% Example:
+%% delete_pipeline_execution_artifacts_response() :: #{
+%%   <<"artifactsPersistenceStatus">> => list(any())
+%% }
+-type delete_pipeline_execution_artifacts_response() :: #{binary() => any()}.
 
 %% Example:
 %% delete_pipeline_request() :: #{}
@@ -2589,6 +2613,9 @@
 
 %% Example:
 %% describe_pipeline_execution_response() :: #{
+%%   <<"artifactsPersistenceConfiguration">> => artifacts_persistence_configuration(),
+%%   <<"artifactsPersistenceExpiresAt">> => [non_neg_integer()],
+%%   <<"artifactsPersistenceStatus">> => list(any()),
 %%   <<"computeNodeExecutionDetails">> => list(compute_node_execution_details()),
 %%   <<"endTime">> => [non_neg_integer()],
 %%   <<"executionPriority">> => integer(),
@@ -2614,6 +2641,7 @@
 
 %% Example:
 %% describe_pipeline_response() :: #{
+%%   <<"artifactsPersistenceConfiguration">> => artifacts_persistence_configuration(),
 %%   <<"computations">> => list(compute_node()),
 %%   <<"createdAt">> => non_neg_integer(),
 %%   <<"description">> => string(),
@@ -4423,6 +4451,22 @@
 
 
 %% Example:
+%% redrive_pipeline_execution_request() :: #{
+%%   <<"clientToken">> => string(),
+%%   <<"computeNodeNames">> => list(string())
+%% }
+-type redrive_pipeline_execution_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% redrive_pipeline_execution_response() :: #{
+%%   <<"computeNodeNames">> => list(string()),
+%%   <<"pipelineExecutionId">> => string()
+%% }
+-type redrive_pipeline_execution_response() :: #{binary() => any()}.
+
+
+%% Example:
 %% resolve_to() :: #{
 %%   <<"assetId">> => string()
 %% }
@@ -4569,6 +4613,7 @@
 %% Example:
 %% start_pipeline_execution_request() :: #{
 %%   <<"clientToken">> => string(),
+%%   <<"executionArtifactsPersistenceConfigurationOverrides">> => artifacts_persistence_configuration(),
 %%   <<"executionEnvironmentVariableOverrides">> => execution_environment_variables(),
 %%   <<"executionMountOverrides">> => mount_overrides(),
 %%   <<"executionPriority">> => integer()
@@ -4936,6 +4981,7 @@
 
 %% Example:
 %% update_pipeline_request() :: #{
+%%   <<"artifactsPersistenceConfiguration">> => artifacts_persistence_configuration(),
 %%   <<"computations">> => list(compute_node()),
 %%   <<"description">> => string(),
 %%   <<"environmentVariables">> => map()
@@ -5422,6 +5468,15 @@
 -type delete_pipeline_errors() ::
     throttling_exception() | 
     resource_not_found_exception() | 
+    invalid_request_exception() | 
+    internal_failure_exception() | 
+    conflicting_operation_exception() | 
+    access_denied_exception().
+
+-type delete_pipeline_execution_artifacts_errors() ::
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    limit_exceeded_exception() | 
     invalid_request_exception() | 
     internal_failure_exception() | 
     conflicting_operation_exception() | 
@@ -5998,6 +6053,15 @@
     internal_failure_exception() | 
     conflicting_operation_exception().
 
+-type redrive_pipeline_execution_errors() ::
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    limit_exceeded_exception() | 
+    invalid_request_exception() | 
+    internal_failure_exception() | 
+    conflicting_operation_exception() | 
+    access_denied_exception().
+
 -type start_pipeline_execution_errors() ::
     throttling_exception() | 
     resource_not_found_exception() | 
@@ -6148,6 +6212,7 @@
 -type update_task_errors() ::
     throttling_exception() | 
     resource_not_found_exception() | 
+    limit_exceeded_exception() | 
     invalid_request_exception() | 
     internal_failure_exception() | 
     conflicting_operation_exception() | 
@@ -8050,6 +8115,53 @@ delete_pipeline(Client, PipelineName, WorkspaceName, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
+%% @doc Deletes the retained artifacts of a FAILED pipeline execution before
+%% their retention period ends,
+%% including the shared storage that its compute nodes used.
+%%
+%% The pipeline execution remains FAILED, but
+%% it can no longer be re-driven once deletion begins. This operation is
+%% asynchronous: it returns
+%% DELETING while the retained artifacts are being deleted and DELETED once
+%% they are deleted. This
+%% operation is idempotent: calling it when retained artifacts are already
+%% DELETING or DELETED returns
+%% success with the current status. Calling it on an execution that is not
+%% FAILED returns a conflict
+%% error. Use DescribePipelineExecution to check the deletion status.
+-spec delete_pipeline_execution_artifacts(aws_client:aws_client(), binary() | list(), binary() | list(), binary() | list(), delete_pipeline_execution_artifacts_request()) ->
+    {ok, delete_pipeline_execution_artifacts_response(), tuple()} |
+    {error, any()} |
+    {error, delete_pipeline_execution_artifacts_errors(), tuple()}.
+delete_pipeline_execution_artifacts(Client, PipelineExecutionId, PipelineName, WorkspaceName, Input) ->
+    delete_pipeline_execution_artifacts(Client, PipelineExecutionId, PipelineName, WorkspaceName, Input, []).
+
+-spec delete_pipeline_execution_artifacts(aws_client:aws_client(), binary() | list(), binary() | list(), binary() | list(), delete_pipeline_execution_artifacts_request(), proplists:proplist()) ->
+    {ok, delete_pipeline_execution_artifacts_response(), tuple()} |
+    {error, any()} |
+    {error, delete_pipeline_execution_artifacts_errors(), tuple()}.
+delete_pipeline_execution_artifacts(Client, PipelineExecutionId, PipelineName, WorkspaceName, Input0, Options0) ->
+    Method = delete,
+    Path = ["/workspaces/", aws_util:encode_uri(WorkspaceName), "/pipelines/", aws_util:encode_uri(PipelineName), "/executions/", aws_util:encode_uri(PipelineExecutionId), "/artifacts"],
+    SuccessStatusCode = 202,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
 %% @doc Deletes a portal from IoT SiteWise Monitor.
 -spec delete_portal(aws_client:aws_client(), binary() | list(), delete_portal_request()) ->
     {ok, delete_portal_response(), tuple()} |
@@ -9234,7 +9346,8 @@ describe_pipeline(Client, PipelineName, WorkspaceName, QueryMap, HeadersMap, Opt
 %% Use this
 %% operation to monitor execution progress and inspect per-node results,
 %% environment
-%% variables, and error details.
+%% variables, error details, and the lifecycle of retained execution
+%% artifacts.
 -spec describe_pipeline_execution(aws_client:aws_client(), binary() | list(), binary() | list(), binary() | list()) ->
     {ok, describe_pipeline_execution_response(), tuple()} |
     {error, any()} |
@@ -11952,6 +12065,67 @@ put_storage_configuration(Client, Input0, Options0) ->
     Method = post,
     Path = ["/configuration/account/storage"],
     SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Re-runs the failed compute nodes of a pipeline execution in place, on
+%% the same pipeline
+%% execution.
+%%
+%% Compute nodes that succeeded are not re-run, and compute nodes that were
+%% blocked
+%% by a failure run after their parents succeed. The execution keeps its
+%% inputs.
+%%
+%% When computeNodeNames is omitted, every compute node that is FAILED at the
+%% time of the call
+%% is re-run. When computeNodeNames is provided, only the named compute nodes
+%% are re-run. In both
+%% cases the pipeline execution can be FAILED or RUNNING.
+%%
+%% A FAILED pipeline execution can be re-driven only while its retained
+%% artifacts have not expired or
+%% been deleted. Calling it on an execution in any state other than FAILED or
+%% RUNNING returns a
+%% conflict error. Calling it on a FAILED execution whose retained artifacts
+%% have expired,
+%% are being deleted or have been deleted returns a conflict error. Calling
+%% it when no compute node is
+%% FAILED, or when a named compute node is not FAILED (for example, because
+%% it is already being re-run),
+%% returns a conflict error. This operation is asynchronous; use
+%% DescribePipelineExecution to see the
+%% execution status.
+-spec redrive_pipeline_execution(aws_client:aws_client(), binary() | list(), binary() | list(), binary() | list(), redrive_pipeline_execution_request()) ->
+    {ok, redrive_pipeline_execution_response(), tuple()} |
+    {error, any()} |
+    {error, redrive_pipeline_execution_errors(), tuple()}.
+redrive_pipeline_execution(Client, PipelineExecutionId, PipelineName, WorkspaceName, Input) ->
+    redrive_pipeline_execution(Client, PipelineExecutionId, PipelineName, WorkspaceName, Input, []).
+
+-spec redrive_pipeline_execution(aws_client:aws_client(), binary() | list(), binary() | list(), binary() | list(), redrive_pipeline_execution_request(), proplists:proplist()) ->
+    {ok, redrive_pipeline_execution_response(), tuple()} |
+    {error, any()} |
+    {error, redrive_pipeline_execution_errors(), tuple()}.
+redrive_pipeline_execution(Client, PipelineExecutionId, PipelineName, WorkspaceName, Input0, Options0) ->
+    Method = post,
+    Path = ["/workspaces/", aws_util:encode_uri(WorkspaceName), "/pipelines/", aws_util:encode_uri(PipelineName), "/executions/", aws_util:encode_uri(PipelineExecutionId), "/redrive"],
+    SuccessStatusCode = 202,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
     Options = [{send_body_as_binary, SendBodyAsBinary},

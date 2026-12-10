@@ -5855,6 +5855,11 @@ list_identity_provider_configs(Client, ClusterName, QueryMap, HeadersMap, Option
 %% `MISCONFIGURATION': Amazon EKS identifies misconfiguration in your EKS
 %% Hybrid Nodes setup that could impair functionality of your cluster or
 %% workloads. These are called configuration insights.
+%%
+%% `CA_ROTATION': Amazon EKS identifies issues that could impact your
+%% ability to complete a cluster certificate authority (CA) rotation. These
+%% are
+%% called CA rotation insights.
 -spec list_insights(aws_client:aws_client(), binary() | list(), list_insights_request()) ->
     {ok, list_insights_response(), tuple()} |
     {error, any()} |
