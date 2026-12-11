@@ -413,6 +413,7 @@
 %%   <<"Port">> => integer(),
 %%   <<"Protocol">> => list(any()),
 %%   <<"ProtocolVersion">> => string(),
+%%   <<"QuicCidEncryptionEnabled">> => boolean(),
 %%   <<"Tags">> => list(tag()),
 %%   <<"TargetControlPort">> => integer(),
 %%   <<"TargetType">> => list(any()),
@@ -1263,6 +1264,14 @@
 -type query_string_key_value_pair() :: #{binary() => any()}.
 
 %% Example:
+%% quic_cid_encryption() :: #{
+%%   <<"Reason">> => list(any()),
+%%   <<"SecretArn">> => string(),
+%%   <<"SecretStatus">> => list(any())
+%% }
+-type quic_cid_encryption() :: #{binary() => any()}.
+
+%% Example:
 %% redirect_action_config() :: #{
 %%   <<"Host">> => string(),
 %%   <<"Path">> => string(),
@@ -1545,6 +1554,7 @@
 %%   <<"Port">> => integer(),
 %%   <<"Protocol">> => list(any()),
 %%   <<"ProtocolVersion">> => string(),
+%%   <<"QuicCidEncryption">> => quic_cid_encryption(),
 %%   <<"TargetControlPort">> => integer(),
 %%   <<"TargetGroupArn">> => string(),
 %%   <<"TargetGroupName">> => string(),

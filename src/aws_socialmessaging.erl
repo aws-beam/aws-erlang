@@ -79,6 +79,8 @@
          delete_whats_app_message_media/3,
          delete_whats_app_message_template/2,
          delete_whats_app_message_template/3,
+         delete_whats_app_username/2,
+         delete_whats_app_username/3,
          deprecate_whats_app_flow/2,
          deprecate_whats_app_flow/3,
          disassociate_whats_app_business_account/2,
@@ -122,6 +124,9 @@
          list_whats_app_message_templates/5,
          list_whats_app_template_library/2,
          list_whats_app_template_library/3,
+         list_whats_app_username_suggestions/2,
+         list_whats_app_username_suggestions/4,
+         list_whats_app_username_suggestions/5,
          post_whats_app_message_media/2,
          post_whats_app_message_media/3,
          publish_whats_app_flow/2,
@@ -147,7 +152,9 @@
          update_whats_app_flow_assets/2,
          update_whats_app_flow_assets/3,
          update_whats_app_message_template/2,
-         update_whats_app_message_template/3]).
+         update_whats_app_message_template/3,
+         update_whats_app_username/2,
+         update_whats_app_username/3]).
 
 -include_lib("hackney/include/hackney_lib.hrl").
 
@@ -317,6 +324,17 @@
 %% Example:
 %% delete_whats_app_message_template_output() :: #{}
 -type delete_whats_app_message_template_output() :: #{}.
+
+
+%% Example:
+%% delete_whats_app_username_input() :: #{
+%%   <<"originationPhoneNumberId">> := string()
+%% }
+-type delete_whats_app_username_input() :: #{binary() => any()}.
+
+%% Example:
+%% delete_whats_app_username_output() :: #{}
+-type delete_whats_app_username_output() :: #{}.
 
 
 %% Example:
@@ -694,6 +712,20 @@
 
 
 %% Example:
+%% list_whats_app_username_suggestions_input() :: #{
+%%   <<"originationPhoneNumberId">> := string()
+%% }
+-type list_whats_app_username_suggestions_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_whats_app_username_suggestions_output() :: #{
+%%   <<"metaUsernameSuggestions">> => list(string())
+%% }
+-type list_whats_app_username_suggestions_output() :: #{binary() => any()}.
+
+
+%% Example:
 %% meta_flow_application_info() :: #{
 %%   <<"id">> => string(),
 %%   <<"link">> => string(),
@@ -1036,6 +1068,22 @@
 
 
 %% Example:
+%% update_whats_app_username_input() :: #{
+%%   <<"originationPhoneNumberId">> := string(),
+%%   <<"transferAction">> => string(),
+%%   <<"username">> := string()
+%% }
+-type update_whats_app_username_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% update_whats_app_username_output() :: #{
+%%   <<"status">> => string()
+%% }
+-type update_whats_app_username_output() :: #{binary() => any()}.
+
+
+%% Example:
 %% validation_exception() :: #{
 %%   <<"message">> => string()
 %% }
@@ -1134,7 +1182,9 @@
 %%   <<"metaPhoneNumberId">> => string(),
 %%   <<"phoneNumber">> => string(),
 %%   <<"phoneNumberId">> => string(),
-%%   <<"qualityRating">> => string()
+%%   <<"qualityRating">> => string(),
+%%   <<"username">> => string(),
+%%   <<"usernameStatus">> => string()
 %% }
 -type whats_app_phone_number_detail() :: #{binary() => any()}.
 
@@ -1265,6 +1315,14 @@
     dependency_exception() | 
     access_denied_by_meta_exception().
 
+-type delete_whats_app_username_errors() ::
+    throttled_request_exception() | 
+    resource_not_found_exception() | 
+    invalid_parameters_exception() | 
+    internal_service_exception() | 
+    dependency_exception() | 
+    access_denied_exception().
+
 -type deprecate_whats_app_flow_errors() ::
     throttled_request_exception() | 
     resource_not_found_exception() | 
@@ -1385,6 +1443,14 @@
     dependency_exception() | 
     access_denied_by_meta_exception().
 
+-type list_whats_app_username_suggestions_errors() ::
+    throttled_request_exception() | 
+    resource_not_found_exception() | 
+    invalid_parameters_exception() | 
+    internal_service_exception() | 
+    dependency_exception() | 
+    access_denied_exception().
+
 -type post_whats_app_message_media_errors() ::
     throttled_request_exception() | 
     resource_not_found_exception() | 
@@ -1480,6 +1546,14 @@
     internal_service_exception() | 
     dependency_exception() | 
     access_denied_by_meta_exception().
+
+-type update_whats_app_username_errors() ::
+    throttled_request_exception() | 
+    resource_not_found_exception() | 
+    invalid_parameters_exception() | 
+    internal_service_exception() | 
+    dependency_exception() | 
+    access_denied_exception().
 
 %%====================================================================
 %% API
@@ -1814,6 +1888,47 @@ delete_whats_app_message_template(Client, Input0, Options0) ->
                      {<<"id">>, <<"id">>},
                      {<<"metaTemplateId">>, <<"metaTemplateId">>},
                      {<<"templateName">>, <<"templateName">>}
+                   ],
+    {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Deletes the business username of a WhatsApp business phone number.
+%%
+%% Other businesses can then claim the username.
+%%
+%% If your Amazon Web Services account hasn't accepted the WhatsApp
+%% username agreement, this operation returns `AccessDeniedException'.
+%% Accept the agreement, and then retry the request.
+-spec delete_whats_app_username(aws_client:aws_client(), delete_whats_app_username_input()) ->
+    {ok, delete_whats_app_username_output(), tuple()} |
+    {error, any()} |
+    {error, delete_whats_app_username_errors(), tuple()}.
+delete_whats_app_username(Client, Input) ->
+    delete_whats_app_username(Client, Input, []).
+
+-spec delete_whats_app_username(aws_client:aws_client(), delete_whats_app_username_input(), proplists:proplist()) ->
+    {ok, delete_whats_app_username_output(), tuple()} |
+    {error, any()} |
+    {error, delete_whats_app_username_errors(), tuple()}.
+delete_whats_app_username(Client, Input0, Options0) ->
+    Method = delete,
+    Path = ["/v1/whatsapp/username"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    QueryMapping = [
+                     {<<"originationPhoneNumberId">>, <<"originationPhoneNumberId">>}
                    ],
     {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
@@ -2488,6 +2603,57 @@ list_whats_app_template_library(Client, Input0, Options0) ->
     {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
+%% @doc Lists the usernames that Meta has reserved for the business portfolio
+%% of a WhatsApp business phone number.
+%%
+%% A reserved username is more likely to be approved. To adopt one, call
+%% `UpdateWhatsAppUsername'. If a Facebook Page or Instagram account
+%% already uses a suggested username, you must link your phone number to that
+%% account first.
+%%
+%% If your Amazon Web Services account hasn't accepted the WhatsApp
+%% username agreement, this operation returns `AccessDeniedException'.
+%% Accept the agreement, and then retry the request.
+-spec list_whats_app_username_suggestions(aws_client:aws_client(), binary() | list()) ->
+    {ok, list_whats_app_username_suggestions_output(), tuple()} |
+    {error, any()} |
+    {error, list_whats_app_username_suggestions_errors(), tuple()}.
+list_whats_app_username_suggestions(Client, OriginationPhoneNumberId)
+  when is_map(Client) ->
+    list_whats_app_username_suggestions(Client, OriginationPhoneNumberId, #{}, #{}).
+
+-spec list_whats_app_username_suggestions(aws_client:aws_client(), binary() | list(), map(), map()) ->
+    {ok, list_whats_app_username_suggestions_output(), tuple()} |
+    {error, any()} |
+    {error, list_whats_app_username_suggestions_errors(), tuple()}.
+list_whats_app_username_suggestions(Client, OriginationPhoneNumberId, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    list_whats_app_username_suggestions(Client, OriginationPhoneNumberId, QueryMap, HeadersMap, []).
+
+-spec list_whats_app_username_suggestions(aws_client:aws_client(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, list_whats_app_username_suggestions_output(), tuple()} |
+    {error, any()} |
+    {error, list_whats_app_username_suggestions_errors(), tuple()}.
+list_whats_app_username_suggestions(Client, OriginationPhoneNumberId, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/v1/whatsapp/username/suggestions"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query0_ =
+      [
+        {<<"originationPhoneNumberId">>, OriginationPhoneNumberId}
+      ],
+    Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
 %% @doc Upload a media file to the WhatsApp service.
 %%
 %% Only the specified
@@ -2960,6 +3126,48 @@ update_whats_app_message_template(Client, Input) ->
 update_whats_app_message_template(Client, Input0, Options0) ->
     Method = post,
     Path = ["/v1/whatsapp/template"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Adopts or changes the business username of a WhatsApp business phone
+%% number.
+%%
+%% A phone number can have only one username, and usernames are unique across
+%% WhatsApp.
+%%
+%% If your Amazon Web Services account hasn't accepted the WhatsApp
+%% username agreement, this operation returns `AccessDeniedException'.
+%% Accept the agreement, and then retry the request.
+-spec update_whats_app_username(aws_client:aws_client(), update_whats_app_username_input()) ->
+    {ok, update_whats_app_username_output(), tuple()} |
+    {error, any()} |
+    {error, update_whats_app_username_errors(), tuple()}.
+update_whats_app_username(Client, Input) ->
+    update_whats_app_username(Client, Input, []).
+
+-spec update_whats_app_username(aws_client:aws_client(), update_whats_app_username_input(), proplists:proplist()) ->
+    {ok, update_whats_app_username_output(), tuple()} |
+    {error, any()} |
+    {error, update_whats_app_username_errors(), tuple()}.
+update_whats_app_username(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/v1/whatsapp/username"],
     SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),

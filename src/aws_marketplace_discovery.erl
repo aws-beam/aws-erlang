@@ -123,6 +123,17 @@
 
 
 %% Example:
+%% aws_vpc_sse_connect_fulfillment_option() :: #{
+%%   <<"fulfillmentOptionDisplayName">> => [string()],
+%%   <<"fulfillmentOptionId">> => [string()],
+%%   <<"fulfillmentOptionType">> => list(any()),
+%%   <<"fulfillmentUrl">> => [string()],
+%%   <<"usageInstructions">> => [string()]
+%% }
+-type aws_vpc_sse_connect_fulfillment_option() :: #{binary() => any()}.
+
+
+%% Example:
 %% byol_pricing_term() :: #{
 %%   <<"id">> => string(),
 %%   <<"type">> => list(any())
@@ -249,6 +260,17 @@
 
 
 %% Example:
+%% data_as_a_service_fulfillment_option() :: #{
+%%   <<"fulfillmentOptionDisplayName">> => [string()],
+%%   <<"fulfillmentOptionId">> => [string()],
+%%   <<"fulfillmentOptionType">> => list(any()),
+%%   <<"fulfillmentUrl">> => [string()],
+%%   <<"usageInstructions">> => [string()]
+%% }
+-type data_as_a_service_fulfillment_option() :: #{binary() => any()}.
+
+
+%% Example:
 %% data_exchange_fulfillment_option() :: #{
 %%   <<"dataArtifacts">> => list(data_artifact()),
 %%   <<"fulfillmentOptionDisplayName">> => [string()],
@@ -289,6 +311,17 @@
 %%   <<"usageInstructions">> => [string()]
 %% }
 -type ec2_image_builder_component_fulfillment_option() :: #{binary() => any()}.
+
+
+%% Example:
+%% ecr_public_fulfillment_option() :: #{
+%%   <<"fulfillmentOptionDisplayName">> => [string()],
+%%   <<"fulfillmentOptionId">> => [string()],
+%%   <<"fulfillmentOptionType">> => list(any()),
+%%   <<"fulfillmentUrl">> => [string()],
+%%   <<"usageInstructions">> => [string()]
+%% }
+-type ecr_public_fulfillment_option() :: #{binary() => any()}.
 
 
 %% Example:
@@ -406,6 +439,7 @@
 %% Example:
 %% get_offer_output() :: #{
 %%   <<"agreementProposalId">> => string(),
+%%   <<"amendmentAgreementId">> => string(),
 %%   <<"associatedEntities">> => list(offer_associated_entity()),
 %%   <<"availableFromTime">> => [non_neg_integer()],
 %%   <<"badges">> => list(purchase_option_badge()),
@@ -416,6 +450,7 @@
 %%   <<"offerName">> => string(),
 %%   <<"pricingModel">> => pricing_model(),
 %%   <<"replacementAgreementId">> => string(),
+%%   <<"sellerComplianceDocuments">> => map(),
 %%   <<"sellerOfRecord">> => seller_information()
 %% }
 -type get_offer_output() :: #{binary() => any()}.
@@ -919,6 +954,17 @@
 
 
 %% Example:
+%% rtb_module_fulfillment_option() :: #{
+%%   <<"fulfillmentOptionDisplayName">> => [string()],
+%%   <<"fulfillmentOptionId">> => [string()],
+%%   <<"fulfillmentOptionType">> => list(any()),
+%%   <<"fulfillmentUrl">> => [string()],
+%%   <<"usageInstructions">> => [string()]
+%% }
+-type rtb_module_fulfillment_option() :: #{binary() => any()}.
+
+
+%% Example:
 %% saas_cloud_formation_deployment_template() :: #{
 %%   <<"defaultStackName">> => [string()],
 %%   <<"description">> => [string()],
@@ -1053,6 +1099,16 @@
 %%   <<"value">> => string()
 %% }
 -type selector() :: #{binary() => any()}.
+
+
+%% Example:
+%% seller_compliance_document() :: #{
+%%   <<"contentType">> => list(any()),
+%%   <<"displayName">> => [string()],
+%%   <<"documentType">> => list(any()),
+%%   <<"value">> => [string()]
+%% }
+-type seller_compliance_document() :: #{binary() => any()}.
 
 
 %% Example:
@@ -1280,6 +1336,7 @@
 %%   <<"currencyCode">> => string(),
 %%   <<"id">> => string(),
 %%   <<"maxTotalChargeAmount">> => string(),
+%%   <<"paymentRequestApprovalStrategies">> => list(list(any())()),
 %%   <<"type">> => list(any())
 %% }
 -type variable_payment_term() :: #{binary() => any()}.
@@ -1538,6 +1595,12 @@ list_fulfillment_options(Client, Input0, Options0) ->
 %%
 %% The operation returns results in pages. Use `nextToken' to retrieve
 %% the next page.
+%%
+%% Do not depend on the order of attribute types in the response. The order
+%% does not follow the order of the values in `attributeTypes'. The
+%% service does not guarantee any order between attribute types, and the
+%% order can change without notice. You should identify each entry by the
+%% attribute type it contains instead of relying on its position in the list.
 -spec list_listing_attributes(aws_client:aws_client(), list_listing_attributes_input()) ->
     {ok, list_listing_attributes_output(), tuple()} |
     {error, any()} |

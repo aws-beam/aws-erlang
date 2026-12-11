@@ -424,7 +424,8 @@
 %% buyer_agreement_approval_plan() :: #{
 %%   <<"levels">> => list(buyer_agreement_approval_plan_level()),
 %%   <<"name">> => string(),
-%%   <<"planReference">> => string()
+%%   <<"planReference">> => string(),
+%%   <<"policySource">> => buyer_agreement_approval_policy_source()
 %% }
 -type buyer_agreement_approval_plan() :: #{binary() => any()}.
 
@@ -448,6 +449,20 @@
 %%   <<"name">> => string()
 %% }
 -type buyer_agreement_approval_plan_level() :: #{binary() => any()}.
+
+%% Example:
+%% buyer_agreement_approval_policy_rule() :: #{
+%%   <<"name">> => string()
+%% }
+-type buyer_agreement_approval_policy_rule() :: #{binary() => any()}.
+
+%% Example:
+%% buyer_agreement_approval_policy_source() :: #{
+%%   <<"approvalPolicyId">> => string(),
+%%   <<"approvalPolicyRevision">> => float(),
+%%   <<"matchedRules">> => list(buyer_agreement_approval_policy_rule())
+%% }
+-type buyer_agreement_approval_policy_source() :: #{binary() => any()}.
 
 %% Example:
 %% buyer_agreement_approval_rejection_input() :: #{
@@ -837,6 +852,8 @@
 %%   <<"createdAt">> => [non_neg_integer()],
 %%   <<"currencyCode">> => string(),
 %%   <<"description">> => string(),
+%%   <<"invoiceDescription">> => string(),
+%%   <<"invoiceId">> => string(),
 %%   <<"name">> => string(),
 %%   <<"paymentRequestId">> => string(),
 %%   <<"status">> => list(any()),
@@ -1127,6 +1144,7 @@
 %%   <<"chargeId">> => string(),
 %%   <<"createdAt">> => [non_neg_integer()],
 %%   <<"currencyCode">> => string(),
+%%   <<"invoiceId">> => string(),
 %%   <<"name">> => string(),
 %%   <<"paymentRequestId">> => string(),
 %%   <<"status">> => list(any()),
@@ -1401,6 +1419,7 @@
 %%   <<"chargeAmount">> := string(),
 %%   <<"clientToken">> => string(),
 %%   <<"description">> => string(),
+%%   <<"invoiceDescription">> => string(),
 %%   <<"name">> := string(),
 %%   <<"termId">> := string()
 %% }
@@ -1413,6 +1432,7 @@
 %%   <<"createdAt">> => non_neg_integer(),
 %%   <<"currencyCode">> => string(),
 %%   <<"description">> => string(),
+%%   <<"invoiceDescription">> => string(),
 %%   <<"name">> => string(),
 %%   <<"paymentRequestId">> => string(),
 %%   <<"status">> => list(any())
@@ -1539,6 +1559,7 @@
 %%   <<"currencyCode">> => string(),
 %%   <<"id">> => string(),
 %%   <<"maxTotalChargeAmount">> => string(),
+%%   <<"paymentRequestApprovalStrategies">> => list(list(any())()),
 %%   <<"type">> => string()
 %% }
 -type variable_payment_term() :: #{binary() => any()}.
@@ -2201,7 +2222,8 @@ get_agreement_request(Client, Input, Options)
 
 %% @doc Retrieves the approval plans that apply to an agreement request.
 %%
-%% Only the acceptor of the agreement request can call this operation. Each
+%% The acceptor, or the management account or a delegated administrator of
+%% the acceptor's AWS organization, can call this operation. Each
 %% approval plan lists its approval levels and the approvers at each level.
 %% Pass the `planReference' of an approval plan to
 %% `StartAgreementApprovals' to start an agreement approval for it.

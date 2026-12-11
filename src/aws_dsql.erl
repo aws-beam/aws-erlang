@@ -7,11 +7,18 @@
 %% interfaces you can use to manage Amazon Aurora DSQL.
 %%
 %% Amazon Aurora DSQL is a serverless, distributed SQL database suitable for
-%% workloads of any size. is available in both single-Region and multi-Region
-%% configurations, so your clusters and databases are always available even
-%% if an Availability Zone or an Amazon Web Services Region are unavailable.
-%% lets you focus on using your data to acquire new insights for your
-%% business and customers.
+%% workloads of any size. Aurora DSQL is available in both single-Region and
+%% multi-Region configurations, so your clusters and databases are always
+%% available even if an Availability Zone or an Amazon Web Services Region
+%% are unavailable. Aurora DSQL lets you focus on using your data to acquire
+%% new insights for your business and customers.
+%%
+%% To investigate cluster cost and performance, such as database load, top
+%% SQL statements, and wait events, use Amazon CloudWatch Database Insights.
+%% For more information, see Monitoring Aurora DSQL clusters with Aurora DSQL
+%% Database Insights:
+%% https://docs.aws.amazon.com/aurora-dsql/latest/userguide/dsql-db-insights.html
+%% in the Aurora DSQL User Guide.
 -module(aws_dsql).
 
 -export([create_cluster/2,
@@ -69,6 +76,13 @@
 
 
 %% Example:
+%% cluster_status_reason() :: #{
+%%   <<"error">> => list(any())
+%% }
+-type cluster_status_reason() :: #{binary() => any()}.
+
+
+%% Example:
 %% cluster_summary() :: #{
 %%   <<"arn">> => string(),
 %%   <<"identifier">> => string()
@@ -94,6 +108,8 @@
 %%   <<"metricGroups">> => list(metric_group_request()),
 %%   <<"multiRegionProperties">> => multi_region_properties(),
 %%   <<"policy">> => string(),
+%%   <<"recoveryPeriodInDays">> => integer(),
+%%   <<"source">> => list(),
 %%   <<"tags">> => map()
 %% }
 -type create_cluster_input() :: #{binary() => any()}.
@@ -109,6 +125,8 @@
 %%   <<"identifier">> => string(),
 %%   <<"metricGroups">> => list(metric_group_response()),
 %%   <<"multiRegionProperties">> => multi_region_properties(),
+%%   <<"recoveryDetails">> => recovery_details(),
+%%   <<"source">> => list(),
 %%   <<"status">> => list(any())
 %% }
 -type create_cluster_output() :: #{binary() => any()}.
@@ -196,22 +214,30 @@
 %% }
 -type encryption_details() :: #{binary() => any()}.
 
+
 %% Example:
-%% get_cluster_input() :: #{}
--type get_cluster_input() :: #{}.
+%% get_cluster_input() :: #{
+%%   <<"includeDeleted">> => boolean()
+%% }
+-type get_cluster_input() :: #{binary() => any()}.
 
 
 %% Example:
 %% get_cluster_output() :: #{
 %%   <<"arn">> => string(),
+%%   <<"creationProgressPercent">> => integer(),
 %%   <<"creationTime">> => non_neg_integer(),
 %%   <<"deletionProtectionEnabled">> => boolean(),
+%%   <<"deletionTime">> => non_neg_integer(),
 %%   <<"encryptionDetails">> => encryption_details(),
 %%   <<"endpoint">> => string(),
 %%   <<"identifier">> => string(),
 %%   <<"metricGroups">> => list(metric_group_response()),
 %%   <<"multiRegionProperties">> => multi_region_properties(),
+%%   <<"recoveryDetails">> => recovery_details(),
+%%   <<"source">> => list(),
 %%   <<"status">> => list(any()),
+%%   <<"statusReason">> => cluster_status_reason(),
 %%   <<"tags">> => map()
 %% }
 -type get_cluster_output() :: #{binary() => any()}.
@@ -279,6 +305,7 @@
 
 %% Example:
 %% list_clusters_input() :: #{
+%%   <<"includeDeleted">> => boolean(),
 %%   <<"maxResults">> => integer(),
 %%   <<"nextToken">> => string()
 %% }
@@ -343,6 +370,21 @@
 
 
 %% Example:
+%% point_in_time_source() :: #{
+%%   <<"sourceClusterIdentifier">> => string(),
+%%   <<"target">> => list()
+%% }
+-type point_in_time_source() :: #{binary() => any()}.
+
+
+%% Example:
+%% point_in_time_source_details() :: #{
+%%   <<"sourceClusterArn">> => string()
+%% }
+-type point_in_time_source_details() :: #{binary() => any()}.
+
+
+%% Example:
 %% put_cluster_policy_input() :: #{
 %%   <<"bypassPolicyLockoutSafetyCheck">> => boolean(),
 %%   <<"clientToken">> => string(),
@@ -357,6 +399,15 @@
 %%   <<"policyVersion">> => string()
 %% }
 -type put_cluster_policy_output() :: #{binary() => any()}.
+
+
+%% Example:
+%% recovery_details() :: #{
+%%   <<"earliestRecoverableTime">> => [non_neg_integer()],
+%%   <<"recoverableUntil">> => [non_neg_integer()],
+%%   <<"recoveryPeriodInDays">> => integer()
+%% }
+-type recovery_details() :: #{binary() => any()}.
 
 
 %% Example:
@@ -416,6 +467,14 @@
 
 
 %% Example:
+%% timespec() :: #{
+%%   <<"nanoseconds">> => [integer()],
+%%   <<"seconds">> => [float()]
+%% }
+-type timespec() :: #{binary() => any()}.
+
+
+%% Example:
 %% untag_resource_input() :: #{
 %%   <<"tagKeys">> := list(string())
 %% }
@@ -428,7 +487,8 @@
 %%   <<"deletionProtectionEnabled">> => boolean(),
 %%   <<"kmsEncryptionKey">> => string(),
 %%   <<"metricGroups">> => list(metric_group_request()),
-%%   <<"multiRegionProperties">> => multi_region_properties()
+%%   <<"multiRegionProperties">> => multi_region_properties(),
+%%   <<"recoveryPeriodInDays">> => integer()
 %% }
 -type update_cluster_input() :: #{binary() => any()}.
 
@@ -462,6 +522,7 @@
 -type create_cluster_errors() ::
     validation_exception() | 
     service_quota_exceeded_exception() | 
+    resource_not_found_exception() | 
     conflict_exception().
 
 -type create_stream_errors() ::
@@ -564,6 +625,26 @@
 %%
 %% Each peer cluster: exact ARN of each specified peer cluster
 %%
+%% dsql:UpdateClusterRecoveryConfiguration With this permission, you can set
+%% the cluster's recovery period. You need this permission in the
+%% following cases:
+%%
+%% You create an empty cluster and specify `recoveryPeriodInDays'.
+%%
+%% You create a cluster from a source and the new cluster's recovery
+%% period isn't 0 (the default). The new cluster's recovery period is
+%% the value that you specify. If you don't specify
+%% `recoveryPeriodInDays', the new cluster copies the source
+%% cluster's recovery period.
+%%
+%% Resources: `arn:aws:dsql:region:account-id:cluster/*'
+%%
+%% dsql:CreateClusterFromSource With this permission, you can create a
+%% cluster from a source cluster's data. You need this permission when
+%% you specify `source'.
+%%
+%% Resources: exact ARN of the source cluster
+%%
 %% dsql:PutWitnessRegion When specifying
 %% `multiRegionProperties.witnessRegion', permission to set a witness
 %% Region. This permission is checked both in the cluster Region and in the
@@ -609,7 +690,8 @@ create_cluster(Client, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Creates a new change data capture (CDC) stream for a cluster.
+%% @doc Creates a new change data capture (CDC) stream for an Aurora DSQL
+%% cluster.
 %%
 %% The stream captures database changes and delivers them to the specified
 %% target destination.
@@ -621,7 +703,7 @@ create_cluster(Client, Input0, Options0) ->
 %% Resources: `arn:aws:dsql:region:account-id:cluster/cluster-id'
 %%
 %% iam:PassRole Permission to pass the IAM role specified in the target
-%% definition to the service.
+%% definition to the Aurora DSQL service.
 %%
 %% Resources: ARN of the IAM role specified in
 %% `targetDefinition.kinesis.roleArn'
@@ -805,7 +887,11 @@ get_cluster(Client, Identifier, QueryMap, HeadersMap, Options0)
 
     Headers = [],
 
-    Query_ = [],
+    Query0_ =
+      [
+        {<<"include-deleted">>, maps:get(<<"include-deleted">>, QueryMap, undefined)}
+      ],
+    Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
 
     request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
 
@@ -957,6 +1043,7 @@ list_clusters(Client, QueryMap, HeadersMap, Options0)
 
     Query0_ =
       [
+        {<<"include-deleted">>, maps:get(<<"include-deleted">>, QueryMap, undefined)},
         {<<"max-results">>, maps:get(<<"max-results">>, QueryMap, undefined)},
         {<<"next-token">>, maps:get(<<"next-token">>, QueryMap, undefined)}
       ],
@@ -1153,9 +1240,14 @@ untag_resource(Client, ResourceArn, Input0, Options0) ->
 %% @doc The UpdateCluster API allows you to modify both single-Region and
 %% multi-Region cluster configurations.
 %%
-%% With the multiRegionProperties parameter, you can add or modify witness
-%% Region support and manage peer relationships with clusters in other
-%% Regions.
+%% With the multiRegionProperties parameter, you can set the witness Region
+%% and peer clusters of a multi-Region cluster.
+%%
+%% UpdateCluster accepts multiRegionProperties when a multi-Region cluster is
+%% in the `PENDING_SETUP' state. After peering completes, UpdateCluster
+%% rejects any request that includes multiRegionProperties. To use a
+%% different witness Region or peer clusters, create a new multi-Region
+%% cluster.
 %%
 %% Note that updating multi-Region clusters requires additional IAM
 %% permissions beyond those needed for standard cluster updates, as detailed
@@ -1164,6 +1256,12 @@ untag_resource(Client, ResourceArn, Input0, Options0) ->
 %% Required permissions
 %%
 %% dsql:UpdateCluster Permission to update a DSQL cluster.
+%%
+%% Resources: `arn:aws:dsql:region:account-id:cluster/cluster-id '
+%%
+%% dsql:UpdateClusterRecoveryConfiguration With this permission, you can set
+%% the cluster's recovery period. You need this permission when you
+%% specify `recoveryPeriodInDays'.
 %%
 %% Resources: `arn:aws:dsql:region:account-id:cluster/cluster-id '
 %%

@@ -1,8 +1,8 @@
 %% WARNING: DO NOT EDIT, AUTO-GENERATED CODE!
 %% See https://github.com/aws-beam/aws-codegen for more details.
 
-%% @doc Provides managed connections between your AWS network resources and
-%% select partner network resources.
+%% @doc Provides managed connections between your Amazon Web Services network
+%% resources and select partner network resources.
 -module(aws_interconnect).
 
 -export([accept_connection_proposal/2,
@@ -17,14 +17,20 @@
          get_connection/3,
          get_environment/2,
          get_environment/3,
+         get_partner_availability_search/2,
+         get_partner_availability_search/3,
          list_attach_points/2,
          list_attach_points/3,
          list_connections/2,
          list_connections/3,
          list_environments/2,
          list_environments/3,
+         list_partner_availability_searches/2,
+         list_partner_availability_searches/3,
          list_tags_for_resource/2,
          list_tags_for_resource/3,
+         start_partner_availability_search/2,
+         start_partner_availability_search/3,
          tag_resource/2,
          tag_resource/3,
          untag_resource/2,
@@ -61,6 +67,17 @@
 -type access_denied_exception() :: #{binary() => any()}.
 
 %% Example:
+%% address() :: #{
+%%   <<"addressNumber">> => [string()],
+%%   <<"country">> => [string()],
+%%   <<"locality">> => [string()],
+%%   <<"postalCode">> => [string()],
+%%   <<"region">> => [string()],
+%%   <<"street">> => [string()]
+%% }
+-type address() :: #{binary() => any()}.
+
+%% Example:
 %% attach_point_descriptor() :: #{
 %%   <<"identifier">> => [string()],
 %%   <<"name">> => [string()],
@@ -74,6 +91,12 @@
 %%   <<"supported">> => list(string())
 %% }
 -type bandwidths() :: #{binary() => any()}.
+
+%% Example:
+%% conflict_exception() :: #{
+%%   <<"message">> => [string()]
+%% }
+-type conflict_exception() :: #{binary() => any()}.
 
 %% Example:
 %% connection() :: #{
@@ -172,6 +195,14 @@
 -type environment() :: #{binary() => any()}.
 
 %% Example:
+%% estimated_installation_time() :: #{
+%%   <<"max">> => [integer()],
+%%   <<"min">> => [integer()],
+%%   <<"unit">> => list(any())
+%% }
+-type estimated_installation_time() :: #{binary() => any()}.
+
+%% Example:
 %% get_connection_request() :: #{
 %%   <<"identifier">> := string()
 %% }
@@ -194,6 +225,19 @@
 %%   <<"environment">> => environment()
 %% }
 -type get_environment_response() :: #{binary() => any()}.
+
+%% Example:
+%% get_partner_availability_search_request() :: #{
+%%   <<"searchIdentifier">> := string()
+%% }
+-type get_partner_availability_search_request() :: #{binary() => any()}.
+
+%% Example:
+%% get_partner_availability_search_response() :: #{
+%%   <<"metadata">> => partner_availability_search_metadata(),
+%%   <<"results">> => list(partner_availability_search_result())
+%% }
+-type get_partner_availability_search_response() :: #{binary() => any()}.
 
 %% Example:
 %% interconnect_client_exception() :: #{
@@ -263,6 +307,20 @@
 -type list_environments_response() :: #{binary() => any()}.
 
 %% Example:
+%% list_partner_availability_searches_request() :: #{
+%%   <<"maxResults">> => integer(),
+%%   <<"nextToken">> => string()
+%% }
+-type list_partner_availability_searches_request() :: #{binary() => any()}.
+
+%% Example:
+%% list_partner_availability_searches_response() :: #{
+%%   <<"items">> => list(partner_availability_search_summary()),
+%%   <<"nextToken">> => string()
+%% }
+-type list_partner_availability_searches_response() :: #{binary() => any()}.
+
+%% Example:
 %% list_tags_for_resource_request() :: #{
 %%   <<"arn">> := string()
 %% }
@@ -275,6 +333,40 @@
 -type list_tags_for_resource_response() :: #{binary() => any()}.
 
 %% Example:
+%% partner_availability_search_metadata() :: #{
+%%   <<"address">> => address(),
+%%   <<"createdAt">> => [non_neg_integer()],
+%%   <<"id">> => string(),
+%%   <<"status">> => list(any()),
+%%   <<"updatedAt">> => [non_neg_integer()]
+%% }
+-type partner_availability_search_metadata() :: #{binary() => any()}.
+
+%% Example:
+%% partner_availability_search_result() :: #{
+%%   <<"availableBandwidths">> => list(string()),
+%%   <<"canonicalAddress">> => address(),
+%%   <<"estimatedInstallationTime">> => estimated_installation_time(),
+%%   <<"moreInformationUri">> => [string()],
+%%   <<"partnerId">> => [string()],
+%%   <<"partnerName">> => [string()],
+%%   <<"partnerPortal">> => [string()],
+%%   <<"portTypes">> => list(string()),
+%%   <<"sla">> => [float()],
+%%   <<"status">> => [string()]
+%% }
+-type partner_availability_search_result() :: #{binary() => any()}.
+
+%% Example:
+%% partner_availability_search_summary() :: #{
+%%   <<"createdAt">> => [non_neg_integer()],
+%%   <<"id">> => string(),
+%%   <<"status">> => list(any()),
+%%   <<"updatedAt">> => [non_neg_integer()]
+%% }
+-type partner_availability_search_summary() :: #{binary() => any()}.
+
+%% Example:
 %% resource_not_found_exception() :: #{
 %%   <<"message">> => [string()]
 %% }
@@ -285,6 +377,21 @@
 %%   <<"message">> => [string()]
 %% }
 -type service_quota_exceeded_exception() :: #{binary() => any()}.
+
+%% Example:
+%% start_partner_availability_search_request() :: #{
+%%   <<"address">> := address(),
+%%   <<"bandwidth">> => string(),
+%%   <<"clientToken">> => [string()]
+%% }
+-type start_partner_availability_search_request() :: #{binary() => any()}.
+
+%% Example:
+%% start_partner_availability_search_response() :: #{
+%%   <<"canonicalAddress">> => address(),
+%%   <<"id">> => string()
+%% }
+-type start_partner_availability_search_response() :: #{binary() => any()}.
 
 %% Example:
 %% tag_resource_request() :: #{
@@ -342,12 +449,12 @@
 %% @doc Accepts a connection proposal which was generated at a supported
 %% partner's portal.
 %%
-%% The proposal contains the Environment and bandwidth that were chosen on
-%% the partner's portal and cannot be modified.
+%% The proposal contains the `Environment' and bandwidth that were chosen
+%% on the partner's portal and cannot be modified.
 %%
-%% Upon accepting the proposal a connection will be made between the AWS
-%% network as accessed via the selected Attach Point and the network
-%% previously selected network on the partner's portal.
+%% Upon accepting the proposal a connection will be made between the Amazon
+%% Web Services network as accessed via the selected `AttachPoint' and
+%% the network previously selected network on the partner's portal.
 -spec accept_connection_proposal(aws_client:aws_client(), accept_connection_proposal_request()) ->
     {ok, accept_connection_proposal_response(), tuple()} |
     {error, any()}.
@@ -369,8 +476,8 @@ accept_connection_proposal(Client, Input, Options)
 %% other end of the connection should attach. You can see a list of the
 %% available Environments by calling `ListEnvironments'
 %%
-%% The Attach Point specifies where within the AWS Network your connection
-%% will logically connect.
+%% The `AttachPoint' specifies where within the Amazon Web Services
+%% Network your connection will logically connect.
 %%
 %% After a successful call to this method, the resulting `Connection'
 %% will return an Activation Key which will need to be brought to the
@@ -391,7 +498,7 @@ create_connection(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"CreateConnection">>, Input, Options).
 
-%% @doc Deletes an existing Connection with the supplied identifier.
+%% @doc Deletes an existing `Connection' with the supplied identifier.
 %%
 %% This operation will also inform the remote partner of your intention to
 %% delete your connection. Note, the partner may still require you to delete
@@ -413,6 +520,8 @@ delete_connection(Client, Input, Options)
 
 %% @doc Describes the details of a connection proposal generated at a
 %% partner's portal.
+%%
+%% This proposal is delivered in the form of an Activation Key.
 -spec describe_connection_proposal(aws_client:aws_client(), describe_connection_proposal_request()) ->
     {ok, describe_connection_proposal_response(), tuple()} |
     {error, any()}.
@@ -458,8 +567,30 @@ get_environment(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"GetEnvironment">>, Input, Options).
 
-%% @doc Lists all Attach Points the caller has access to that are valid for
-%% the specified `Environment'.
+%% @doc Retrieves the status and results of a partner availability search
+%% started with `StartPartnerAvailabilitySearch'.
+%%
+%% Partners add results as they respond. While the search is still running,
+%% the response contains the results received so far.
+%%
+%% The search and its results remain available for 24 hours after the search
+%% starts.
+-spec get_partner_availability_search(aws_client:aws_client(), get_partner_availability_search_request()) ->
+    {ok, get_partner_availability_search_response(), tuple()} |
+    {error, any()}.
+get_partner_availability_search(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    get_partner_availability_search(Client, Input, []).
+
+-spec get_partner_availability_search(aws_client:aws_client(), get_partner_availability_search_request(), proplists:proplist()) ->
+    {ok, get_partner_availability_search_response(), tuple()} |
+    {error, any()}.
+get_partner_availability_search(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"GetPartnerAvailabilitySearch">>, Input, Options).
+
+%% @doc Lists all `AttachPoint' options the caller has access to that are
+%% valid for the specified `Environment'.
 -spec list_attach_points(aws_client:aws_client(), list_attach_points_request()) ->
     {ok, list_attach_points_response(), tuple()} |
     {error, any()}.
@@ -501,8 +632,12 @@ list_connections(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"ListConnections">>, Input, Options).
 
-%% @doc Lists all of the environments that can produce connections that will
-%% land in the called AWS region.
+%% @doc Provides the list of all `Environment' objects known to the
+%% service.
+%%
+%% When creating a `Connection', the selected `Environment' is used
+%% to determine the partner and location the resulting connectivity provides
+%% access to.
 -spec list_environments(aws_client:aws_client(), list_environments_request()) ->
     {ok, list_environments_response(), tuple()} |
     {error, any()}.
@@ -517,9 +652,32 @@ list_environments(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"ListEnvironments">>, Input, Options).
 
+%% @doc Lists the partner availability searches that you started in the last
+%% 24 hours.
+%%
+%% Each item is a summary that doesn't include the searched address. For
+%% more information about the address and the partner results, see
+%% `GetPartnerAvailabilitySearch'.
+%%
+%% We recommend using pagination to ensure that the operation returns quickly
+%% and successfully.
+-spec list_partner_availability_searches(aws_client:aws_client(), list_partner_availability_searches_request()) ->
+    {ok, list_partner_availability_searches_response(), tuple()} |
+    {error, any()}.
+list_partner_availability_searches(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    list_partner_availability_searches(Client, Input, []).
+
+-spec list_partner_availability_searches(aws_client:aws_client(), list_partner_availability_searches_request(), proplists:proplist()) ->
+    {ok, list_partner_availability_searches_response(), tuple()} |
+    {error, any()}.
+list_partner_availability_searches(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"ListPartnerAvailabilitySearches">>, Input, Options).
+
 %% @doc List all current tags on the specified resource.
 %%
-%% Currently this supports `Connection' resources.
+%% Currently this only supports `Connection' resources.
 -spec list_tags_for_resource(aws_client:aws_client(), list_tags_for_resource_request()) ->
     {ok, list_tags_for_resource_response(), tuple()} |
     {error, any()}.
@@ -534,7 +692,35 @@ list_tags_for_resource(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"ListTagsForResource">>, Input, Options).
 
+%% @doc Starts a search for Last Mile partners that can provide connectivity
+%% at the specified address.
+%%
+%% The search runs in the background. Use `GetPartnerAvailabilitySearch'
+%% with the returned identifier to get the results.
+%%
+%% By calling `StartPartnerAvailabilitySearch', you authorize Amazon Web
+%% Services to share the address, Amazon Web Services Region, and bandwidth
+%% in your request with the partners that Amazon Web Services queries for
+%% availability. You certify that you have the authority to share this
+%% information. Providing the partner with your information might involve
+%% transferring it to another country or region.
+-spec start_partner_availability_search(aws_client:aws_client(), start_partner_availability_search_request()) ->
+    {ok, start_partner_availability_search_response(), tuple()} |
+    {error, any()}.
+start_partner_availability_search(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    start_partner_availability_search(Client, Input, []).
+
+-spec start_partner_availability_search(aws_client:aws_client(), start_partner_availability_search_request(), proplists:proplist()) ->
+    {ok, start_partner_availability_search_response(), tuple()} |
+    {error, any()}.
+start_partner_availability_search(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"StartPartnerAvailabilitySearch">>, Input, Options).
+
 %% @doc Add new tags to the specified resource.
+%%
+%% Currently this only supports `Connection' resources.
 -spec tag_resource(aws_client:aws_client(), tag_resource_request()) ->
     {ok, tag_resource_response(), tuple()} |
     {error, any()}.
@@ -550,6 +736,8 @@ tag_resource(Client, Input, Options)
     request(Client, <<"TagResource">>, Input, Options).
 
 %% @doc Removes tags from the specified resource.
+%%
+%% Currently this only supports `Connection' resources.
 -spec untag_resource(aws_client:aws_client(), untag_resource_request()) ->
     {ok, untag_resource_response(), tuple()} |
     {error, any()}.

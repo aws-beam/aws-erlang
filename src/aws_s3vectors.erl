@@ -30,6 +30,8 @@
          get_index/3,
          get_vector_bucket/2,
          get_vector_bucket/3,
+         get_vector_bucket_logging/2,
+         get_vector_bucket_logging/3,
          get_vector_bucket_policy/2,
          get_vector_bucket_policy/3,
          get_vectors/2,
@@ -45,6 +47,8 @@
          list_vectors/3,
          put_vector_bucket_default_index_mode/2,
          put_vector_bucket_default_index_mode/3,
+         put_vector_bucket_logging/2,
+         put_vector_bucket_logging/3,
          put_vector_bucket_policy/2,
          put_vector_bucket_policy/3,
          put_vectors/2,
@@ -217,6 +221,21 @@
 %%   <<"vectorBucketName">> => string()
 %% }
 -type get_vector_bucket_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% get_vector_bucket_logging_input() :: #{
+%%   <<"vectorBucketArn">> => string(),
+%%   <<"vectorBucketName">> => string()
+%% }
+-type get_vector_bucket_logging_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% get_vector_bucket_logging_output() :: #{
+%%   <<"vectorBucketLoggingStatus">> => vector_bucket_logging_status()
+%% }
+-type get_vector_bucket_logging_output() :: #{binary() => any()}.
 
 
 %% Example:
@@ -401,6 +420,15 @@
 
 
 %% Example:
+%% logging_enabled() :: #{
+%%   <<"targetBucket">> => string(),
+%%   <<"targetObjectKeyFormat">> => target_object_key_format(),
+%%   <<"targetPrefix">> => string()
+%% }
+-type logging_enabled() :: #{binary() => any()}.
+
+
+%% Example:
 %% metadata_configuration() :: #{
 %%   <<"nonFilterableMetadataKeys">> => list(string()),
 %%   <<"textSearchConfigurations">> => list(text_search_configuration())
@@ -430,6 +458,13 @@
 
 
 %% Example:
+%% partitioned_prefix() :: #{
+%%   <<"partitionDateSource">> => list(any())
+%% }
+-type partitioned_prefix() :: #{binary() => any()}.
+
+
+%% Example:
 %% put_input_vector() :: #{
 %%   <<"data">> => list(),
 %%   <<"key">> => string(),
@@ -449,6 +484,19 @@
 %% Example:
 %% put_vector_bucket_default_index_mode_output() :: #{}
 -type put_vector_bucket_default_index_mode_output() :: #{}.
+
+
+%% Example:
+%% put_vector_bucket_logging_input() :: #{
+%%   <<"vectorBucketArn">> => string(),
+%%   <<"vectorBucketLoggingStatus">> := vector_bucket_logging_status(),
+%%   <<"vectorBucketName">> => string()
+%% }
+-type put_vector_bucket_logging_input() :: #{binary() => any()}.
+
+%% Example:
+%% put_vector_bucket_logging_output() :: #{}
+-type put_vector_bucket_logging_output() :: #{}.
 
 
 %% Example:
@@ -565,6 +613,13 @@
 
 
 %% Example:
+%% target_object_key_format() :: #{
+%%   <<"partitionedPrefix">> => partitioned_prefix()
+%% }
+-type target_object_key_format() :: #{binary() => any()}.
+
+
+%% Example:
 %% text_search_configuration() :: #{
 %%   <<"language">> => list(any()),
 %%   <<"metadataKey">> => string(),
@@ -658,6 +713,13 @@
 
 
 %% Example:
+%% vector_bucket_logging_status() :: #{
+%%   <<"loggingEnabled">> => logging_enabled()
+%% }
+-type vector_bucket_logging_status() :: #{binary() => any()}.
+
+
+%% Example:
 %% vector_bucket_summary() :: #{
 %%   <<"creationTime">> => [non_neg_integer()],
 %%   <<"vectorBucketArn">> => string(),
@@ -706,6 +768,10 @@
     service_unavailable_exception() | 
     not_found_exception().
 
+-type get_vector_bucket_logging_errors() ::
+    service_unavailable_exception() | 
+    not_found_exception().
+
 -type get_vector_bucket_policy_errors() ::
     service_unavailable_exception() | 
     not_found_exception().
@@ -737,6 +803,11 @@
 -type put_vector_bucket_default_index_mode_errors() ::
     service_unavailable_exception() | 
     not_found_exception().
+
+-type put_vector_bucket_logging_errors() ::
+    service_unavailable_exception() | 
+    not_found_exception() | 
+    conflict_exception().
 
 -type put_vector_bucket_policy_errors() ::
     service_unavailable_exception() | 
@@ -1112,6 +1183,49 @@ get_vector_bucket(Client, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
+%% @doc Gets the server access logging configuration for a vector bucket.
+%%
+%% To specify the bucket, use either the vector bucket name or the vector
+%% bucket Amazon Resource Name (ARN). For more information, see Server access
+%% logging for vector buckets:
+%% https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-server-logs.html
+%% in the Amazon Simple Storage Service User Guide.
+%%
+%% Permissions You must have the `s3vectors:GetVectorBucketLogging'
+%% permission to use this operation.
+-spec get_vector_bucket_logging(aws_client:aws_client(), get_vector_bucket_logging_input()) ->
+    {ok, get_vector_bucket_logging_output(), tuple()} |
+    {error, any()} |
+    {error, get_vector_bucket_logging_errors(), tuple()}.
+get_vector_bucket_logging(Client, Input) ->
+    get_vector_bucket_logging(Client, Input, []).
+
+-spec get_vector_bucket_logging(aws_client:aws_client(), get_vector_bucket_logging_input(), proplists:proplist()) ->
+    {ok, get_vector_bucket_logging_output(), tuple()} |
+    {error, any()} |
+    {error, get_vector_bucket_logging_errors(), tuple()}.
+get_vector_bucket_logging(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/GetVectorBucketLogging"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
 %% @doc Gets details about a vector bucket policy.
 %%
 %% To specify the bucket, you must use either the vector bucket name or the
@@ -1401,6 +1515,77 @@ put_vector_bucket_default_index_mode(Client, Input) ->
 put_vector_bucket_default_index_mode(Client, Input0, Options0) ->
     Method = post,
     Path = ["/PutVectorBucketDefaultIndexMode"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Sets, updates, or removes the server access logging configuration for
+%% a vector bucket.
+%%
+%% When logging is enabled, Amazon S3 delivers a record of the requests made
+%% to the vector bucket and its vector indexes to the target general purpose
+%% bucket that you specify. To disable logging, call this operation with an
+%% empty `vectorBucketLoggingStatus'. For more information, see Server
+%% access logging for vector buckets:
+%% https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-server-logs.html
+%% in the Amazon Simple Storage Service User Guide.
+%%
+%% To specify the vector bucket, use either the vector bucket name or the
+%% vector bucket Amazon Resource Name (ARN).
+%%
+%% When you enable or update logging, `PutVectorBucketLogging' checks
+%% that the target bucket is in the same Amazon Web Services Region and owned
+%% by the same Amazon Web Services account as the vector bucket, doesn't
+%% use SSE-KMS or DSSE-KMS default encryption, and doesn't have S3 Object
+%% Lock enabled. If a check fails, the request returns a
+%% `ValidationException' that identifies the failed requirement.
+%%
+%% Permissions You must have the `s3vectors:PutVectorBucketLogging'
+%% permission to use this operation.
+%%
+%% To enable or update logging, you also need the `s3:ListBucket',
+%% `s3:GetBucketLocation', `s3:GetEncryptionConfiguration', and
+%% `s3:GetBucketObjectLockConfiguration' permissions on the target
+%% bucket. S3 Vectors uses your permissions to check the target bucket
+%% requirements.
+%%
+%% To deliver logs, the target bucket must have a bucket policy that grants
+%% `s3:PutObject' to the logging service principal
+%% (`logging.s3.amazonaws.com'). If you enable logging with the Amazon
+%% Web Services SDKs, the Amazon Web Services CLI, or the S3 Vectors API, you
+%% must add this bucket policy. For more information, see Server access
+%% logging for vector buckets:
+%% https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-server-logs.html
+%% in the Amazon Simple Storage Service User Guide.
+-spec put_vector_bucket_logging(aws_client:aws_client(), put_vector_bucket_logging_input()) ->
+    {ok, put_vector_bucket_logging_output(), tuple()} |
+    {error, any()} |
+    {error, put_vector_bucket_logging_errors(), tuple()}.
+put_vector_bucket_logging(Client, Input) ->
+    put_vector_bucket_logging(Client, Input, []).
+
+-spec put_vector_bucket_logging(aws_client:aws_client(), put_vector_bucket_logging_input(), proplists:proplist()) ->
+    {ok, put_vector_bucket_logging_output(), tuple()} |
+    {error, any()} |
+    {error, put_vector_bucket_logging_errors(), tuple()}.
+put_vector_bucket_logging(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/PutVectorBucketLogging"],
     SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),

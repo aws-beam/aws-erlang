@@ -7,7 +7,9 @@
 %% across the SMS, voice, and WhatsApp channels.
 -module(aws_endusermessaging).
 
--export([create_brand_profile/2,
+-export([create_agreement_acceptance/2,
+         create_agreement_acceptance/3,
+         create_brand_profile/2,
          create_brand_profile/3,
          create_brand_profile_attributes/3,
          create_brand_profile_attributes/4,
@@ -17,12 +19,20 @@
          create_notify_code_configuration/3,
          create_registrations_from_brand_profile/3,
          create_registrations_from_brand_profile/4,
+         delete_agreement_acceptance/3,
+         delete_agreement_acceptance/4,
          delete_brand_profile/3,
          delete_brand_profile/4,
          delete_brand_profile_attribute/4,
          delete_brand_profile_attribute/5,
          delete_notify_code_configuration/3,
          delete_notify_code_configuration/4,
+         get_agreement/2,
+         get_agreement/4,
+         get_agreement/5,
+         get_agreement_acceptance/2,
+         get_agreement_acceptance/4,
+         get_agreement_acceptance/5,
          get_brand_profile/2,
          get_brand_profile/4,
          get_brand_profile/5,
@@ -35,6 +45,10 @@
          get_notify_code_configuration/2,
          get_notify_code_configuration/4,
          get_notify_code_configuration/5,
+         list_agreement_acceptances/2,
+         list_agreement_acceptances/3,
+         list_agreements/2,
+         list_agreements/3,
          list_brand_profile_attributes/2,
          list_brand_profile_attributes/4,
          list_brand_profile_attributes/5,
@@ -59,6 +73,8 @@
          tag_resource/4,
          untag_resource/3,
          untag_resource/4,
+         update_agreement_acceptance/3,
+         update_agreement_acceptance/4,
          update_brand_profile/3,
          update_brand_profile/4,
          update_brand_profile_attribute/4,
@@ -84,6 +100,36 @@
 %%   <<"message">> => [string()]
 %% }
 -type access_denied_exception() :: #{binary() => any()}.
+
+
+%% Example:
+%% agreement() :: #{
+%%   <<"agreementName">> => string(),
+%%   <<"agreementStatus">> => list(any()),
+%%   <<"agreementUrl">> => string(),
+%%   <<"agreementVersion">> => string(),
+%%   <<"archivedAt">> => [non_neg_integer()],
+%%   <<"effectiveAt">> => [non_neg_integer()],
+%%   <<"expiresAt">> => [non_neg_integer()]
+%% }
+-type agreement() :: #{binary() => any()}.
+
+
+%% Example:
+%% agreement_acceptance() :: #{
+%%   <<"acceptanceArn">> => string(),
+%%   <<"acceptanceId">> => string(),
+%%   <<"acceptanceStatus">> => list(any()),
+%%   <<"acceptedAgreementVersion">> => string(),
+%%   <<"accountId">> => string(),
+%%   <<"agreement">> => agreement(),
+%%   <<"agreementName">> => string(),
+%%   <<"createdAt">> => [non_neg_integer()],
+%%   <<"homeRegion">> => string(),
+%%   <<"tags">> => list(tag()),
+%%   <<"updatedAt">> => [non_neg_integer()]
+%% }
+-type agreement_acceptance() :: #{binary() => any()}.
 
 
 %% Example:
@@ -159,6 +205,21 @@
 %%   <<"resourceType">> => [string()]
 %% }
 -type conflict_exception() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_agreement_acceptance_input() :: #{
+%%   <<"agreementName">> := string(),
+%%   <<"tags">> => list(tag())
+%% }
+-type create_agreement_acceptance_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_agreement_acceptance_output() :: #{
+%%   <<"agreementAcceptance">> => agreement_acceptance()
+%% }
+-type create_agreement_acceptance_output() :: #{binary() => any()}.
 
 
 %% Example:
@@ -253,6 +314,14 @@
 -type create_registrations_from_brand_profile_output() :: #{binary() => any()}.
 
 %% Example:
+%% delete_agreement_acceptance_input() :: #{}
+-type delete_agreement_acceptance_input() :: #{}.
+
+%% Example:
+%% delete_agreement_acceptance_output() :: #{}
+-type delete_agreement_acceptance_output() :: #{}.
+
+%% Example:
 %% delete_brand_profile_attribute_input() :: #{}
 -type delete_brand_profile_attribute_input() :: #{}.
 
@@ -283,6 +352,42 @@
 %% Example:
 %% delete_notify_code_configuration_output() :: #{}
 -type delete_notify_code_configuration_output() :: #{}.
+
+
+%% Example:
+%% filter() :: #{
+%%   <<"name">> => string(),
+%%   <<"values">> => list(string())
+%% }
+-type filter() :: #{binary() => any()}.
+
+
+%% Example:
+%% get_agreement_acceptance_input() :: #{
+%%   <<"includeAgreement">> => [boolean()]
+%% }
+-type get_agreement_acceptance_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% get_agreement_acceptance_output() :: #{
+%%   <<"agreementAcceptance">> => agreement_acceptance()
+%% }
+-type get_agreement_acceptance_output() :: #{binary() => any()}.
+
+
+%% Example:
+%% get_agreement_input() :: #{
+%%   <<"agreementVersion">> => string()
+%% }
+-type get_agreement_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% get_agreement_output() :: #{
+%%   <<"agreement">> => agreement()
+%% }
+-type get_agreement_output() :: #{binary() => any()}.
 
 %% Example:
 %% get_brand_profile_attribute_input() :: #{}
@@ -389,6 +494,40 @@
 %%   <<"updatedAt">> => [non_neg_integer()]
 %% }
 -type job_summary() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_agreement_acceptances_input() :: #{
+%%   <<"filters">> => list(filter()),
+%%   <<"maxResults">> => integer(),
+%%   <<"nextToken">> => string()
+%% }
+-type list_agreement_acceptances_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_agreement_acceptances_output() :: #{
+%%   <<"agreementAcceptances">> => list(agreement_acceptance()),
+%%   <<"nextToken">> => string()
+%% }
+-type list_agreement_acceptances_output() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_agreements_input() :: #{
+%%   <<"filters">> => list(filter()),
+%%   <<"maxResults">> => integer(),
+%%   <<"nextToken">> => string()
+%% }
+-type list_agreements_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_agreements_output() :: #{
+%%   <<"agreements">> => list(agreement()),
+%%   <<"nextToken">> => string()
+%% }
+-type list_agreements_output() :: #{binary() => any()}.
 
 
 %% Example:
@@ -602,6 +741,21 @@
 
 
 %% Example:
+%% update_agreement_acceptance_input() :: #{
+%%   <<"acceptanceStatus">> => list(any()),
+%%   <<"acceptedAgreementVersion">> => string()
+%% }
+-type update_agreement_acceptance_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% update_agreement_acceptance_output() :: #{
+%%   <<"agreementAcceptance">> => agreement_acceptance()
+%% }
+-type update_agreement_acceptance_output() :: #{binary() => any()}.
+
+
+%% Example:
 %% update_brand_profile_attribute_input() :: #{
 %%   <<"attachmentBody">> => [binary()],
 %%   <<"attributeValue">> => string(),
@@ -801,6 +955,14 @@
 %% }
 -type whats_app_parameters() :: #{binary() => any()}.
 
+-type create_agreement_acceptance_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    service_quota_exceeded_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
 -type create_brand_profile_errors() ::
     validation_exception() | 
     throttling_exception() | 
@@ -843,6 +1005,13 @@
     conflict_exception() | 
     access_denied_exception().
 
+-type delete_agreement_acceptance_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
 -type delete_brand_profile_errors() ::
     validation_exception() | 
     throttling_exception() | 
@@ -865,6 +1034,19 @@
     resource_not_found_exception() | 
     internal_server_exception() | 
     conflict_exception() | 
+    access_denied_exception().
+
+-type get_agreement_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type get_agreement_acceptance_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
     access_denied_exception().
 
 -type get_brand_profile_errors() ::
@@ -892,6 +1074,18 @@
     validation_exception() | 
     throttling_exception() | 
     resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type list_agreement_acceptances_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type list_agreements_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
     internal_server_exception() | 
     access_denied_exception().
 
@@ -958,6 +1152,14 @@
     internal_server_exception() | 
     access_denied_exception().
 
+-type update_agreement_acceptance_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
 -type update_brand_profile_errors() ::
     validation_exception() | 
     throttling_exception() | 
@@ -1007,6 +1209,45 @@
 %%====================================================================
 %% API
 %%====================================================================
+
+%% @doc Accepts an agreement for your account.
+%%
+%% An account has at most one agreement acceptance for each agreement, in any
+%% status. If you withdrew an acceptance, use UpdateAgreementAcceptance to
+%% accept again. If AWS revoked your acceptance, you can't create a new
+%% one.
+-spec create_agreement_acceptance(aws_client:aws_client(), create_agreement_acceptance_input()) ->
+    {ok, create_agreement_acceptance_output(), tuple()} |
+    {error, any()} |
+    {error, create_agreement_acceptance_errors(), tuple()}.
+create_agreement_acceptance(Client, Input) ->
+    create_agreement_acceptance(Client, Input, []).
+
+-spec create_agreement_acceptance(aws_client:aws_client(), create_agreement_acceptance_input(), proplists:proplist()) ->
+    {ok, create_agreement_acceptance_output(), tuple()} |
+    {error, any()} |
+    {error, create_agreement_acceptance_errors(), tuple()}.
+create_agreement_acceptance(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/v1/agreement-acceptances"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
 %% @doc Creates a brand profile.
 %%
@@ -1199,6 +1440,45 @@ create_registrations_from_brand_profile(Client, BrandProfileId, Input0, Options0
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
+%% @doc Deletes an agreement acceptance.
+%%
+%% A later CreateAgreementAcceptance returns a new ID. You can't delete
+%% an agreement acceptance while its status is REVOKED. To withdraw your
+%% acceptance but keep the record visible, use UpdateAgreementAcceptance with
+%% an acceptanceStatus of WITHDRAWN.
+-spec delete_agreement_acceptance(aws_client:aws_client(), binary() | list(), delete_agreement_acceptance_input()) ->
+    {ok, delete_agreement_acceptance_output(), tuple()} |
+    {error, any()} |
+    {error, delete_agreement_acceptance_errors(), tuple()}.
+delete_agreement_acceptance(Client, AcceptanceId, Input) ->
+    delete_agreement_acceptance(Client, AcceptanceId, Input, []).
+
+-spec delete_agreement_acceptance(aws_client:aws_client(), binary() | list(), delete_agreement_acceptance_input(), proplists:proplist()) ->
+    {ok, delete_agreement_acceptance_output(), tuple()} |
+    {error, any()} |
+    {error, delete_agreement_acceptance_errors(), tuple()}.
+delete_agreement_acceptance(Client, AcceptanceId, Input0, Options0) ->
+    Method = delete,
+    Path = ["/v1/agreement-acceptances/", aws_util:encode_multi_segment_uri(AcceptanceId), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
 %% @doc Deletes a brand profile.
 %%
 %% This operation also deletes the attributes of the profile and any
@@ -1310,6 +1590,92 @@ delete_notify_code_configuration(Client, NotifyCodeConfigurationId, Input0, Opti
     Input = Input2,
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Retrieves an agreement, including a presigned URL for its document.
+%%
+%% If the agreement name or version doesn't exist, the operation returns
+%% a ValidationException. The operation also returns agreements that
+%% aren't active, so that you can preview upcoming features.
+-spec get_agreement(aws_client:aws_client(), binary() | list()) ->
+    {ok, get_agreement_output(), tuple()} |
+    {error, any()} |
+    {error, get_agreement_errors(), tuple()}.
+get_agreement(Client, AgreementName)
+  when is_map(Client) ->
+    get_agreement(Client, AgreementName, #{}, #{}).
+
+-spec get_agreement(aws_client:aws_client(), binary() | list(), map(), map()) ->
+    {ok, get_agreement_output(), tuple()} |
+    {error, any()} |
+    {error, get_agreement_errors(), tuple()}.
+get_agreement(Client, AgreementName, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    get_agreement(Client, AgreementName, QueryMap, HeadersMap, []).
+
+-spec get_agreement(aws_client:aws_client(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, get_agreement_output(), tuple()} |
+    {error, any()} |
+    {error, get_agreement_errors(), tuple()}.
+get_agreement(Client, AgreementName, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/v1/agreements/", aws_util:encode_uri(AgreementName), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query0_ =
+      [
+        {<<"agreementVersion">>, maps:get(<<"agreementVersion">>, QueryMap, undefined)}
+      ],
+    Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Retrieves an agreement acceptance.
+-spec get_agreement_acceptance(aws_client:aws_client(), binary() | list()) ->
+    {ok, get_agreement_acceptance_output(), tuple()} |
+    {error, any()} |
+    {error, get_agreement_acceptance_errors(), tuple()}.
+get_agreement_acceptance(Client, AcceptanceId)
+  when is_map(Client) ->
+    get_agreement_acceptance(Client, AcceptanceId, #{}, #{}).
+
+-spec get_agreement_acceptance(aws_client:aws_client(), binary() | list(), map(), map()) ->
+    {ok, get_agreement_acceptance_output(), tuple()} |
+    {error, any()} |
+    {error, get_agreement_acceptance_errors(), tuple()}.
+get_agreement_acceptance(Client, AcceptanceId, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    get_agreement_acceptance(Client, AcceptanceId, QueryMap, HeadersMap, []).
+
+-spec get_agreement_acceptance(aws_client:aws_client(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, get_agreement_acceptance_output(), tuple()} |
+    {error, any()} |
+    {error, get_agreement_acceptance_errors(), tuple()}.
+get_agreement_acceptance(Client, AcceptanceId, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/v1/agreement-acceptances/", aws_util:encode_multi_segment_uri(AcceptanceId), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query0_ =
+      [
+        {<<"includeAgreement">>, maps:get(<<"includeAgreement">>, QueryMap, undefined)}
+      ],
+    Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
 
 %% @doc Retrieves the metadata for a brand profile, including its name,
 %% status, deletion protection setting, and timestamps.
@@ -1463,6 +1829,84 @@ get_notify_code_configuration(Client, NotifyCodeConfigurationId, QueryMap, Heade
     Query_ = [],
 
     request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Retrieves a paginated list of the agreement acceptances in your
+%% account.
+%%
+%% The response doesn't include the agreements. Use the nextToken
+%% parameter to retrieve additional results. You can filter by the
+%% agreementName and acceptanceStatus names.
+-spec list_agreement_acceptances(aws_client:aws_client(), list_agreement_acceptances_input()) ->
+    {ok, list_agreement_acceptances_output(), tuple()} |
+    {error, any()} |
+    {error, list_agreement_acceptances_errors(), tuple()}.
+list_agreement_acceptances(Client, Input) ->
+    list_agreement_acceptances(Client, Input, []).
+
+-spec list_agreement_acceptances(aws_client:aws_client(), list_agreement_acceptances_input(), proplists:proplist()) ->
+    {ok, list_agreement_acceptances_output(), tuple()} |
+    {error, any()} |
+    {error, list_agreement_acceptances_errors(), tuple()}.
+list_agreement_acceptances(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/v1/agreement-acceptances/list"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Retrieves a paginated list of agreements.
+%%
+%% The response doesn't include the agreementUrl of each agreement. To
+%% retrieve the document, use GetAgreement. Use the nextToken parameter to
+%% retrieve additional results. You can filter by the agreementName and
+%% agreementStatus names.
+-spec list_agreements(aws_client:aws_client(), list_agreements_input()) ->
+    {ok, list_agreements_output(), tuple()} |
+    {error, any()} |
+    {error, list_agreements_errors(), tuple()}.
+list_agreements(Client, Input) ->
+    list_agreements(Client, Input, []).
+
+-spec list_agreements(aws_client:aws_client(), list_agreements_input(), proplists:proplist()) ->
+    {ok, list_agreements_output(), tuple()} |
+    {error, any()} |
+    {error, list_agreements_errors(), tuple()}.
+list_agreements(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/v1/agreements/list"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
 %% @doc Retrieves a paginated list of the attributes for a brand profile.
 -spec list_brand_profile_attributes(aws_client:aws_client(), binary() | list()) ->
@@ -1826,6 +2270,43 @@ untag_resource(Client, ResourceArn, Input0, Options0) ->
                      {<<"tagKeys">>, <<"tagKeys">>}
                    ],
     {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Withdraws an agreement acceptance, accepts again after a withdrawal,
+%% or accepts the latest version of the agreement.
+%%
+%% You can't update an agreement acceptance while its status is REVOKED.
+-spec update_agreement_acceptance(aws_client:aws_client(), binary() | list(), update_agreement_acceptance_input()) ->
+    {ok, update_agreement_acceptance_output(), tuple()} |
+    {error, any()} |
+    {error, update_agreement_acceptance_errors(), tuple()}.
+update_agreement_acceptance(Client, AcceptanceId, Input) ->
+    update_agreement_acceptance(Client, AcceptanceId, Input, []).
+
+-spec update_agreement_acceptance(aws_client:aws_client(), binary() | list(), update_agreement_acceptance_input(), proplists:proplist()) ->
+    {ok, update_agreement_acceptance_output(), tuple()} |
+    {error, any()} |
+    {error, update_agreement_acceptance_errors(), tuple()}.
+update_agreement_acceptance(Client, AcceptanceId, Input0, Options0) ->
+    Method = put,
+    Path = ["/v1/agreement-acceptances/", aws_util:encode_multi_segment_uri(AcceptanceId), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
 %% @doc Updates the name or the deletion protection setting of a brand

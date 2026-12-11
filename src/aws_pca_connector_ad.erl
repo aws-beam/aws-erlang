@@ -3,13 +3,11 @@
 
 %% @doc Amazon Web Services Private CA Connector for Active Directory creates
 %% a connector between Amazon Web Services Private CA and Active Directory
-%% (AD) that enables you to
-%% provision security certificates for AD signed by a private CA that you
-%% own.
+%% (AD) that enables you to provision security certificates for AD signed by
+%% a private CA that you own.
 %%
-%% For more
-%% information, see Amazon Web Services Private CA Connector for Active
-%% Directory:
+%% For more information, see Amazon Web Services Private CA Connector for
+%% Active Directory:
 %% https://docs.aws.amazon.com/privateca/latest/userguide/ad-connector.html.
 -module(aws_pca_connector_ad).
 
@@ -1045,8 +1043,7 @@
 %% @doc Creates a connector between Amazon Web Services Private CA and an
 %% Active Directory.
 %%
-%% You must specify the private CA,
-%% directory ID, and security groups.
+%% You must specify the private CA, directory ID, and security groups.
 -spec create_connector(aws_client:aws_client(), create_connector_request()) ->
     {ok, create_connector_response(), tuple()} |
     {error, any()} |
@@ -1081,8 +1078,7 @@ create_connector(Client, Input0, Options0) ->
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
 %% @doc Creates a directory registration that authorizes communication
-%% between Amazon Web Services Private CA and an
-%% Active Directory
+%% between Amazon Web Services Private CA and an Active Directory
 -spec create_directory_registration(aws_client:aws_client(), create_directory_registration_request()) ->
     {ok, create_directory_registration_response(), tuple()} |
     {error, any()} |
@@ -1119,10 +1115,8 @@ create_directory_registration(Client, Input0, Options0) ->
 %% @doc Creates a service principal name (SPN) for the service account in
 %% Active Directory.
 %%
-%% Kerberos
-%% authentication uses SPNs to associate a service instance with a service
-%% sign-in
-%% account.
+%% Kerberos authentication uses SPNs to associate a service instance with a
+%% service sign-in account.
 -spec create_service_principal_name(aws_client:aws_client(), binary() | list(), binary() | list(), create_service_principal_name_request()) ->
     {ok, undefined, tuple()} |
     {error, any()} |
@@ -1158,9 +1152,8 @@ create_service_principal_name(Client, ConnectorArn, DirectoryRegistrationArn, In
 
 %% @doc Creates an Active Directory compatible certificate template.
 %%
-%% The connectors issues certificates
-%% using these templates based on the requester’s Active Directory group
-%% membership.
+%% The connectors issues certificates using these templates based on the
+%% requester’s Active Directory group membership.
 -spec create_template(aws_client:aws_client(), create_template_request()) ->
     {ok, create_template_response(), tuple()} |
     {error, any()} |
@@ -1196,9 +1189,8 @@ create_template(Client, Input0, Options0) ->
 
 %% @doc Create a group access control entry.
 %%
-%% Allow or deny Active Directory groups from enrolling and/or
-%% autoenrolling with the template based on the group security identifiers
-%% (SIDs).
+%% Allow or deny Active Directory groups from enrolling and/or autoenrolling
+%% with the template based on the group security identifiers (SIDs).
 -spec create_template_group_access_control_entry(aws_client:aws_client(), binary() | list(), create_template_group_access_control_entry_request()) ->
     {ok, undefined, tuple()} |
     {error, any()} |
@@ -1234,12 +1226,12 @@ create_template_group_access_control_entry(Client, TemplateArn, Input0, Options0
 
 %% @doc Deletes a connector for Active Directory.
 %%
-%% You must provide the Amazon Resource Name (ARN) of the
-%% connector that you want to delete. You can find the ARN by calling the
+%% You must provide the Amazon Resource Name (ARN) of the connector that you
+%% want to delete. You can find the ARN by calling the
 %% [https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_ListConnectors]
 %% action. Deleting a connector does not deregister your directory with
-%% Amazon Web Services Private CA. You can
-%% deregister your directory by calling the
+%% Amazon Web Services Private CA. You can deregister your directory by
+%% calling the
 %% [https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_DeleteDirectoryRegistration]
 %% action.
 -spec delete_connector(aws_client:aws_client(), binary() | list(), delete_connector_request()) ->
@@ -1277,8 +1269,8 @@ delete_connector(Client, ConnectorArn, Input0, Options0) ->
 
 %% @doc Deletes a directory registration.
 %%
-%% Deleting a directory registration deauthorizes
-%% Amazon Web Services Private CA with the directory.
+%% Deleting a directory registration deauthorizes Amazon Web Services Private
+%% CA with the directory.
 -spec delete_directory_registration(aws_client:aws_client(), binary() | list(), delete_directory_registration_request()) ->
     {ok, undefined, tuple()} |
     {error, any()} |
@@ -1313,8 +1305,7 @@ delete_directory_registration(Client, DirectoryRegistrationArn, Input0, Options0
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
 %% @doc Deletes the service principal name (SPN) used by a connector to
-%% authenticate with your
-%% Active Directory.
+%% authenticate with your Active Directory.
 -spec delete_service_principal_name(aws_client:aws_client(), binary() | list(), binary() | list(), delete_service_principal_name_request()) ->
     {ok, undefined, tuple()} |
     {error, any()} |
@@ -1350,8 +1341,8 @@ delete_service_principal_name(Client, ConnectorArn, DirectoryRegistrationArn, In
 
 %% @doc Deletes a template.
 %%
-%% Certificates issued using the template are still valid until they
-%% are revoked or expired.
+%% Certificates issued using the template are still valid until they are
+%% revoked or expired.
 -spec delete_template(aws_client:aws_client(), binary() | list(), delete_template_request()) ->
     {ok, undefined, tuple()} |
     {error, any()} |
@@ -1421,8 +1412,7 @@ delete_template_group_access_control_entry(Client, GroupSecurityIdentifier, Temp
 
 %% @doc Lists information about your connector.
 %%
-%% You specify the connector on input by its ARN
-%% (Amazon Resource Name).
+%% You specify the connector on input by its ARN (Amazon Resource Name).
 -spec get_connector(aws_client:aws_client(), binary() | list()) ->
     {ok, get_connector_response(), tuple()} |
     {error, any()} |
@@ -1498,8 +1488,7 @@ get_directory_registration(Client, DirectoryRegistrationArn, QueryMap, HeadersMa
     request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
 
 %% @doc Lists the service principal name that the connector uses to
-%% authenticate with
-%% Active Directory.
+%% authenticate with Active Directory.
 -spec get_service_principal_name(aws_client:aws_client(), binary() | list(), binary() | list()) ->
     {ok, get_service_principal_name_response(), tuple()} |
     {error, any()} |
@@ -1537,8 +1526,7 @@ get_service_principal_name(Client, ConnectorArn, DirectoryRegistrationArn, Query
     request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
 
 %% @doc Retrieves a certificate template that the connector uses to issue
-%% certificates from a
-%% private CA.
+%% certificates from a private CA.
 -spec get_template(aws_client:aws_client(), binary() | list()) ->
     {ok, get_template_response(), tuple()} |
     {error, any()} |
@@ -1701,8 +1689,7 @@ list_directory_registrations(Client, QueryMap, HeadersMap, Options0)
     request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
 
 %% @doc Lists the service principal names that the connector uses to
-%% authenticate with
-%% Active Directory.
+%% authenticate with Active Directory.
 -spec list_service_principal_names(aws_client:aws_client(), binary() | list()) ->
     {ok, list_service_principal_names_response(), tuple()} |
     {error, any()} |

@@ -6539,6 +6539,7 @@
 %%   <<"Throughput">> => integer(),
 %%   <<"TrimOnAttach">> => list(any()),
 %%   <<"VolumeInitializationRate">> => integer(),
+%%   <<"VolumePlacement">> => volume_placement(),
 %%   <<"VolumeType">> => list(any())
 %% }
 -type create_volume_request() :: #{binary() => any()}.
@@ -12834,6 +12835,7 @@
 %%   <<"SnapshotId">> => string(),
 %%   <<"Throughput">> => integer(),
 %%   <<"VolumeInitializationRate">> => integer(),
+%%   <<"VolumePlacement">> => volume_placement(),
 %%   <<"VolumeSize">> => integer(),
 %%   <<"VolumeType">> => list(any())
 %% }
@@ -25728,6 +25730,7 @@
 %%   <<"VolumeArn">> => string(),
 %%   <<"VolumeId">> => string(),
 %%   <<"VolumeInitializationRate">> => integer(),
+%%   <<"VolumePlacement">> => volume_placement_response(),
 %%   <<"VolumeType">> => list(any())
 %% }
 -type volume() :: #{binary() => any()}.
@@ -25792,6 +25795,20 @@
 %%   <<"VolumeId">> => string()
 %% }
 -type volume_modification() :: #{binary() => any()}.
+
+%% Example:
+%% volume_placement() :: #{
+%%   <<"GroupId">> => string(),
+%%   <<"PartitionNumber">> => integer()
+%% }
+-type volume_placement() :: #{binary() => any()}.
+
+%% Example:
+%% volume_placement_response() :: #{
+%%   <<"GroupId">> => string(),
+%%   <<"PartitionNumber">> => integer()
+%% }
+-type volume_placement_response() :: #{binary() => any()}.
 
 %% Example:
 %% volume_recycle_bin_info() :: #{

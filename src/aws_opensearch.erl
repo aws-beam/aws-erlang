@@ -33,6 +33,8 @@
          authorize_vpc_endpoint_access/4,
          cancel_domain_config_change/3,
          cancel_domain_config_change/4,
+         cancel_ingestion_job/4,
+         cancel_ingestion_job/5,
          cancel_service_software_update/2,
          cancel_service_software_update/3,
          compare_domain_configuration/2,
@@ -43,6 +45,10 @@
          create_domain/3,
          create_index/3,
          create_index/4,
+         create_ingestion_job/3,
+         create_ingestion_job/4,
+         create_ingestion_stream/3,
+         create_ingestion_stream/4,
          create_outbound_connection/2,
          create_outbound_connection/3,
          create_package/2,
@@ -61,6 +67,8 @@
          delete_inbound_connection/4,
          delete_index/4,
          delete_index/5,
+         delete_ingestion_stream/4,
+         delete_ingestion_stream/5,
          delete_outbound_connection/3,
          delete_outbound_connection/4,
          delete_package/3,
@@ -148,6 +156,12 @@
          get_index/3,
          get_index/5,
          get_index/6,
+         get_ingestion_job/3,
+         get_ingestion_job/5,
+         get_ingestion_job/6,
+         get_ingestion_stream/3,
+         get_ingestion_stream/5,
+         get_ingestion_stream/6,
          get_migration/2,
          get_migration/4,
          get_migration/5,
@@ -182,6 +196,12 @@
          list_domains_for_package/2,
          list_domains_for_package/4,
          list_domains_for_package/5,
+         list_ingestion_jobs/2,
+         list_ingestion_jobs/4,
+         list_ingestion_jobs/5,
+         list_ingestion_streams/2,
+         list_ingestion_streams/4,
+         list_ingestion_streams/5,
          list_insights/2,
          list_insights/3,
          list_instance_type_details/2,
@@ -669,6 +689,20 @@
 %% }
 -type cancel_domain_config_change_response() :: #{binary() => any()}.
 
+%% Example:
+%% cancel_ingestion_job_request() :: #{}
+-type cancel_ingestion_job_request() :: #{}.
+
+
+%% Example:
+%% cancel_ingestion_job_response() :: #{
+%%   <<"DomainName">> => string(),
+%%   <<"IngestionJobId">> => string(),
+%%   <<"IngestionJobName">> => string(),
+%%   <<"Status">> => list(any())
+%% }
+-type cancel_ingestion_job_response() :: #{binary() => any()}.
+
 
 %% Example:
 %% cancel_service_software_update_request() :: #{
@@ -978,6 +1012,43 @@
 
 
 %% Example:
+%% create_ingestion_job_request() :: #{
+%%   <<"FailureIndexName">> => string(),
+%%   <<"IndexName">> := string(),
+%%   <<"IngestionJobName">> := string(),
+%%   <<"Source">> := ingestion_job_source(),
+%%   <<"TagList">> => list(tag())
+%% }
+-type create_ingestion_job_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_ingestion_job_response() :: #{
+%%   <<"IngestionJobDetail">> => ingestion_job_detail()
+%% }
+-type create_ingestion_job_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_ingestion_stream_request() :: #{
+%%   <<"FailureIndexName">> => string(),
+%%   <<"IndexName">> := string(),
+%%   <<"IngestionStreamName">> := string(),
+%%   <<"RoleArn">> := string(),
+%%   <<"Source">> := ingestion_stream_source(),
+%%   <<"TagList">> => list(tag())
+%% }
+-type create_ingestion_stream_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_ingestion_stream_response() :: #{
+%%   <<"IngestionStreamDetail">> => ingestion_stream_detail()
+%% }
+-type create_ingestion_stream_response() :: #{binary() => any()}.
+
+
+%% Example:
 %% create_outbound_connection_request() :: #{
 %%   <<"ConnectionAlias">> := string(),
 %%   <<"ConnectionMode">> => list(any()),
@@ -1142,6 +1213,20 @@
 %%   <<"Status">> => list(any())
 %% }
 -type delete_index_response() :: #{binary() => any()}.
+
+%% Example:
+%% delete_ingestion_stream_request() :: #{}
+-type delete_ingestion_stream_request() :: #{}.
+
+
+%% Example:
+%% delete_ingestion_stream_response() :: #{
+%%   <<"DomainName">> => string(),
+%%   <<"IngestionStreamId">> => string(),
+%%   <<"IngestionStreamName">> => string(),
+%%   <<"Status">> => list(any())
+%% }
+-type delete_ingestion_stream_response() :: #{binary() => any()}.
 
 %% Example:
 %% delete_outbound_connection_request() :: #{}
@@ -1989,6 +2074,28 @@
 -type get_index_response() :: #{binary() => any()}.
 
 %% Example:
+%% get_ingestion_job_request() :: #{}
+-type get_ingestion_job_request() :: #{}.
+
+
+%% Example:
+%% get_ingestion_job_response() :: #{
+%%   <<"IngestionJobDetail">> => ingestion_job_detail()
+%% }
+-type get_ingestion_job_response() :: #{binary() => any()}.
+
+%% Example:
+%% get_ingestion_stream_request() :: #{}
+-type get_ingestion_stream_request() :: #{}.
+
+
+%% Example:
+%% get_ingestion_stream_response() :: #{
+%%   <<"IngestionStreamDetail">> => ingestion_stream_detail()
+%% }
+-type get_ingestion_stream_response() :: #{binary() => any()}.
+
+%% Example:
 %% get_migration_request() :: #{}
 -type get_migration_request() :: #{}.
 
@@ -2140,6 +2247,139 @@
 %%   <<"StatusCode">> => list(any())
 %% }
 -type inbound_connection_status() :: #{binary() => any()}.
+
+
+%% Example:
+%% ingestion_issue() :: #{
+%%   <<"Code">> => list(any()),
+%%   <<"Message">> => string()
+%% }
+-type ingestion_issue() :: #{binary() => any()}.
+
+
+%% Example:
+%% ingestion_job_detail() :: #{
+%%   <<"ActiveAlerts">> => list(ingestion_issue()),
+%%   <<"Arn">> => string(),
+%%   <<"CreatedAt">> => non_neg_integer(),
+%%   <<"DomainArn">> => string(),
+%%   <<"DomainName">> => string(),
+%%   <<"FailureIndexName">> => string(),
+%%   <<"FailureReasons">> => list(ingestion_issue()),
+%%   <<"IndexName">> => string(),
+%%   <<"IngestionJobId">> => string(),
+%%   <<"IngestionJobName">> => string(),
+%%   <<"Source">> => ingestion_job_source(),
+%%   <<"State">> => list(any()),
+%%   <<"Statistics">> => ingestion_statistics(),
+%%   <<"Status">> => list(any()),
+%%   <<"UpdatedAt">> => non_neg_integer()
+%% }
+-type ingestion_job_detail() :: #{binary() => any()}.
+
+
+%% Example:
+%% ingestion_job_s3_source() :: #{
+%%   <<"Bucket">> => string(),
+%%   <<"BucketOwnerAccountId">> => string(),
+%%   <<"KeyPrefix">> => string()
+%% }
+-type ingestion_job_s3_source() :: #{binary() => any()}.
+
+
+%% Example:
+%% ingestion_job_source() :: #{
+%%   <<"S3">> => ingestion_job_s3_source()
+%% }
+-type ingestion_job_source() :: #{binary() => any()}.
+
+
+%% Example:
+%% ingestion_job_summary() :: #{
+%%   <<"Arn">> => string(),
+%%   <<"CreatedAt">> => non_neg_integer(),
+%%   <<"IndexName">> => string(),
+%%   <<"IngestionJobId">> => string(),
+%%   <<"IngestionJobName">> => string(),
+%%   <<"Status">> => list(any()),
+%%   <<"UpdatedAt">> => non_neg_integer()
+%% }
+-type ingestion_job_summary() :: #{binary() => any()}.
+
+
+%% Example:
+%% ingestion_s3_statistics() :: #{
+%%   <<"ObjectsDiscovered">> => float(),
+%%   <<"ObjectsFailed">> => float(),
+%%   <<"ObjectsIngested">> => float()
+%% }
+-type ingestion_s3_statistics() :: #{binary() => any()}.
+
+
+%% Example:
+%% ingestion_statistics() :: #{
+%%   <<"S3">> => ingestion_s3_statistics()
+%% }
+-type ingestion_statistics() :: #{binary() => any()}.
+
+
+%% Example:
+%% ingestion_stream_bucket_config() :: #{
+%%   <<"Bucket">> => string(),
+%%   <<"BucketOwnerAccountId">> => string(),
+%%   <<"InitialScan">> => list(any())
+%% }
+-type ingestion_stream_bucket_config() :: #{binary() => any()}.
+
+
+%% Example:
+%% ingestion_stream_detail() :: #{
+%%   <<"ActiveAlerts">> => list(ingestion_issue()),
+%%   <<"Arn">> => string(),
+%%   <<"CreatedAt">> => non_neg_integer(),
+%%   <<"DomainArn">> => string(),
+%%   <<"DomainName">> => string(),
+%%   <<"FailureIndexName">> => string(),
+%%   <<"FailureReasons">> => list(ingestion_issue()),
+%%   <<"IndexName">> => string(),
+%%   <<"IngestionStreamId">> => string(),
+%%   <<"IngestionStreamName">> => string(),
+%%   <<"RoleArn">> => string(),
+%%   <<"Source">> => ingestion_stream_source(),
+%%   <<"State">> => list(any()),
+%%   <<"Statistics">> => ingestion_statistics(),
+%%   <<"Status">> => list(any()),
+%%   <<"UpdatedAt">> => non_neg_integer()
+%% }
+-type ingestion_stream_detail() :: #{binary() => any()}.
+
+
+%% Example:
+%% ingestion_stream_s3_source() :: #{
+%%   <<"Buckets">> => list(ingestion_stream_bucket_config()),
+%%   <<"SqsArn">> => string()
+%% }
+-type ingestion_stream_s3_source() :: #{binary() => any()}.
+
+
+%% Example:
+%% ingestion_stream_source() :: #{
+%%   <<"S3">> => ingestion_stream_s3_source()
+%% }
+-type ingestion_stream_source() :: #{binary() => any()}.
+
+
+%% Example:
+%% ingestion_stream_summary() :: #{
+%%   <<"Arn">> => string(),
+%%   <<"CreatedAt">> => non_neg_integer(),
+%%   <<"IndexName">> => string(),
+%%   <<"IngestionStreamId">> => string(),
+%%   <<"IngestionStreamName">> => string(),
+%%   <<"Status">> => list(any()),
+%%   <<"UpdatedAt">> => non_neg_integer()
+%% }
+-type ingestion_stream_summary() :: #{binary() => any()}.
 
 
 %% Example:
@@ -2415,6 +2655,38 @@
 %%   <<"NextToken">> => string()
 %% }
 -type list_domains_for_package_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_ingestion_jobs_request() :: #{
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string()
+%% }
+-type list_ingestion_jobs_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_ingestion_jobs_response() :: #{
+%%   <<"IngestionJobSummaries">> => list(ingestion_job_summary()),
+%%   <<"NextToken">> => string()
+%% }
+-type list_ingestion_jobs_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_ingestion_streams_request() :: #{
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string()
+%% }
+-type list_ingestion_streams_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_ingestion_streams_response() :: #{
+%%   <<"IngestionStreamSummaries">> => list(ingestion_stream_summary()),
+%%   <<"NextToken">> => string()
+%% }
+-type list_ingestion_streams_response() :: #{binary() => any()}.
 
 
 %% Example:
@@ -3781,6 +4053,15 @@
     disabled_operation_exception() | 
     base_exception().
 
+-type cancel_ingestion_job_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_exception() | 
+    disabled_operation_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
 -type cancel_service_software_update_errors() ::
     validation_exception() | 
     resource_not_found_exception() | 
@@ -3818,6 +4099,30 @@
     internal_exception() | 
     disabled_operation_exception() | 
     dependency_failure_exception() | 
+    access_denied_exception().
+
+-type create_ingestion_job_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    service_quota_exceeded_exception() | 
+    resource_not_found_exception() | 
+    limit_exceeded_exception() | 
+    internal_exception() | 
+    disabled_operation_exception() | 
+    dependency_failure_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type create_ingestion_stream_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    service_quota_exceeded_exception() | 
+    resource_not_found_exception() | 
+    limit_exceeded_exception() | 
+    internal_exception() | 
+    disabled_operation_exception() | 
+    dependency_failure_exception() | 
+    conflict_exception() | 
     access_denied_exception().
 
 -type create_outbound_connection_errors() ::
@@ -3884,6 +4189,15 @@
     internal_exception() | 
     disabled_operation_exception() | 
     dependency_failure_exception() | 
+    access_denied_exception().
+
+-type delete_ingestion_stream_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_exception() | 
+    disabled_operation_exception() | 
+    conflict_exception() | 
     access_denied_exception().
 
 -type delete_outbound_connection_errors() ::
@@ -4114,6 +4428,22 @@
     dependency_failure_exception() | 
     access_denied_exception().
 
+-type get_ingestion_job_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_exception() | 
+    disabled_operation_exception() | 
+    access_denied_exception().
+
+-type get_ingestion_stream_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_exception() | 
+    disabled_operation_exception() | 
+    access_denied_exception().
+
 -type get_migration_errors() ::
     validation_exception() | 
     resource_not_found_exception() | 
@@ -4196,6 +4526,22 @@
     resource_not_found_exception() | 
     internal_exception() | 
     base_exception() | 
+    access_denied_exception().
+
+-type list_ingestion_jobs_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_exception() | 
+    disabled_operation_exception() | 
+    access_denied_exception().
+
+-type list_ingestion_streams_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_exception() | 
+    disabled_operation_exception() | 
     access_denied_exception().
 
 -type list_insights_errors() ::
@@ -4822,6 +5168,43 @@ cancel_domain_config_change(Client, DomainName, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
+%% @doc Cancels an in-progress ingestion job.
+%%
+%% Documents that were already indexed before the
+%% cancellation remain in the index.
+-spec cancel_ingestion_job(aws_client:aws_client(), binary() | list(), binary() | list(), cancel_ingestion_job_request()) ->
+    {ok, cancel_ingestion_job_response(), tuple()} |
+    {error, any()} |
+    {error, cancel_ingestion_job_errors(), tuple()}.
+cancel_ingestion_job(Client, DomainName, IngestionJobId, Input) ->
+    cancel_ingestion_job(Client, DomainName, IngestionJobId, Input, []).
+
+-spec cancel_ingestion_job(aws_client:aws_client(), binary() | list(), binary() | list(), cancel_ingestion_job_request(), proplists:proplist()) ->
+    {ok, cancel_ingestion_job_response(), tuple()} |
+    {error, any()} |
+    {error, cancel_ingestion_job_errors(), tuple()}.
+cancel_ingestion_job(Client, DomainName, IngestionJobId, Input0, Options0) ->
+    Method = post,
+    Path = ["/2021-01-01/opensearch/domain/", aws_util:encode_uri(DomainName), "/ingestionJob/", aws_util:encode_uri(IngestionJobId), "/cancel"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
 %% @doc Cancels a scheduled service software update for an Amazon OpenSearch
 %% Service domain.
 %%
@@ -5009,6 +5392,90 @@ create_index(Client, DomainName, Input) ->
 create_index(Client, DomainName, Input0, Options0) ->
     Method = post,
     Path = ["/2021-01-01/opensearch/domain/", aws_util:encode_uri(DomainName), "/index"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Creates an ingestion job that performs a one-time bulk ingestion of
+%% data from an
+%% Amazon S3 bucket into an index in an OpenSearch Service domain.
+%%
+%% An ingestion job scans
+%% the source bucket, indexes the documents it finds, and then completes. To
+%% continuously
+%% ingest new data as it arrives, use `CreateIngestionStream' instead.
+-spec create_ingestion_job(aws_client:aws_client(), binary() | list(), create_ingestion_job_request()) ->
+    {ok, create_ingestion_job_response(), tuple()} |
+    {error, any()} |
+    {error, create_ingestion_job_errors(), tuple()}.
+create_ingestion_job(Client, DomainName, Input) ->
+    create_ingestion_job(Client, DomainName, Input, []).
+
+-spec create_ingestion_job(aws_client:aws_client(), binary() | list(), create_ingestion_job_request(), proplists:proplist()) ->
+    {ok, create_ingestion_job_response(), tuple()} |
+    {error, any()} |
+    {error, create_ingestion_job_errors(), tuple()}.
+create_ingestion_job(Client, DomainName, Input0, Options0) ->
+    Method = post,
+    Path = ["/2021-01-01/opensearch/domain/", aws_util:encode_uri(DomainName), "/ingestionJob"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Creates an ingestion stream that continuously ingests data from
+%% Amazon S3 buckets
+%% into an index in an OpenSearch Service domain.
+%%
+%% An ingestion stream processes Amazon S3
+%% event notifications delivered to an Amazon SQS queue and ingests new
+%% objects as they
+%% arrive. The stream continues to ingest data until you delete it. To
+%% perform a one-time
+%% bulk ingestion instead, use `CreateIngestionJob'.
+-spec create_ingestion_stream(aws_client:aws_client(), binary() | list(), create_ingestion_stream_request()) ->
+    {ok, create_ingestion_stream_response(), tuple()} |
+    {error, any()} |
+    {error, create_ingestion_stream_errors(), tuple()}.
+create_ingestion_stream(Client, DomainName, Input) ->
+    create_ingestion_stream(Client, DomainName, Input, []).
+
+-spec create_ingestion_stream(aws_client:aws_client(), binary() | list(), create_ingestion_stream_request(), proplists:proplist()) ->
+    {ok, create_ingestion_stream_response(), tuple()} |
+    {error, any()} |
+    {error, create_ingestion_stream_errors(), tuple()}.
+create_ingestion_stream(Client, DomainName, Input0, Options0) ->
+    Method = post,
+    Path = ["/2021-01-01/opensearch/domain/", aws_util:encode_uri(DomainName), "/ingestionStream"],
     SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
@@ -5343,6 +5810,43 @@ delete_index(Client, DomainName, IndexName, Input) ->
 delete_index(Client, DomainName, IndexName, Input0, Options0) ->
     Method = delete,
     Path = ["/2021-01-01/opensearch/domain/", aws_util:encode_uri(DomainName), "/index/", aws_util:encode_uri(IndexName), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Deletes an ingestion stream.
+%%
+%% Documents that were already indexed by the stream remain
+%% in the index.
+-spec delete_ingestion_stream(aws_client:aws_client(), binary() | list(), binary() | list(), delete_ingestion_stream_request()) ->
+    {ok, delete_ingestion_stream_response(), tuple()} |
+    {error, any()} |
+    {error, delete_ingestion_stream_errors(), tuple()}.
+delete_ingestion_stream(Client, DomainName, IngestionStreamId, Input) ->
+    delete_ingestion_stream(Client, DomainName, IngestionStreamId, Input, []).
+
+-spec delete_ingestion_stream(aws_client:aws_client(), binary() | list(), binary() | list(), delete_ingestion_stream_request(), proplists:proplist()) ->
+    {ok, delete_ingestion_stream_response(), tuple()} |
+    {error, any()} |
+    {error, delete_ingestion_stream_errors(), tuple()}.
+delete_ingestion_stream(Client, DomainName, IngestionStreamId, Input0, Options0) ->
+    Method = delete,
+    Path = ["/2021-01-01/opensearch/domain/", aws_util:encode_uri(DomainName), "/ingestionStream/", aws_util:encode_uri(IngestionStreamId), ""],
     SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
@@ -6745,6 +7249,84 @@ get_index(Client, DomainName, IndexName, QueryMap, HeadersMap, Options0)
 
     request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
 
+%% @doc Returns information about an ingestion job, including its
+%% configuration, status, and
+%% processing state.
+-spec get_ingestion_job(aws_client:aws_client(), binary() | list(), binary() | list()) ->
+    {ok, get_ingestion_job_response(), tuple()} |
+    {error, any()} |
+    {error, get_ingestion_job_errors(), tuple()}.
+get_ingestion_job(Client, DomainName, IngestionJobId)
+  when is_map(Client) ->
+    get_ingestion_job(Client, DomainName, IngestionJobId, #{}, #{}).
+
+-spec get_ingestion_job(aws_client:aws_client(), binary() | list(), binary() | list(), map(), map()) ->
+    {ok, get_ingestion_job_response(), tuple()} |
+    {error, any()} |
+    {error, get_ingestion_job_errors(), tuple()}.
+get_ingestion_job(Client, DomainName, IngestionJobId, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    get_ingestion_job(Client, DomainName, IngestionJobId, QueryMap, HeadersMap, []).
+
+-spec get_ingestion_job(aws_client:aws_client(), binary() | list(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, get_ingestion_job_response(), tuple()} |
+    {error, any()} |
+    {error, get_ingestion_job_errors(), tuple()}.
+get_ingestion_job(Client, DomainName, IngestionJobId, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/2021-01-01/opensearch/domain/", aws_util:encode_uri(DomainName), "/ingestionJob/", aws_util:encode_uri(IngestionJobId), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query_ = [],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Returns information about an ingestion stream, including its
+%% configuration, status,
+%% and processing state.
+-spec get_ingestion_stream(aws_client:aws_client(), binary() | list(), binary() | list()) ->
+    {ok, get_ingestion_stream_response(), tuple()} |
+    {error, any()} |
+    {error, get_ingestion_stream_errors(), tuple()}.
+get_ingestion_stream(Client, DomainName, IngestionStreamId)
+  when is_map(Client) ->
+    get_ingestion_stream(Client, DomainName, IngestionStreamId, #{}, #{}).
+
+-spec get_ingestion_stream(aws_client:aws_client(), binary() | list(), binary() | list(), map(), map()) ->
+    {ok, get_ingestion_stream_response(), tuple()} |
+    {error, any()} |
+    {error, get_ingestion_stream_errors(), tuple()}.
+get_ingestion_stream(Client, DomainName, IngestionStreamId, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    get_ingestion_stream(Client, DomainName, IngestionStreamId, QueryMap, HeadersMap, []).
+
+-spec get_ingestion_stream(aws_client:aws_client(), binary() | list(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, get_ingestion_stream_response(), tuple()} |
+    {error, any()} |
+    {error, get_ingestion_stream_errors(), tuple()}.
+get_ingestion_stream(Client, DomainName, IngestionStreamId, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/2021-01-01/opensearch/domain/", aws_util:encode_uri(DomainName), "/ingestionStream/", aws_util:encode_uri(IngestionStreamId), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query_ = [],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
 %% @doc Retrieves the current status and progress of a migration job,
 %% including the number of exported and imported objects and error details if
 %% the migration failed.
@@ -7237,6 +7819,90 @@ list_domains_for_package(Client, PackageID, QueryMap, HeadersMap)
 list_domains_for_package(Client, PackageID, QueryMap, HeadersMap, Options0)
   when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
     Path = ["/2021-01-01/packages/", aws_util:encode_uri(PackageID), "/domains"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query0_ =
+      [
+        {<<"maxResults">>, maps:get(<<"maxResults">>, QueryMap, undefined)},
+        {<<"nextToken">>, maps:get(<<"nextToken">>, QueryMap, undefined)}
+      ],
+    Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Returns a list of ingestion jobs in a domain.
+-spec list_ingestion_jobs(aws_client:aws_client(), binary() | list()) ->
+    {ok, list_ingestion_jobs_response(), tuple()} |
+    {error, any()} |
+    {error, list_ingestion_jobs_errors(), tuple()}.
+list_ingestion_jobs(Client, DomainName)
+  when is_map(Client) ->
+    list_ingestion_jobs(Client, DomainName, #{}, #{}).
+
+-spec list_ingestion_jobs(aws_client:aws_client(), binary() | list(), map(), map()) ->
+    {ok, list_ingestion_jobs_response(), tuple()} |
+    {error, any()} |
+    {error, list_ingestion_jobs_errors(), tuple()}.
+list_ingestion_jobs(Client, DomainName, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    list_ingestion_jobs(Client, DomainName, QueryMap, HeadersMap, []).
+
+-spec list_ingestion_jobs(aws_client:aws_client(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, list_ingestion_jobs_response(), tuple()} |
+    {error, any()} |
+    {error, list_ingestion_jobs_errors(), tuple()}.
+list_ingestion_jobs(Client, DomainName, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/2021-01-01/opensearch/domain/", aws_util:encode_uri(DomainName), "/ingestionJobs"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query0_ =
+      [
+        {<<"maxResults">>, maps:get(<<"maxResults">>, QueryMap, undefined)},
+        {<<"nextToken">>, maps:get(<<"nextToken">>, QueryMap, undefined)}
+      ],
+    Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Returns a list of ingestion streams in a domain.
+-spec list_ingestion_streams(aws_client:aws_client(), binary() | list()) ->
+    {ok, list_ingestion_streams_response(), tuple()} |
+    {error, any()} |
+    {error, list_ingestion_streams_errors(), tuple()}.
+list_ingestion_streams(Client, DomainName)
+  when is_map(Client) ->
+    list_ingestion_streams(Client, DomainName, #{}, #{}).
+
+-spec list_ingestion_streams(aws_client:aws_client(), binary() | list(), map(), map()) ->
+    {ok, list_ingestion_streams_response(), tuple()} |
+    {error, any()} |
+    {error, list_ingestion_streams_errors(), tuple()}.
+list_ingestion_streams(Client, DomainName, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    list_ingestion_streams(Client, DomainName, QueryMap, HeadersMap, []).
+
+-spec list_ingestion_streams(aws_client:aws_client(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, list_ingestion_streams_response(), tuple()} |
+    {error, any()} |
+    {error, list_ingestion_streams_errors(), tuple()}.
+list_ingestion_streams(Client, DomainName, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/2021-01-01/opensearch/domain/", aws_util:encode_uri(DomainName), "/ingestionStreams"],
     SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),

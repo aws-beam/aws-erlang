@@ -2546,6 +2546,7 @@
 %% Example:
 %% run_log_location() :: #{
 %%   <<"engineLogStream">> => string(),
+%%   <<"manifestLogStream">> => string(),
 %%   <<"runLogStream">> => string()
 %% }
 -type run_log_location() :: #{binary() => any()}.
