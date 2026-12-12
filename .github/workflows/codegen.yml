@@ -97,6 +97,9 @@ jobs:
         run: |
           rebar3 eunit
 
+      - name: Produce Documentation
+        run: rebar3 ex_doc
+
       - name: Update latest tag file
         run: |
           echo "${LATEST_AWS_SDK_GO_TAG}" > .latest-tag-aws-sdk-go
