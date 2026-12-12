@@ -1841,7 +1841,7 @@ list_tags(Client, ResourceArn, QueryMap, HeadersMap, Options0)
 
 %% @doc Configures per-appliance daily auto-upgrade settings.
 %%
-%% When `EnableAutoUpgrade` is true, `StartHourUtc` and `EndHourUtc` are
+%% When `EnableAutoUpgrade' is true, `StartHourUtc' and `EndHourUtc' are
 %% required and define
 %% the daily UTC window during which the appliance may be upgraded
 %% automatically.
@@ -2158,7 +2158,7 @@ update_resource_target(Client, Arn, Input0, Options0) ->
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
 %% @doc Verifies the specified nodes, which must have a status of
-%% `PENDING_VERIFICATION`, so that they can be
+%% `PENDING_VERIFICATION', so that they can be
 %% added to the appliance.
 %%
 %% Returns the updated management status of each node.
@@ -2222,7 +2222,7 @@ do_request(Client, Method, Path, Query, Headers0, Input, Options, SuccessStatusC
     {URL1, Host} = aws_util:apply_endpoint_url_override(URL0, DefaultHost, PathBin, <<"AWS_ENDPOINT_URL_BACKUP_EXTERNAL">>),
     URL = aws_request:add_query(URL1, Query),
     AdditionalHeaders1 = [ {<<"Host">>, Host}
-                         , {<<"Content-Type">>, <<"application/x-amz-json-1.1">>}
+                         , {<<"Content-Type">>, <<"application/json">>}
                          ],
     Payload =
       case proplists:get_value(send_body_as_binary, Options) of

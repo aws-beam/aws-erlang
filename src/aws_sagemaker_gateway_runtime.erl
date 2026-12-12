@@ -9,14 +9,14 @@
 %% an inference gateway that serves the model named in the request.
 %%
 %% The request body is an OpenAI-compatible JSON object, sent with
-%% `Content-Type: application/json`, and the model is selected by the `model`
+%% `Content-Type: application/json`, and the model is selected by the `model'
 %% key in that body. The content of the body is passed to the model server
-%% unchanged, except for the `stream` flag, which each operation sets.
+%% unchanged, except for the `stream' flag, which each operation sets.
 %%
-%% Requests are signed with Signature Version 4 under the `sagemaker` signing
-%% name. IAM actions are in the `sagemaker` namespace, for example
-%% `sagemaker:InvokeGlobalInferenceGateway`. The default regional endpoint is
-%% `gateway-runtime.sagemaker.{region}.amazonaws.com`.
+%% Requests are signed with Signature Version 4 under the `sagemaker' signing
+%% name. IAM actions are in the `sagemaker' namespace, for example
+%% `sagemaker:InvokeGlobalInferenceGateway'. The default regional endpoint is
+%% `gateway-runtime.sagemaker.{region}.amazonaws.com'.
 -module(aws_sagemaker_gateway_runtime).
 
 -export([invoke_global_inference_gateway/3,
@@ -174,9 +174,9 @@
 %%
 %% Returns the full OpenAI completion body.
 %%
-%% Errors carry their origin in the `Message` prefix. Every typed error's
+%% Errors carry their origin in the `Message' prefix. Every typed error's
 %% text
-%% is in the `Message` member (JSON key `Message`), and starts with one of
+%% is in the `Message' member (JSON key `Message'), and starts with one of
 %% these
 %% prefixes:
 %%
@@ -201,8 +201,8 @@
 %% * `inference gateway (): ` -- the same, when the inference
 %% gateway reports which of its components produced the error, for example
 %% `inference gateway (model server): 502 `. The component is one of:
-%% * `config` -- the inference gateway's configuration and proxy layer.
-%% * `scheduler` -- the inference gateway's request scheduler.
+%% * `config' -- the inference gateway's configuration and proxy layer.
+%% * `scheduler' -- the inference gateway's request scheduler.
 %% * `model selector` -- the inference gateway's model selector.
 %% * `model server` -- the model server.
 %%
@@ -213,7 +213,7 @@
 %% * 401 and 403 -- AccessDeniedException (403).
 %% * 404 -- ResourceNotFoundException.
 %% * 408 -- GatewayTimeoutException (504).
-%% * 429 -- ThrottlingException, with the `Retry-After` header.
+%% * 429 -- ThrottlingException, with the `Retry-After' header.
 %% * 502, and 500, 503 or any other 5xx not listed here --
 %% BadGatewayException
 %% (502). A 500 or 503 from the inference gateway comes after the request was
@@ -277,9 +277,9 @@ invoke_global_inference_gateway(Client, GatewayId, Input0, Options0) ->
 %% event and then ends. ModelStreamError is reserved and is not currently
 %% sent.
 %%
-%% Errors carry their origin in the `Message` prefix. Every typed error's
+%% Errors carry their origin in the `Message' prefix. Every typed error's
 %% text
-%% is in the `Message` member (JSON key `Message`), and starts with one of
+%% is in the `Message' member (JSON key `Message'), and starts with one of
 %% these
 %% prefixes:
 %%
@@ -300,12 +300,12 @@ invoke_global_inference_gateway(Client, GatewayId, Input0, Options0) ->
 %% * `inference gateway (): ` -- the same, when the inference
 %% gateway reports which of its components produced the error, for example
 %% `inference gateway (model server): 502 `. The component is one of:
-%% * `config` -- the inference gateway's configuration and proxy layer.
-%% * `scheduler` -- the inference gateway's request scheduler.
+%% * `config' -- the inference gateway's configuration and proxy layer.
+%% * `scheduler' -- the inference gateway's request scheduler.
 %% * `model selector` -- the inference gateway's model selector.
 %% * `model server` -- the model server.
 %%
-%% An InternalStreamFailure event's `Message` uses the same prefixes,
+%% An InternalStreamFailure event's `Message' uses the same prefixes,
 %% with the
 %% same text the buffered operation uses for the same failure. Its
 %% `inference gateway: ` message carries no status:
@@ -319,7 +319,7 @@ invoke_global_inference_gateway(Client, GatewayId, Input0, Options0) ->
 %% * 401 and 403 -- AccessDeniedException (403).
 %% * 404 -- ResourceNotFoundException.
 %% * 408 -- GatewayTimeoutException (504).
-%% * 429 -- ThrottlingException, with the `Retry-After` header.
+%% * 429 -- ThrottlingException, with the `Retry-After' header.
 %% * 502, and 500, 503 or any other 5xx not listed here --
 %% BadGatewayException
 %% (502). A 500 or 503 from the inference gateway comes after the request was
@@ -394,7 +394,7 @@ do_request(Client, Method, Path, Query, Headers0, Input, Options, SuccessStatusC
     {URL1, Host} = aws_util:apply_endpoint_url_override(URL0, DefaultHost, PathBin, <<"AWS_ENDPOINT_URL_SAGEMAKER_GATEWAY_RUNTIME">>),
     URL = aws_request:add_query(URL1, Query),
     AdditionalHeaders1 = [ {<<"Host">>, Host}
-                         , {<<"Content-Type">>, <<"application/x-amz-json-1.1">>}
+                         , {<<"Content-Type">>, <<"application/json">>}
                          ],
     Payload =
       case proplists:get_value(send_body_as_binary, Options) of

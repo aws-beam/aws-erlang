@@ -1525,7 +1525,7 @@
 %% @doc Associate one or more Managed APIs with a product.
 %%
 %% Best-effort — IDs that fail are returned in
-%% {@link AssociateManagedApisResponse#failedItems}; IDs that succeed are
+%% {See `AssociateManagedApisResponse -> failedItems'}; IDs that succeed are
 %% omitted. Associating an
 %% already-associated Managed API is a no-op (not reported as failure).
 -spec associate_managed_apis(aws_client:aws_client(), binary() | list(), associate_managed_apis_request()) ->
@@ -1708,7 +1708,7 @@ create_product(Client, Input0, Options0) ->
 
 %% @doc Creates an API page that documents a Managed API in a product.
 %%
-%% The page content is generated asynchronously. Use `status` to track it.
+%% The page content is generated asynchronously. Use `status' to track it.
 -spec create_product_api_page(aws_client:aws_client(), binary() | list(), create_product_api_page_request()) ->
     {ok, create_product_api_page_response(), tuple()} |
     {error, any()} |
@@ -2059,7 +2059,7 @@ delete_product_sharing_policy(Client, ProductId, Input0, Options0) ->
 %% @doc Disassociate one or more Managed APIs from a product.
 %%
 %% Best-effort — IDs that fail are returned
-%% in {@link DisassociateManagedApisResponse#failedItems}; IDs that succeed
+%% in {See `DisassociateManagedApisResponse -> failedItems'}; IDs that succeed
 %% are omitted.
 %% Disassociating an unmapped Managed API is a no-op (not reported as
 %% failure).
@@ -2296,7 +2296,7 @@ get_portal(Client, PortalId, QueryMap, HeadersMap, Options0)
 %% @doc Returns a product.
 %%
 %% To read a product shared with you by another account, supply
-%% `resourceOwnerAccountId`.
+%% `resourceOwnerAccountId'.
 -spec get_product(aws_client:aws_client(), binary() | list()) ->
     {ok, get_product_response(), tuple()} |
     {error, any()} |
@@ -3141,7 +3141,7 @@ update_portal(Client, PortalId, Input0, Options0) ->
 
 %% @doc Publishes or disables a portal.
 %%
-%% The change runs asynchronously. Use GetPortal to track `publishStatus`.
+%% The change runs asynchronously. Use GetPortal to track `publishStatus'.
 -spec update_portal_publish_status(aws_client:aws_client(), binary() | list(), update_portal_publish_status_request()) ->
     {ok, undefined, tuple()} |
     {error, any()} |
@@ -3310,7 +3310,7 @@ do_request(Client, Method, Path, Query, Headers0, Input, Options, SuccessStatusC
     {URL1, Host} = aws_util:apply_endpoint_url_override(URL0, DefaultHost, PathBin, <<"AWS_ENDPOINT_URL_APIPORTAL">>),
     URL = aws_request:add_query(URL1, Query),
     AdditionalHeaders1 = [ {<<"Host">>, Host}
-                         , {<<"Content-Type">>, <<"application/x-amz-json-1.1">>}
+                         , {<<"Content-Type">>, <<"application/json">>}
                          ],
     Payload =
       case proplists:get_value(send_body_as_binary, Options) of

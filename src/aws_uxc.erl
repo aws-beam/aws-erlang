@@ -147,8 +147,8 @@
 %% color, visible services, and visible Regions.
 %%
 %% Settings that you have not configured return their default values: visible
-%% Regions and visible services return `null`, and account color returns
-%% `none`.
+%% Regions and visible services return `null', and account color returns
+%% `none'.
 %%
 %% The `visibleServices' and `visibleRegions' settings control only
 %% the appearance of services and Regions in the Amazon Web Services
@@ -317,7 +317,7 @@ do_request(Client, Method, Path, Query, Headers0, Input, Options, SuccessStatusC
     {URL1, Host} = aws_util:apply_endpoint_url_override(URL0, DefaultHost, PathBin, <<"AWS_ENDPOINT_URL_UXC">>),
     URL = aws_request:add_query(URL1, Query),
     AdditionalHeaders1 = [ {<<"Host">>, Host}
-                         , {<<"Content-Type">>, <<"application/x-amz-json-1.1">>}
+                         , {<<"Content-Type">>, <<"application/json">>}
                          ],
     Payload =
       case proplists:get_value(send_body_as_binary, Options) of

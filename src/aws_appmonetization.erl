@@ -2598,9 +2598,9 @@ create_subscription_checkout_session(Client, AppId, UserId, Input0, Options0) ->
 %%
 %% If the app's published offering still has plans or metrics, the
 %% request fails
-%% with a `ConflictException`. Deleting an app that no longer exists returns
+%% with a `ConflictException'. Deleting an app that no longer exists returns
 %% a
-%% `ResourceNotFoundException`.
+%% `ResourceNotFoundException'.
 -spec delete_app(aws_client:aws_client(), binary() | list(), delete_app_request()) ->
     {ok, delete_app_response(), tuple()} |
     {error, any()} |
@@ -3782,10 +3782,10 @@ put_aws_service_event(Client, AppId, Input0, Options0) ->
 %% current time. You don't
 %% specify a period.
 %%
-%% Each charge has a `chargeId` that you choose. If you submit a `chargeId`
+%% Each charge has a `chargeId' that you choose. If you submit a `chargeId'
 %% again in the same
 %% billing period, the existing charge is replaced instead of added again. A
-%% `chargeId` belongs to
+%% `chargeId' belongs to
 %% the first billing period that accepts it, so use a value that is unique
 %% for this user across all
 %% billing periods, such as a UUID or your own invoice line ID.
@@ -3794,16 +3794,16 @@ put_aws_service_event(Client, AppId, Input0, Options0) ->
 %% or none is. A
 %% successful response means that every charge was accepted.
 %%
-%% If you submit a `chargeId` after its billing period has ended, the request
+%% If you submit a `chargeId' after its billing period has ended, the request
 %% fails with a
-%% `ConflictException`. The charge is already recorded. Don't submit it
+%% `ConflictException'. The charge is already recorded. Don't submit it
 %% again under a new
-%% `chargeId`, because that bills it twice.
+%% `chargeId', because that bills it twice.
 %%
-%% A billing period holds at most 100 `chargeId` values for each user. If a
+%% A billing period holds at most 100 `chargeId' values for each user. If a
 %% request would exceed
-%% 100, it fails with a `ServiceQuotaExceededException`. Submitting a
-%% `chargeId` that is already in
+%% 100, it fails with a `ServiceQuotaExceededException'. Submitting a
+%% `chargeId' that is already in
 %% the period doesn't count toward the limit.
 -spec put_custom_charges(aws_client:aws_client(), binary() | list(), binary() | list(), put_custom_charges_request()) ->
     {ok, put_custom_charges_response(), tuple()} |
@@ -4207,7 +4207,7 @@ do_request(Client, Method, Path, Query, Headers0, Input, Options, SuccessStatusC
     {URL1, Host} = aws_util:apply_endpoint_url_override(URL0, DefaultHost, PathBin, <<"AWS_ENDPOINT_URL_APPMONETIZATION">>),
     URL = aws_request:add_query(URL1, Query),
     AdditionalHeaders1 = [ {<<"Host">>, Host}
-                         , {<<"Content-Type">>, <<"application/x-amz-json-1.1">>}
+                         , {<<"Content-Type">>, <<"application/json">>}
                          ],
     Payload =
       case proplists:get_value(send_body_as_binary, Options) of
