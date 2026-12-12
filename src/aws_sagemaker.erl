@@ -17819,17 +17819,17 @@ add_candidate(Client, Input, Options)
 %% @doc Adds an in-cluster inference gateway to a global inference gateway.
 %%
 %% This operation is
-%% asynchronous: the in-cluster inference gateway starts in the `ADDING`
+%% asynchronous: the in-cluster inference gateway starts in the `ADDING'
 %% status. To check its status,
-%% call `ListInferenceGateways`. If the in-cluster inference gateway is
+%% call `ListInferenceGateways'. If the in-cluster inference gateway is
 %% already in the global
 %% inference gateway, the operation succeeds and returns its current status.
 %%
 %% An in-cluster inference gateway can belong to only one global inference
 %% gateway. If it already
 %% belongs to another global inference gateway, the operation fails with
-%% `ResourceInUse`. The
-%% operation fails with `ConflictException` while another operation is in
+%% `ResourceInUse'. The
+%% operation fails with `ConflictException' while another operation is in
 %% progress on the global
 %% inference gateway, or if the global inference gateway failed to create.
 -spec add_inference_gateway(aws_client:aws_client(), add_inference_gateway_request()) ->
@@ -19021,11 +19021,11 @@ create_flow_definition(Client, Input, Options)
 %% @doc Creates a global inference gateway.
 %%
 %% This operation is asynchronous: the global inference gateway
-%% starts in the `CREATING` status. To check its status, call
-%% `DescribeGlobalInferenceGateway` until
-%% the status is `ACTIVE` or `FAILED`. The operation fails with
-%% `ResourceInUse` if the name is already
-%% in use, or if one of the in-cluster inference gateways in `Gateways`
+%% starts in the `CREATING' status. To check its status, call
+%% `DescribeGlobalInferenceGateway' until
+%% the status is `ACTIVE' or `FAILED'. The operation fails with
+%% `ResourceInUse' if the name is already
+%% in use, or if one of the in-cluster inference gateways in `Gateways'
 %% already belongs to another
 %% global inference gateway.
 -spec create_global_inference_gateway(aws_client:aws_client(), create_global_inference_gateway_request()) ->
@@ -24653,7 +24653,7 @@ list_inference_experiments(Client, Input, Options)
 %%
 %% Each summary includes the status of the in-cluster inference gateway and,
 %% if the status is
-%% `FAILED`, the reason for the failure. `DescribeGlobalInferenceGateway`
+%% `FAILED', the reason for the failure. `DescribeGlobalInferenceGateway'
 %% doesn't return the in-cluster
 %% inference gateways; use this operation to list them.
 -spec list_inference_gateways(aws_client:aws_client(), list_inference_gateways_request()) ->
@@ -25792,17 +25792,17 @@ register_devices(Client, Input, Options)
 %% gateway.
 %%
 %% This operation is
-%% asynchronous: the in-cluster inference gateway moves to the `REMOVING`
+%% asynchronous: the in-cluster inference gateway moves to the `REMOVING'
 %% status, and then no longer
-%% appears in `ListInferenceGateways`. If the in-cluster inference gateway
+%% appears in `ListInferenceGateways'. If the in-cluster inference gateway
 %% isn't in the global
 %% inference gateway, the operation succeeds and returns no status. The
 %% operation returns
-%% `ResourceNotFound` only if the global inference gateway doesn't exist.
+%% `ResourceNotFound' only if the global inference gateway doesn't exist.
 %%
-%% The operation fails with `ConflictException` while another operation is in
+%% The operation fails with `ConflictException' while another operation is in
 %% progress on the global
-%% inference gateway. It fails with `ValidationException` if the in-cluster
+%% inference gateway. It fails with `ValidationException' if the in-cluster
 %% inference gateway is the
 %% last one, because a global inference gateway must have at least one.
 -spec remove_inference_gateway(aws_client:aws_client(), remove_inference_gateway_request()) ->
@@ -26928,11 +26928,11 @@ update_feature_metadata(Client, Input, Options)
 %% @doc Updates the routing configuration of a global inference gateway.
 %%
 %% To add or remove in-cluster
-%% inference gateways, use `AddInferenceGateway` and
-%% `RemoveInferenceGateway`. This operation is
-%% asynchronous: the global inference gateway moves to the `UPDATING` status.
+%% inference gateways, use `AddInferenceGateway' and
+%% `RemoveInferenceGateway'. This operation is
+%% asynchronous: the global inference gateway moves to the `UPDATING' status.
 %% The operation fails with
-%% `ConflictException` while another operation is in progress on the global
+%% `ConflictException' while another operation is in progress on the global
 %% inference gateway.
 -spec update_global_inference_gateway(aws_client:aws_client(), update_global_inference_gateway_request()) ->
     {ok, update_global_inference_gateway_response(), tuple()} |

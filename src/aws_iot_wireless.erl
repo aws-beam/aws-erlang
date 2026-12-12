@@ -8300,7 +8300,7 @@ do_request(Client, Method, Path, Query, Headers0, Input, Options, SuccessStatusC
     {URL1, Host} = aws_util:apply_endpoint_url_override(URL0, DefaultHost, PathBin, <<"AWS_ENDPOINT_URL_IOT_WIRELESS">>),
     URL = aws_request:add_query(URL1, Query),
     AdditionalHeaders1 = [ {<<"Host">>, Host}
-                         , {<<"Content-Type">>, <<"application/x-amz-json-1.1">>}
+                         , {<<"Content-Type">>, <<"application/json">>}
                          ],
     Payload =
       case proplists:get_value(send_body_as_binary, Options) of
