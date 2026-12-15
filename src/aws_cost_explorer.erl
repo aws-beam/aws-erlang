@@ -3034,7 +3034,9 @@ list_commitment_purchase_analyses(Client, Input, Options)
     request(Client, <<"ListCommitmentPurchaseAnalyses">>, Input, Options).
 
 %% @doc
-%% Retrieves a list of your historical cost allocation tag backfill requests.
+%% Retrieves a list of your historical cost allocation tag backfill requests,
+%% starting with the
+%% most recent request.
 -spec list_cost_allocation_tag_backfill_history(aws_client:aws_client(), list_cost_allocation_tag_backfill_history_request()) ->
     {ok, list_cost_allocation_tag_backfill_history_response(), tuple()} |
     {error, any()} |
@@ -3051,10 +3053,10 @@ list_cost_allocation_tag_backfill_history(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"ListCostAllocationTagBackfillHistory">>, Input, Options).
 
-%% @doc Get a list of cost allocation tags.
+%% @doc Lists cost allocation tags.
 %%
-%% All inputs in the API are optional and serve as
-%% filters. By default, all cost allocation tags are returned.
+%% All inputs in the API are optional and serve as filters. By
+%% default, the operation returns all cost allocation tags.
 -spec list_cost_allocation_tags(aws_client:aws_client(), list_cost_allocation_tags_request()) ->
     {ok, list_cost_allocation_tags_response(), tuple()} |
     {error, any()} |
@@ -3208,13 +3210,14 @@ start_commitment_purchase_analysis(Client, Input, Options)
     request(Client, <<"StartCommitmentPurchaseAnalysis">>, Input, Options).
 
 %% @doc
-%% Request a cost allocation tag backfill.
+%% Backfills the activation status (either `active' or `inactive') of
+%% all tag keys from `BackfillFrom' up to the time that you make this
+%% request, so that cost data for those months uses each tag key's
+%% current status.
 %%
-%% This will backfill the activation status (either `active' or
-%% `inactive') for all tag keys from `para:BackfillFrom' up to the
-%% time this request is made.
-%%
-%% You can request a backfill once every 24 hours.
+%% You can request a backfill once every 24 hours, and only when no other
+%% backfill is in progress. Otherwise, the request fails with a
+%% `BackfillLimitExceededException'.
 -spec start_cost_allocation_tag_backfill(aws_client:aws_client(), start_cost_allocation_tag_backfill_request()) ->
     {ok, start_cost_allocation_tag_backfill_response(), tuple()} |
     {error, any()} |
@@ -3362,9 +3365,20 @@ update_anomaly_subscription(Client, Input, Options)
 %% If the tag
 %% status that's updated is the same as the existing tag status, the
 %% request doesn't fail.
-%% Instead, it doesn't have any effect on the tag status (for example,
-%% activating the active
-%% tag).
+%% Instead, it doesn't change the tag status (for example, activating the
+%% active tag). If some
+%% tag keys in the request don't exist, the operation updates the other
+%% tag keys and returns an
+%% entry in `Errors' for each missing key.
+%%
+%% If none of the tag keys exist, the request fails with a
+%% `ValidationException'. Check that the tag keys exist, then try again.
+%% If the update would take your account over its quota of
+%% active cost allocation tag keys, the request fails with a
+%% `ValidationException'.
+%% In that case, the request doesn't change the status of any tag key.
+%% You can't include the
+%% same tag key more than once in a request.
 -spec update_cost_allocation_tags_status(aws_client:aws_client(), update_cost_allocation_tags_status_request()) ->
     {ok, update_cost_allocation_tags_status_response(), tuple()} |
     {error, any()} |
@@ -3383,10 +3397,12 @@ update_cost_allocation_tags_status(Client, Input, Options)
 
 %% @doc Updates an existing cost category.
 %%
-%% Changes made to the cost category rules will be used to
-%% categorize the current month’s expenses and future expenses. This won’t
-%% change categorization
-%% for the previous months.
+%% Changes apply from `EffectiveStart', or from
+%% the first day of the current month if you don't specify it. To apply
+%% changes to earlier
+%% months, set `EffectiveStart' to the first day of a month in the
+%% previous 12
+%% months.
 -spec update_cost_category_definition(aws_client:aws_client(), update_cost_category_definition_request()) ->
     {ok, update_cost_category_definition_response(), tuple()} |
     {error, any()} |

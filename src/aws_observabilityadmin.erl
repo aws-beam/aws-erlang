@@ -1737,9 +1737,18 @@
 %% vpc_flow_log_parameters() :: #{
 %%   <<"LogFormat">> => [string()],
 %%   <<"MaxAggregationInterval">> => [integer()],
+%%   <<"TagFieldSpecifications">> => list(vpc_flow_log_tag_field_specification()),
 %%   <<"TrafficType">> => [string()]
 %% }
 -type vpc_flow_log_parameters() :: #{binary() => any()}.
+
+
+%% Example:
+%% vpc_flow_log_tag_field_specification() :: #{
+%%   <<"ResourceType">> => list(any()),
+%%   <<"TagKeys">> => list(string())
+%% }
+-type vpc_flow_log_tag_field_specification() :: #{binary() => any()}.
 
 
 %% Example:

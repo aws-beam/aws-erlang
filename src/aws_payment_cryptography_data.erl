@@ -287,7 +287,8 @@
 %% encrypt_data_output() :: #{
 %%   <<"CipherText">> => string(),
 %%   <<"KeyArn">> => string(),
-%%   <<"KeyCheckValue">> => string()
+%%   <<"KeyCheckValue">> => string(),
+%%   <<"RandomValue">> => string()
 %% }
 -type encrypt_data_output() :: #{binary() => any()}.
 
@@ -391,7 +392,8 @@
 %% generate_mac_output() :: #{
 %%   <<"KeyArn">> => string(),
 %%   <<"KeyCheckValue">> => string(),
-%%   <<"Mac">> => string()
+%%   <<"Mac">> => string(),
+%%   <<"RandomValue">> => string()
 %% }
 -type generate_mac_output() :: #{binary() => any()}.
 
@@ -484,6 +486,13 @@
 
 
 %% Example:
+%% incoming_zka_pek_derivation_attributes() :: #{
+%%   <<"RandomValue">> => string()
+%% }
+-type incoming_zka_pek_derivation_attributes() :: #{binary() => any()}.
+
+
+%% Example:
 %% internal_server_exception() :: #{
 %%   <<"Message">> => [string()]
 %% }
@@ -526,6 +535,22 @@
 
 
 %% Example:
+%% mac_algorithm_zka_generate() :: #{
+%%   <<"Algorithm">> => list(any()),
+%%   <<"RandomValue">> => string()
+%% }
+-type mac_algorithm_zka_generate() :: #{binary() => any()}.
+
+
+%% Example:
+%% mac_algorithm_zka_verify() :: #{
+%%   <<"Algorithm">> => list(any()),
+%%   <<"RandomValue">> => string()
+%% }
+-type mac_algorithm_zka_verify() :: #{binary() => any()}.
+
+
+%% Example:
 %% master_card_attributes() :: #{
 %%   <<"ApplicationCryptogram">> => string(),
 %%   <<"MajorKeyDerivationMode">> => list(any()),
@@ -540,6 +565,13 @@
 %%   <<"WrappingKeyIdentifier">> => string()
 %% }
 -type outgoing_tr31_key_block() :: #{binary() => any()}.
+
+
+%% Example:
+%% outgoing_zka_pek_derivation_attributes() :: #{
+%%   <<"RandomValue">> => string()
+%% }
+-type outgoing_zka_pek_derivation_attributes() :: #{binary() => any()}.
 
 
 %% Example:
@@ -642,7 +674,7 @@
 %% Example:
 %% translate_key_material_input() :: #{
 %%   <<"IncomingKeyMaterial">> := list(),
-%%   <<"KeyCheckValueAlgorithm">> => string(),
+%%   <<"KeyCheckValueAlgorithm">> => list(any()),
 %%   <<"OutgoingKeyMaterial">> := list()
 %% }
 -type translate_key_material_input() :: #{binary() => any()}.
@@ -663,10 +695,12 @@
 %%   <<"IncomingKeyIdentifier">> := string(),
 %%   <<"IncomingTranslationAttributes">> := list(),
 %%   <<"IncomingWrappedKey">> => wrapped_key(),
+%%   <<"IncomingZkaAttributes">> => incoming_zka_pek_derivation_attributes(),
 %%   <<"OutgoingDukptAttributes">> => dukpt_derivation_attributes(),
 %%   <<"OutgoingKeyIdentifier">> := string(),
 %%   <<"OutgoingTranslationAttributes">> := list(),
-%%   <<"OutgoingWrappedKey">> => wrapped_key()
+%%   <<"OutgoingWrappedKey">> => wrapped_key(),
+%%   <<"OutgoingZkaAttributes">> => outgoing_zka_pek_derivation_attributes()
 %% }
 -type translate_pin_data_input() :: #{binary() => any()}.
 
@@ -675,7 +709,8 @@
 %% translate_pin_data_output() :: #{
 %%   <<"KeyArn">> => string(),
 %%   <<"KeyCheckValue">> => string(),
-%%   <<"PinBlock">> => string()
+%%   <<"PinBlock">> => string(),
+%%   <<"RandomValue">> => string()
 %% }
 -type translate_pin_data_output() :: #{binary() => any()}.
 
@@ -717,7 +752,7 @@
 %% Example:
 %% verification_failed_exception() :: #{
 %%   <<"Message">> => [string()],
-%%   <<"Reason">> => string()
+%%   <<"Reason">> => list(any())
 %% }
 -type verification_failed_exception() :: #{binary() => any()}.
 
@@ -852,7 +887,7 @@
 
 %% Example:
 %% wrapped_key() :: #{
-%%   <<"KeyCheckValueAlgorithm">> => string(),
+%%   <<"KeyCheckValueAlgorithm">> => list(any()),
 %%   <<"WrappedKeyMaterial">> => list()
 %% }
 -type wrapped_key() :: #{binary() => any()}.
@@ -862,9 +897,27 @@
 %% wrapped_working_key() :: #{
 %%   <<"KeyCheckValue">> => string(),
 %%   <<"WrappedKeyMaterial">> => string(),
-%%   <<"WrappedKeyMaterialFormat">> => string()
+%%   <<"WrappedKeyMaterialFormat">> => list(any())
 %% }
 -type wrapped_working_key() :: #{binary() => any()}.
+
+
+%% Example:
+%% zka_decrypt_attributes() :: #{
+%%   <<"InitializationVector">> => string(),
+%%   <<"Mode">> => list(any()),
+%%   <<"RandomValue">> => string()
+%% }
+-type zka_decrypt_attributes() :: #{binary() => any()}.
+
+
+%% Example:
+%% zka_encrypt_attributes() :: #{
+%%   <<"InitializationVector">> => string(),
+%%   <<"Mode">> => list(any()),
+%%   <<"RandomValue">> => string()
+%% }
+-type zka_encrypt_attributes() :: #{binary() => any()}.
 
 -type decrypt_data_errors() ::
     validation_exception() | 
@@ -980,7 +1033,8 @@
 %%====================================================================
 
 %% @doc Decrypts ciphertext data to plaintext using a symmetric (TDES, AES),
-%% asymmetric (RSA), or derived (DUKPT or EMV) encryption key scheme.
+%% asymmetric (RSA), or derived (DUKPT, EMV, or DK (ZKA)) encryption key
+%% scheme.
 %%
 %% For more information, see Decrypt data:
 %% https://docs.aws.amazon.com/payment-cryptography/latest/userguide/decrypt-data.html
@@ -1014,6 +1068,11 @@
 %% decryption, Amazon Web Services Payment Cryptography supports `TDES'
 %% algorithms. For asymmetric decryption, Amazon Web Services Payment
 %% Cryptography supports `RSA'.
+%%
+%% To decrypt using DK (ZKA) session key derivation, you must already have a
+%% DK (ZKA) key in your account with `KeyUsage' set to
+%% `TR31_11_ZKA_MASTER_KEY', `KeyAlgorithm' set to `TDES_2KEY',
+%% and `KeyModesOfUse' set to `DeriveKey'.
 %%
 %% When you use TDES or TDES DUKPT, the ciphertext data length must be a
 %% multiple of 8 bytes. For AES or AES DUKPT, the ciphertext data length must
@@ -1075,7 +1134,8 @@ decrypt_data(Client, KeyIdentifier, Input0, Options0) ->
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
 %% @doc Encrypts plaintext data to ciphertext using a symmetric (TDES, AES),
-%% asymmetric (RSA), or derived (DUKPT or EMV) encryption key scheme.
+%% asymmetric (RSA), or derived (DUKPT, EMV, or DK (ZKA)) encryption key
+%% scheme.
 %%
 %% For more information, see Encrypt data:
 %% https://docs.aws.amazon.com/payment-cryptography/latest/userguide/encrypt-data.html
@@ -1122,6 +1182,11 @@ decrypt_data(Client, KeyIdentifier, Input0, Options0) ->
 %% https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateKey.html.
 %% To encrypt using EMV, you must already have an IMK (Issuer Master Key) key
 %% in your account with `KeyModesOfUse' set to `DeriveKey'.
+%%
+%% To encrypt using DK (ZKA) session key derivation, you must already have a
+%% DK (ZKA) key in your account with `KeyUsage' set to
+%% `TR31_11_ZKA_MASTER_KEY', `KeyAlgorithm' set to `TDES_2KEY',
+%% and `KeyModesOfUse' set to `DeriveKey'.
 %%
 %% For information about valid keys for this operation, see Understanding key
 %% attributes:
@@ -1413,6 +1478,11 @@ generate_card_validation_data(Client, Input0, Options0) ->
 %% MAC generation encryption key must have valid values for `KeyUsage'
 %% such as `TR31_M7_HMAC_KEY' for HMAC generation, and the key must have
 %% `KeyModesOfUse' set to `Generate'.
+%%
+%% To generate a MAC using DK (ZKA) session key derivation, you must already
+%% have a DK (ZKA) key in your account with `KeyUsage' set to
+%% `TR31_11_ZKA_MASTER_KEY', `KeyAlgorithm' set to `TDES_2KEY',
+%% and `KeyModesOfUse' set to `DeriveKey'.
 %%
 %% For information about valid keys for this operation, see Understanding key
 %% attributes:
@@ -1793,9 +1863,9 @@ translate_key_material(Client, Input0, Options0) ->
 %% encryption key transformation can be from PEK (Pin Encryption Key) to BDK
 %% (Base Derivation Key) for DUKPT or from BDK for DUKPT to PEK.
 %%
-%% Amazon Web Services Payment Cryptography also supports use of dynamic keys
-%% and ECDH (Elliptic Curve Diffie-Hellman) based key exchange for this
-%% operation.
+%% Amazon Web Services Payment Cryptography also supports use of dynamic
+%% keys, ECDH (Elliptic Curve Diffie-Hellman) based key exchange, and DK
+%% (ZKA) PAC session key derivation for this operation.
 %%
 %% Dynamic keys allow you to pass a PEK as a TR-31 WrappedKeyBlock. They can
 %% be used when key material is frequently rotated, such as during every card
@@ -1817,6 +1887,14 @@ translate_key_material(Client, Input0, Options0) ->
 %% Creating keys:
 %% https://docs.aws.amazon.com/payment-cryptography/latest/userguide/create-keys.html
 %% in the Amazon Web Services Payment Cryptography User Guide.
+%%
+%% To translate a PIN block using DK (ZKA), you must already have a DK (ZKA)
+%% key in your account with `KeyUsage' set to
+%% `TR31_11_ZKA_MASTER_KEY', `KeyAlgorithm' set to `TDES_2KEY',
+%% and `KeyModesOfUse' set to `DeriveKey'. Only one side of the
+%% translation can use a DK (ZKA) key, and the PIN block on that side must
+%% use ISO 9564 format 0. You can't use a DK (ZKA) key in a translation
+%% that specifies `IncomingAs2805Attributes'.
 %%
 %% The allowed combinations of PIN block format translations are guided by
 %% PCI. It is important to note that not all encrypted PIN block formats
@@ -2028,6 +2106,11 @@ verify_card_validation_data(Client, Input0, Options0) ->
 %% use this operation to verify a DUPKT, CMAC, HMAC or EMV MAC by setting
 %% generation attributes and algorithm to the associated values.
 %%
+%% To verify a MAC using DK (ZKA) session key derivation, you must already
+%% have a DK (ZKA) key in your account with `KeyUsage' set to
+%% `TR31_11_ZKA_MASTER_KEY', `KeyAlgorithm' set to `TDES_2KEY',
+%% and `KeyModesOfUse' set to `DeriveKey'.
+%%
 %% For information about valid keys for this operation, see Understanding key
 %% attributes:
 %% https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-validattributes.html
@@ -2083,12 +2166,10 @@ verify_mac(Client, Input0, Options0) ->
 %% https://docs.aws.amazon.com/payment-cryptography/latest/userguide/verify-pin-data.html
 %% in the Amazon Web Services Payment Cryptography User Guide.
 %%
-%% This operation verifies PIN data for user payment card. A card holder PIN
-%% data is never transmitted in clear to or from Amazon Web Services Payment
-%% Cryptography. This operation uses PIN Verification Key (PVK) for PIN or
-%% PIN Offset generation and then encrypts it using PIN Encryption Key (PEK)
-%% to create an `EncryptedPinBlock' for transmission from Amazon Web
-%% Services Payment Cryptography.
+%% A card holder PIN data is never transmitted in clear to or from Amazon Web
+%% Services Payment Cryptography. This operation uses a PIN Verification Key
+%% (PVK) for PIN or PIN Offset verification and a PIN Encryption Key (PEK) to
+%% decrypt the incoming `EncryptedPinBlock'.
 %%
 %% For information about valid keys for this operation, see Understanding key
 %% attributes:

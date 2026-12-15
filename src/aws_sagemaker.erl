@@ -4371,6 +4371,7 @@
 %%   <<"CheckpointConfig">> => checkpoint_config(),
 %%   <<"DebugHookConfig">> => debug_hook_config(),
 %%   <<"DebugRuleConfigurations">> => list(debug_rule_configuration()),
+%%   <<"DetailedObservabilityConfig">> => detailed_observability_config(),
 %%   <<"EnableInterContainerTrafficEncryption">> => boolean(),
 %%   <<"EnableManagedSpotTraining">> => boolean(),
 %%   <<"EnableNetworkIsolation">> => boolean(),
@@ -4677,6 +4678,12 @@
 %%   <<"DatasetArn">> => string()
 %% }
 -type dataset_source() :: #{binary() => any()}.
+
+%% Example:
+%% dcgm_metrics() :: #{
+%%   <<"MetricLevel">> => list(any())
+%% }
+-type dcgm_metrics() :: #{binary() => any()}.
 
 %% Example:
 %% debug_hook_config() :: #{
@@ -7176,6 +7183,7 @@
 %%   <<"DebugHookConfig">> => debug_hook_config(),
 %%   <<"DebugRuleConfigurations">> => list(debug_rule_configuration()),
 %%   <<"DebugRuleEvaluationStatuses">> => list(debug_rule_evaluation_status()),
+%%   <<"DetailedObservabilityConfig">> => detailed_observability_config(),
 %%   <<"EnableInterContainerTrafficEncryption">> => boolean(),
 %%   <<"EnableManagedSpotTraining">> => boolean(),
 %%   <<"EnableNetworkIsolation">> => boolean(),
@@ -7440,6 +7448,15 @@
 %%   <<"VolumeId">> => string()
 %% }
 -type detach_cluster_node_volume_response() :: #{binary() => any()}.
+
+%% Example:
+%% detailed_observability_config() :: #{
+%%   <<"DcgmMetrics">> => dcgm_metrics(),
+%%   <<"HostMetrics">> => host_metrics(),
+%%   <<"NcclMetrics">> => nccl_metrics(),
+%%   <<"NetworkMetrics">> => network_metrics()
+%% }
+-type detailed_observability_config() :: #{binary() => any()}.
 
 %% Example:
 %% device() :: #{
@@ -8553,6 +8570,12 @@
 %%   <<"CountryCode">> => string()
 %% }
 -type holiday_config_attributes() :: #{binary() => any()}.
+
+%% Example:
+%% host_metrics() :: #{
+%%   <<"MetricLevel">> => list(any())
+%% }
+-type host_metrics() :: #{binary() => any()}.
 
 %% Example:
 %% hub_access_config() :: #{
@@ -12682,6 +12705,12 @@
 -type multi_model_config() :: #{binary() => any()}.
 
 %% Example:
+%% nccl_metrics() :: #{
+%%   <<"MetricLevel">> => list(any())
+%% }
+-type nccl_metrics() :: #{binary() => any()}.
+
+%% Example:
 %% neo_vpc_config() :: #{
 %%   <<"SecurityGroupIds">> => list(string()),
 %%   <<"Subnets">> => list(string())
@@ -12702,6 +12731,12 @@
 %%   <<"VpcConfig">> => vpc_config()
 %% }
 -type network_config() :: #{binary() => any()}.
+
+%% Example:
+%% network_metrics() :: #{
+%%   <<"MetricLevel">> => list(any())
+%% }
+-type network_metrics() :: #{binary() => any()}.
 
 %% Example:
 %% node_addition_result() :: #{
@@ -24809,7 +24844,7 @@ list_labeling_jobs_for_workteam(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"ListLabelingJobsForWorkteam">>, Input, Options).
 
-%% @doc Lists the leaderboards in the caller's account and Region.
+%% @doc Lists the leaderboards in your account in the current Region.
 -spec list_leaderboards(aws_client:aws_client(), list_leaderboards_request()) ->
     {ok, list_leaderboards_response(), tuple()} |
     {error, any()}.

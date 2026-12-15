@@ -1,8 +1,9 @@
 %% WARNING: DO NOT EDIT, AUTO-GENERATED CODE!
 %% See https://github.com/aws-beam/aws-codegen for more details.
 
-%% @doc Detective uses machine learning and purpose-built visualizations to
-%% help you to
+%% @doc
+%% Detective uses machine learning and purpose-built visualizations to help
+%% you to
 %% analyze and investigate security issues across your Amazon Web Services
 %% (Amazon Web Services) workloads.
 %%
@@ -85,7 +86,8 @@
 %% Remove their account from a behavior graph.
 %%
 %% All API actions are logged as CloudTrail events. See Logging Detective API
-%% Calls with CloudTrail:
+%% Calls with CloudTrail
+%% :
 %% https://docs.aws.amazon.com/detective/latest/userguide/logging-using-cloudtrail.html.
 %%
 %% We replaced the term &quot;master account&quot; with the term
@@ -1546,7 +1548,8 @@ enable_organization_admin_account(Client, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Detective investigations lets you investigate IAM users and IAM roles
+%% @doc
+%% Detective investigations lets you investigate IAM users and IAM roles
 %% using indicators of compromise.
 %%
 %% An indicator of compromise (IOC) is an artifact observed in or on a
@@ -1737,7 +1740,8 @@ list_indicators(Client, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Detective investigations lets you investigate IAM users and
+%% @doc
+%% Detective investigations lets you investigate IAM users and
 %% IAM roles using indicators of compromise.
 %%
 %% An indicator of compromise
@@ -1874,6 +1878,9 @@ list_members(Client, Input0, Options0) ->
 %% organization.
 %%
 %% Can only be called by the organization management account.
+%%
+%% ListOrganizationAdminAccounts is authorized on the
+%% `detective:ListOrganizationAdminAccount' identity-based action.
 -spec list_organization_admin_accounts(aws_client:aws_client(), list_organization_admin_accounts_request()) ->
     {ok, list_organization_admin_accounts_response(), tuple()} |
     {error, any()} |
@@ -1988,7 +1995,8 @@ reject_invitation(Client, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Detective investigations lets you investigate IAM users and IAM roles
+%% @doc
+%% Detective investigations lets you investigate IAM users and IAM roles
 %% using indicators of compromise.
 %%
 %% An indicator of compromise (IOC) is an artifact observed in or on a

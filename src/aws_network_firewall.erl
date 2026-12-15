@@ -449,7 +449,22 @@
 -type container_attribute() :: #{binary() => any()}.
 
 %% Example:
+%% container_attribute_filter_group() :: #{
+%%   <<"AttributeFilters">> => list(container_attribute_predicate())
+%% }
+-type container_attribute_filter_group() :: #{binary() => any()}.
+
+%% Example:
+%% container_attribute_predicate() :: #{
+%%   <<"Key">> => string(),
+%%   <<"Negated">> => boolean(),
+%%   <<"Value">> => string()
+%% }
+-type container_attribute_predicate() :: #{binary() => any()}.
+
+%% Example:
 %% container_monitoring_configuration() :: #{
+%%   <<"AttributeFilterGroups">> => list(container_attribute_filter_group()),
 %%   <<"AttributeFilters">> => list(container_attribute()),
 %%   <<"ClusterArn">> => string()
 %% }

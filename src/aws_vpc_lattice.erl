@@ -498,6 +498,7 @@
 %%   <<"clientToken">> => string(),
 %%   <<"customDomainName">> => string(),
 %%   <<"idleTimeoutSeconds">> => integer(),
+%%   <<"maxRequestDurationSeconds">> => integer(),
 %%   <<"name">> := string(),
 %%   <<"tags">> => map()
 %% }
@@ -513,6 +514,7 @@
 %%   <<"dnsEntry">> => dns_entry(),
 %%   <<"id">> => string(),
 %%   <<"idleTimeoutSeconds">> => integer(),
+%%   <<"maxRequestDurationSeconds">> => integer(),
 %%   <<"name">> => string(),
 %%   <<"status">> => string()
 %% }
@@ -1037,6 +1039,7 @@
 %%   <<"id">> => string(),
 %%   <<"idleTimeoutSeconds">> => integer(),
 %%   <<"lastUpdatedAt">> => non_neg_integer(),
+%%   <<"maxRequestDurationSeconds">> => integer(),
 %%   <<"name">> => string(),
 %%   <<"status">> => string()
 %% }
@@ -1951,7 +1954,8 @@
 %% update_service_request() :: #{
 %%   <<"authType">> => string(),
 %%   <<"certificateArn">> => string(),
-%%   <<"idleTimeoutSeconds">> => integer()
+%%   <<"idleTimeoutSeconds">> => integer(),
+%%   <<"maxRequestDurationSeconds">> => integer()
 %% }
 -type update_service_request() :: #{binary() => any()}.
 
@@ -1964,6 +1968,7 @@
 %%   <<"customDomainName">> => string(),
 %%   <<"id">> => string(),
 %%   <<"idleTimeoutSeconds">> => integer(),
+%%   <<"maxRequestDurationSeconds">> => integer(),
 %%   <<"name">> => string()
 %% }
 -type update_service_response() :: #{binary() => any()}.
@@ -2505,6 +2510,7 @@
     service_quota_exceeded_exception() | 
     resource_not_found_exception() | 
     internal_server_exception() | 
+    conflict_exception() | 
     access_denied_exception().
 
 -type update_resource_gateway_errors() ::

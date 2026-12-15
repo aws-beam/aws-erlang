@@ -132,7 +132,7 @@
 
 %% Example:
 %% associate_mpa_team_input() :: #{
-%%   <<"Action">> := string(),
+%%   <<"Action">> := list(any()),
 %%   <<"MpaTeamArn">> := string(),
 %%   <<"RequesterComment">> => string()
 %% }
@@ -183,11 +183,11 @@
 
 %% Example:
 %% create_key_input() :: #{
-%%   <<"DeriveKeyUsage">> => string(),
+%%   <<"DeriveKeyUsage">> => list(any()),
 %%   <<"Enabled">> => [boolean()],
 %%   <<"Exportable">> := [boolean()],
 %%   <<"KeyAttributes">> := key_attributes(),
-%%   <<"KeyCheckValueAlgorithm">> => string(),
+%%   <<"KeyCheckValueAlgorithm">> => list(any()),
 %%   <<"ReplicationRegions">> => list(string()),
 %%   <<"Tags">> => list(tag())
 %% }
@@ -250,7 +250,7 @@
 
 %% Example:
 %% disassociate_mpa_team_input() :: #{
-%%   <<"Action">> := string(),
+%%   <<"Action">> := list(any()),
 %%   <<"RequesterComment">> => string()
 %% }
 -type disassociate_mpa_team_input() :: #{binary() => any()}.
@@ -283,7 +283,7 @@
 %% Example:
 %% export_attributes() :: #{
 %%   <<"ExportDukptInitialKey">> => export_dukpt_initial_key(),
-%%   <<"KeyCheckValueAlgorithm">> => string()
+%%   <<"KeyCheckValueAlgorithm">> => list(any())
 %% }
 -type export_attributes() :: #{binary() => any()}.
 
@@ -310,7 +310,7 @@
 %% export_key_cryptogram() :: #{
 %%   <<"CertificateAuthorityPublicKeyIdentifier">> => string(),
 %%   <<"WrappingKeyCertificate">> => string(),
-%%   <<"WrappingSpec">> => string()
+%%   <<"WrappingSpec">> => list(any())
 %% }
 -type export_key_cryptogram() :: #{binary() => any()}.
 
@@ -339,7 +339,7 @@
 %% export_tr34_key_block() :: #{
 %%   <<"CertificateAuthorityPublicKeyIdentifier">> => string(),
 %%   <<"ExportToken">> => string(),
-%%   <<"KeyBlockFormat">> => string(),
+%%   <<"KeyBlockFormat">> => list(any()),
 %%   <<"KeyBlockHeaders">> => key_block_headers(),
 %%   <<"RandomNonce">> => string(),
 %%   <<"SigningKeyCertificate">> => string(),
@@ -364,7 +364,7 @@
 %% get_certificate_signing_request_input() :: #{
 %%   <<"CertificateSubject">> := certificate_subject_type(),
 %%   <<"KeyIdentifier">> := string(),
-%%   <<"SigningAlgorithm">> := string()
+%%   <<"SigningAlgorithm">> := list(any())
 %% }
 -type get_certificate_signing_request_input() :: #{binary() => any()}.
 
@@ -400,7 +400,7 @@
 
 %% Example:
 %% get_mpa_team_association_input() :: #{
-%%   <<"Action">> := string()
+%%   <<"Action">> := list(any())
 %% }
 -type get_mpa_team_association_input() :: #{binary() => any()}.
 
@@ -412,9 +412,9 @@
 
 %% Example:
 %% get_parameters_for_export_input() :: #{
-%%   <<"KeyMaterialType">> := string(),
+%%   <<"KeyMaterialType">> := list(any()),
 %%   <<"ReuseLastGeneratedToken">> => [boolean()],
-%%   <<"SigningKeyAlgorithm">> := string()
+%%   <<"SigningKeyAlgorithm">> := list(any())
 %% }
 -type get_parameters_for_export_input() :: #{binary() => any()}.
 
@@ -422,7 +422,7 @@
 %% get_parameters_for_export_output() :: #{
 %%   <<"ExportToken">> => string(),
 %%   <<"ParametersValidUntilTimestamp">> => non_neg_integer(),
-%%   <<"SigningKeyAlgorithm">> => string(),
+%%   <<"SigningKeyAlgorithm">> => list(any()),
 %%   <<"SigningKeyCertificate">> => string(),
 %%   <<"SigningKeyCertificateChain">> => string()
 %% }
@@ -430,9 +430,9 @@
 
 %% Example:
 %% get_parameters_for_import_input() :: #{
-%%   <<"KeyMaterialType">> := string(),
+%%   <<"KeyMaterialType">> := list(any()),
 %%   <<"ReuseLastGeneratedToken">> => [boolean()],
-%%   <<"WrappingKeyAlgorithm">> := string()
+%%   <<"WrappingKeyAlgorithm">> := list(any())
 %% }
 -type get_parameters_for_import_input() :: #{binary() => any()}.
 
@@ -440,7 +440,7 @@
 %% get_parameters_for_import_output() :: #{
 %%   <<"ImportToken">> => string(),
 %%   <<"ParametersValidUntilTimestamp">> => non_neg_integer(),
-%%   <<"WrappingKeyAlgorithm">> => string(),
+%%   <<"WrappingKeyAlgorithm">> => list(any()),
 %%   <<"WrappingKeyCertificate">> => string(),
 %%   <<"WrappingKeyCertificateChain">> => string()
 %% }
@@ -476,7 +476,7 @@
 %% import_as2805_key_cryptogram() :: #{
 %%   <<"As2805KeyVariant">> => list(any()),
 %%   <<"Exportable">> => [boolean()],
-%%   <<"KeyAlgorithm">> => string(),
+%%   <<"KeyAlgorithm">> => list(any()),
 %%   <<"KeyModesOfUse">> => key_modes_of_use(),
 %%   <<"WrappedKeyCryptogram">> => string(),
 %%   <<"WrappingKeyIdentifier">> => string()
@@ -502,14 +502,14 @@
 %%   <<"ImportToken">> => string(),
 %%   <<"KeyAttributes">> => key_attributes(),
 %%   <<"WrappedKeyCryptogram">> => string(),
-%%   <<"WrappingSpec">> => string()
+%%   <<"WrappingSpec">> => list(any())
 %% }
 -type import_key_cryptogram() :: #{binary() => any()}.
 
 %% Example:
 %% import_key_input() :: #{
 %%   <<"Enabled">> => [boolean()],
-%%   <<"KeyCheckValueAlgorithm">> => string(),
+%%   <<"KeyCheckValueAlgorithm">> => list(any()),
 %%   <<"KeyMaterial">> := list(),
 %%   <<"ReplicationRegions">> => list(string()),
 %%   <<"RequesterComment">> => string(),
@@ -534,7 +534,7 @@
 %% import_tr34_key_block() :: #{
 %%   <<"CertificateAuthorityPublicKeyIdentifier">> => string(),
 %%   <<"ImportToken">> => string(),
-%%   <<"KeyBlockFormat">> => string(),
+%%   <<"KeyBlockFormat">> => list(any()),
 %%   <<"RandomNonce">> => string(),
 %%   <<"SigningKeyCertificate">> => string(),
 %%   <<"WrappedKeyBlock">> => string(),
@@ -554,17 +554,17 @@
 %%   <<"CreateTimestamp">> => non_neg_integer(),
 %%   <<"DeletePendingTimestamp">> => non_neg_integer(),
 %%   <<"DeleteTimestamp">> => non_neg_integer(),
-%%   <<"DeriveKeyUsage">> => string(),
+%%   <<"DeriveKeyUsage">> => list(any()),
 %%   <<"Enabled">> => [boolean()],
 %%   <<"Exportable">> => [boolean()],
 %%   <<"KeyArn">> => string(),
 %%   <<"KeyAttributes">> => key_attributes(),
 %%   <<"KeyCheckValue">> => string(),
-%%   <<"KeyCheckValueAlgorithm">> => string(),
-%%   <<"KeyOrigin">> => string(),
-%%   <<"KeyState">> => string(),
+%%   <<"KeyCheckValueAlgorithm">> => list(any()),
+%%   <<"KeyOrigin">> => list(any()),
+%%   <<"KeyState">> => list(any()),
 %%   <<"MpaStatus">> => mpa_status(),
-%%   <<"MultiRegionKeyType">> => string(),
+%%   <<"MultiRegionKeyType">> => list(any()),
 %%   <<"PrimaryRegion">> => string(),
 %%   <<"ReplicationStatus">> => map(),
 %%   <<"UsageStartTimestamp">> => non_neg_integer(),
@@ -575,16 +575,16 @@
 
 %% Example:
 %% key_attributes() :: #{
-%%   <<"KeyAlgorithm">> => string(),
-%%   <<"KeyClass">> => string(),
+%%   <<"KeyAlgorithm">> => list(any()),
+%%   <<"KeyClass">> => list(any()),
 %%   <<"KeyModesOfUse">> => key_modes_of_use(),
-%%   <<"KeyUsage">> => string()
+%%   <<"KeyUsage">> => list(any())
 %% }
 -type key_attributes() :: #{binary() => any()}.
 
 %% Example:
 %% key_block_headers() :: #{
-%%   <<"KeyExportability">> => string(),
+%%   <<"KeyExportability">> => list(any()),
 %%   <<"KeyModesOfUse">> => key_modes_of_use(),
 %%   <<"KeyVersion">> => string(),
 %%   <<"OptionalBlocks">> => map()
@@ -612,8 +612,8 @@
 %%   <<"KeyArn">> => string(),
 %%   <<"KeyAttributes">> => key_attributes(),
 %%   <<"KeyCheckValue">> => string(),
-%%   <<"KeyState">> => string(),
-%%   <<"MultiRegionKeyType">> => string(),
+%%   <<"KeyState">> => list(any()),
+%%   <<"MultiRegionKeyType">> => list(any()),
 %%   <<"PrimaryRegion">> => string()
 %% }
 -type key_summary() :: #{binary() => any()}.
@@ -635,7 +635,7 @@
 
 %% Example:
 %% list_keys_input() :: #{
-%%   <<"KeyState">> => string(),
+%%   <<"KeyState">> => list(any()),
 %%   <<"MaxResults">> => integer(),
 %%   <<"NextToken">> => string()
 %% }
@@ -667,15 +667,15 @@
 %% mpa_status() :: #{
 %%   <<"InitiationDate">> => non_neg_integer(),
 %%   <<"MpaSessionArn">> => string(),
-%%   <<"Status">> => string(),
+%%   <<"Status">> => list(any()),
 %%   <<"StatusMessage">> => string()
 %% }
 -type mpa_status() :: #{binary() => any()}.
 
 %% Example:
 %% mpa_team_association() :: #{
-%%   <<"Action">> => string(),
-%%   <<"AssociationState">> => string(),
+%%   <<"Action">> => list(any()),
+%%   <<"AssociationState">> => list(any()),
 %%   <<"MpaStatus">> => mpa_status(),
 %%   <<"MpaTeamArn">> => string()
 %% }
@@ -716,7 +716,7 @@
 
 %% Example:
 %% replication_status_type() :: #{
-%%   <<"Status">> => string(),
+%%   <<"Status">> => list(any()),
 %%   <<"StatusMessage">> => [string()]
 %% }
 -type replication_status_type() :: #{binary() => any()}.
@@ -851,9 +851,9 @@
 %% Example:
 %% wrapped_key() :: #{
 %%   <<"KeyCheckValue">> => string(),
-%%   <<"KeyCheckValueAlgorithm">> => string(),
+%%   <<"KeyCheckValueAlgorithm">> => list(any()),
 %%   <<"KeyMaterial">> => string(),
-%%   <<"WrappedKeyMaterialFormat">> => string(),
+%%   <<"WrappedKeyMaterialFormat">> => list(any()),
 %%   <<"WrappingKeyArn">> => string()
 %% }
 -type wrapped_key() :: #{binary() => any()}.
@@ -1336,6 +1336,22 @@ create_alias(Client, Input, Options)
 %% Amazon Web Services Payment Cryptography you can optionally set the
 %% `DeriveKeyUsage' parameter, which defines the key usage bound to the
 %% symmetric key that will be derived using the ECC key pair.
+%%
+%% You can use the `CreateKey' operation to generate a
+%% `TR31_11_ZKA_MASTER_KEY' key used for session key derivation.
+%%
+%% Set the following parameters:
+%%
+%% `KeyClass': `SYMMETRIC_KEY'
+%%
+%% `KeyAlgorithm': `TDES_2KEY'
+%%
+%% `KeyModesOfUse': `DeriveKey'
+%%
+%% `KeyUsage': `TR31_11_ZKA_MASTER_KEY'
+%%
+%% `TDES_2KEY' is the only key algorithm allowed, and `DeriveKey' is
+%% the only key mode of use allowed, for this key usage.
 %%
 %% Cross-account use: This operation can't be used across different
 %% Amazon Web Services accounts.
@@ -2310,6 +2326,26 @@ get_resource_policy(Client, Input, Options)
 %%
 %% `CertificateAuthorityPublicKeyIdentifier': The `keyARN' of the CA
 %% that signed the public key certificate of the receiving ECC key pair.
+%%
+%% To import keys with key usage `TR31_11_ZKA_MASTER_KEY'
+%%
+%% Using this operation, you can import a `TR31_11_ZKA_MASTER_KEY' key as
+%% a `Tr31KeyBlock', `DiffieHellmanTr31KeyBlock', `Tr34KeyBlock',
+%% or `KeyCryptogram'. You can use the imported key for session key
+%% derivation.
+%%
+%% The key under import must have the following attributes:
+%%
+%% `KeyClass': `SYMMETRIC_KEY'
+%%
+%% `KeyAlgorithm': `TDES_2KEY'
+%%
+%% `KeyModesOfUse': `DeriveKey'
+%%
+%% `KeyUsage': `TR31_11_ZKA_MASTER_KEY'
+%%
+%% When you use `KeyCryptogram', provide these values in
+%% `KeyAttributes' for the key under import.
 %%
 %% Cross-account use: This operation supports cross-account use when the key
 %% has a resource-based policy that grants access. For more information, see

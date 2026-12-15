@@ -29,6 +29,10 @@
          create_system/3,
          create_test/2,
          create_test/3,
+         create_test_template/2,
+         create_test_template/3,
+         create_test_template_version/2,
+         create_test_template_version/3,
          create_user_journey/2,
          create_user_journey/3,
          delete_assertion/2,
@@ -49,6 +53,8 @@
          delete_test/3,
          delete_test_sources/2,
          delete_test_sources/3,
+         delete_test_template/2,
+         delete_test_template/3,
          delete_user_journey/2,
          delete_user_journey/3,
          get_dependency_insights/2,
@@ -159,6 +165,9 @@
          list_test_sources/3,
          list_test_sources/5,
          list_test_sources/6,
+         list_test_template_versions/2,
+         list_test_template_versions/4,
+         list_test_template_versions/5,
          list_test_templates/1,
          list_test_templates/3,
          list_test_templates/4,
@@ -200,6 +209,8 @@
          update_system/3,
          update_test/2,
          update_test/3,
+         update_test_template/2,
+         update_test_template/3,
          update_user_journey/2,
          update_user_journey/3]).
 
@@ -381,7 +392,8 @@
 %% create_report_request() :: #{
 %%   <<"clientToken">> => string(),
 %%   <<"reportType">> := list(any()),
-%%   <<"serviceArn">> := string()
+%%   <<"serviceArn">> := string(),
+%%   <<"testRunId">> => string()
 %% }
 -type create_report_request() :: #{binary() => any()}.
 
@@ -480,7 +492,8 @@
 %%   <<"roleName">> => string(),
 %%   <<"serviceArn">> := string(),
 %%   <<"stopConditions">> => list(stop_condition()),
-%%   <<"testTemplateArn">> := string()
+%%   <<"testTemplateArn">> := string(),
+%%   <<"testTemplateVersion">> => string()
 %% }
 -type create_test_request() :: #{binary() => any()}.
 
@@ -490,6 +503,45 @@
 %%   <<"test">> => test()
 %% }
 -type create_test_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_test_template_request() :: #{
+%%   <<"actions">> := list(test_template_action_input()),
+%%   <<"clientToken">> => string(),
+%%   <<"description">> := string(),
+%%   <<"evaluationCriteria">> := list(any()),
+%%   <<"name">> := string(),
+%%   <<"sharingEnabled">> => [boolean()],
+%%   <<"tags">> => map(),
+%%   <<"testBoundary">> := list(any())
+%% }
+-type create_test_template_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_test_template_response() :: #{
+%%   <<"testTemplate">> => test_template()
+%% }
+-type create_test_template_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_test_template_version_request() :: #{
+%%   <<"actions">> => list(test_template_action_input()),
+%%   <<"clientToken">> => string(),
+%%   <<"evaluationCriteria">> => list(any()),
+%%   <<"testTemplateArn">> := string(),
+%%   <<"versionDescription">> => string()
+%% }
+-type create_test_template_version_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_test_template_version_response() :: #{
+%%   <<"testTemplate">> => test_template()
+%% }
+-type create_test_template_version_response() :: #{binary() => any()}.
 
 
 %% Example:
@@ -657,6 +709,20 @@
 %% Example:
 %% delete_test_sources_response() :: #{}
 -type delete_test_sources_response() :: #{}.
+
+
+%% Example:
+%% delete_test_template_request() :: #{
+%%   <<"testTemplateArn">> := string()
+%% }
+-type delete_test_template_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% delete_test_template_response() :: #{
+%%   <<"testTemplateArn">> => string()
+%% }
+-type delete_test_template_response() :: #{binary() => any()}.
 
 
 %% Example:
@@ -1051,7 +1117,8 @@
 
 %% Example:
 %% get_test_template_request() :: #{
-%%   <<"testTemplateArn">> := string()
+%%   <<"testTemplateArn">> := string(),
+%%   <<"testTemplateVersion">> => string()
 %% }
 -type get_test_template_request() :: #{binary() => any()}.
 
@@ -1599,9 +1666,27 @@
 
 
 %% Example:
+%% list_test_template_versions_request() :: #{
+%%   <<"maxResults">> => integer(),
+%%   <<"nextToken">> => string(),
+%%   <<"testTemplateArn">> := string()
+%% }
+-type list_test_template_versions_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_test_template_versions_response() :: #{
+%%   <<"nextToken">> => string(),
+%%   <<"testTemplateVersions">> => list(test_template_version_summary())
+%% }
+-type list_test_template_versions_response() :: #{binary() => any()}.
+
+
+%% Example:
 %% list_test_templates_request() :: #{
 %%   <<"maxResults">> => integer(),
-%%   <<"nextToken">> => string()
+%%   <<"nextToken">> => string(),
+%%   <<"source">> => list(any())
 %% }
 -type list_test_templates_request() :: #{binary() => any()}.
 
@@ -2542,15 +2627,19 @@
 %% test() :: #{
 %%   <<"actions">> => list(test_action()),
 %%   <<"creationTime">> => [non_neg_integer()],
+%%   <<"evaluationCriteria">> => list(any()),
 %%   <<"loggingConfiguration">> => logging_configuration(),
+%%   <<"maxDurationInMinutes">> => [integer()],
 %%   <<"name">> => [string()],
 %%   <<"parameters">> => map(),
 %%   <<"roleName">> => string(),
 %%   <<"serviceArn">> => string(),
 %%   <<"stopConditions">> => list(stop_condition()),
 %%   <<"successfulTestRuns">> => [integer()],
+%%   <<"testBoundary">> => list(any()),
 %%   <<"testId">> => string(),
 %%   <<"testTemplateArn">> => string(),
+%%   <<"testTemplateVersion">> => string(),
 %%   <<"totalTestRuns">> => [integer()]
 %% }
 -type test() :: #{binary() => any()}.
@@ -2559,8 +2648,11 @@
 %% Example:
 %% test_action() :: #{
 %%   <<"actionId">> => [string()],
+%%   <<"actionName">> => string(),
 %%   <<"description">> => [string()],
-%%   <<"resourceType">> => [string()]
+%%   <<"parameters">> => map(),
+%%   <<"resourceType">> => [string()],
+%%   <<"startAfter">> => list(string())
 %% }
 -type test_action() :: #{binary() => any()}.
 
@@ -2575,6 +2667,7 @@
 %%   <<"eventCount">> => [integer()],
 %%   <<"experiments">> => list(experiment_details()),
 %%   <<"loggingConfiguration">> => logging_configuration(),
+%%   <<"maxDurationInMinutes">> => [integer()],
 %%   <<"parameters">> => map(),
 %%   <<"permissionModel">> => permission_model(),
 %%   <<"policy">> => test_run_policy_snapshot(),
@@ -2591,7 +2684,8 @@
 %%   <<"stopConditions">> => list(stop_condition()),
 %%   <<"testId">> => string(),
 %%   <<"testRunId">> => string(),
-%%   <<"testTemplateArn">> => string()
+%%   <<"testTemplateArn">> => string(),
+%%   <<"testTemplateVersion">> => string()
 %% }
 -type test_run() :: #{binary() => any()}.
 
@@ -2720,7 +2814,8 @@
 %%   <<"startedAt">> => [non_neg_integer()],
 %%   <<"status">> => list(any()),
 %%   <<"testRunId">> => string(),
-%%   <<"testTemplateArn">> => string()
+%%   <<"testTemplateArn">> => string(),
+%%   <<"testTemplateVersion">> => string()
 %% }
 -type test_run_summary() :: #{binary() => any()}.
 
@@ -2732,6 +2827,7 @@
 %%   <<"successfulTestRuns">> => [integer()],
 %%   <<"testId">> => string(),
 %%   <<"testTemplateArn">> => string(),
+%%   <<"testTemplateVersion">> => string(),
 %%   <<"totalTestRuns">> => [integer()]
 %% }
 -type test_summary() :: #{binary() => any()}.
@@ -2740,12 +2836,33 @@
 %% Example:
 %% test_template() :: #{
 %%   <<"actions">> => list(test_action()),
+%%   <<"createdAt">> => [non_neg_integer()],
 %%   <<"description">> => [string()],
+%%   <<"evaluationCriteria">> => list(any()),
+%%   <<"maxDurationInMinutes">> => [integer()],
 %%   <<"name">> => [string()],
+%%   <<"organizationId">> => string(),
 %%   <<"parameters">> => list(test_template_parameter()),
-%%   <<"testTemplateArn">> => string()
+%%   <<"sharingEnabled">> => [boolean()],
+%%   <<"tags">> => map(),
+%%   <<"testBoundary">> => list(any()),
+%%   <<"testTemplateArn">> => string(),
+%%   <<"updatedAt">> => [non_neg_integer()],
+%%   <<"version">> => string(),
+%%   <<"versionCreatedAt">> => [non_neg_integer()],
+%%   <<"versionDescription">> => [string()]
 %% }
 -type test_template() :: #{binary() => any()}.
+
+
+%% Example:
+%% test_template_action_input() :: #{
+%%   <<"actionId">> => string(),
+%%   <<"actionName">> => string(),
+%%   <<"parameters">> => map(),
+%%   <<"startAfter">> => list(string())
+%% }
+-type test_template_action_input() :: #{binary() => any()}.
 
 
 %% Example:
@@ -2762,11 +2879,29 @@
 
 %% Example:
 %% test_template_summary() :: #{
+%%   <<"createdAt">> => [non_neg_integer()],
 %%   <<"description">> => [string()],
+%%   <<"latestVersion">> => string(),
 %%   <<"name">> => [string()],
+%%   <<"organizationId">> => string(),
+%%   <<"sharingEnabled">> => [boolean()],
+%%   <<"source">> => list(any()),
+%%   <<"testBoundary">> => list(any()),
 %%   <<"testTemplateArn">> => string()
 %% }
 -type test_template_summary() :: #{binary() => any()}.
+
+
+%% Example:
+%% test_template_version_summary() :: #{
+%%   <<"description">> => [string()],
+%%   <<"name">> => [string()],
+%%   <<"testTemplateArn">> => string(),
+%%   <<"version">> => string(),
+%%   <<"versionCreatedAt">> => [non_neg_integer()],
+%%   <<"versionDescription">> => [string()]
+%% }
+-type test_template_version_summary() :: #{binary() => any()}.
 
 
 %% Example:
@@ -2934,7 +3069,8 @@
 %%   <<"roleName">> => string(),
 %%   <<"serviceArn">> := string(),
 %%   <<"stopConditions">> => list(stop_condition()),
-%%   <<"testId">> := string()
+%%   <<"testId">> := string(),
+%%   <<"testTemplateVersion">> => string()
 %% }
 -type update_test_request() :: #{binary() => any()}.
 
@@ -2944,6 +3080,22 @@
 %%   <<"test">> => test()
 %% }
 -type update_test_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% update_test_template_request() :: #{
+%%   <<"description">> => string(),
+%%   <<"sharingEnabled">> => [boolean()],
+%%   <<"testTemplateArn">> := string()
+%% }
+-type update_test_template_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% update_test_template_response() :: #{
+%%   <<"testTemplate">> => test_template()
+%% }
+-type update_test_template_response() :: #{binary() => any()}.
 
 
 %% Example:
@@ -3080,6 +3232,22 @@
     conflict_exception() | 
     access_denied_exception().
 
+-type create_test_template_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    service_quota_exceeded_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type create_test_template_version_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
 -type create_user_journey_errors() ::
     validation_exception() | 
     service_quota_exceeded_exception() | 
@@ -3144,6 +3312,14 @@
 
 -type delete_test_sources_errors() ::
     validation_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type delete_test_template_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
     resource_not_found_exception() | 
     internal_server_exception() | 
     conflict_exception() | 
@@ -3382,6 +3558,13 @@
     internal_server_exception() | 
     access_denied_exception().
 
+-type list_test_template_versions_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
 -type list_test_templates_errors() ::
     validation_exception() | 
     throttling_exception() | 
@@ -3509,6 +3692,14 @@
 
 -type update_test_errors() ::
     validation_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type update_test_template_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
     resource_not_found_exception() | 
     internal_server_exception() | 
     conflict_exception() | 
@@ -3818,6 +4009,96 @@ create_test(Client, Input) ->
 create_test(Client, Input0, Options0) ->
     Method = post,
     Path = ["/v2/create-test"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc The `CreateTestTemplate' operation creates a custom test template
+%% in AWS Resilience Hub.
+%%
+%% A custom test template defines the fault actions to run, the order to run
+%% them in, the test boundary, and the evaluation criteria. You can then
+%% create tests for your services from the template. The new template starts
+%% at version 1.
+%%
+%% You don't specify a test duration. The maximum duration of a test run
+%% is the duration of the longest chain of actions in the template, up to 720
+%% minutes. Each account has a quota of 100 test templates. If you exceed
+%% this quota, the operation fails with a
+%% `ServiceQuotaExceededException'.
+-spec create_test_template(aws_client:aws_client(), create_test_template_request()) ->
+    {ok, create_test_template_response(), tuple()} |
+    {error, any()} |
+    {error, create_test_template_errors(), tuple()}.
+create_test_template(Client, Input) ->
+    create_test_template(Client, Input, []).
+
+-spec create_test_template(aws_client:aws_client(), create_test_template_request(), proplists:proplist()) ->
+    {ok, create_test_template_response(), tuple()} |
+    {error, any()} |
+    {error, create_test_template_errors(), tuple()}.
+create_test_template(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/v2/create-test-template"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Creates a new version of a custom test template.
+%%
+%% You must specify at least one of `evaluationCriteria', `actions',
+%% or `versionDescription'. Every request creates a new version, even if
+%% it matches the previous version. The new version becomes the latest
+%% version of the template, and fields that you don't specify keep their
+%% values from the previous latest version.
+%%
+%% Tests that you pinned to an earlier version keep using that version until
+%% you update them. You can't create versions of recommended test
+%% templates.
+-spec create_test_template_version(aws_client:aws_client(), create_test_template_version_request()) ->
+    {ok, create_test_template_version_response(), tuple()} |
+    {error, any()} |
+    {error, create_test_template_version_errors(), tuple()}.
+create_test_template_version(Client, Input) ->
+    create_test_template_version(Client, Input, []).
+
+-spec create_test_template_version(aws_client:aws_client(), create_test_template_version_request(), proplists:proplist()) ->
+    {ok, create_test_template_version_response(), tuple()} |
+    {error, any()} |
+    {error, create_test_template_version_errors(), tuple()}.
+create_test_template_version(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/v2/create-test-template-version"],
     SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
@@ -4161,6 +4442,42 @@ delete_test_sources(Client, Input) ->
 delete_test_sources(Client, Input0, Options0) ->
     Method = post,
     Path = ["/v2/delete-test-sources"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Deletes a custom test template and all of its versions.
+%%
+%% You can't delete recommended test templates.
+-spec delete_test_template(aws_client:aws_client(), delete_test_template_request()) ->
+    {ok, delete_test_template_response(), tuple()} |
+    {error, any()} |
+    {error, delete_test_template_errors(), tuple()}.
+delete_test_template(Client, Input) ->
+    delete_test_template(Client, Input, []).
+
+-spec delete_test_template(aws_client:aws_client(), delete_test_template_request(), proplists:proplist()) ->
+    {ok, delete_test_template_response(), tuple()} |
+    {error, any()} |
+    {error, delete_test_template_errors(), tuple()}.
+delete_test_template(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/v2/delete-test-template"],
     SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
@@ -4621,7 +4938,8 @@ get_test_template(Client, TestTemplateArn, QueryMap, HeadersMap, Options0)
 
     Query0_ =
       [
-        {<<"testTemplateArn">>, TestTemplateArn}
+        {<<"testTemplateArn">>, TestTemplateArn},
+        {<<"testTemplateVersion">>, maps:get(<<"testTemplateVersion">>, QueryMap, undefined)}
       ],
     Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
 
@@ -5819,6 +6137,52 @@ list_test_sources(Client, TestId, ServiceArn, QueryMap, HeadersMap, Options0)
 
     request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
 
+%% @doc Lists the versions of a test template.
+%%
+%% We recommend using pagination to ensure that the operation returns quickly
+%% and successfully.
+-spec list_test_template_versions(aws_client:aws_client(), binary() | list()) ->
+    {ok, list_test_template_versions_response(), tuple()} |
+    {error, any()} |
+    {error, list_test_template_versions_errors(), tuple()}.
+list_test_template_versions(Client, TestTemplateArn)
+  when is_map(Client) ->
+    list_test_template_versions(Client, TestTemplateArn, #{}, #{}).
+
+-spec list_test_template_versions(aws_client:aws_client(), binary() | list(), map(), map()) ->
+    {ok, list_test_template_versions_response(), tuple()} |
+    {error, any()} |
+    {error, list_test_template_versions_errors(), tuple()}.
+list_test_template_versions(Client, TestTemplateArn, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    list_test_template_versions(Client, TestTemplateArn, QueryMap, HeadersMap, []).
+
+-spec list_test_template_versions(aws_client:aws_client(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, list_test_template_versions_response(), tuple()} |
+    {error, any()} |
+    {error, list_test_template_versions_errors(), tuple()}.
+list_test_template_versions(Client, TestTemplateArn, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/v2/list-test-template-versions"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query0_ =
+      [
+        {<<"maxResults">>, maps:get(<<"maxResults">>, QueryMap, undefined)},
+        {<<"nextToken">>, maps:get(<<"nextToken">>, QueryMap, undefined)},
+        {<<"testTemplateArn">>, TestTemplateArn}
+      ],
+    Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
 %% @doc Lists the available resilience test templates.
 %%
 %% A test template is a pre-configured, AWS recommended test that defines
@@ -5858,7 +6222,8 @@ list_test_templates(Client, QueryMap, HeadersMap, Options0)
     Query0_ =
       [
         {<<"maxResults">>, maps:get(<<"maxResults">>, QueryMap, undefined)},
-        {<<"nextToken">>, maps:get(<<"nextToken">>, QueryMap, undefined)}
+        {<<"nextToken">>, maps:get(<<"nextToken">>, QueryMap, undefined)},
+        {<<"source">>, maps:get(<<"source">>, QueryMap, undefined)}
       ],
     Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
 
@@ -6487,6 +6852,45 @@ update_test(Client, Input) ->
 update_test(Client, Input0, Options0) ->
     Method = post,
     Path = ["/v2/update-test"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Updates the description and organization sharing of a custom test
+%% template.
+%%
+%% These settings apply to the template as a whole and don't create a new
+%% version. To change the actions or evaluation criteria, use
+%% `CreateTestTemplateVersion'.
+-spec update_test_template(aws_client:aws_client(), update_test_template_request()) ->
+    {ok, update_test_template_response(), tuple()} |
+    {error, any()} |
+    {error, update_test_template_errors(), tuple()}.
+update_test_template(Client, Input) ->
+    update_test_template(Client, Input, []).
+
+-spec update_test_template(aws_client:aws_client(), update_test_template_request(), proplists:proplist()) ->
+    {ok, update_test_template_response(), tuple()} |
+    {error, any()} |
+    {error, update_test_template_errors(), tuple()}.
+update_test_template(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/v2/update-test-template"],
     SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),

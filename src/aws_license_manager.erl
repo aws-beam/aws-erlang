@@ -1,8 +1,9 @@
 %% WARNING: DO NOT EDIT, AUTO-GENERATED CODE!
 %% See https://github.com/aws-beam/aws-codegen for more details.
 
-%% @doc License Manager makes it easier to manage licenses from software
-%% vendors across multiple
+%% @doc
+%% License Manager makes it easier to manage licenses from software vendors
+%% across multiple
 %% Amazon Web Services accounts and on-premises servers.
 -module(aws_license_manager).
 
@@ -2376,9 +2377,11 @@ checkout_license(Client, Input, Options)
 %% entitlements with a specific Amazon Web Services account, an organization,
 %% or an
 %% organizational unit (OU). For more information, see Granted licenses in
-%% License Manager:
+%% License Manager
+%% :
 %% https://docs.aws.amazon.com/license-manager/latest/userguide/granted-licenses.html
-%% in the License Manager User Guide.
+%% in the
+%% License Manager User Guide.
 %%
 %% Set the type of grant with the `GrantType' field:
 %%
@@ -2422,9 +2425,11 @@ create_grant(Client, Input, Options)
 %% @doc Creates a new version of the specified grant.
 %%
 %% For more information, see
-%% Granted licenses in License Manager:
+%% Granted licenses in License Manager
+%% :
 %% https://docs.aws.amazon.com/license-manager/latest/userguide/granted-licenses.html
-%% in the License Manager User Guide.
+%% in the
+%% License Manager User Guide.
 -spec create_grant_version(aws_client:aws_client(), create_grant_version_request()) ->
     {ok, create_grant_version_response(), tuple()} |
     {error, any()} |

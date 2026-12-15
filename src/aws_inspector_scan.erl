@@ -34,7 +34,10 @@
 %% Example:
 %% scan_sbom_request() :: #{
 %%   <<"outputFormat">> => list(any()),
-%%   <<"sbom">> := any()
+%%   <<"sbom">> := any(),
+%%   <<"scanDuplicates">> => boolean(),
+%%   <<"truncated">> => boolean(),
+%%   <<"useVendorAdvisories">> => boolean()
 %% }
 -type scan_sbom_request() :: #{binary() => any()}.
 
@@ -80,17 +83,25 @@
 %% API
 %%====================================================================
 
-%% @doc Scans a provided CycloneDX 1.5 SBOM and reports on any
-%% vulnerabilities discovered in that SBOM.
+%% @doc Scans a provided CycloneDX 1.5 SBOM and reports on any discovered
+%% vulnerabilities.
 %%
-%% You can generate compatible SBOMs for your resources using the Amazon
-%% Inspector SBOM generator:
+%% You can generate compatible SBOMs for resources using the Amazon Inspector
+%% SBOM generator:
 %% https://docs.aws.amazon.com/inspector/latest/user/sbom-generator.html.
 %%
 %% The output of this action reports NVD and CVSS scores when NVD and CVSS
 %% scores are available. Because the output reports both scores, you might
 %% notice a discrepency between them. However, you can triage the severity of
-%% either score depending on the vendor of your choosing.
+%% either score depending on your chosen vendor.
+%%
+%% This action supports a maximum of 5,000 components per request and
+%% supports a maximum response size of 10MB (compressed or uncompressed).
+%%
+%% For information about the operating systems this API supports, see
+%% Supported operating systems: Amazon Inspector Scans:
+%% https://docs.aws.amazon.com/inspector/latest/user/supported.html#supported-os
+%% in the Amazon Inspector User Guide.
 -spec scan_sbom(aws_client:aws_client(), scan_sbom_request()) ->
     {ok, scan_sbom_response(), tuple()} |
     {error, any()} |

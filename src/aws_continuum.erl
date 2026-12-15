@@ -4,10 +4,53 @@
 %% @doc AWS Continuum finds, validates, prioritizes, and remediates code
 %% vulnerabilities across the source repositories and AWS resources in your
 %% environments.
+%%
+%% Continuum ingests security findings, confirms which ones are genuinely
+%% exploitable, ranks them by risk, and produces patches you can review and
+%% apply.
+%%
+%% An environment is the unit of analysis in AWS Continuum. It brings
+%% together the code sources you select from your integrations, an operating
+%% policy that governs scanning and patch creation, and the state of the work
+%% Continuum performs. An integration connects an environment to an external
+%% source provider, such as GitHub or Amazon S3. A collector registers AWS
+%% Config in your account and forwards infrastructure state to the
+%% environments it is associated with.
+%%
+%% As Continuum processes an environment, it records scans, findings, and
+%% issues. A scan builds the selected source and analyzes it. A finding is a
+%% single reported vulnerability, which Continuum validates for
+%% exploitability. A confirmed finding is promoted into an issue, a
+%% remediation work item that carries severity, validation evidence, and the
+%% patches Continuum produces to resolve it.
+%%
+%% This API reference describes the operations and data types for AWS
+%% Continuum.
+%%
+%% For more information, see the AWS Continuum User Guide:
+%% https://docs.aws.amazon.com/continuum/latest/userguide/what-is-continuum.html.
+%% For information about service quotas, see Quotas:
+%% https://docs.aws.amazon.com/continuum/latest/userguide/quotas.html.
 -module(aws_continuum).
 
 -export([associate_collector/3,
          associate_collector/4,
+         batch_delete_pentests/2,
+         batch_delete_pentests/3,
+         batch_get_pentest_findings/2,
+         batch_get_pentest_findings/3,
+         batch_get_pentest_job_tasks/2,
+         batch_get_pentest_job_tasks/3,
+         batch_get_pentest_jobs/2,
+         batch_get_pentest_jobs/3,
+         batch_get_pentest_threat_model_runs/2,
+         batch_get_pentest_threat_model_runs/3,
+         batch_get_pentest_threats/2,
+         batch_get_pentest_threats/3,
+         batch_get_pentests/2,
+         batch_get_pentests/3,
+         batch_get_target_domains/2,
+         batch_get_target_domains/3,
          create_code_finding/3,
          create_code_finding/4,
          create_code_scan/3,
@@ -20,10 +63,14 @@
          create_integration/3,
          create_package_decision/2,
          create_package_decision/3,
+         create_pentest/2,
+         create_pentest/3,
          create_supply_chain_policy/2,
          create_supply_chain_policy/3,
          create_supply_chain_policy_exception/2,
          create_supply_chain_policy_exception/3,
+         create_target_domain/2,
+         create_target_domain/3,
          delete_collector/3,
          delete_collector/4,
          delete_environment/3,
@@ -34,6 +81,8 @@
          delete_supply_chain_policy/4,
          delete_supply_chain_policy_exception/3,
          delete_supply_chain_policy_exception/4,
+         delete_target_domain/3,
+         delete_target_domain/4,
          disassociate_collector/3,
          disassociate_collector/4,
          get_code_finding/3,
@@ -111,6 +160,33 @@
          list_package_decisions/1,
          list_package_decisions/3,
          list_package_decisions/4,
+         list_pentest_actor_messages/4,
+         list_pentest_actor_messages/6,
+         list_pentest_actor_messages/7,
+         list_pentest_discovered_endpoints/3,
+         list_pentest_discovered_endpoints/5,
+         list_pentest_discovered_endpoints/6,
+         list_pentest_findings/2,
+         list_pentest_findings/4,
+         list_pentest_findings/5,
+         list_pentest_integrated_resources/2,
+         list_pentest_integrated_resources/4,
+         list_pentest_integrated_resources/5,
+         list_pentest_job_tasks/3,
+         list_pentest_job_tasks/5,
+         list_pentest_job_tasks/6,
+         list_pentest_jobs/3,
+         list_pentest_jobs/5,
+         list_pentest_jobs/6,
+         list_pentest_threat_model_runs/3,
+         list_pentest_threat_model_runs/5,
+         list_pentest_threat_model_runs/6,
+         list_pentest_threats/3,
+         list_pentest_threats/5,
+         list_pentest_threats/6,
+         list_pentests/2,
+         list_pentests/4,
+         list_pentests/5,
          list_supply_chain_policies/1,
          list_supply_chain_policies/3,
          list_supply_chain_policies/4,
@@ -120,10 +196,23 @@
          list_tags_for_resource/2,
          list_tags_for_resource/4,
          list_tags_for_resource/5,
+         list_target_domains/1,
+         list_target_domains/3,
+         list_target_domains/4,
          put_resource_policy/2,
          put_resource_policy/3,
          start_integration_authorization/2,
          start_integration_authorization/3,
+         start_pentest_code_remediation/2,
+         start_pentest_code_remediation/3,
+         start_pentest_job/3,
+         start_pentest_job/4,
+         start_pentest_threat_model_run/3,
+         start_pentest_threat_model_run/4,
+         stop_pentest_job/3,
+         stop_pentest_job/4,
+         stop_pentest_threat_model_run/3,
+         stop_pentest_threat_model_run/4,
          tag_resource/3,
          tag_resource/4,
          untag_resource/3,
@@ -134,10 +223,20 @@
          update_environment/4,
          update_integration/3,
          update_integration/4,
+         update_pentest/3,
+         update_pentest/4,
+         update_pentest_finding/3,
+         update_pentest_finding/4,
+         update_pentest_integrated_resources/2,
+         update_pentest_integrated_resources/3,
          update_supply_chain_policy/3,
          update_supply_chain_policy/4,
          update_supply_chain_policy_exception/3,
-         update_supply_chain_policy_exception/4]).
+         update_supply_chain_policy_exception/4,
+         update_target_domain/3,
+         update_target_domain/4,
+         verify_target_domain/2,
+         verify_target_domain/3]).
 
 -include_lib("hackney/include/hackney_lib.hrl").
 
@@ -198,6 +297,133 @@
 %%   <<"status">> => list(any())
 %% }
 -type associated_environment() :: #{binary() => any()}.
+
+
+%% Example:
+%% batch_delete_pentests_input() :: #{
+%%   <<"environmentId">> := [string()],
+%%   <<"pentestIds">> := list([string()]())
+%% }
+-type batch_delete_pentests_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% batch_delete_pentests_output() :: #{
+%%   <<"deleted">> => list(pentest()),
+%%   <<"failed">> => list(delete_pentest_failure())
+%% }
+-type batch_delete_pentests_output() :: #{binary() => any()}.
+
+
+%% Example:
+%% batch_get_pentest_findings_input() :: #{
+%%   <<"environmentId">> := [string()],
+%%   <<"findingIds">> := list([string()]())
+%% }
+-type batch_get_pentest_findings_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% batch_get_pentest_findings_output() :: #{
+%%   <<"findings">> => list(pentest_finding()),
+%%   <<"notFound">> => list([string()]())
+%% }
+-type batch_get_pentest_findings_output() :: #{binary() => any()}.
+
+
+%% Example:
+%% batch_get_pentest_job_tasks_input() :: #{
+%%   <<"environmentId">> := [string()],
+%%   <<"taskIds">> := list([string()]())
+%% }
+-type batch_get_pentest_job_tasks_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% batch_get_pentest_job_tasks_output() :: #{
+%%   <<"notFound">> => list([string()]()),
+%%   <<"tasks">> => list(pentest_task())
+%% }
+-type batch_get_pentest_job_tasks_output() :: #{binary() => any()}.
+
+
+%% Example:
+%% batch_get_pentest_jobs_input() :: #{
+%%   <<"environmentId">> := [string()],
+%%   <<"pentestJobIds">> := list([string()]())
+%% }
+-type batch_get_pentest_jobs_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% batch_get_pentest_jobs_output() :: #{
+%%   <<"notFound">> => list([string()]()),
+%%   <<"pentestJobs">> => list(pentest_job())
+%% }
+-type batch_get_pentest_jobs_output() :: #{binary() => any()}.
+
+
+%% Example:
+%% batch_get_pentest_threat_model_runs_input() :: #{
+%%   <<"environmentId">> := [string()],
+%%   <<"pentestThreatModelRunIds">> := list([string()]())
+%% }
+-type batch_get_pentest_threat_model_runs_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% batch_get_pentest_threat_model_runs_output() :: #{
+%%   <<"notFound">> => list([string()]()),
+%%   <<"pentestThreatModelRuns">> => list(pentest_threat_model_run())
+%% }
+-type batch_get_pentest_threat_model_runs_output() :: #{binary() => any()}.
+
+
+%% Example:
+%% batch_get_pentest_threats_input() :: #{
+%%   <<"environmentId">> := [string()],
+%%   <<"threatIds">> := list([string()]())
+%% }
+-type batch_get_pentest_threats_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% batch_get_pentest_threats_output() :: #{
+%%   <<"notFound">> => list([string()]()),
+%%   <<"threats">> => list(pentest_threat())
+%% }
+-type batch_get_pentest_threats_output() :: #{binary() => any()}.
+
+
+%% Example:
+%% batch_get_pentests_input() :: #{
+%%   <<"environmentId">> := [string()],
+%%   <<"pentestIds">> := list([string()]())
+%% }
+-type batch_get_pentests_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% batch_get_pentests_output() :: #{
+%%   <<"notFound">> => list([string()]()),
+%%   <<"pentests">> => list(pentest())
+%% }
+-type batch_get_pentests_output() :: #{binary() => any()}.
+
+
+%% Example:
+%% batch_get_target_domains_input() :: #{
+%%   <<"targetDomainIds">> := list([string()]())
+%% }
+-type batch_get_target_domains_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% batch_get_target_domains_output() :: #{
+%%   <<"notFound">> => list([string()]()),
+%%   <<"targetDomains">> => list(target_domain())
+%% }
+-type batch_get_target_domains_output() :: #{binary() => any()}.
 
 
 %% Example:
@@ -315,6 +541,7 @@
 %% create_collector_input() :: #{
 %%   <<"clientToken">> => string(),
 %%   <<"kubernetesClusterRole">> => kubernetes_cluster_role_configuration(),
+%%   <<"tags">> => map(),
 %%   <<"type">> => list(any())
 %% }
 -type create_collector_input() :: #{binary() => any()}.
@@ -326,6 +553,7 @@
 %%   <<"collectorId">> => string(),
 %%   <<"createdAt">> => [non_neg_integer()],
 %%   <<"status">> => list(any()),
+%%   <<"tags">> => map(),
 %%   <<"type">> => list(any())
 %% }
 -type create_collector_output() :: #{binary() => any()}.
@@ -333,7 +561,8 @@
 
 %% Example:
 %% create_environment_configuration() :: #{
-%%   <<"codeConfiguration">> => create_code_configuration()
+%%   <<"codeConfiguration">> => create_code_configuration(),
+%%   <<"pentestConfiguration">> => pentest_configuration_input()
 %% }
 -type create_environment_configuration() :: #{binary() => any()}.
 
@@ -341,7 +570,8 @@
 %% Example:
 %% create_environment_input() :: #{
 %%   <<"configuration">> => create_environment_configuration(),
-%%   <<"name">> := string()
+%%   <<"name">> := string(),
+%%   <<"tags">> => map()
 %% }
 -type create_environment_input() :: #{binary() => any()}.
 
@@ -351,7 +581,8 @@
 %%   <<"createdAt">> => [non_neg_integer()],
 %%   <<"environmentArn">> => string(),
 %%   <<"environmentId">> => string(),
-%%   <<"status">> => list(any())
+%%   <<"status">> => list(any()),
+%%   <<"tags">> => map()
 %% }
 -type create_environment_output() :: #{binary() => any()}.
 
@@ -399,6 +630,42 @@
 
 
 %% Example:
+%% create_pentest_input() :: #{
+%%   <<"assets">> => pentest_assets(),
+%%   <<"cleanUpStrategy">> => list(any()),
+%%   <<"codeRemediationStrategy">> => list(any()),
+%%   <<"disableManagedSkills">> => list(list(any())()),
+%%   <<"environmentId">> := [string()],
+%%   <<"excludeRiskTypes">> => list(list(any())()),
+%%   <<"logConfig">> => pentest_cloud_watch_log(),
+%%   <<"maxTaskHours">> => [float()],
+%%   <<"networkTrafficConfig">> => pentest_network_traffic_config(),
+%%   <<"serviceRole">> => string(),
+%%   <<"threatModelingStrategy">> => list(any()),
+%%   <<"title">> := [string()],
+%%   <<"vpcConfig">> => pentest_vpc_config()
+%% }
+-type create_pentest_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_pentest_output() :: #{
+%%   <<"assets">> => pentest_assets(),
+%%   <<"cleanUpStrategy">> => list(any()),
+%%   <<"createdAt">> => [non_neg_integer()],
+%%   <<"environmentId">> => [string()],
+%%   <<"excludeRiskTypes">> => list(list(any())()),
+%%   <<"logConfig">> => pentest_cloud_watch_log(),
+%%   <<"maxTaskHours">> => [float()],
+%%   <<"pentestId">> => [string()],
+%%   <<"serviceRole">> => string(),
+%%   <<"title">> => [string()],
+%%   <<"updatedAt">> => [non_neg_integer()]
+%% }
+-type create_pentest_output() :: #{binary() => any()}.
+
+
+%% Example:
 %% create_supply_chain_policy_exception_request() :: #{
 %%   <<"clientToken">> => string(),
 %%   <<"exception">> := supply_chain_policy_exception(),
@@ -440,6 +707,28 @@
 %% }
 -type create_supply_chain_policy_response() :: #{binary() => any()}.
 
+
+%% Example:
+%% create_target_domain_input() :: #{
+%%   <<"tags">> => map(),
+%%   <<"targetDomainName">> := [string()],
+%%   <<"verificationMethod">> := list(any())
+%% }
+-type create_target_domain_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_target_domain_output() :: #{
+%%   <<"createdAt">> => [non_neg_integer()],
+%%   <<"domainName">> => [string()],
+%%   <<"targetDomainId">> => string(),
+%%   <<"verificationDetails">> => target_domain_verification_details(),
+%%   <<"verificationStatus">> => list(any()),
+%%   <<"verificationStatusReason">> => [string()],
+%%   <<"verifiedAt">> => [non_neg_integer()]
+%% }
+-type create_target_domain_output() :: #{binary() => any()}.
+
 %% Example:
 %% delete_collector_input() :: #{}
 -type delete_collector_input() :: #{}.
@@ -452,6 +741,14 @@
 %% delete_integration_input() :: #{}
 -type delete_integration_input() :: #{}.
 
+
+%% Example:
+%% delete_pentest_failure() :: #{
+%%   <<"pentestId">> => [string()],
+%%   <<"reason">> => [string()]
+%% }
+-type delete_pentest_failure() :: #{binary() => any()}.
+
 %% Example:
 %% delete_supply_chain_policy_exception_request() :: #{}
 -type delete_supply_chain_policy_exception_request() :: #{}.
@@ -459,6 +756,17 @@
 %% Example:
 %% delete_supply_chain_policy_request() :: #{}
 -type delete_supply_chain_policy_request() :: #{}.
+
+%% Example:
+%% delete_target_domain_input() :: #{}
+-type delete_target_domain_input() :: #{}.
+
+
+%% Example:
+%% delete_target_domain_output() :: #{
+%%   <<"targetDomainId">> => string()
+%% }
+-type delete_target_domain_output() :: #{binary() => any()}.
 
 
 %% Example:
@@ -498,7 +806,8 @@
 
 %% Example:
 %% environment_configuration_details() :: #{
-%%   <<"codeConfiguration">> => code_configuration_details()
+%%   <<"codeConfiguration">> => code_configuration_details(),
+%%   <<"pentestConfiguration">> => pentest_configuration_details()
 %% }
 -type environment_configuration_details() :: #{binary() => any()}.
 
@@ -816,6 +1125,7 @@
 %%   <<"createdAt">> => [non_neg_integer()],
 %%   <<"kubernetesClusterRoleArn">> => string(),
 %%   <<"status">> => list(any()),
+%%   <<"tags">> => map(),
 %%   <<"type">> => list(any()),
 %%   <<"updatedAt">> => [non_neg_integer()]
 %% }
@@ -836,6 +1146,7 @@
 %%   <<"status">> => list(any()),
 %%   <<"statusMessage">> => string(),
 %%   <<"statusUpdatedAt">> => [non_neg_integer()],
+%%   <<"tags">> => map(),
 %%   <<"updatedAt">> => [non_neg_integer()]
 %% }
 -type get_environment_output() :: #{binary() => any()}.
@@ -1283,6 +1594,176 @@
 
 
 %% Example:
+%% list_pentest_actor_messages_input() :: #{
+%%   <<"actorIdentifier">> := [string()],
+%%   <<"environmentId">> := [string()],
+%%   <<"maxResults">> => integer(),
+%%   <<"nextToken">> => string()
+%% }
+-type list_pentest_actor_messages_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_pentest_actor_messages_output() :: #{
+%%   <<"messages">> => list(pentest_actor_message()),
+%%   <<"nextToken">> => string()
+%% }
+-type list_pentest_actor_messages_output() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_pentest_discovered_endpoints_input() :: #{
+%%   <<"environmentId">> := [string()],
+%%   <<"maxResults">> => integer(),
+%%   <<"nextToken">> => string(),
+%%   <<"pentestJobId">> := [string()],
+%%   <<"prefix">> => [string()]
+%% }
+-type list_pentest_discovered_endpoints_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_pentest_discovered_endpoints_output() :: #{
+%%   <<"discoveredEndpoints">> => list(pentest_discovered_endpoint()),
+%%   <<"nextToken">> => string()
+%% }
+-type list_pentest_discovered_endpoints_output() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_pentest_findings_input() :: #{
+%%   <<"confidence">> => list(any()),
+%%   <<"environmentId">> := [string()],
+%%   <<"maxResults">> => integer(),
+%%   <<"name">> => [string()],
+%%   <<"nextToken">> => string(),
+%%   <<"pentestJobId">> => [string()],
+%%   <<"riskLevel">> => list(any()),
+%%   <<"riskType">> => [string()],
+%%   <<"status">> => list(any())
+%% }
+-type list_pentest_findings_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_pentest_findings_output() :: #{
+%%   <<"findingsSummaries">> => list(pentest_finding_summary()),
+%%   <<"nextToken">> => string()
+%% }
+-type list_pentest_findings_output() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_pentest_integrated_resources_input() :: #{
+%%   <<"environmentId">> := [string()],
+%%   <<"integrationId">> => string(),
+%%   <<"maxResults">> => integer(),
+%%   <<"nextToken">> => string(),
+%%   <<"resourceType">> => list(any())
+%% }
+-type list_pentest_integrated_resources_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_pentest_integrated_resources_output() :: #{
+%%   <<"integratedResourceSummaries">> => list(pentest_integrated_resource_summary()),
+%%   <<"nextToken">> => string()
+%% }
+-type list_pentest_integrated_resources_output() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_pentest_job_tasks_input() :: #{
+%%   <<"categoryName">> => [string()],
+%%   <<"environmentId">> := [string()],
+%%   <<"maxResults">> => integer(),
+%%   <<"nextToken">> => string(),
+%%   <<"stepName">> => list(any())
+%% }
+-type list_pentest_job_tasks_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_pentest_job_tasks_output() :: #{
+%%   <<"nextToken">> => string(),
+%%   <<"taskSummaries">> => list(pentest_task_summary())
+%% }
+-type list_pentest_job_tasks_output() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_pentest_jobs_input() :: #{
+%%   <<"environmentId">> := [string()],
+%%   <<"jobType">> => list(any()),
+%%   <<"maxResults">> => integer(),
+%%   <<"nextToken">> => string(),
+%%   <<"pentestId">> := [string()]
+%% }
+-type list_pentest_jobs_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_pentest_jobs_output() :: #{
+%%   <<"nextToken">> => string(),
+%%   <<"pentestJobSummaries">> => list(pentest_job_summary())
+%% }
+-type list_pentest_jobs_output() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_pentest_threat_model_runs_input() :: #{
+%%   <<"environmentId">> := [string()],
+%%   <<"maxResults">> => integer(),
+%%   <<"nextToken">> => string(),
+%%   <<"pentestId">> := [string()]
+%% }
+-type list_pentest_threat_model_runs_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_pentest_threat_model_runs_output() :: #{
+%%   <<"nextToken">> => string(),
+%%   <<"pentestThreatModelRunSummaries">> => list(pentest_threat_model_run_summary())
+%% }
+-type list_pentest_threat_model_runs_output() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_pentest_threats_input() :: #{
+%%   <<"environmentId">> := [string()],
+%%   <<"maxResults">> => integer(),
+%%   <<"nextToken">> => string(),
+%%   <<"pentestThreatModelRunId">> := [string()]
+%% }
+-type list_pentest_threats_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_pentest_threats_output() :: #{
+%%   <<"nextToken">> => string(),
+%%   <<"threats">> => list(pentest_threat_summary())
+%% }
+-type list_pentest_threats_output() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_pentests_input() :: #{
+%%   <<"environmentId">> := [string()],
+%%   <<"maxResults">> => integer(),
+%%   <<"nextToken">> => string()
+%% }
+-type list_pentests_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_pentests_output() :: #{
+%%   <<"nextToken">> => string(),
+%%   <<"pentestSummaries">> => list(pentest_summary())
+%% }
+-type list_pentests_output() :: #{binary() => any()}.
+
+
+%% Example:
 %% list_supply_chain_policies_request() :: #{
 %%   <<"maxResults">> => [integer()],
 %%   <<"nextToken">> => string(),
@@ -1324,6 +1805,22 @@
 %%   <<"tags">> => map()
 %% }
 -type list_tags_for_resource_output() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_target_domains_input() :: #{
+%%   <<"maxResults">> => integer(),
+%%   <<"nextToken">> => string()
+%% }
+-type list_target_domains_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_target_domains_output() :: #{
+%%   <<"nextToken">> => string(),
+%%   <<"targetDomainSummaries">> => list(target_domain_summary())
+%% }
+-type list_target_domains_output() :: #{binary() => any()}.
 
 
 %% Example:
@@ -1389,6 +1886,597 @@
 %%   <<"updatedAt">> => [non_neg_integer()]
 %% }
 -type patch_delivery() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest() :: #{
+%%   <<"assets">> => pentest_assets(),
+%%   <<"cleanUpStrategy">> => list(any()),
+%%   <<"codeRemediationStrategy">> => list(any()),
+%%   <<"createdAt">> => [non_neg_integer()],
+%%   <<"disableManagedSkills">> => list(list(any())()),
+%%   <<"environmentId">> => [string()],
+%%   <<"excludeRiskTypes">> => list(list(any())()),
+%%   <<"logConfig">> => pentest_cloud_watch_log(),
+%%   <<"maxTaskHours">> => [float()],
+%%   <<"networkTrafficConfig">> => pentest_network_traffic_config(),
+%%   <<"pentestId">> => [string()],
+%%   <<"serviceRole">> => string(),
+%%   <<"threatModelingStrategy">> => list(any()),
+%%   <<"title">> => [string()],
+%%   <<"updatedAt">> => [non_neg_integer()],
+%%   <<"vpcConfig">> => pentest_vpc_config()
+%% }
+-type pentest() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_actor() :: #{
+%%   <<"authentication">> => pentest_authentication(),
+%%   <<"description">> => [string()],
+%%   <<"enableEmailMfa">> => [boolean()],
+%%   <<"identifier">> => [string()],
+%%   <<"mfaForwardingAddress">> => string(),
+%%   <<"uris">> => list([string()]())
+%% }
+-type pentest_actor() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_actor_message() :: #{
+%%   <<"body">> => string(),
+%%   <<"receivedAt">> => [non_neg_integer()],
+%%   <<"sender">> => string(),
+%%   <<"subject">> => string()
+%% }
+-type pentest_actor_message() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_assets() :: #{
+%%   <<"actors">> => list(pentest_actor()),
+%%   <<"clientCertificates">> => list(pentest_client_certificate()),
+%%   <<"documents">> => list(pentest_document_info()),
+%%   <<"endpoints">> => list(pentest_endpoint()),
+%%   <<"integratedRepositories">> => list(pentest_integrated_repository()),
+%%   <<"sourceCode">> => list(pentest_source_code_repository()),
+%%   <<"trustedCaCertificates">> => list(pentest_trusted_ca_certificate())
+%% }
+-type pentest_assets() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_authentication() :: #{
+%%   <<"providerType">> => list(any()),
+%%   <<"value">> => string()
+%% }
+-type pentest_authentication() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_aws_resources() :: #{
+%%   <<"iamRoles">> => list(string()),
+%%   <<"lambdaFunctionArns">> => list(string()),
+%%   <<"logGroups">> => list(string()),
+%%   <<"s3Buckets">> => list(string()),
+%%   <<"secretArns">> => list(string()),
+%%   <<"vpcs">> => list(pentest_vpc())
+%% }
+-type pentest_aws_resources() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_category() :: #{
+%%   <<"isPrimary">> => [boolean()],
+%%   <<"name">> => [string()]
+%% }
+-type pentest_category() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_client_certificate() :: #{
+%%   <<"name">> => string(),
+%%   <<"origins">> => list([string()]()),
+%%   <<"secretArn">> => [string()]
+%% }
+-type pentest_client_certificate() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_cloud_watch_log() :: #{
+%%   <<"logGroup">> => [string()],
+%%   <<"logStream">> => [string()]
+%% }
+-type pentest_cloud_watch_log() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_code_remediation_task() :: #{
+%%   <<"status">> => list(any()),
+%%   <<"statusReason">> => [string()],
+%%   <<"taskDetails">> => list(pentest_code_remediation_task_details())
+%% }
+-type pentest_code_remediation_task() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_code_remediation_task_details() :: #{
+%%   <<"codeDiffLink">> => string(),
+%%   <<"pullRequestLink">> => [string()],
+%%   <<"repoName">> => [string()],
+%%   <<"status">> => list(any()),
+%%   <<"statusCode">> => [string()],
+%%   <<"statusReason">> => [string()]
+%% }
+-type pentest_code_remediation_task_details() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_configuration_details() :: #{
+%%   <<"awsResources">> => pentest_aws_resources(),
+%%   <<"targetDomainIds">> => list(string()),
+%%   <<"updatedAt">> => [non_neg_integer()]
+%% }
+-type pentest_configuration_details() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_configuration_input() :: #{
+%%   <<"awsResources">> => pentest_aws_resources(),
+%%   <<"targetDomainIds">> => list(string())
+%% }
+-type pentest_configuration_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_custom_header() :: #{
+%%   <<"name">> => [string()],
+%%   <<"value">> => string()
+%% }
+-type pentest_custom_header() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_discovered_endpoint() :: #{
+%%   <<"description">> => [string()],
+%%   <<"environmentId">> => [string()],
+%%   <<"evidence">> => string(),
+%%   <<"operation">> => [string()],
+%%   <<"pentestJobId">> => [string()],
+%%   <<"taskId">> => [string()],
+%%   <<"uri">> => [string()]
+%% }
+-type pentest_discovered_endpoint() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_document_info() :: #{
+%%   <<"s3Location">> => [string()]
+%% }
+-type pentest_document_info() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_endpoint() :: #{
+%%   <<"uri">> => [string()]
+%% }
+-type pentest_endpoint() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_error_information() :: #{
+%%   <<"code">> => list(any()),
+%%   <<"message">> => [string()]
+%% }
+-type pentest_error_information() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_execution_context() :: #{
+%%   <<"context">> => string(),
+%%   <<"contextType">> => list(any()),
+%%   <<"timestamp">> => [non_neg_integer()]
+%% }
+-type pentest_execution_context() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_finding() :: #{
+%%   <<"alignmentRationale">> => string(),
+%%   <<"attackScript">> => string(),
+%%   <<"codeRemediationTask">> => pentest_code_remediation_task(),
+%%   <<"confidence">> => list(any()),
+%%   <<"createdAt">> => [non_neg_integer()],
+%%   <<"customerNote">> => string(),
+%%   <<"description">> => string(),
+%%   <<"environmentId">> => [string()],
+%%   <<"findingId">> => [string()],
+%%   <<"lastUpdatedBy">> => [string()],
+%%   <<"name">> => [string()],
+%%   <<"originalFindingId">> => [string()],
+%%   <<"pentestId">> => [string()],
+%%   <<"pentestJobId">> => [string()],
+%%   <<"reasoning">> => string(),
+%%   <<"remediationCode">> => string(),
+%%   <<"revalidationJobIds">> => list([string()]()),
+%%   <<"riskLevel">> => list(any()),
+%%   <<"riskScore">> => [string()],
+%%   <<"riskType">> => [string()],
+%%   <<"status">> => list(any()),
+%%   <<"taskId">> => [string()],
+%%   <<"updatedAt">> => [non_neg_integer()],
+%%   <<"validationStatus">> => list(any()),
+%%   <<"verificationScript">> => pentest_verification_script()
+%% }
+-type pentest_finding() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_finding_summary() :: #{
+%%   <<"confidence">> => list(any()),
+%%   <<"createdAt">> => [non_neg_integer()],
+%%   <<"environmentId">> => [string()],
+%%   <<"findingId">> => [string()],
+%%   <<"name">> => [string()],
+%%   <<"pentestId">> => [string()],
+%%   <<"pentestJobId">> => [string()],
+%%   <<"riskLevel">> => list(any()),
+%%   <<"riskType">> => [string()],
+%%   <<"status">> => list(any()),
+%%   <<"updatedAt">> => [non_neg_integer()],
+%%   <<"validationStatus">> => list(any())
+%% }
+-type pentest_finding_summary() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_git_hub_repository_metadata() :: #{
+%%   <<"accessType">> => list(any()),
+%%   <<"instanceUrl">> => string(),
+%%   <<"name">> => string(),
+%%   <<"owner">> => string(),
+%%   <<"providerResourceId">> => string(),
+%%   <<"reference">> => string()
+%% }
+-type pentest_git_hub_repository_metadata() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_git_hub_repository_resource() :: #{
+%%   <<"name">> => string(),
+%%   <<"owner">> => string(),
+%%   <<"providerResourceId">> => string()
+%% }
+-type pentest_git_hub_repository_resource() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_git_hub_resource_capabilities() :: #{
+%%   <<"remediateCode">> => [boolean()]
+%% }
+-type pentest_git_hub_resource_capabilities() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_git_lab_repository_metadata() :: #{
+%%   <<"accessType">> => list(any()),
+%%   <<"instanceUrl">> => string(),
+%%   <<"name">> => string(),
+%%   <<"namespace">> => string(),
+%%   <<"providerResourceId">> => string(),
+%%   <<"reference">> => string()
+%% }
+-type pentest_git_lab_repository_metadata() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_git_lab_repository_resource() :: #{
+%%   <<"name">> => string(),
+%%   <<"namespace">> => string(),
+%%   <<"providerResourceId">> => string()
+%% }
+-type pentest_git_lab_repository_resource() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_git_lab_resource_capabilities() :: #{
+%%   <<"remediateCode">> => [boolean()]
+%% }
+-type pentest_git_lab_resource_capabilities() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_integrated_repository() :: #{
+%%   <<"branch">> => [string()],
+%%   <<"integrationId">> => [string()],
+%%   <<"providerResourceId">> => string()
+%% }
+-type pentest_integrated_repository() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_integrated_resource_input_item() :: #{
+%%   <<"capabilities">> => list(),
+%%   <<"resource">> => list()
+%% }
+-type pentest_integrated_resource_input_item() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_integrated_resource_summary() :: #{
+%%   <<"capabilities">> => list(),
+%%   <<"integrationId">> => string(),
+%%   <<"resource">> => list()
+%% }
+-type pentest_integrated_resource_summary() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_job() :: #{
+%%   <<"actors">> => list(pentest_actor()),
+%%   <<"cleanUpStrategy">> => list(any()),
+%%   <<"clientCertificates">> => list(pentest_client_certificate()),
+%%   <<"codeRemediationStrategy">> => list(any()),
+%%   <<"createdAt">> => [non_neg_integer()],
+%%   <<"disableManagedSkills">> => list(list(any())()),
+%%   <<"documents">> => list(pentest_document_info()),
+%%   <<"endpoints">> => list(pentest_endpoint()),
+%%   <<"errorInformation">> => pentest_error_information(),
+%%   <<"excludeRiskTypes">> => list(list(any())()),
+%%   <<"executionContext">> => list(pentest_execution_context()),
+%%   <<"integratedRepositories">> => list(pentest_integrated_repository()),
+%%   <<"jobType">> => list(any()),
+%%   <<"logConfig">> => pentest_cloud_watch_log(),
+%%   <<"maxTaskHours">> => [float()],
+%%   <<"networkTrafficConfig">> => pentest_network_traffic_config(),
+%%   <<"overview">> => string(),
+%%   <<"pentestId">> => [string()],
+%%   <<"pentestJobId">> => [string()],
+%%   <<"pentestThreatModelRunId">> => [string()],
+%%   <<"selectedFindingIds">> => list([string()]()),
+%%   <<"serviceRole">> => string(),
+%%   <<"sourceCode">> => list(pentest_source_code_repository()),
+%%   <<"status">> => list(any()),
+%%   <<"steps">> => list(pentest_step()),
+%%   <<"title">> => [string()],
+%%   <<"trustedCaCertificates">> => list(pentest_trusted_ca_certificate()),
+%%   <<"updatedAt">> => [non_neg_integer()],
+%%   <<"vpcConfig">> => pentest_vpc_config()
+%% }
+-type pentest_job() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_job_summary() :: #{
+%%   <<"createdAt">> => [non_neg_integer()],
+%%   <<"jobType">> => list(any()),
+%%   <<"pentestId">> => [string()],
+%%   <<"pentestJobId">> => [string()],
+%%   <<"status">> => list(any()),
+%%   <<"title">> => [string()],
+%%   <<"updatedAt">> => [non_neg_integer()]
+%% }
+-type pentest_job_summary() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_log_location() :: #{
+%%   <<"cloudWatchLog">> => pentest_cloud_watch_log(),
+%%   <<"logType">> => list(any())
+%% }
+-type pentest_log_location() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_network_traffic_config() :: #{
+%%   <<"customHeaders">> => list(pentest_custom_header()),
+%%   <<"rules">> => list(pentest_network_traffic_rule())
+%% }
+-type pentest_network_traffic_config() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_network_traffic_rule() :: #{
+%%   <<"effect">> => list(any()),
+%%   <<"networkTrafficRuleType">> => list(any()),
+%%   <<"pattern">> => [string()]
+%% }
+-type pentest_network_traffic_rule() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_source_code_repository() :: #{
+%%   <<"s3Location">> => [string()]
+%% }
+-type pentest_source_code_repository() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_step() :: #{
+%%   <<"createdAt">> => [non_neg_integer()],
+%%   <<"name">> => list(any()),
+%%   <<"status">> => list(any()),
+%%   <<"updatedAt">> => [non_neg_integer()]
+%% }
+-type pentest_step() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_summary() :: #{
+%%   <<"createdAt">> => [non_neg_integer()],
+%%   <<"environmentId">> => [string()],
+%%   <<"pentestId">> => [string()],
+%%   <<"title">> => [string()],
+%%   <<"updatedAt">> => [non_neg_integer()]
+%% }
+-type pentest_summary() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_task() :: #{
+%%   <<"categories">> => list(pentest_category()),
+%%   <<"createdAt">> => [non_neg_integer()],
+%%   <<"description">> => string(),
+%%   <<"environmentId">> => [string()],
+%%   <<"executionStatus">> => list(any()),
+%%   <<"logsLocation">> => pentest_log_location(),
+%%   <<"pentestId">> => [string()],
+%%   <<"pentestJobId">> => [string()],
+%%   <<"riskType">> => list(any()),
+%%   <<"taskHours">> => [float()],
+%%   <<"taskId">> => [string()],
+%%   <<"title">> => [string()],
+%%   <<"updatedAt">> => [non_neg_integer()]
+%% }
+-type pentest_task() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_task_summary() :: #{
+%%   <<"createdAt">> => [non_neg_integer()],
+%%   <<"environmentId">> => [string()],
+%%   <<"executionStatus">> => list(any()),
+%%   <<"pentestId">> => [string()],
+%%   <<"pentestJobId">> => [string()],
+%%   <<"riskType">> => list(any()),
+%%   <<"taskHours">> => [float()],
+%%   <<"taskId">> => [string()],
+%%   <<"title">> => [string()],
+%%   <<"updatedAt">> => [non_neg_integer()]
+%% }
+-type pentest_task_summary() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_threat() :: #{
+%%   <<"anchor">> => pentest_threat_anchor_shape(),
+%%   <<"createdAt">> => [non_neg_integer()],
+%%   <<"createdBy">> => list(any()),
+%%   <<"evidence">> => list(pentest_threat_evidence_shape()),
+%%   <<"impactedAssets">> => list([string()]()),
+%%   <<"pentestThreatModelRunId">> => [string()],
+%%   <<"prerequisites">> => string(),
+%%   <<"recommendation">> => string(),
+%%   <<"severity">> => list(any()),
+%%   <<"statement">> => string(),
+%%   <<"status">> => list(any()),
+%%   <<"stride">> => list(list(any())()),
+%%   <<"threatAction">> => string(),
+%%   <<"threatId">> => [string()],
+%%   <<"threatImpact">> => string(),
+%%   <<"threatSource">> => string(),
+%%   <<"title">> => [string()],
+%%   <<"updatedAt">> => [non_neg_integer()]
+%% }
+-type pentest_threat() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_threat_anchor_shape() :: #{
+%%   <<"id">> => [string()],
+%%   <<"kind">> => [string()]
+%% }
+-type pentest_threat_anchor_shape() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_threat_evidence_shape() :: #{
+%%   <<"packageId">> => [string()],
+%%   <<"path">> => string()
+%% }
+-type pentest_threat_evidence_shape() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_threat_model_run() :: #{
+%%   <<"createdAt">> => [non_neg_integer()],
+%%   <<"documents">> => list(pentest_document_info()),
+%%   <<"environmentId">> => [string()],
+%%   <<"errorInformation">> => pentest_error_information(),
+%%   <<"executionEndTime">> => [non_neg_integer()],
+%%   <<"executionStartTime">> => [non_neg_integer()],
+%%   <<"integratedRepositories">> => list(pentest_integrated_repository()),
+%%   <<"pentestId">> => [string()],
+%%   <<"pentestThreatModelRunId">> => [string()],
+%%   <<"sourceCode">> => list(pentest_source_code_repository()),
+%%   <<"status">> => list(any()),
+%%   <<"systemOverview">> => string(),
+%%   <<"title">> => [string()],
+%%   <<"updatedAt">> => [non_neg_integer()]
+%% }
+-type pentest_threat_model_run() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_threat_model_run_summary() :: #{
+%%   <<"createdAt">> => [non_neg_integer()],
+%%   <<"environmentId">> => [string()],
+%%   <<"pentestId">> => [string()],
+%%   <<"pentestThreatModelRunId">> => [string()],
+%%   <<"status">> => list(any()),
+%%   <<"title">> => [string()],
+%%   <<"updatedAt">> => [non_neg_integer()]
+%% }
+-type pentest_threat_model_run_summary() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_threat_summary() :: #{
+%%   <<"createdAt">> => [non_neg_integer()],
+%%   <<"createdBy">> => list(any()),
+%%   <<"pentestThreatModelRunId">> => [string()],
+%%   <<"severity">> => list(any()),
+%%   <<"statement">> => string(),
+%%   <<"status">> => list(any()),
+%%   <<"stride">> => list(list(any())()),
+%%   <<"threatId">> => [string()],
+%%   <<"title">> => [string()],
+%%   <<"updatedAt">> => [non_neg_integer()]
+%% }
+-type pentest_threat_summary() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_trusted_ca_certificate() :: #{
+%%   <<"source">> => list()
+%% }
+-type pentest_trusted_ca_certificate() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_verification_script() :: #{
+%%   <<"envVars">> => list(pentest_verification_script_env_var()),
+%%   <<"instructions">> => string(),
+%%   <<"scriptType">> => [string()],
+%%   <<"scriptUrl">> => string()
+%% }
+-type pentest_verification_script() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_verification_script_env_var() :: #{
+%%   <<"name">> => [string()],
+%%   <<"value">> => string()
+%% }
+-type pentest_verification_script_env_var() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_vpc() :: #{
+%%   <<"securityGroupArns">> => list(string()),
+%%   <<"subnetArns">> => list(string()),
+%%   <<"vpcArn">> => string()
+%% }
+-type pentest_vpc() :: #{binary() => any()}.
+
+
+%% Example:
+%% pentest_vpc_config() :: #{
+%%   <<"securityGroupArns">> => list(string()),
+%%   <<"subnetArns">> => list(string()),
+%%   <<"vpcArn">> => string()
+%% }
+-type pentest_vpc_config() :: #{binary() => any()}.
 
 
 %% Example:
@@ -1684,6 +2772,83 @@
 
 
 %% Example:
+%% start_pentest_code_remediation_input() :: #{
+%%   <<"environmentId">> := [string()],
+%%   <<"findingIds">> := list([string()]()),
+%%   <<"pentestJobId">> := [string()]
+%% }
+-type start_pentest_code_remediation_input() :: #{binary() => any()}.
+
+%% Example:
+%% start_pentest_code_remediation_output() :: #{}
+-type start_pentest_code_remediation_output() :: #{}.
+
+
+%% Example:
+%% start_pentest_job_input() :: #{
+%%   <<"environmentId">> := [string()],
+%%   <<"jobType">> => list(any()),
+%%   <<"selectedFindingIds">> => list([string()]())
+%% }
+-type start_pentest_job_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% start_pentest_job_output() :: #{
+%%   <<"createdAt">> => [non_neg_integer()],
+%%   <<"environmentId">> => [string()],
+%%   <<"pentestId">> => [string()],
+%%   <<"pentestJobId">> => [string()],
+%%   <<"status">> => list(any()),
+%%   <<"title">> => [string()],
+%%   <<"updatedAt">> => [non_neg_integer()]
+%% }
+-type start_pentest_job_output() :: #{binary() => any()}.
+
+
+%% Example:
+%% start_pentest_threat_model_run_input() :: #{
+%%   <<"environmentId">> := [string()]
+%% }
+-type start_pentest_threat_model_run_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% start_pentest_threat_model_run_output() :: #{
+%%   <<"createdAt">> => [non_neg_integer()],
+%%   <<"environmentId">> => [string()],
+%%   <<"pentestId">> => [string()],
+%%   <<"pentestThreatModelRunId">> => [string()],
+%%   <<"status">> => list(any()),
+%%   <<"title">> => [string()],
+%%   <<"updatedAt">> => [non_neg_integer()]
+%% }
+-type start_pentest_threat_model_run_output() :: #{binary() => any()}.
+
+
+%% Example:
+%% stop_pentest_job_input() :: #{
+%%   <<"environmentId">> := [string()]
+%% }
+-type stop_pentest_job_input() :: #{binary() => any()}.
+
+%% Example:
+%% stop_pentest_job_output() :: #{}
+-type stop_pentest_job_output() :: #{}.
+
+
+%% Example:
+%% stop_pentest_threat_model_run_input() :: #{
+%%   <<"environmentId">> := [string()]
+%% }
+-type stop_pentest_threat_model_run_input() :: #{binary() => any()}.
+
+%% Example:
+%% stop_pentest_threat_model_run_output() :: #{}
+-type stop_pentest_threat_model_run_output() :: #{}.
+
+
+%% Example:
 %% supply_chain_policy() :: #{
 %%   <<"description">> => string(),
 %%   <<"name">> => string(),
@@ -1713,6 +2878,54 @@
 %% Example:
 %% tag_resource_output() :: #{}
 -type tag_resource_output() :: #{}.
+
+
+%% Example:
+%% target_domain() :: #{
+%%   <<"createdAt">> => [non_neg_integer()],
+%%   <<"domainName">> => [string()],
+%%   <<"targetDomainId">> => string(),
+%%   <<"verificationDetails">> => target_domain_verification_details(),
+%%   <<"verificationStatus">> => list(any()),
+%%   <<"verificationStatusReason">> => [string()],
+%%   <<"verifiedAt">> => [non_neg_integer()]
+%% }
+-type target_domain() :: #{binary() => any()}.
+
+
+%% Example:
+%% target_domain_dns_verification() :: #{
+%%   <<"dnsRecordName">> => [string()],
+%%   <<"dnsRecordType">> => list(any()),
+%%   <<"token">> => [string()]
+%% }
+-type target_domain_dns_verification() :: #{binary() => any()}.
+
+
+%% Example:
+%% target_domain_http_verification() :: #{
+%%   <<"routePath">> => [string()],
+%%   <<"token">> => [string()]
+%% }
+-type target_domain_http_verification() :: #{binary() => any()}.
+
+
+%% Example:
+%% target_domain_summary() :: #{
+%%   <<"domainName">> => [string()],
+%%   <<"targetDomainId">> => string(),
+%%   <<"verificationStatus">> => list(any())
+%% }
+-type target_domain_summary() :: #{binary() => any()}.
+
+
+%% Example:
+%% target_domain_verification_details() :: #{
+%%   <<"dnsTxt">> => target_domain_dns_verification(),
+%%   <<"httpRoute">> => target_domain_http_verification(),
+%%   <<"method">> => list(any())
+%% }
+-type target_domain_verification_details() :: #{binary() => any()}.
 
 
 %% Example:
@@ -1765,7 +2978,8 @@
 
 %% Example:
 %% update_environment_configuration() :: #{
-%%   <<"codeConfiguration">> => update_code_configuration()
+%%   <<"codeConfiguration">> => update_code_configuration(),
+%%   <<"pentestConfiguration">> => pentest_configuration_input()
 %% }
 -type update_environment_configuration() :: #{binary() => any()}.
 
@@ -1813,6 +3027,75 @@
 
 
 %% Example:
+%% update_pentest_finding_input() :: #{
+%%   <<"attackScript">> => string(),
+%%   <<"customerNote">> => string(),
+%%   <<"description">> => string(),
+%%   <<"environmentId">> := [string()],
+%%   <<"name">> => [string()],
+%%   <<"reasoning">> => string(),
+%%   <<"riskLevel">> => list(any()),
+%%   <<"riskScore">> => [string()],
+%%   <<"riskType">> => [string()],
+%%   <<"status">> => list(any())
+%% }
+-type update_pentest_finding_input() :: #{binary() => any()}.
+
+%% Example:
+%% update_pentest_finding_output() :: #{}
+-type update_pentest_finding_output() :: #{}.
+
+
+%% Example:
+%% update_pentest_input() :: #{
+%%   <<"assets">> => pentest_assets(),
+%%   <<"cleanUpStrategy">> => list(any()),
+%%   <<"codeRemediationStrategy">> => list(any()),
+%%   <<"disableManagedSkills">> => list(list(any())()),
+%%   <<"environmentId">> := [string()],
+%%   <<"excludeRiskTypes">> => list(list(any())()),
+%%   <<"logConfig">> => pentest_cloud_watch_log(),
+%%   <<"maxTaskHours">> => [float()],
+%%   <<"networkTrafficConfig">> => pentest_network_traffic_config(),
+%%   <<"serviceRole">> => string(),
+%%   <<"threatModelingStrategy">> => list(any()),
+%%   <<"title">> => [string()],
+%%   <<"vpcConfig">> => pentest_vpc_config()
+%% }
+-type update_pentest_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% update_pentest_integrated_resources_input() :: #{
+%%   <<"environmentId">> := [string()],
+%%   <<"integrationId">> := string(),
+%%   <<"items">> := list(pentest_integrated_resource_input_item())
+%% }
+-type update_pentest_integrated_resources_input() :: #{binary() => any()}.
+
+%% Example:
+%% update_pentest_integrated_resources_output() :: #{}
+-type update_pentest_integrated_resources_output() :: #{}.
+
+
+%% Example:
+%% update_pentest_output() :: #{
+%%   <<"assets">> => pentest_assets(),
+%%   <<"cleanUpStrategy">> => list(any()),
+%%   <<"createdAt">> => [non_neg_integer()],
+%%   <<"environmentId">> => [string()],
+%%   <<"excludeRiskTypes">> => list(list(any())()),
+%%   <<"logConfig">> => pentest_cloud_watch_log(),
+%%   <<"maxTaskHours">> => [float()],
+%%   <<"pentestId">> => [string()],
+%%   <<"serviceRole">> => string(),
+%%   <<"title">> => [string()],
+%%   <<"updatedAt">> => [non_neg_integer()]
+%% }
+-type update_pentest_output() :: #{binary() => any()}.
+
+
+%% Example:
 %% update_s3_configuration() :: #{
 %%   <<"externalId">> => string(),
 %%   <<"roleArn">> => string()
@@ -1855,6 +3138,26 @@
 %%   <<"updatedAt">> => [non_neg_integer()]
 %% }
 -type update_supply_chain_policy_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% update_target_domain_input() :: #{
+%%   <<"verificationMethod">> := list(any())
+%% }
+-type update_target_domain_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% update_target_domain_output() :: #{
+%%   <<"createdAt">> => [non_neg_integer()],
+%%   <<"domainName">> => [string()],
+%%   <<"targetDomainId">> => string(),
+%%   <<"verificationDetails">> => target_domain_verification_details(),
+%%   <<"verificationStatus">> => list(any()),
+%%   <<"verificationStatusReason">> => [string()],
+%%   <<"verifiedAt">> => [non_neg_integer()]
+%% }
+-type update_target_domain_output() :: #{binary() => any()}.
 
 
 %% Example:
@@ -1974,12 +3277,90 @@
 %% }
 -type validation_source_reference() :: #{binary() => any()}.
 
+
+%% Example:
+%% verify_target_domain_input() :: #{
+%%   <<"targetDomainId">> := string()
+%% }
+-type verify_target_domain_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% verify_target_domain_output() :: #{
+%%   <<"createdAt">> => [non_neg_integer()],
+%%   <<"domainName">> => [string()],
+%%   <<"status">> => list(any()),
+%%   <<"targetDomainId">> => string(),
+%%   <<"updatedAt">> => [non_neg_integer()],
+%%   <<"verificationStatusReason">> => [string()],
+%%   <<"verifiedAt">> => [non_neg_integer()]
+%% }
+-type verify_target_domain_output() :: #{binary() => any()}.
+
 -type associate_collector_errors() ::
     validation_exception() | 
     throttling_exception() | 
     resource_not_found_exception() | 
     internal_server_exception() | 
     conflict_exception() | 
+    access_denied_exception().
+
+-type batch_delete_pentests_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    service_quota_exceeded_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type batch_get_pentest_findings_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type batch_get_pentest_job_tasks_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type batch_get_pentest_jobs_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type batch_get_pentest_threat_model_runs_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type batch_get_pentest_threats_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type batch_get_pentests_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type batch_get_target_domains_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
     access_denied_exception().
 
 -type create_code_finding_errors() ::
@@ -2030,6 +3411,15 @@
     internal_server_exception() | 
     access_denied_exception().
 
+-type create_pentest_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    service_quota_exceeded_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
 -type create_supply_chain_policy_errors() ::
     validation_exception() | 
     throttling_exception() | 
@@ -2041,6 +3431,14 @@
     validation_exception() | 
     throttling_exception() | 
     resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type create_target_domain_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    service_quota_exceeded_exception() | 
     internal_server_exception() | 
     conflict_exception() | 
     access_denied_exception().
@@ -2079,6 +3477,14 @@
 -type delete_supply_chain_policy_exception_errors() ::
     validation_exception() | 
     throttling_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type delete_target_domain_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
     internal_server_exception() | 
     conflict_exception() | 
     access_denied_exception().
@@ -2260,6 +3666,69 @@
     internal_server_exception() | 
     access_denied_exception().
 
+-type list_pentest_actor_messages_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type list_pentest_discovered_endpoints_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type list_pentest_findings_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type list_pentest_integrated_resources_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type list_pentest_job_tasks_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type list_pentest_jobs_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type list_pentest_threat_model_runs_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type list_pentest_threats_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type list_pentests_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
 -type list_supply_chain_policies_errors() ::
     validation_exception() | 
     throttling_exception() | 
@@ -2279,6 +3748,12 @@
     internal_server_exception() | 
     access_denied_exception().
 
+-type list_target_domains_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
 -type put_resource_policy_errors() ::
     validation_exception() | 
     throttling_exception() | 
@@ -2290,6 +3765,50 @@
 -type start_integration_authorization_errors() ::
     validation_exception() | 
     throttling_exception() | 
+    service_quota_exceeded_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type start_pentest_code_remediation_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    service_quota_exceeded_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type start_pentest_job_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    service_quota_exceeded_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type start_pentest_threat_model_run_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    service_quota_exceeded_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type stop_pentest_job_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type stop_pentest_threat_model_run_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
     internal_server_exception() | 
     conflict_exception() | 
     access_denied_exception().
@@ -2332,6 +3851,30 @@
     conflict_exception() | 
     access_denied_exception().
 
+-type update_pentest_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type update_pentest_finding_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type update_pentest_integrated_resources_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
 -type update_supply_chain_policy_errors() ::
     validation_exception() | 
     throttling_exception() | 
@@ -2341,6 +3884,22 @@
     access_denied_exception().
 
 -type update_supply_chain_policy_exception_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type update_target_domain_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type verify_target_domain_errors() ::
     validation_exception() | 
     throttling_exception() | 
     resource_not_found_exception() | 
@@ -2378,6 +3937,279 @@ associate_collector(Client, EnvironmentId, Input0, Options0) ->
     Method = post,
     Path = ["/environments/", aws_util:encode_uri(EnvironmentId), "/collectors"],
     SuccessStatusCode = 201,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Deletes multiple penetration tests in a single request.
+-spec batch_delete_pentests(aws_client:aws_client(), batch_delete_pentests_input()) ->
+    {ok, batch_delete_pentests_output(), tuple()} |
+    {error, any()} |
+    {error, batch_delete_pentests_errors(), tuple()}.
+batch_delete_pentests(Client, Input) ->
+    batch_delete_pentests(Client, Input, []).
+
+-spec batch_delete_pentests(aws_client:aws_client(), batch_delete_pentests_input(), proplists:proplist()) ->
+    {ok, batch_delete_pentests_output(), tuple()} |
+    {error, any()} |
+    {error, batch_delete_pentests_errors(), tuple()}.
+batch_delete_pentests(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/pentests:batch-delete"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Retrieves multiple security testing findings in a single request.
+-spec batch_get_pentest_findings(aws_client:aws_client(), batch_get_pentest_findings_input()) ->
+    {ok, batch_get_pentest_findings_output(), tuple()} |
+    {error, any()} |
+    {error, batch_get_pentest_findings_errors(), tuple()}.
+batch_get_pentest_findings(Client, Input) ->
+    batch_get_pentest_findings(Client, Input, []).
+
+-spec batch_get_pentest_findings(aws_client:aws_client(), batch_get_pentest_findings_input(), proplists:proplist()) ->
+    {ok, batch_get_pentest_findings_output(), tuple()} |
+    {error, any()} |
+    {error, batch_get_pentest_findings_errors(), tuple()}.
+batch_get_pentest_findings(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/pentest-findings:batch-get"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Retrieves multiple security testing tasks for a pentest job in a
+%% single request.
+-spec batch_get_pentest_job_tasks(aws_client:aws_client(), batch_get_pentest_job_tasks_input()) ->
+    {ok, batch_get_pentest_job_tasks_output(), tuple()} |
+    {error, any()} |
+    {error, batch_get_pentest_job_tasks_errors(), tuple()}.
+batch_get_pentest_job_tasks(Client, Input) ->
+    batch_get_pentest_job_tasks(Client, Input, []).
+
+-spec batch_get_pentest_job_tasks(aws_client:aws_client(), batch_get_pentest_job_tasks_input(), proplists:proplist()) ->
+    {ok, batch_get_pentest_job_tasks_output(), tuple()} |
+    {error, any()} |
+    {error, batch_get_pentest_job_tasks_errors(), tuple()}.
+batch_get_pentest_job_tasks(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/pentest-job-tasks:batch-get"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Retrieves multiple security testing jobs in a single request.
+-spec batch_get_pentest_jobs(aws_client:aws_client(), batch_get_pentest_jobs_input()) ->
+    {ok, batch_get_pentest_jobs_output(), tuple()} |
+    {error, any()} |
+    {error, batch_get_pentest_jobs_errors(), tuple()}.
+batch_get_pentest_jobs(Client, Input) ->
+    batch_get_pentest_jobs(Client, Input, []).
+
+-spec batch_get_pentest_jobs(aws_client:aws_client(), batch_get_pentest_jobs_input(), proplists:proplist()) ->
+    {ok, batch_get_pentest_jobs_output(), tuple()} |
+    {error, any()} |
+    {error, batch_get_pentest_jobs_errors(), tuple()}.
+batch_get_pentest_jobs(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/pentest-jobs:batch-get"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Retrieves details for one or more pentest threat model runs.
+-spec batch_get_pentest_threat_model_runs(aws_client:aws_client(), batch_get_pentest_threat_model_runs_input()) ->
+    {ok, batch_get_pentest_threat_model_runs_output(), tuple()} |
+    {error, any()} |
+    {error, batch_get_pentest_threat_model_runs_errors(), tuple()}.
+batch_get_pentest_threat_model_runs(Client, Input) ->
+    batch_get_pentest_threat_model_runs(Client, Input, []).
+
+-spec batch_get_pentest_threat_model_runs(aws_client:aws_client(), batch_get_pentest_threat_model_runs_input(), proplists:proplist()) ->
+    {ok, batch_get_pentest_threat_model_runs_output(), tuple()} |
+    {error, any()} |
+    {error, batch_get_pentest_threat_model_runs_errors(), tuple()}.
+batch_get_pentest_threat_model_runs(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/pentest-threat-model-runs:batch-get"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Retrieves details for one or more threats.
+-spec batch_get_pentest_threats(aws_client:aws_client(), batch_get_pentest_threats_input()) ->
+    {ok, batch_get_pentest_threats_output(), tuple()} |
+    {error, any()} |
+    {error, batch_get_pentest_threats_errors(), tuple()}.
+batch_get_pentest_threats(Client, Input) ->
+    batch_get_pentest_threats(Client, Input, []).
+
+-spec batch_get_pentest_threats(aws_client:aws_client(), batch_get_pentest_threats_input(), proplists:proplist()) ->
+    {ok, batch_get_pentest_threats_output(), tuple()} |
+    {error, any()} |
+    {error, batch_get_pentest_threats_errors(), tuple()}.
+batch_get_pentest_threats(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/pentest-threats:batch-get"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Retrieves multiple penetration tests in a single request.
+-spec batch_get_pentests(aws_client:aws_client(), batch_get_pentests_input()) ->
+    {ok, batch_get_pentests_output(), tuple()} |
+    {error, any()} |
+    {error, batch_get_pentests_errors(), tuple()}.
+batch_get_pentests(Client, Input) ->
+    batch_get_pentests(Client, Input, []).
+
+-spec batch_get_pentests(aws_client:aws_client(), batch_get_pentests_input(), proplists:proplist()) ->
+    {ok, batch_get_pentests_output(), tuple()} |
+    {error, any()} |
+    {error, batch_get_pentests_errors(), tuple()}.
+batch_get_pentests(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/pentests:batch-get"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Retrieves multiple target domains in a single request.
+-spec batch_get_target_domains(aws_client:aws_client(), batch_get_target_domains_input()) ->
+    {ok, batch_get_target_domains_output(), tuple()} |
+    {error, any()} |
+    {error, batch_get_target_domains_errors(), tuple()}.
+batch_get_target_domains(Client, Input) ->
+    batch_get_target_domains(Client, Input, []).
+
+-spec batch_get_target_domains(aws_client:aws_client(), batch_get_target_domains_input(), proplists:proplist()) ->
+    {ok, batch_get_target_domains_output(), tuple()} |
+    {error, any()} |
+    {error, batch_get_target_domains_errors(), tuple()}.
+batch_get_target_domains(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/target-domains:batch-get"],
+    SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
     Options = [{send_body_as_binary, SendBodyAsBinary},
@@ -2443,28 +4275,21 @@ create_code_finding(Client, EnvironmentId, Input0, Options0) ->
 
 %% @doc Creates an explicit scan request for one environment.
 %%
-%% CP creates durable work before
-%% any queue delivery occurs.
+%% CP creates durable work before any queue delivery occurs.
 %%
 %% Retrying a request that succeeded, with the same clientToken on the same
-%% environment,
-%% returns the original scan instead of starting another one. Token handling
-%% is not yet
-%% atomic: requests with the same token that run at the same time, or a retry
-%% after a
-%% request that failed partway through, can leave an additional scan, which
-%% may end in
-%% the FAILED state with a message that it was superseded. Deleting the
-%% environment
-%% makes its tokens unusable; a later request with one of them returns
+%% environment, returns the original scan instead of starting another one.
+%% Token handling is not yet atomic: requests with the same token that run at
+%% the same time, or a retry after a request that failed partway through, can
+%% leave an additional scan, which may end in the FAILED state with a message
+%% that it was superseded. Deleting the environment makes its tokens
+%% unusable; a later request with one of them returns
 %% ResourceNotFoundException.
 %%
 %% Each environment can have a limited number of scans in progress at the
-%% same time.
-%% Once that limit is enforced, a request that would exceed it returns
-%% ServiceQuotaExceededException; wait for a scan to finish (ListCodeScans
-%% shows each
-%% scan's status), then retry.
+%% same time. Once that limit is enforced, a request that would exceed it
+%% returns ServiceQuotaExceededException; wait for a scan to finish
+%% (ListCodeScans shows each scan's status), then retry.
 -spec create_code_scan(aws_client:aws_client(), binary() | list(), create_code_scan_input()) ->
     {ok, create_code_scan_output(), tuple()} |
     {error, any()} |
@@ -2573,11 +4398,28 @@ create_environment(Client, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Creates a Continuum Integration.
+%% @doc Creates a new integration with an external source provider.
 %%
-%% The ContinuumControlPlane adapter Lambda forwards the API
-%% Gateway event (customer identity + FAS) to HoFES, which executes this
-%% operation.
+%% Repeating an identical request with the same clientToken returns the
+%% original integrationId, integrationArn, and createdAt. Token records are
+%% retained for eight hours after success or terminal failure, including
+%% after the integration is deleted; replaying a deleted integration's
+%% token does not recreate it. An identical request with a retained terminal
+%% failure returns the recorded error.
+%%
+%% Reusing a token with different parameters returns ValidationException. A
+%% fresh token starts a new create attempt; if the name is already owned by
+%% another integration, ConflictException includes that integration's
+%% identifier. An attempt still in progress may return ThrottlingException
+%% with retryAfterSeconds set to 1; retry with the same token and identical
+%% parameters.
+%%
+%% GitHub authorization codes are single use. Retry an unresolved attempt
+%% with its original token and unchanged parameters first. If the service
+%% reports a terminal failure, an expired attempt, or a successful token
+%% exchange whose integration could not be saved, restart GitHub
+%% authorization with a fresh token and authorization code. The service does
+%% not checkpoint provider results for recovery by another request.
 -spec create_integration(aws_client:aws_client(), create_integration_input()) ->
     {ok, create_integration_output(), tuple()} |
     {error, any()} |
@@ -2630,6 +4472,40 @@ create_package_decision(Client, Input) ->
 create_package_decision(Client, Input0, Options0) ->
     Method = post,
     Path = ["/supplychain/package-decisions"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Creates a new penetration test configuration.
+-spec create_pentest(aws_client:aws_client(), create_pentest_input()) ->
+    {ok, create_pentest_output(), tuple()} |
+    {error, any()} |
+    {error, create_pentest_errors(), tuple()}.
+create_pentest(Client, Input) ->
+    create_pentest(Client, Input, []).
+
+-spec create_pentest(aws_client:aws_client(), create_pentest_input(), proplists:proplist()) ->
+    {ok, create_pentest_output(), tuple()} |
+    {error, any()} |
+    {error, create_pentest_errors(), tuple()}.
+create_pentest(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/pentests"],
     SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
@@ -2724,6 +4600,40 @@ create_supply_chain_policy_exception(Client, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
+%% @doc Creates a target domain.
+-spec create_target_domain(aws_client:aws_client(), create_target_domain_input()) ->
+    {ok, create_target_domain_output(), tuple()} |
+    {error, any()} |
+    {error, create_target_domain_errors(), tuple()}.
+create_target_domain(Client, Input) ->
+    create_target_domain(Client, Input, []).
+
+-spec create_target_domain(aws_client:aws_client(), create_target_domain_input(), proplists:proplist()) ->
+    {ok, create_target_domain_output(), tuple()} |
+    {error, any()} |
+    {error, create_target_domain_errors(), tuple()}.
+create_target_domain(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/target-domains"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
 %% @doc Deletes the Collector for the caller's account.
 %%
 %% The Collector first enters PENDING_DELETION, then the service removes its
@@ -2796,8 +4706,13 @@ delete_environment(Client, EnvironmentId, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Deletes a Continuum integration owned by the forwarded customer
-%% account.
+%% @doc Deletes an integration and releases its name and account quota.
+%%
+%% Its retained CreateIntegration token receipt can still replay the original
+%% result without recreating the integration. Shared provider registrations
+%% are retained: deleting one integration does not remove provider access
+%% used by another integration. A fresh GitHub CreateIntegration attempt
+%% requires a fresh OAuth authorization code and a new clientToken.
 -spec delete_integration(aws_client:aws_client(), binary() | list(), delete_integration_input()) ->
     {ok, undefined, tuple()} |
     {error, any()} |
@@ -2883,6 +4798,40 @@ delete_supply_chain_policy_exception(Client, Id, Input0, Options0) ->
     Method = delete,
     Path = ["/supplychain/policy-exceptions/", aws_util:encode_uri(Id), ""],
     SuccessStatusCode = 204,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Deletes a target domain record.
+-spec delete_target_domain(aws_client:aws_client(), binary() | list(), delete_target_domain_input()) ->
+    {ok, delete_target_domain_output(), tuple()} |
+    {error, any()} |
+    {error, delete_target_domain_errors(), tuple()}.
+delete_target_domain(Client, TargetDomainId, Input) ->
+    delete_target_domain(Client, TargetDomainId, Input, []).
+
+-spec delete_target_domain(aws_client:aws_client(), binary() | list(), delete_target_domain_input(), proplists:proplist()) ->
+    {ok, delete_target_domain_output(), tuple()} |
+    {error, any()} |
+    {error, delete_target_domain_errors(), tuple()}.
+delete_target_domain(Client, TargetDomainId, Input0, Options0) ->
+    Method = delete,
+    Path = ["/target-domains/", aws_util:encode_uri(TargetDomainId), ""],
+    SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
     Options = [{send_body_as_binary, SendBodyAsBinary},
@@ -3131,26 +5080,18 @@ get_collector(Client, CollectorId, QueryMap, HeadersMap, Options0)
 
 %% @doc Authorizes an Environment's access to a Collector's data.
 %%
-%% Continuum calls this
-%% operation with the Environment's Collector data-access role before it
-%% reads the
-%% Collector's inventory, so grant
-%% continuum:GetCollectorDataAccessAuthorization to
-%% that role and, for a Collector in another account, in the Collector's
-%% resource
-%% policy. The operation evaluates the action against the exact Collector ARN
-%% and
-%% the Collector's current resource policy using IAM and the caller's
-%% authenticated
-%% request context, with environmentArn as the continuum:EnvironmentArn
-%% condition
-%% key. A successful request returns HTTP 200 with no response members. If
-%% access
-%% is not granted, the operation returns AccessDeniedException without
-%% disclosing
-%% Collector existence, ownership, or the policy layer that denied access.
-%% The
-%% service does not reinterpret the policy using only an account ID.
+%% Continuum calls this operation with the Environment's Collector
+%% data-access role before it reads the Collector's inventory, so grant
+%% continuum:GetCollectorDataAccessAuthorization to that role and, for a
+%% Collector in another account, in the Collector's resource policy. The
+%% operation evaluates the action against the exact Collector ARN and the
+%% Collector's current resource policy using IAM and the caller's
+%% authenticated request context, with environmentArn as the
+%% continuum:EnvironmentArn condition key. A successful request returns HTTP
+%% 200 with no response members. If access is not granted, the operation
+%% returns AccessDeniedException without disclosing Collector existence,
+%% ownership, or the policy layer that denied access. The service does not
+%% reinterpret the policy using only an account ID.
 -spec get_collector_data_access_authorization(aws_client:aws_client(), binary() | list(), binary() | list()) ->
     {ok, get_collector_data_access_authorization_output(), tuple()} |
     {error, any()} |
@@ -3229,8 +5170,7 @@ get_environment(Client, EnvironmentId, QueryMap, HeadersMap, Options0)
 
     request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
 
-%% @doc Reads a Continuum integration owned by the forwarded customer
-%% account.
+%% @doc Retrieves information about an integration.
 -spec get_integration(aws_client:aws_client(), binary() | list()) ->
     {ok, get_integration_output(), tuple()} |
     {error, any()} |
@@ -3864,9 +5804,6 @@ list_decision_evidence(Client, DecisionId, QueryMap, HeadersMap, Options0)
 
 %% @doc Lists all environments in your account in descending environmentId
 %% order.
-%%
-%% This complete-inventory operation intentionally has no response filters;
-%% see the input documentation for the API standards justification.
 -spec list_environments(aws_client:aws_client()) ->
     {ok, list_environments_output(), tuple()} |
     {error, any()} |
@@ -3908,7 +5845,8 @@ list_environments(Client, QueryMap, HeadersMap, Options0)
 
     request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
 
-%% @doc Lists Continuum integrations owned by the forwarded customer account.
+%% @doc Lists the integrations in your account in descending integrationId
+%% order.
 -spec list_integrations(aws_client:aws_client()) ->
     {ok, list_integrations_output(), tuple()} |
     {error, any()} |
@@ -3990,6 +5928,415 @@ list_package_decisions(Client, QueryMap, HeadersMap, Options0)
       [
         {<<"completedAfter">>, maps:get(<<"completedAfter">>, QueryMap, undefined)},
         {<<"completedBefore">>, maps:get(<<"completedBefore">>, QueryMap, undefined)},
+        {<<"maxResults">>, maps:get(<<"maxResults">>, QueryMap, undefined)},
+        {<<"nextToken">>, maps:get(<<"nextToken">>, QueryMap, undefined)}
+      ],
+    Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Lists the MFA messages received for an actor at its server-generated
+%% address.
+-spec list_pentest_actor_messages(aws_client:aws_client(), binary() | list(), binary() | list(), binary() | list()) ->
+    {ok, list_pentest_actor_messages_output(), tuple()} |
+    {error, any()} |
+    {error, list_pentest_actor_messages_errors(), tuple()}.
+list_pentest_actor_messages(Client, PentestId, ActorIdentifier, EnvironmentId)
+  when is_map(Client) ->
+    list_pentest_actor_messages(Client, PentestId, ActorIdentifier, EnvironmentId, #{}, #{}).
+
+-spec list_pentest_actor_messages(aws_client:aws_client(), binary() | list(), binary() | list(), binary() | list(), map(), map()) ->
+    {ok, list_pentest_actor_messages_output(), tuple()} |
+    {error, any()} |
+    {error, list_pentest_actor_messages_errors(), tuple()}.
+list_pentest_actor_messages(Client, PentestId, ActorIdentifier, EnvironmentId, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    list_pentest_actor_messages(Client, PentestId, ActorIdentifier, EnvironmentId, QueryMap, HeadersMap, []).
+
+-spec list_pentest_actor_messages(aws_client:aws_client(), binary() | list(), binary() | list(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, list_pentest_actor_messages_output(), tuple()} |
+    {error, any()} |
+    {error, list_pentest_actor_messages_errors(), tuple()}.
+list_pentest_actor_messages(Client, PentestId, ActorIdentifier, EnvironmentId, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/pentests/", aws_util:encode_uri(PentestId), "/actor-messages"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query0_ =
+      [
+        {<<"actorIdentifier">>, ActorIdentifier},
+        {<<"environmentId">>, EnvironmentId},
+        {<<"maxResults">>, maps:get(<<"maxResults">>, QueryMap, undefined)},
+        {<<"nextToken">>, maps:get(<<"nextToken">>, QueryMap, undefined)}
+      ],
+    Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Lists discovered endpoints associated with a pentest job with
+%% optional URI prefix filtering.
+-spec list_pentest_discovered_endpoints(aws_client:aws_client(), binary() | list(), binary() | list()) ->
+    {ok, list_pentest_discovered_endpoints_output(), tuple()} |
+    {error, any()} |
+    {error, list_pentest_discovered_endpoints_errors(), tuple()}.
+list_pentest_discovered_endpoints(Client, EnvironmentId, PentestJobId)
+  when is_map(Client) ->
+    list_pentest_discovered_endpoints(Client, EnvironmentId, PentestJobId, #{}, #{}).
+
+-spec list_pentest_discovered_endpoints(aws_client:aws_client(), binary() | list(), binary() | list(), map(), map()) ->
+    {ok, list_pentest_discovered_endpoints_output(), tuple()} |
+    {error, any()} |
+    {error, list_pentest_discovered_endpoints_errors(), tuple()}.
+list_pentest_discovered_endpoints(Client, EnvironmentId, PentestJobId, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    list_pentest_discovered_endpoints(Client, EnvironmentId, PentestJobId, QueryMap, HeadersMap, []).
+
+-spec list_pentest_discovered_endpoints(aws_client:aws_client(), binary() | list(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, list_pentest_discovered_endpoints_output(), tuple()} |
+    {error, any()} |
+    {error, list_pentest_discovered_endpoints_errors(), tuple()}.
+list_pentest_discovered_endpoints(Client, EnvironmentId, PentestJobId, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/pentest-discovered-endpoints"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query0_ =
+      [
+        {<<"environmentId">>, EnvironmentId},
+        {<<"maxResults">>, maps:get(<<"maxResults">>, QueryMap, undefined)},
+        {<<"nextToken">>, maps:get(<<"nextToken">>, QueryMap, undefined)},
+        {<<"pentestJobId">>, PentestJobId},
+        {<<"prefix">>, maps:get(<<"prefix">>, QueryMap, undefined)}
+      ],
+    Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Lists findings with filtering and pagination support.
+%%
+%% When filters are applied, the actual number of results returned may be
+%% less than the specified limit.
+-spec list_pentest_findings(aws_client:aws_client(), binary() | list()) ->
+    {ok, list_pentest_findings_output(), tuple()} |
+    {error, any()} |
+    {error, list_pentest_findings_errors(), tuple()}.
+list_pentest_findings(Client, EnvironmentId)
+  when is_map(Client) ->
+    list_pentest_findings(Client, EnvironmentId, #{}, #{}).
+
+-spec list_pentest_findings(aws_client:aws_client(), binary() | list(), map(), map()) ->
+    {ok, list_pentest_findings_output(), tuple()} |
+    {error, any()} |
+    {error, list_pentest_findings_errors(), tuple()}.
+list_pentest_findings(Client, EnvironmentId, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    list_pentest_findings(Client, EnvironmentId, QueryMap, HeadersMap, []).
+
+-spec list_pentest_findings(aws_client:aws_client(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, list_pentest_findings_output(), tuple()} |
+    {error, any()} |
+    {error, list_pentest_findings_errors(), tuple()}.
+list_pentest_findings(Client, EnvironmentId, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/pentest-findings"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query0_ =
+      [
+        {<<"confidence">>, maps:get(<<"confidence">>, QueryMap, undefined)},
+        {<<"environmentId">>, EnvironmentId},
+        {<<"maxResults">>, maps:get(<<"maxResults">>, QueryMap, undefined)},
+        {<<"name">>, maps:get(<<"name">>, QueryMap, undefined)},
+        {<<"nextToken">>, maps:get(<<"nextToken">>, QueryMap, undefined)},
+        {<<"pentestJobId">>, maps:get(<<"pentestJobId">>, QueryMap, undefined)},
+        {<<"riskLevel">>, maps:get(<<"riskLevel">>, QueryMap, undefined)},
+        {<<"riskType">>, maps:get(<<"riskType">>, QueryMap, undefined)},
+        {<<"status">>, maps:get(<<"status">>, QueryMap, undefined)}
+      ],
+    Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Lists the integrated resources for an Environment.
+-spec list_pentest_integrated_resources(aws_client:aws_client(), binary() | list()) ->
+    {ok, list_pentest_integrated_resources_output(), tuple()} |
+    {error, any()} |
+    {error, list_pentest_integrated_resources_errors(), tuple()}.
+list_pentest_integrated_resources(Client, EnvironmentId)
+  when is_map(Client) ->
+    list_pentest_integrated_resources(Client, EnvironmentId, #{}, #{}).
+
+-spec list_pentest_integrated_resources(aws_client:aws_client(), binary() | list(), map(), map()) ->
+    {ok, list_pentest_integrated_resources_output(), tuple()} |
+    {error, any()} |
+    {error, list_pentest_integrated_resources_errors(), tuple()}.
+list_pentest_integrated_resources(Client, EnvironmentId, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    list_pentest_integrated_resources(Client, EnvironmentId, QueryMap, HeadersMap, []).
+
+-spec list_pentest_integrated_resources(aws_client:aws_client(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, list_pentest_integrated_resources_output(), tuple()} |
+    {error, any()} |
+    {error, list_pentest_integrated_resources_errors(), tuple()}.
+list_pentest_integrated_resources(Client, EnvironmentId, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/pentest-integrated-resources"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query0_ =
+      [
+        {<<"environmentId">>, EnvironmentId},
+        {<<"integrationId">>, maps:get(<<"integrationId">>, QueryMap, undefined)},
+        {<<"maxResults">>, maps:get(<<"maxResults">>, QueryMap, undefined)},
+        {<<"nextToken">>, maps:get(<<"nextToken">>, QueryMap, undefined)},
+        {<<"resourceType">>, maps:get(<<"resourceType">>, QueryMap, undefined)}
+      ],
+    Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Lists tasks associated with a specific pentest job.
+-spec list_pentest_job_tasks(aws_client:aws_client(), binary() | list(), binary() | list()) ->
+    {ok, list_pentest_job_tasks_output(), tuple()} |
+    {error, any()} |
+    {error, list_pentest_job_tasks_errors(), tuple()}.
+list_pentest_job_tasks(Client, PentestJobId, EnvironmentId)
+  when is_map(Client) ->
+    list_pentest_job_tasks(Client, PentestJobId, EnvironmentId, #{}, #{}).
+
+-spec list_pentest_job_tasks(aws_client:aws_client(), binary() | list(), binary() | list(), map(), map()) ->
+    {ok, list_pentest_job_tasks_output(), tuple()} |
+    {error, any()} |
+    {error, list_pentest_job_tasks_errors(), tuple()}.
+list_pentest_job_tasks(Client, PentestJobId, EnvironmentId, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    list_pentest_job_tasks(Client, PentestJobId, EnvironmentId, QueryMap, HeadersMap, []).
+
+-spec list_pentest_job_tasks(aws_client:aws_client(), binary() | list(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, list_pentest_job_tasks_output(), tuple()} |
+    {error, any()} |
+    {error, list_pentest_job_tasks_errors(), tuple()}.
+list_pentest_job_tasks(Client, PentestJobId, EnvironmentId, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/pentest-jobs/", aws_util:encode_uri(PentestJobId), "/tasks"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query0_ =
+      [
+        {<<"categoryName">>, maps:get(<<"categoryName">>, QueryMap, undefined)},
+        {<<"environmentId">>, EnvironmentId},
+        {<<"maxResults">>, maps:get(<<"maxResults">>, QueryMap, undefined)},
+        {<<"nextToken">>, maps:get(<<"nextToken">>, QueryMap, undefined)},
+        {<<"stepName">>, maps:get(<<"stepName">>, QueryMap, undefined)}
+      ],
+    Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Lists penetration test jobs associated with a penetration test.
+-spec list_pentest_jobs(aws_client:aws_client(), binary() | list(), binary() | list()) ->
+    {ok, list_pentest_jobs_output(), tuple()} |
+    {error, any()} |
+    {error, list_pentest_jobs_errors(), tuple()}.
+list_pentest_jobs(Client, EnvironmentId, PentestId)
+  when is_map(Client) ->
+    list_pentest_jobs(Client, EnvironmentId, PentestId, #{}, #{}).
+
+-spec list_pentest_jobs(aws_client:aws_client(), binary() | list(), binary() | list(), map(), map()) ->
+    {ok, list_pentest_jobs_output(), tuple()} |
+    {error, any()} |
+    {error, list_pentest_jobs_errors(), tuple()}.
+list_pentest_jobs(Client, EnvironmentId, PentestId, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    list_pentest_jobs(Client, EnvironmentId, PentestId, QueryMap, HeadersMap, []).
+
+-spec list_pentest_jobs(aws_client:aws_client(), binary() | list(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, list_pentest_jobs_output(), tuple()} |
+    {error, any()} |
+    {error, list_pentest_jobs_errors(), tuple()}.
+list_pentest_jobs(Client, EnvironmentId, PentestId, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/pentest-jobs"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query0_ =
+      [
+        {<<"environmentId">>, EnvironmentId},
+        {<<"jobType">>, maps:get(<<"jobType">>, QueryMap, undefined)},
+        {<<"maxResults">>, maps:get(<<"maxResults">>, QueryMap, undefined)},
+        {<<"nextToken">>, maps:get(<<"nextToken">>, QueryMap, undefined)},
+        {<<"pentestId">>, PentestId}
+      ],
+    Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Lists pentest threat model runs for a pentest.
+-spec list_pentest_threat_model_runs(aws_client:aws_client(), binary() | list(), binary() | list()) ->
+    {ok, list_pentest_threat_model_runs_output(), tuple()} |
+    {error, any()} |
+    {error, list_pentest_threat_model_runs_errors(), tuple()}.
+list_pentest_threat_model_runs(Client, EnvironmentId, PentestId)
+  when is_map(Client) ->
+    list_pentest_threat_model_runs(Client, EnvironmentId, PentestId, #{}, #{}).
+
+-spec list_pentest_threat_model_runs(aws_client:aws_client(), binary() | list(), binary() | list(), map(), map()) ->
+    {ok, list_pentest_threat_model_runs_output(), tuple()} |
+    {error, any()} |
+    {error, list_pentest_threat_model_runs_errors(), tuple()}.
+list_pentest_threat_model_runs(Client, EnvironmentId, PentestId, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    list_pentest_threat_model_runs(Client, EnvironmentId, PentestId, QueryMap, HeadersMap, []).
+
+-spec list_pentest_threat_model_runs(aws_client:aws_client(), binary() | list(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, list_pentest_threat_model_runs_output(), tuple()} |
+    {error, any()} |
+    {error, list_pentest_threat_model_runs_errors(), tuple()}.
+list_pentest_threat_model_runs(Client, EnvironmentId, PentestId, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/pentest-threat-model-runs"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query0_ =
+      [
+        {<<"environmentId">>, EnvironmentId},
+        {<<"maxResults">>, maps:get(<<"maxResults">>, QueryMap, undefined)},
+        {<<"nextToken">>, maps:get(<<"nextToken">>, QueryMap, undefined)},
+        {<<"pentestId">>, PentestId}
+      ],
+    Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Lists the threats from a pentest threat model run.
+-spec list_pentest_threats(aws_client:aws_client(), binary() | list(), binary() | list()) ->
+    {ok, list_pentest_threats_output(), tuple()} |
+    {error, any()} |
+    {error, list_pentest_threats_errors(), tuple()}.
+list_pentest_threats(Client, EnvironmentId, PentestThreatModelRunId)
+  when is_map(Client) ->
+    list_pentest_threats(Client, EnvironmentId, PentestThreatModelRunId, #{}, #{}).
+
+-spec list_pentest_threats(aws_client:aws_client(), binary() | list(), binary() | list(), map(), map()) ->
+    {ok, list_pentest_threats_output(), tuple()} |
+    {error, any()} |
+    {error, list_pentest_threats_errors(), tuple()}.
+list_pentest_threats(Client, EnvironmentId, PentestThreatModelRunId, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    list_pentest_threats(Client, EnvironmentId, PentestThreatModelRunId, QueryMap, HeadersMap, []).
+
+-spec list_pentest_threats(aws_client:aws_client(), binary() | list(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, list_pentest_threats_output(), tuple()} |
+    {error, any()} |
+    {error, list_pentest_threats_errors(), tuple()}.
+list_pentest_threats(Client, EnvironmentId, PentestThreatModelRunId, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/pentest-threats"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query0_ =
+      [
+        {<<"environmentId">>, EnvironmentId},
+        {<<"maxResults">>, maps:get(<<"maxResults">>, QueryMap, undefined)},
+        {<<"nextToken">>, maps:get(<<"nextToken">>, QueryMap, undefined)},
+        {<<"pentestThreatModelRunId">>, PentestThreatModelRunId}
+      ],
+    Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Lists penetration tests in an Environment.
+-spec list_pentests(aws_client:aws_client(), binary() | list()) ->
+    {ok, list_pentests_output(), tuple()} |
+    {error, any()} |
+    {error, list_pentests_errors(), tuple()}.
+list_pentests(Client, EnvironmentId)
+  when is_map(Client) ->
+    list_pentests(Client, EnvironmentId, #{}, #{}).
+
+-spec list_pentests(aws_client:aws_client(), binary() | list(), map(), map()) ->
+    {ok, list_pentests_output(), tuple()} |
+    {error, any()} |
+    {error, list_pentests_errors(), tuple()}.
+list_pentests(Client, EnvironmentId, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    list_pentests(Client, EnvironmentId, QueryMap, HeadersMap, []).
+
+-spec list_pentests(aws_client:aws_client(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, list_pentests_output(), tuple()} |
+    {error, any()} |
+    {error, list_pentests_errors(), tuple()}.
+list_pentests(Client, EnvironmentId, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/pentests"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query0_ =
+      [
+        {<<"environmentId">>, EnvironmentId},
         {<<"maxResults">>, maps:get(<<"maxResults">>, QueryMap, undefined)},
         {<<"nextToken">>, maps:get(<<"nextToken">>, QueryMap, undefined)}
       ],
@@ -4121,6 +6468,48 @@ list_tags_for_resource(Client, ResourceArn, QueryMap, HeadersMap, Options0)
 
     request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
 
+%% @doc Lists target domains.
+-spec list_target_domains(aws_client:aws_client()) ->
+    {ok, list_target_domains_output(), tuple()} |
+    {error, any()} |
+    {error, list_target_domains_errors(), tuple()}.
+list_target_domains(Client)
+  when is_map(Client) ->
+    list_target_domains(Client, #{}, #{}).
+
+-spec list_target_domains(aws_client:aws_client(), map(), map()) ->
+    {ok, list_target_domains_output(), tuple()} |
+    {error, any()} |
+    {error, list_target_domains_errors(), tuple()}.
+list_target_domains(Client, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    list_target_domains(Client, QueryMap, HeadersMap, []).
+
+-spec list_target_domains(aws_client:aws_client(), map(), map(), proplists:proplist()) ->
+    {ok, list_target_domains_output(), tuple()} |
+    {error, any()} |
+    {error, list_target_domains_errors(), tuple()}.
+list_target_domains(Client, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/target-domains"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query0_ =
+      [
+        {<<"maxResults">>, maps:get(<<"maxResults">>, QueryMap, undefined)},
+        {<<"nextToken">>, maps:get(<<"nextToken">>, QueryMap, undefined)}
+      ],
+    Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
 %% @doc Creates or replaces the resource policy attached to a Continuum
 %% resource.
 -spec put_resource_policy(aws_client:aws_client(), put_resource_policy_input()) ->
@@ -4156,14 +6545,12 @@ put_resource_policy(Client, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Starts an OAuth authorization for a new Continuum integration.
+%% @doc Starts an OAuth authorization for a new integration and returns the
+%% values the caller sends to the provider's authorization endpoint.
 %%
-%% Returns a server-stored OAuth
-%% `state' nonce and the PKCE code challenge for the matching code verifier
-%% HoFES retains. The
-%% caller sends the state and code challenge to the provider's authorize
-%% endpoint; CreateIntegration
-%% redeems the authorization code with the matching state.
+%% The authorization belongs to the calling AWS account, can be redeemed once
+%% by CreateIntegration from that same account, and expires after ten
+%% minutes.
 -spec start_integration_authorization(aws_client:aws_client(), start_integration_authorization_input()) ->
     {ok, start_integration_authorization_output(), tuple()} |
     {error, any()} |
@@ -4179,6 +6566,176 @@ start_integration_authorization(Client, Input0, Options0) ->
     Method = post,
     Path = ["/integration-authorizations"],
     SuccessStatusCode = 201,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Start code remediation for the findings.
+-spec start_pentest_code_remediation(aws_client:aws_client(), start_pentest_code_remediation_input()) ->
+    {ok, start_pentest_code_remediation_output(), tuple()} |
+    {error, any()} |
+    {error, start_pentest_code_remediation_errors(), tuple()}.
+start_pentest_code_remediation(Client, Input) ->
+    start_pentest_code_remediation(Client, Input, []).
+
+-spec start_pentest_code_remediation(aws_client:aws_client(), start_pentest_code_remediation_input(), proplists:proplist()) ->
+    {ok, start_pentest_code_remediation_output(), tuple()} |
+    {error, any()} |
+    {error, start_pentest_code_remediation_errors(), tuple()}.
+start_pentest_code_remediation(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/pentest-code-remediations"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Initiates the execution of a penetration test.
+-spec start_pentest_job(aws_client:aws_client(), binary() | list(), start_pentest_job_input()) ->
+    {ok, start_pentest_job_output(), tuple()} |
+    {error, any()} |
+    {error, start_pentest_job_errors(), tuple()}.
+start_pentest_job(Client, PentestId, Input) ->
+    start_pentest_job(Client, PentestId, Input, []).
+
+-spec start_pentest_job(aws_client:aws_client(), binary() | list(), start_pentest_job_input(), proplists:proplist()) ->
+    {ok, start_pentest_job_output(), tuple()} |
+    {error, any()} |
+    {error, start_pentest_job_errors(), tuple()}.
+start_pentest_job(Client, PentestId, Input0, Options0) ->
+    Method = post,
+    Path = ["/pentests/", aws_util:encode_uri(PentestId), "/jobs"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Starts a threat model run for a pentest.
+-spec start_pentest_threat_model_run(aws_client:aws_client(), binary() | list(), start_pentest_threat_model_run_input()) ->
+    {ok, start_pentest_threat_model_run_output(), tuple()} |
+    {error, any()} |
+    {error, start_pentest_threat_model_run_errors(), tuple()}.
+start_pentest_threat_model_run(Client, PentestId, Input) ->
+    start_pentest_threat_model_run(Client, PentestId, Input, []).
+
+-spec start_pentest_threat_model_run(aws_client:aws_client(), binary() | list(), start_pentest_threat_model_run_input(), proplists:proplist()) ->
+    {ok, start_pentest_threat_model_run_output(), tuple()} |
+    {error, any()} |
+    {error, start_pentest_threat_model_run_errors(), tuple()}.
+start_pentest_threat_model_run(Client, PentestId, Input0, Options0) ->
+    Method = post,
+    Path = ["/pentests/", aws_util:encode_uri(PentestId), "/threat-model-runs"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Stops the execution of a running penetration test.
+-spec stop_pentest_job(aws_client:aws_client(), binary() | list(), stop_pentest_job_input()) ->
+    {ok, stop_pentest_job_output(), tuple()} |
+    {error, any()} |
+    {error, stop_pentest_job_errors(), tuple()}.
+stop_pentest_job(Client, PentestJobId, Input) ->
+    stop_pentest_job(Client, PentestJobId, Input, []).
+
+-spec stop_pentest_job(aws_client:aws_client(), binary() | list(), stop_pentest_job_input(), proplists:proplist()) ->
+    {ok, stop_pentest_job_output(), tuple()} |
+    {error, any()} |
+    {error, stop_pentest_job_errors(), tuple()}.
+stop_pentest_job(Client, PentestJobId, Input0, Options0) ->
+    Method = post,
+    Path = ["/pentest-jobs/", aws_util:encode_uri(PentestJobId), "/stop"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Stops a running pentest threat model run.
+-spec stop_pentest_threat_model_run(aws_client:aws_client(), binary() | list(), stop_pentest_threat_model_run_input()) ->
+    {ok, stop_pentest_threat_model_run_output(), tuple()} |
+    {error, any()} |
+    {error, stop_pentest_threat_model_run_errors(), tuple()}.
+stop_pentest_threat_model_run(Client, PentestThreatModelRunId, Input) ->
+    stop_pentest_threat_model_run(Client, PentestThreatModelRunId, Input, []).
+
+-spec stop_pentest_threat_model_run(aws_client:aws_client(), binary() | list(), stop_pentest_threat_model_run_input(), proplists:proplist()) ->
+    {ok, stop_pentest_threat_model_run_output(), tuple()} |
+    {error, any()} |
+    {error, stop_pentest_threat_model_run_errors(), tuple()}.
+stop_pentest_threat_model_run(Client, PentestThreatModelRunId, Input0, Options0) ->
+    Method = post,
+    Path = ["/pentest-threat-model-runs/", aws_util:encode_uri(PentestThreatModelRunId), "/stop"],
+    SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
     Options = [{send_body_as_binary, SendBodyAsBinary},
@@ -4310,8 +6867,8 @@ update_collector(Client, CollectorId, Input0, Options0) ->
 %% @doc Updates the customer-controlled mutable properties of an environment.
 %%
 %% Only the name, the environment's S3 integration source and repository
-%% selections, its scan frequency, its network policy, its patch creation
-%% policy, its focus mode, and its pentest configuration can be changed.
+%% selections, its scan frequency, its network policy, and its patch creation
+%% policy can be changed.
 -spec update_environment(aws_client:aws_client(), binary() | list(), update_environment_input()) ->
     {ok, update_environment_output(), tuple()} |
     {error, any()} |
@@ -4345,11 +6902,19 @@ update_environment(Client, EnvironmentId, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Updates a Continuum integration.
+%% @doc Rotates the credentials used by an Amazon S3 integration.
 %%
-%% Only S3 integrations can be updated today; GitHub integrations
-%% cannot be modified. The integration's name, provider type, and bucket
-%% remain fixed.
+%% Only S3 integrations can be updated; GitHub integrations cannot be
+%% modified. The integration's name, provider type, and bucket remain
+%% fixed.
+%%
+%% The caller must have iam:PassRole permission for the supplied role,
+%% including when only the external ID changes. Continuum verifies that the
+%% role can be assumed with the requested external ID and can access the
+%% existing bucket before saving both credentials atomically. Omitting
+%% externalId preserves its current value. Repeating both current credentials
+%% leaves updatedAt unchanged, but still requires authorization and access
+%% validation.
 -spec update_integration(aws_client:aws_client(), binary() | list(), update_integration_input()) ->
     {ok, update_integration_output(), tuple()} |
     {error, any()} |
@@ -4364,6 +6929,109 @@ update_integration(Client, IntegrationId, Input) ->
 update_integration(Client, IntegrationId, Input0, Options0) ->
     Method = patch,
     Path = ["/integrations/", aws_util:encode_uri(IntegrationId), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Updates an existing penetration test with new configuration or
+%% settings.
+-spec update_pentest(aws_client:aws_client(), binary() | list(), update_pentest_input()) ->
+    {ok, update_pentest_output(), tuple()} |
+    {error, any()} |
+    {error, update_pentest_errors(), tuple()}.
+update_pentest(Client, PentestId, Input) ->
+    update_pentest(Client, PentestId, Input, []).
+
+-spec update_pentest(aws_client:aws_client(), binary() | list(), update_pentest_input(), proplists:proplist()) ->
+    {ok, update_pentest_output(), tuple()} |
+    {error, any()} |
+    {error, update_pentest_errors(), tuple()}.
+update_pentest(Client, PentestId, Input0, Options0) ->
+    Method = patch,
+    Path = ["/pentests/", aws_util:encode_uri(PentestId), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Updates an existing security finding with new details or status.
+-spec update_pentest_finding(aws_client:aws_client(), binary() | list(), update_pentest_finding_input()) ->
+    {ok, update_pentest_finding_output(), tuple()} |
+    {error, any()} |
+    {error, update_pentest_finding_errors(), tuple()}.
+update_pentest_finding(Client, FindingId, Input) ->
+    update_pentest_finding(Client, FindingId, Input, []).
+
+-spec update_pentest_finding(aws_client:aws_client(), binary() | list(), update_pentest_finding_input(), proplists:proplist()) ->
+    {ok, update_pentest_finding_output(), tuple()} |
+    {error, any()} |
+    {error, update_pentest_finding_errors(), tuple()}.
+update_pentest_finding(Client, FindingId, Input0, Options0) ->
+    Method = patch,
+    Path = ["/pentest-findings/", aws_util:encode_uri(FindingId), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Updates the integrated resources for an Environment.
+-spec update_pentest_integrated_resources(aws_client:aws_client(), update_pentest_integrated_resources_input()) ->
+    {ok, update_pentest_integrated_resources_output(), tuple()} |
+    {error, any()} |
+    {error, update_pentest_integrated_resources_errors(), tuple()}.
+update_pentest_integrated_resources(Client, Input) ->
+    update_pentest_integrated_resources(Client, Input, []).
+
+-spec update_pentest_integrated_resources(aws_client:aws_client(), update_pentest_integrated_resources_input(), proplists:proplist()) ->
+    {ok, update_pentest_integrated_resources_output(), tuple()} |
+    {error, any()} |
+    {error, update_pentest_integrated_resources_errors(), tuple()}.
+update_pentest_integrated_resources(Client, Input0, Options0) ->
+    Method = patch,
+    Path = ["/pentest-integrated-resources"],
     SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
@@ -4444,6 +7112,74 @@ update_supply_chain_policy_exception(Client, Id, Input) ->
 update_supply_chain_policy_exception(Client, Id, Input0, Options0) ->
     Method = patch,
     Path = ["/supplychain/policy-exceptions/", aws_util:encode_uri(Id), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Updates a target domain record.
+-spec update_target_domain(aws_client:aws_client(), binary() | list(), update_target_domain_input()) ->
+    {ok, update_target_domain_output(), tuple()} |
+    {error, any()} |
+    {error, update_target_domain_errors(), tuple()}.
+update_target_domain(Client, TargetDomainId, Input) ->
+    update_target_domain(Client, TargetDomainId, Input, []).
+
+-spec update_target_domain(aws_client:aws_client(), binary() | list(), update_target_domain_input(), proplists:proplist()) ->
+    {ok, update_target_domain_output(), tuple()} |
+    {error, any()} |
+    {error, update_target_domain_errors(), tuple()}.
+update_target_domain(Client, TargetDomainId, Input0, Options0) ->
+    Method = patch,
+    Path = ["/target-domains/", aws_util:encode_uri(TargetDomainId), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Verify ownership for a registered target domain.
+-spec verify_target_domain(aws_client:aws_client(), verify_target_domain_input()) ->
+    {ok, verify_target_domain_output(), tuple()} |
+    {error, any()} |
+    {error, verify_target_domain_errors(), tuple()}.
+verify_target_domain(Client, Input) ->
+    verify_target_domain(Client, Input, []).
+
+-spec verify_target_domain(aws_client:aws_client(), verify_target_domain_input(), proplists:proplist()) ->
+    {ok, verify_target_domain_output(), tuple()} |
+    {error, any()} |
+    {error, verify_target_domain_errors(), tuple()}.
+verify_target_domain(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/target-domains/verify"],
     SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),

@@ -2177,7 +2177,8 @@
 %%   <<"ec2InstanceArn">> => string(),
 %%   <<"ec2InstanceType">> => string(),
 %%   <<"hostName">> => string(),
-%%   <<"ipAddresses">> => ip_addresses()
+%%   <<"ipAddresses">> => ip_addresses(),
+%%   <<"region">> => string()
 %% }
 -type host_properties_response() :: #{binary() => any()}.
 
@@ -2224,6 +2225,7 @@
 
 %% Example:
 %% job_attachment_settings() :: #{
+%%   <<"multiRegionSettings">> => multi_region_job_attachment_settings(),
 %%   <<"rootPrefix">> => string(),
 %%   <<"s3BucketName">> => string()
 %% }
@@ -2937,6 +2939,13 @@
 
 
 %% Example:
+%% multi_region_job_attachment_settings() :: #{
+%%   <<"regions">> => list(regional_job_attachment_setting())
+%% }
+-type multi_region_job_attachment_settings() :: #{binary() => any()}.
+
+
+%% Example:
 %% parameter_filter_expression() :: #{
 %%   <<"name">> => string(),
 %%   <<"operator">> => list(any()),
@@ -3069,6 +3078,29 @@
 %%   <<"updatedBy">> => string()
 %% }
 -type queue_summary() :: #{binary() => any()}.
+
+
+%% Example:
+%% region_configuration() :: #{
+%%   <<"region">> => string()
+%% }
+-type region_configuration() :: #{binary() => any()}.
+
+
+%% Example:
+%% region_selection_configuration() :: #{
+%%   <<"regions">> => list(region_configuration())
+%% }
+-type region_selection_configuration() :: #{binary() => any()}.
+
+
+%% Example:
+%% regional_job_attachment_setting() :: #{
+%%   <<"region">> => string(),
+%%   <<"rootPrefix">> => string(),
+%%   <<"s3BucketName">> => string()
+%% }
+-type regional_job_attachment_setting() :: #{binary() => any()}.
 
 
 %% Example:
@@ -3218,6 +3250,7 @@
 %%   <<"autoScalingConfiguration">> => service_managed_ec2_auto_scaling_configuration(),
 %%   <<"instanceCapabilities">> => service_managed_ec2_instance_capabilities(),
 %%   <<"instanceMarketOptions">> => service_managed_ec2_instance_market_options(),
+%%   <<"multiRegionConfiguration">> => list(),
 %%   <<"persistentVolumeConfiguration">> => persistent_volume_configuration(),
 %%   <<"storageProfileId">> => string(),
 %%   <<"vpcConfiguration">> => vpc_configuration()
@@ -3323,6 +3356,7 @@
 %%   <<"jobName">> => string(),
 %%   <<"licenseProduct">> => string(),
 %%   <<"queueId">> => string(),
+%%   <<"region">> => string(),
 %%   <<"runtimeInSeconds">> => stats(),
 %%   <<"usageType">> => list(any()),
 %%   <<"userId">> => string()
