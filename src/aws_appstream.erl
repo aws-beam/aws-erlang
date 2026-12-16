@@ -754,6 +754,7 @@
 %%   <<"EmbedHostDomains">> => list(string()),
 %%   <<"FeedbackURL">> => string(),
 %%   <<"Name">> := string(),
+%%   <<"NetworkOptimizerConfiguration">> => network_optimizer_configuration(),
 %%   <<"RedirectURL">> => string(),
 %%   <<"StorageConnectorAuthentication">> => list(any()),
 %%   <<"StorageConnectors">> => list(storage_connector()),
@@ -1581,6 +1582,7 @@
 %%   <<"Name">> => string(),
 %%   <<"Platform">> => list(any()),
 %%   <<"PublicBaseImageReleasedDate">> => non_neg_integer(),
+%%   <<"RootVolumeConfig">> => volume_config(),
 %%   <<"State">> => list(any()),
 %%   <<"StateChangeReason">> => image_state_change_reason(),
 %%   <<"SupportedInstanceFamilies">> => list(string()),
@@ -1781,6 +1783,12 @@
 -type network_access_configuration() :: #{binary() => any()}.
 
 %% Example:
+%% network_optimizer_configuration() :: #{
+%%   <<"Status">> => list(any())
+%% }
+-type network_optimizer_configuration() :: #{binary() => any()}.
+
+%% Example:
 %% operation_not_permitted_exception() :: #{
 %%   <<"Message">> => string()
 %% }
@@ -1898,6 +1906,7 @@
 %%   <<"EmbedHostDomains">> => list(string()),
 %%   <<"FeedbackURL">> => string(),
 %%   <<"Name">> => string(),
+%%   <<"NetworkOptimizerConfiguration">> => network_optimizer_configuration(),
 %%   <<"RedirectURL">> => string(),
 %%   <<"StackErrors">> => list(stack_error()),
 %%   <<"StorageConnectorAuthentication">> => list(any()),
@@ -2213,6 +2222,7 @@
 %%   <<"EmbedHostDomains">> => list(string()),
 %%   <<"FeedbackURL">> => string(),
 %%   <<"Name">> := string(),
+%%   <<"NetworkOptimizerConfiguration">> => network_optimizer_configuration(),
 %%   <<"RedirectURL">> => string(),
 %%   <<"StorageConnectorAuthentication">> => list(any()),
 %%   <<"StorageConnectors">> => list(storage_connector()),
@@ -2369,7 +2379,10 @@
     resource_not_found_exception() | 
     resource_not_available_exception() | 
     resource_already_exists_exception() | 
+    request_limit_exceeded_exception() | 
+    operation_not_permitted_exception() | 
     limit_exceeded_exception() | 
+    invalid_parameter_combination_exception() | 
     invalid_account_status_exception() | 
     incompatible_image_exception().
 
@@ -2408,6 +2421,7 @@
     operation_not_permitted_exception() | 
     limit_exceeded_exception() | 
     invalid_role_exception() | 
+    invalid_parameter_combination_exception() | 
     invalid_account_status_exception().
 
 -type create_entitlement_errors() ::
@@ -2419,9 +2433,11 @@
 -type create_export_image_task_errors() ::
     resource_not_found_exception() | 
     resource_not_available_exception() | 
+    request_limit_exceeded_exception() | 
     operation_not_permitted_exception() | 
     limit_exceeded_exception() | 
     invalid_role_exception() | 
+    invalid_parameter_combination_exception() | 
     invalid_account_status_exception() | 
     concurrent_modification_exception().
 
@@ -2453,11 +2469,14 @@
 
 -type create_image_builder_streaming_url_errors() ::
     resource_not_found_exception() | 
+    resource_not_available_exception() | 
     operation_not_permitted_exception().
 
 -type create_imported_image_errors() ::
     resource_not_found_exception() | 
+    resource_not_available_exception() | 
     resource_already_exists_exception() | 
+    request_limit_exceeded_exception() | 
     operation_not_permitted_exception() | 
     limit_exceeded_exception() | 
     invalid_role_exception() | 
@@ -2492,9 +2511,12 @@
 
 -type create_updated_image_errors() ::
     resource_not_found_exception() | 
+    resource_not_available_exception() | 
     resource_already_exists_exception() | 
+    request_limit_exceeded_exception() | 
     operation_not_permitted_exception() | 
     limit_exceeded_exception() | 
+    invalid_parameter_combination_exception() | 
     invalid_account_status_exception() | 
     incompatible_image_exception() | 
     concurrent_modification_exception().
@@ -2726,6 +2748,9 @@
 -type start_image_builder_errors() ::
     resource_not_found_exception() | 
     resource_not_available_exception() | 
+    request_limit_exceeded_exception() | 
+    operation_not_permitted_exception() | 
+    limit_exceeded_exception() | 
     invalid_account_status_exception() | 
     incompatible_image_exception() | 
     concurrent_modification_exception().
@@ -2779,6 +2804,7 @@
     resource_in_use_exception() | 
     operation_not_permitted_exception() | 
     invalid_role_exception() | 
+    invalid_parameter_combination_exception() | 
     incompatible_image_exception() | 
     concurrent_modification_exception().
 
@@ -4515,6 +4541,7 @@ update_entitlement(Client, Input, Options)
 %% You can update the `DisplayName', `ComputeCapacity',
 %% `ImageARN', `ImageName',
 %% `IdleDisconnectTimeoutInSeconds', and
+%% `RootVolumeConfig', and
 %% `DisconnectTimeoutInSeconds' attributes.
 %%
 %% Elastic fleet type

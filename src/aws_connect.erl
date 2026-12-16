@@ -1975,6 +1975,7 @@
 %% Example:
 %% case_entry() :: #{
 %%   <<"CaseId">> => string(),
+%%   <<"CaseReferenceId">> => string(),
 %%   <<"CaseReferenceNumber">> => string()
 %% }
 -type case_entry() :: #{binary() => any()}.
@@ -2005,6 +2006,21 @@
 %%   <<"TagCondition">> => tag_condition()
 %% }
 -type categories_attribute_filter() :: #{binary() => any()}.
+
+
+%% Example:
+%% channels_config() :: #{
+%%   <<"Distributions">> => list(channels_distribution())
+%% }
+-type channels_config() :: #{binary() => any()}.
+
+
+%% Example:
+%% channels_distribution() :: #{
+%%   <<"Enabled">> => boolean(),
+%%   <<"Region">> => string()
+%% }
+-type channels_distribution() :: #{binary() => any()}.
 
 
 %% Example:
@@ -6150,6 +6166,7 @@
 %% get_traffic_distribution_response() :: #{
 %%   <<"AgentConfig">> => agent_config(),
 %%   <<"Arn">> => string(),
+%%   <<"ChannelsConfig">> => channels_config(),
 %%   <<"Id">> => string(),
 %%   <<"LastFailoverTime">> => non_neg_integer(),
 %%   <<"SignInConfig">> => sign_in_config(),
@@ -12118,6 +12135,7 @@
 %% Example:
 %% update_traffic_distribution_request() :: #{
 %%   <<"AgentConfig">> => agent_config(),
+%%   <<"ChannelsConfig">> => channels_config(),
 %%   <<"SignInConfig">> => sign_in_config(),
 %%   <<"TelephonyConfig">> => telephony_config()
 %% }

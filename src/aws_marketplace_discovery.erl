@@ -11,7 +11,11 @@
 %% in the AWS Marketplace Developer Guide.
 -module(aws_marketplace_discovery).
 
--export([get_listing/2,
+-export([batch_get_offer/2,
+         batch_get_offer/3,
+         batch_get_product/2,
+         batch_get_product/3,
+         get_listing/2,
          get_listing/3,
          get_offer/2,
          get_offer/3,
@@ -19,6 +23,10 @@
          get_offer_set/3,
          get_offer_terms/2,
          get_offer_terms/3,
+         get_principal_offer/2,
+         get_principal_offer/3,
+         get_principal_offer_terms/2,
+         get_principal_offer_terms/3,
          get_product/2,
          get_product/3,
          list_fulfillment_options/2,
@@ -103,14 +111,89 @@
 
 
 %% Example:
+%% api_agentic_commerce_configuration() :: #{
+%%   <<"paymentProtocols">> => list(list(any())()),
+%%   <<"publicKeySource">> => list()
+%% }
+-type api_agentic_commerce_configuration() :: #{binary() => any()}.
+
+
+%% Example:
+%% api_endpoint() :: #{
+%%   <<"authorizationTypes">> => list(list(any())()),
+%%   <<"description">> => [string()],
+%%   <<"endpointType">> => list(any()),
+%%   <<"endpointUrl">> => string(),
+%%   <<"endpointUrlParameters">> => list(api_endpoint_url_parameter()),
+%%   <<"estimatedCostDescription">> => [string()],
+%%   <<"integrationProtocols">> => list(api_integration_protocol()),
+%%   <<"name">> => [string()],
+%%   <<"schemas">> => list(api_endpoint_schema())
+%% }
+-type api_endpoint() :: #{binary() => any()}.
+
+
+%% Example:
+%% api_endpoint_schema() :: #{
+%%   <<"endpointSchemaType">> => list(any()),
+%%   <<"schemaUrl">> => string()
+%% }
+-type api_endpoint_schema() :: #{binary() => any()}.
+
+
+%% Example:
+%% api_endpoint_url_parameter() :: #{
+%%   <<"defaultValue">> => [string()],
+%%   <<"description">> => [string()],
+%%   <<"name">> => [string()]
+%% }
+-type api_endpoint_url_parameter() :: #{binary() => any()}.
+
+
+%% Example:
 %% api_fulfillment_option() :: #{
+%%   <<"accessModels">> => list(list()),
+%%   <<"apiType">> => list(any()),
+%%   <<"availableFromTime">> => [non_neg_integer()],
 %%   <<"awsSupportedServices">> => list(aws_supported_service()),
+%%   <<"endpoints">> => list(api_endpoint()),
 %%   <<"fulfillmentOptionDisplayName">> => [string()],
 %%   <<"fulfillmentOptionId">> => [string()],
 %%   <<"fulfillmentOptionType">> => list(any()),
+%%   <<"quickLaunch">> => list(any()),
 %%   <<"usageInstructions">> => [string()]
 %% }
 -type api_fulfillment_option() :: #{binary() => any()}.
+
+
+%% Example:
+%% api_integration_protocol() :: #{
+%%   <<"integrationProtocolType">> => list(any()),
+%%   <<"usageInstructions">> => [string()]
+%% }
+-type api_integration_protocol() :: #{binary() => any()}.
+
+
+%% Example:
+%% api_jwks_key_source() :: #{
+%%   <<"jwksUri">> => string()
+%% }
+-type api_jwks_key_source() :: #{binary() => any()}.
+
+
+%% Example:
+%% api_kms_key_source() :: #{
+%%   <<"aliasArn">> => string(),
+%%   <<"roleArn">> => string()
+%% }
+-type api_kms_key_source() :: #{binary() => any()}.
+
+
+%% Example:
+%% api_registration_with_seller_configuration() :: #{
+%%   <<"fulfillmentUrl">> => string()
+%% }
+-type api_registration_with_seller_configuration() :: #{binary() => any()}.
 
 
 %% Example:
@@ -131,6 +214,61 @@
 %%   <<"usageInstructions">> => [string()]
 %% }
 -type aws_vpc_sse_connect_fulfillment_option() :: #{binary() => any()}.
+
+
+%% Example:
+%% batch_get_error() :: #{
+%%   <<"code">> => list(any()),
+%%   <<"identifier">> => [string()],
+%%   <<"message">> => [string()]
+%% }
+-type batch_get_error() :: #{binary() => any()}.
+
+
+%% Example:
+%% batch_get_offer_input() :: #{
+%%   <<"requests">> := list(batch_get_offer_request_entry())
+%% }
+-type batch_get_offer_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% batch_get_offer_output() :: #{
+%%   <<"errors">> => list(batch_get_error()),
+%%   <<"offers">> => list(get_offer_result())
+%% }
+-type batch_get_offer_output() :: #{binary() => any()}.
+
+
+%% Example:
+%% batch_get_offer_request_entry() :: #{
+%%   <<"locale">> => string(),
+%%   <<"offerId">> => string()
+%% }
+-type batch_get_offer_request_entry() :: #{binary() => any()}.
+
+
+%% Example:
+%% batch_get_product_input() :: #{
+%%   <<"requests">> := list(batch_get_product_request_entry())
+%% }
+-type batch_get_product_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% batch_get_product_output() :: #{
+%%   <<"errors">> => list(batch_get_error()),
+%%   <<"products">> => list(get_product_result())
+%% }
+-type batch_get_product_output() :: #{binary() => any()}.
+
+
+%% Example:
+%% batch_get_product_request_entry() :: #{
+%%   <<"locale">> => string(),
+%%   <<"productId">> => string()
+%% }
+-type batch_get_product_request_entry() :: #{binary() => any()}.
 
 
 %% Example:
@@ -197,6 +335,16 @@
 %%   <<"usageInstructions">> => [string()]
 %% }
 -type cloud_formation_fulfillment_option() :: #{binary() => any()}.
+
+
+%% Example:
+%% commitment_term() :: #{
+%%   <<"currencyCode">> => string(),
+%%   <<"id">> => string(),
+%%   <<"totalAmount">> => string(),
+%%   <<"type">> => list(any())
+%% }
+-type commitment_term() :: #{binary() => any()}.
 
 
 %% Example:
@@ -281,12 +429,54 @@
 
 
 %% Example:
+%% dimension_discount() :: #{
+%%   <<"dimensionKey">> => string(),
+%%   <<"discountPercentage">> => string(),
+%%   <<"displayName">> => string()
+%% }
+-type dimension_discount() :: #{binary() => any()}.
+
+
+%% Example:
 %% dimension_label() :: #{
 %%   <<"displayName">> => string(),
 %%   <<"labelType">> => list(any()),
 %%   <<"labelValue">> => string()
 %% }
 -type dimension_label() :: #{binary() => any()}.
+
+
+%% Example:
+%% discount_applies_to() :: #{
+%%   <<"products">> => list(discount_product())
+%% }
+-type discount_applies_to() :: #{binary() => any()}.
+
+
+%% Example:
+%% discount_pricing_term() :: #{
+%%   <<"discounts">> => list(discount_rule()),
+%%   <<"id">> => string(),
+%%   <<"type">> => list(any())
+%% }
+-type discount_pricing_term() :: #{binary() => any()}.
+
+
+%% Example:
+%% discount_product() :: #{
+%%   <<"id">> => string(),
+%%   <<"productName">> => string()
+%% }
+-type discount_product() :: #{binary() => any()}.
+
+
+%% Example:
+%% discount_rule() :: #{
+%%   <<"appliesTo">> => discount_applies_to(),
+%%   <<"dimensionDiscounts">> => list(dimension_discount()),
+%%   <<"priceProtection">> => list(any())
+%% }
+-type discount_rule() :: #{binary() => any()}.
 
 
 %% Example:
@@ -457,6 +647,26 @@
 
 
 %% Example:
+%% get_offer_result() :: #{
+%%   <<"agreementProposalId">> => string(),
+%%   <<"amendmentAgreementId">> => string(),
+%%   <<"associatedEntities">> => list(offer_associated_entity()),
+%%   <<"availableFromTime">> => [non_neg_integer()],
+%%   <<"badges">> => list(purchase_option_badge()),
+%%   <<"catalog">> => string(),
+%%   <<"expirationTime">> => [non_neg_integer()],
+%%   <<"locale">> => string(),
+%%   <<"offerId">> => string(),
+%%   <<"offerName">> => string(),
+%%   <<"pricingModel">> => pricing_model(),
+%%   <<"replacementAgreementId">> => string(),
+%%   <<"sellerComplianceDocuments">> => map(),
+%%   <<"sellerOfRecord">> => seller_information()
+%% }
+-type get_offer_result() :: #{binary() => any()}.
+
+
+%% Example:
 %% get_offer_set_input() :: #{
 %%   <<"locale">> => string(),
 %%   <<"offerSetId">> := string()
@@ -500,6 +710,48 @@
 
 
 %% Example:
+%% get_principal_offer_input() :: #{
+%%   <<"locale">> => string(),
+%%   <<"principalOfferId">> := string()
+%% }
+-type get_principal_offer_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% get_principal_offer_output() :: #{
+%%   <<"agreementProposalId">> => string(),
+%%   <<"availableFromTime">> => [non_neg_integer()],
+%%   <<"badges">> => list(purchase_option_badge()),
+%%   <<"catalog">> => string(),
+%%   <<"expirationTime">> => [non_neg_integer()],
+%%   <<"locale">> => string(),
+%%   <<"principalOfferId">> => string(),
+%%   <<"principalOfferName">> => string(),
+%%   <<"sellerOfRecord">> => seller_information()
+%% }
+-type get_principal_offer_output() :: #{binary() => any()}.
+
+
+%% Example:
+%% get_principal_offer_terms_input() :: #{
+%%   <<"locale">> => string(),
+%%   <<"maxResults">> => [integer()],
+%%   <<"nextToken">> => string(),
+%%   <<"principalOfferId">> := string()
+%% }
+-type get_principal_offer_terms_input() :: #{binary() => any()}.
+
+
+%% Example:
+%% get_principal_offer_terms_output() :: #{
+%%   <<"locale">> => string(),
+%%   <<"nextToken">> => string(),
+%%   <<"terms">> => list(list())
+%% }
+-type get_principal_offer_terms_output() :: #{binary() => any()}.
+
+
+%% Example:
 %% get_product_input() :: #{
 %%   <<"locale">> => string(),
 %%   <<"productId">> := string()
@@ -528,6 +780,29 @@
 %%   <<"shortDescription">> => string()
 %% }
 -type get_product_output() :: #{binary() => any()}.
+
+
+%% Example:
+%% get_product_result() :: #{
+%%   <<"catalog">> => string(),
+%%   <<"categories">> => list(category()),
+%%   <<"deployedOnAws">> => list(any()),
+%%   <<"fulfillmentOptionSummaries">> => list(fulfillment_option_summary()),
+%%   <<"highlights">> => list(string()),
+%%   <<"listingId">> => string(),
+%%   <<"locale">> => string(),
+%%   <<"logoThumbnailUrl">> => string(),
+%%   <<"longDescription">> => string(),
+%%   <<"manufacturer">> => seller_information(),
+%%   <<"productId">> => string(),
+%%   <<"productName">> => string(),
+%%   <<"promotionalMedia">> => list(list()),
+%%   <<"purchaseIndicators">> => list(purchase_indicator()),
+%%   <<"resources">> => list(resource()),
+%%   <<"sellerEngagements">> => list(seller_engagement()),
+%%   <<"shortDescription">> => string()
+%% }
+-type get_product_result() :: #{binary() => any()}.
 
 
 %% Example:
@@ -675,6 +950,7 @@
 %%   <<"listingId">> => string(),
 %%   <<"listingName">> => string(),
 %%   <<"logoThumbnailUrl">> => string(),
+%%   <<"paymentProtocols">> => list(payment_protocol()),
 %%   <<"pricingModels">> => list(pricing_model()),
 %%   <<"pricingUnits">> => list(pricing_unit()),
 %%   <<"publisher">> => seller_information(),
@@ -734,6 +1010,14 @@
 %%   <<"sellerOfRecord">> => seller_information()
 %% }
 -type offer_set_information() :: #{binary() => any()}.
+
+
+%% Example:
+%% payment_protocol() :: #{
+%%   <<"displayName">> => string(),
+%%   <<"paymentProtocolType">> => list(any())
+%% }
+-type payment_protocol() :: #{binary() => any()}.
 
 
 %% Example:
@@ -1353,6 +1637,12 @@
 -type get_offer_terms_errors() ::
     resource_not_found_exception().
 
+-type get_principal_offer_errors() ::
+    resource_not_found_exception().
+
+-type get_principal_offer_terms_errors() ::
+    resource_not_found_exception().
+
 -type get_product_errors() ::
     resource_not_found_exception().
 
@@ -1365,6 +1655,79 @@
 %%====================================================================
 %% API
 %%====================================================================
+
+%% @doc Retrieves multiple offers in one call.
+%%
+%% The operation returns partial results: the offers that were found are in
+%% `offers', and failures for individual offer IDs are in `errors'.
+%% An empty `errors' list means that every requested offer was returned.
+-spec batch_get_offer(aws_client:aws_client(), batch_get_offer_input()) ->
+    {ok, batch_get_offer_output(), tuple()} |
+    {error, any()}.
+batch_get_offer(Client, Input) ->
+    batch_get_offer(Client, Input, []).
+
+-spec batch_get_offer(aws_client:aws_client(), batch_get_offer_input(), proplists:proplist()) ->
+    {ok, batch_get_offer_output(), tuple()} |
+    {error, any()}.
+batch_get_offer(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/2026-02-05/batchGetOffer"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Retrieves multiple products in one call.
+%%
+%% The operation returns partial results: the products that were found are in
+%% `products', and failures for individual product IDs are in
+%% `errors'. An empty `errors' list means that every requested
+%% product was returned.
+-spec batch_get_product(aws_client:aws_client(), batch_get_product_input()) ->
+    {ok, batch_get_product_output(), tuple()} |
+    {error, any()}.
+batch_get_product(Client, Input) ->
+    batch_get_product(Client, Input, []).
+
+-spec batch_get_product(aws_client:aws_client(), batch_get_product_input(), proplists:proplist()) ->
+    {ok, batch_get_product_output(), tuple()} |
+    {error, any()}.
+batch_get_product(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/2026-02-05/batchGetProduct"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
 %% @doc Provides details about a listing, such as descriptions, badges,
 %% categories, pricing model summaries, reviews, and associated products and
@@ -1515,6 +1878,79 @@ get_offer_terms(Client, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
+%% @doc Provides details about a principal offer, such as the seller of
+%% record, availability dates, and badges.
+-spec get_principal_offer(aws_client:aws_client(), get_principal_offer_input()) ->
+    {ok, get_principal_offer_output(), tuple()} |
+    {error, any()} |
+    {error, get_principal_offer_errors(), tuple()}.
+get_principal_offer(Client, Input) ->
+    get_principal_offer(Client, Input, []).
+
+-spec get_principal_offer(aws_client:aws_client(), get_principal_offer_input(), proplists:proplist()) ->
+    {ok, get_principal_offer_output(), tuple()} |
+    {error, any()} |
+    {error, get_principal_offer_errors(), tuple()}.
+get_principal_offer(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/2026-02-05/getPrincipalOffer"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Retrieves the terms attached to a principal offer, such as discount
+%% pricing terms, validity terms, and legal terms.
+%%
+%% The operation returns results in pages. Use `nextToken' to retrieve
+%% the next page.
+-spec get_principal_offer_terms(aws_client:aws_client(), get_principal_offer_terms_input()) ->
+    {ok, get_principal_offer_terms_output(), tuple()} |
+    {error, any()} |
+    {error, get_principal_offer_terms_errors(), tuple()}.
+get_principal_offer_terms(Client, Input) ->
+    get_principal_offer_terms(Client, Input, []).
+
+-spec get_principal_offer_terms(aws_client:aws_client(), get_principal_offer_terms_input(), proplists:proplist()) ->
+    {ok, get_principal_offer_terms_output(), tuple()} |
+    {error, any()} |
+    {error, get_principal_offer_terms_errors(), tuple()}.
+get_principal_offer_terms(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/2026-02-05/getPrincipalOfferTerms"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
 %% @doc Provides details about a product, such as descriptions, highlights,
 %% categories, fulfillment option summaries, promotional media, and seller
 %% engagement options.
@@ -1634,8 +2070,8 @@ list_listing_attributes(Client, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Retrieves the purchase options (offers and offer sets) available to
-%% you.
+%% @doc Retrieves the purchase options (offers, offer sets, and principal
+%% offers) available to you.
 %%
 %% You can filter results by product, seller, purchase option type,
 %% visibility scope, and availability status. The operation returns results

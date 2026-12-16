@@ -4153,7 +4153,9 @@
 %% distribution_data() :: #{
 %%   <<"BinEdges">> => list(string()),
 %%   <<"Count">> => list(integer()),
-%%   <<"DataType">> => string()
+%%   <<"DataType">> => string(),
+%%   <<"NullCount">> => integer(),
+%%   <<"TailCount">> => integer()
 %% }
 -type distribution_data() :: #{binary() => any()}.
 

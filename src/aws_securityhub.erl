@@ -390,6 +390,8 @@
          update_security_control/3,
          update_security_hub_configuration/2,
          update_security_hub_configuration/3,
+         update_security_hub_v2/2,
+         update_security_hub_v2/3,
          update_standards_control/3,
          update_standards_control/4]).
 
@@ -7145,6 +7147,7 @@
 %% describe_security_hub_v2_response() :: #{
 %%   <<"Features">> => map(),
 %%   <<"HubV2Arn">> => string(),
+%%   <<"SecurityHubPlan">> => list(any()),
 %%   <<"SubscribedAt">> => string()
 %% }
 -type describe_security_hub_v2_response() :: #{binary() => any()}.
@@ -7332,6 +7335,7 @@
 
 %% Example:
 %% enable_security_hub_v2_request() :: #{
+%%   <<"SecurityHubPlan">> => list(any()),
 %%   <<"Tags">> => map()
 %% }
 -type enable_security_hub_v2_request() :: #{binary() => any()}.
@@ -10680,6 +10684,20 @@
 
 
 %% Example:
+%% update_security_hub_v2_request() :: #{
+%%   <<"SecurityHubPlan">> := list(any())
+%% }
+-type update_security_hub_v2_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% update_security_hub_v2_response() :: #{
+%%   <<"HubV2Arn">> => string()
+%% }
+-type update_security_hub_v2_response() :: #{binary() => any()}.
+
+
+%% Example:
 %% update_standards_control_request() :: #{
 %%   <<"ControlStatus">> => list(any()),
 %%   <<"DisabledReason">> => string()
@@ -11221,6 +11239,7 @@
     validation_exception() | 
     throttling_exception() | 
     internal_server_exception() | 
+    conflict_exception() | 
     access_denied_exception().
 
 -type generate_recommended_policy_v2_errors() ::
@@ -11721,6 +11740,14 @@
     invalid_input_exception() | 
     invalid_access_exception() | 
     internal_exception() | 
+    access_denied_exception().
+
+-type update_security_hub_v2_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
     access_denied_exception().
 
 -type update_standards_control_errors() ::
@@ -12679,6 +12706,10 @@ create_connector(Client, Input0, Options0) ->
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
 %% @doc Grants permission to create a connectorV2 based on input parameters.
+%%
+%% To create an Azure connector, the Security Hub Essentials plan must be
+%% enabled for your account. Otherwise, this operation returns an
+%% `AccessDeniedException'.
 -spec create_connector_v2(aws_client:aws_client(), create_connector_v2_request()) ->
     {ok, create_connector_v2_response(), tuple()} |
     {error, any()} |
@@ -14256,6 +14287,10 @@ enable_security_hub_v2(Client, Input0, Options0) ->
 %%
 %% `GenerateRecommendedPolicyV2' only supports findings for unused
 %% permissions.
+%%
+%% If the Security Hub Essentials plan isn't enabled for your account, or
+%% for the account that owns the finding, this operation returns an
+%% `AccessDeniedException'.
 -spec generate_recommended_policy_v2(aws_client:aws_client(), binary() | list(), generate_recommended_policy_v2_request()) ->
     {ok, generate_recommended_policy_v2_response(), tuple()} |
     {error, any()} |
@@ -15132,6 +15167,10 @@ get_members(Client, Input0, Options0) ->
 %%
 %% `GetRecommendedPolicyV2' only supports findings for unused
 %% permissions.
+%%
+%% If the Security Hub Essentials plan isn't enabled for your account, or
+%% for the account that owns the finding, this operation returns an
+%% `AccessDeniedException'.
 -spec get_recommended_policy_v2(aws_client:aws_client(), binary() | list()) ->
     {ok, get_recommended_policy_v2_response(), tuple()} |
     {error, any()} |
@@ -15181,6 +15220,13 @@ get_recommended_policy_v2(Client, MetadataUid, QueryMap, HeadersMap, Options0)
 %% Use `TargetUid' or `MetadataUid' to scope the request to a single
 %% target
 %% or finding.
+%%
+%% If the Security Hub Essentials plan isn't enabled for your account,
+%% this operation returns an `AccessDeniedException'. It also returns an
+%% `AccessDeniedException' if you specify a `TargetUid' that belongs
+%% to an account without the Essentials plan. If you're the delegated
+%% administrator, the results don't include member accounts that
+%% don't have the Essentials plan enabled.
 -spec get_remediations_v2(aws_client:aws_client(), get_remediations_v2_request()) ->
     {ok, get_remediations_v2_response(), tuple()} |
     {error, any()} |
@@ -15228,6 +15274,9 @@ get_remediations_v2(Client, Input0, Options0) ->
 %% `ResourceInfo.AIDetails.CanonicalId', you must include a
 %% `ResourceCategory' string filter with comparison set to `EQUALS'
 %% and value `AI/ML' in the corresponding `ResourceGroupByRule'.
+%%
+%% If the Security Hub Essentials plan isn't enabled for your account,
+%% this operation returns an `AccessDeniedException'.
 -spec get_resources_statistics_v2(aws_client:aws_client(), get_resources_statistics_v2_request()) ->
     {ok, get_resources_statistics_v2_response(), tuple()} |
     {error, any()} |
@@ -15265,6 +15314,9 @@ get_resources_statistics_v2(Client, Input0, Options0) ->
 %%
 %% This operation helps you analyze patterns and changes in resource
 %% compliance over time.
+%%
+%% If the Security Hub Essentials plan isn't enabled for your account,
+%% this operation returns an `AccessDeniedException'.
 -spec get_resources_trends_v2(aws_client:aws_client(), get_resources_trends_v2_request()) ->
     {ok, get_resources_trends_v2_response(), tuple()} |
     {error, any()} |
@@ -15323,6 +15375,9 @@ get_resources_trends_v2(Client, Input0, Options0) ->
 %% If you filter by `ResourceSubCategory', you must also include a
 %% `ResourceCategory' string filter with comparison set to `EQUALS'
 %% and value `AI/ML' in the same request.
+%%
+%% If the Security Hub Essentials plan isn't enabled for your account,
+%% this operation returns an `AccessDeniedException'.
 -spec get_resources_v2(aws_client:aws_client(), get_resources_v2_request()) ->
     {ok, get_resources_v2_response(), tuple()} |
     {error, any()} |
@@ -15418,6 +15473,9 @@ get_security_control_definition(Client, SecurityControlId, QueryMap, HeadersMap,
 %%
 %% This operation returns paginated results. To retrieve additional results,
 %% use the `NextToken' value from the previous response.
+%%
+%% If the Security Hub Essentials plan isn't enabled for your account,
+%% this operation returns an `AccessDeniedException'.
 -spec get_software_resources_v2(aws_client:aws_client(), get_software_resources_v2_request()) ->
     {ok, get_software_resources_v2_response(), tuple()} |
     {error, any()} |
@@ -15469,6 +15527,9 @@ get_software_resources_v2(Client, Input0, Options0) ->
 %%
 %% This operation doesn't paginate. Use `MaxStatisticResults' to
 %% control how many grouping values are returned.
+%%
+%% If the Security Hub Essentials plan isn't enabled for your account,
+%% this operation returns an `AccessDeniedException'.
 -spec get_software_statistics_v2(aws_client:aws_client(), get_software_statistics_v2_request()) ->
     {ok, get_software_statistics_v2_response(), tuple()} |
     {error, any()} |
@@ -15525,6 +15586,9 @@ get_software_statistics_v2(Client, Input0, Options0) ->
 %%
 %% This operation returns paginated results. To retrieve additional results,
 %% use the `NextToken' value from the previous response.
+%%
+%% If the Security Hub Essentials plan isn't enabled for your account,
+%% this operation returns an `AccessDeniedException'.
 -spec get_software_v2(aws_client:aws_client(), get_software_v2_request()) ->
     {ok, get_software_v2_response(), tuple()} |
     {error, any()} |
@@ -16027,6 +16091,10 @@ list_export_jobs_v2(Client, QueryMap, HeadersMap, Options0)
 %%
 %% Results are sorted by
 %% previous severity, highest first, and are paginated.
+%%
+%% If the Security Hub Essentials plan isn't enabled for your account, or
+%% for the account that owns the remediation target, this operation returns
+%% an `AccessDeniedException'.
 -spec list_exposures_by_remediation_v2(aws_client:aws_client(), list_exposures_by_remediation_v2_request()) ->
     {ok, list_exposures_by_remediation_v2_response(), tuple()} |
     {error, any()} |
@@ -16865,6 +16933,10 @@ update_connector(Client, ConnectorId, Input0, Options0) ->
 
 %% @doc Grants permission to update a connectorV2 based on its id and input
 %% parameters.
+%%
+%% To update an Azure connector, the Security Hub Essentials plan must be
+%% enabled for your account. Otherwise, this operation returns an
+%% `AccessDeniedException'.
 -spec update_connector_v2(aws_client:aws_client(), binary() | list(), update_connector_v2_request()) ->
     {ok, update_connector_v2_response(), tuple()} |
     {error, any()} |
@@ -17112,6 +17184,62 @@ update_security_hub_configuration(Client, Input) ->
 update_security_hub_configuration(Client, Input0, Options0) ->
     Method = patch,
     Path = ["/accounts"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Changes the Security Hub plan for your account in the current Amazon
+%% Web Services Region.
+%%
+%% To change the plan, you must first enable Security Hub by calling
+%% `EnableSecurityHubV2'.
+%%
+%% The operation is idempotent: if the account already uses the plan that you
+%% specify, no change is made. If another request changes the plan at the
+%% same time, the request fails with a `ConflictException', and you can
+%% retry it. After a successful request, `DescribeSecurityHubV2' can take
+%% a short time to return the new plan.
+%%
+%% If an organization policy sets a plan for your account in the current
+%% Amazon Web Services Region, you must specify that same plan. To use a
+%% different plan, update the organization policy.
+%%
+%% Some opt-in features, such as `NETWORK_SCANNING', are available only
+%% with the `SECURITYHUB_ESSENTIALS' plan. When you change the plan to
+%% `SECURITYHUB', Security Hub disables these features first, which
+%% requires permission to call the `DisableSecurityHubFeatureV2'
+%% operation; if a feature can't be disabled, for example because an
+%% organization policy manages it, the request fails with a
+%% `ConflictException' and the plan doesn't change.
+-spec update_security_hub_v2(aws_client:aws_client(), update_security_hub_v2_request()) ->
+    {ok, update_security_hub_v2_response(), tuple()} |
+    {error, any()} |
+    {error, update_security_hub_v2_errors(), tuple()}.
+update_security_hub_v2(Client, Input) ->
+    update_security_hub_v2(Client, Input, []).
+
+-spec update_security_hub_v2(aws_client:aws_client(), update_security_hub_v2_request(), proplists:proplist()) ->
+    {ok, update_security_hub_v2_response(), tuple()} |
+    {error, any()} |
+    {error, update_security_hub_v2_errors(), tuple()}.
+update_security_hub_v2(Client, Input0, Options0) ->
+    Method = patch,
+    Path = ["/hubv2"],
     SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),

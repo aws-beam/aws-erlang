@@ -576,6 +576,7 @@
 %%   <<"Name">> => string(),
 %%   <<"OfferSetSummary">> => offer_set_summary(),
 %%   <<"OfferSummary">> => offer_summary(),
+%%   <<"PrincipalOfferSummary">> => principal_offer_summary(),
 %%   <<"ResaleAuthorizationSummary">> => resale_authorization_summary(),
 %%   <<"SaaSProductSummary">> => saa_s_product_summary(),
 %%   <<"SubsidiaryAuthorizationSummary">> => subsidiary_authorization_summary(),
@@ -1162,6 +1163,139 @@
 %%   <<"ValueList">> => list(list(any())())
 %% }
 -type offer_targeting_filter() :: #{binary() => any()}.
+
+
+%% Example:
+%% principal_offer_acceptance_strategy_filter() :: #{
+%%   <<"ValueList">> => list(list(any())())
+%% }
+-type principal_offer_acceptance_strategy_filter() :: #{binary() => any()}.
+
+
+%% Example:
+%% principal_offer_availability_end_date_filter() :: #{
+%%   <<"DateRange">> => principal_offer_availability_end_date_filter_date_range()
+%% }
+-type principal_offer_availability_end_date_filter() :: #{binary() => any()}.
+
+
+%% Example:
+%% principal_offer_availability_end_date_filter_date_range() :: #{
+%%   <<"AfterValue">> => string(),
+%%   <<"BeforeValue">> => string()
+%% }
+-type principal_offer_availability_end_date_filter_date_range() :: #{binary() => any()}.
+
+
+%% Example:
+%% principal_offer_buyer_accounts_filter() :: #{
+%%   <<"WildCardValue">> => string()
+%% }
+-type principal_offer_buyer_accounts_filter() :: #{binary() => any()}.
+
+
+%% Example:
+%% principal_offer_entity_id_filter() :: #{
+%%   <<"ValueList">> => list(string())
+%% }
+-type principal_offer_entity_id_filter() :: #{binary() => any()}.
+
+
+%% Example:
+%% principal_offer_filters() :: #{
+%%   <<"AcceptanceStrategy">> => principal_offer_acceptance_strategy_filter(),
+%%   <<"AvailabilityEndDate">> => principal_offer_availability_end_date_filter(),
+%%   <<"BuyerAccounts">> => principal_offer_buyer_accounts_filter(),
+%%   <<"EntityId">> => principal_offer_entity_id_filter(),
+%%   <<"LastModifiedDate">> => principal_offer_last_modified_date_filter(),
+%%   <<"Name">> => principal_offer_name_filter(),
+%%   <<"ReleaseDate">> => principal_offer_release_date_filter(),
+%%   <<"State">> => principal_offer_state_filter(),
+%%   <<"TargetAgreementId">> => principal_offer_target_agreement_id_filter(),
+%%   <<"TargetAgreementIntent">> => principal_offer_target_agreement_intent_filter()
+%% }
+-type principal_offer_filters() :: #{binary() => any()}.
+
+
+%% Example:
+%% principal_offer_last_modified_date_filter() :: #{
+%%   <<"DateRange">> => principal_offer_last_modified_date_filter_date_range()
+%% }
+-type principal_offer_last_modified_date_filter() :: #{binary() => any()}.
+
+
+%% Example:
+%% principal_offer_last_modified_date_filter_date_range() :: #{
+%%   <<"AfterValue">> => string(),
+%%   <<"BeforeValue">> => string()
+%% }
+-type principal_offer_last_modified_date_filter_date_range() :: #{binary() => any()}.
+
+
+%% Example:
+%% principal_offer_name_filter() :: #{
+%%   <<"ValueList">> => list(string()),
+%%   <<"WildCardValue">> => string()
+%% }
+-type principal_offer_name_filter() :: #{binary() => any()}.
+
+
+%% Example:
+%% principal_offer_release_date_filter() :: #{
+%%   <<"DateRange">> => principal_offer_release_date_filter_date_range()
+%% }
+-type principal_offer_release_date_filter() :: #{binary() => any()}.
+
+
+%% Example:
+%% principal_offer_release_date_filter_date_range() :: #{
+%%   <<"AfterValue">> => string(),
+%%   <<"BeforeValue">> => string()
+%% }
+-type principal_offer_release_date_filter_date_range() :: #{binary() => any()}.
+
+
+%% Example:
+%% principal_offer_sort() :: #{
+%%   <<"SortBy">> => list(any()),
+%%   <<"SortOrder">> => list(any())
+%% }
+-type principal_offer_sort() :: #{binary() => any()}.
+
+
+%% Example:
+%% principal_offer_state_filter() :: #{
+%%   <<"ValueList">> => list(list(any())())
+%% }
+-type principal_offer_state_filter() :: #{binary() => any()}.
+
+
+%% Example:
+%% principal_offer_summary() :: #{
+%%   <<"AcceptanceStrategy">> => list(any()),
+%%   <<"AvailabilityEndDate">> => string(),
+%%   <<"BuyerAccounts">> => list(string()),
+%%   <<"Name">> => string(),
+%%   <<"ReleaseDate">> => string(),
+%%   <<"State">> => list(any()),
+%%   <<"TargetAgreementId">> => string(),
+%%   <<"TargetAgreementIntent">> => list(any())
+%% }
+-type principal_offer_summary() :: #{binary() => any()}.
+
+
+%% Example:
+%% principal_offer_target_agreement_id_filter() :: #{
+%%   <<"ValueList">> => list(string())
+%% }
+-type principal_offer_target_agreement_id_filter() :: #{binary() => any()}.
+
+
+%% Example:
+%% principal_offer_target_agreement_intent_filter() :: #{
+%%   <<"ValueList">> => list(list(any())())
+%% }
+-type principal_offer_target_agreement_intent_filter() :: #{binary() => any()}.
 
 
 %% Example:

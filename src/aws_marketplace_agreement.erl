@@ -577,6 +577,15 @@
 -type charge_summary() :: #{binary() => any()}.
 
 %% Example:
+%% commitment_term() :: #{
+%%   <<"currencyCode">> => string(),
+%%   <<"id">> => string(),
+%%   <<"totalAmount">> => string(),
+%%   <<"type">> => string()
+%% }
+-type commitment_term() :: #{binary() => any()}.
+
+%% Example:
 %% configurable_upfront_pricing_term() :: #{
 %%   <<"configuration">> => configurable_upfront_pricing_term_configuration(),
 %%   <<"currencyCode">> => string(),
@@ -670,6 +679,41 @@
 %%   <<"dimensionValue">> => integer()
 %% }
 -type dimension() :: #{binary() => any()}.
+
+%% Example:
+%% dimension_discount() :: #{
+%%   <<"dimensionKey">> => string(),
+%%   <<"discountPercentage">> => string()
+%% }
+-type dimension_discount() :: #{binary() => any()}.
+
+%% Example:
+%% discount_applies_to() :: #{
+%%   <<"products">> => list(discount_product())
+%% }
+-type discount_applies_to() :: #{binary() => any()}.
+
+%% Example:
+%% discount_pricing_term() :: #{
+%%   <<"discounts">> => list(discount_rule()),
+%%   <<"id">> => string(),
+%%   <<"type">> => string()
+%% }
+-type discount_pricing_term() :: #{binary() => any()}.
+
+%% Example:
+%% discount_product() :: #{
+%%   <<"id">> => string()
+%% }
+-type discount_product() :: #{binary() => any()}.
+
+%% Example:
+%% discount_rule() :: #{
+%%   <<"appliesTo">> => discount_applies_to(),
+%%   <<"dimensionDiscounts">> => list(dimension_discount()),
+%%   <<"priceProtection">> => list(any())
+%% }
+-type discount_rule() :: #{binary() => any()}.
 
 %% Example:
 %% document_item() :: #{
@@ -1213,6 +1257,7 @@
 %% proposal_summary() :: #{
 %%   <<"offerId">> => string(),
 %%   <<"offerSetId">> => string(),
+%%   <<"principalOfferId">> => string(),
 %%   <<"resources">> => list(resource())
 %% }
 -type proposal_summary() :: #{binary() => any()}.

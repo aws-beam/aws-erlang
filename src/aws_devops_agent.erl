@@ -308,6 +308,7 @@
 %% associate_service_input() :: #{
 %%   <<"capabilities">> => map(),
 %%   <<"configuration">> := list(),
+%%   <<"notificationPolicy">> => notification_policy(),
 %%   <<"serviceId">> := string()
 %% }
 -type associate_service_input() :: #{binary() => any()}.
@@ -328,6 +329,7 @@
 %%   <<"capabilities">> => map(),
 %%   <<"configuration">> => list(),
 %%   <<"createdAt">> => [non_neg_integer()],
+%%   <<"notificationPolicy">> => notification_policy(),
 %%   <<"serviceId">> => string(),
 %%   <<"status">> => list(any()),
 %%   <<"updatedAt">> => [non_neg_integer()]
@@ -1544,6 +1546,23 @@
 
 
 %% Example:
+%% notification_filter() :: #{
+%%   <<"excludedTriageOutcomes">> => list(list(any())()),
+%%   <<"priorities">> => list(list(any())()),
+%%   <<"sourceAssociationIds">> => list(string())
+%% }
+-type notification_filter() :: #{binary() => any()}.
+
+
+%% Example:
+%% notification_policy() :: #{
+%%   <<"delivery">> => list(any()),
+%%   <<"filter">> => notification_filter()
+%% }
+-type notification_policy() :: #{binary() => any()}.
+
+
+%% Example:
 %% o_auth_additional_step_details() :: #{
 %%   <<"authorizationUrl">> => [string()]
 %% }
@@ -2360,7 +2379,8 @@
 %% Example:
 %% update_association_input() :: #{
 %%   <<"capabilities">> => map(),
-%%   <<"configuration">> := list()
+%%   <<"configuration">> := list(),
+%%   <<"notificationPolicy">> => notification_policy()
 %% }
 -type update_association_input() :: #{binary() => any()}.
 

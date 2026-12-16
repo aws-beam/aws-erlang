@@ -13012,9 +13012,16 @@
 %%   <<"AdminUsers">> => list(string()),
 %%   <<"Arguments">> => map(),
 %%   <<"AssignedGroupPatterns">> => list(string()),
+%%   <<"EventBridgeConfiguration">> => partner_app_event_bridge_configuration(),
 %%   <<"RoleGroupAssignments">> => list(role_group_assignment())
 %% }
 -type partner_app_config() :: #{binary() => any()}.
+
+%% Example:
+%% partner_app_event_bridge_configuration() :: #{
+%%   <<"EventBusName">> => string()
+%% }
+-type partner_app_event_bridge_configuration() :: #{binary() => any()}.
 
 %% Example:
 %% partner_app_maintenance_config() :: #{
