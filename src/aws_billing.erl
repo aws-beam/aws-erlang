@@ -1363,6 +1363,7 @@
 -type tag_resource_errors() ::
     validation_exception() | 
     throttling_exception() | 
+    service_quota_exceeded_exception() | 
     resource_not_found_exception() | 
     internal_server_exception() | 
     access_denied_exception().

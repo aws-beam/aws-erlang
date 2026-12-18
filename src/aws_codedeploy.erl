@@ -463,6 +463,7 @@
 %%   <<"blueGreenDeploymentConfiguration">> => blue_green_deployment_configuration(),
 %%   <<"deploymentConfigName">> => string(),
 %%   <<"deploymentGroupName">> := string(),
+%%   <<"deploymentQueue">> => deployment_queue(),
 %%   <<"deploymentStyle">> => deployment_style(),
 %%   <<"ec2DeploymentOptions">> => ec2_deployment_options(),
 %%   <<"ec2TagFilters">> => list(ec2_tag_filter()),
@@ -497,6 +498,7 @@
 %%   <<"fileExistsBehavior">> => list(any()),
 %%   <<"ignoreApplicationStopFailures">> => boolean(),
 %%   <<"overrideAlarmConfiguration">> => alarm_configuration(),
+%%   <<"priority">> => list(any()),
 %%   <<"revision">> => revision_location(),
 %%   <<"targetInstances">> => target_instances(),
 %%   <<"updateOutdatedInstancesOnly">> => boolean()
@@ -635,6 +637,7 @@
 %%   <<"deploymentConfigName">> => string(),
 %%   <<"deploymentGroupId">> => string(),
 %%   <<"deploymentGroupName">> => string(),
+%%   <<"deploymentQueue">> => deployment_queue(),
 %%   <<"deploymentStyle">> => deployment_style(),
 %%   <<"ec2DeploymentOptions">> => ec2_deployment_options(),
 %%   <<"ec2TagFilters">> => list(ec2_tag_filter()),
@@ -698,13 +701,15 @@
 %%   <<"loadBalancerInfo">> => load_balancer_info(),
 %%   <<"overrideAlarmConfiguration">> => alarm_configuration(),
 %%   <<"previousRevision">> => revision_location(),
+%%   <<"priority">> => list(any()),
 %%   <<"relatedDeployments">> => related_deployments(),
 %%   <<"revision">> => revision_location(),
 %%   <<"rollbackInfo">> => rollback_info(),
 %%   <<"startTime">> => non_neg_integer(),
 %%   <<"status">> => list(any()),
 %%   <<"targetInstances">> => target_instances(),
-%%   <<"updateOutdatedInstancesOnly">> => boolean()
+%%   <<"updateOutdatedInstancesOnly">> => boolean(),
+%%   <<"waitInfo">> => deployment_wait_info()
 %% }
 -type deployment_info() :: #{binary() => any()}.
 
@@ -736,6 +741,12 @@
 %%   <<"Succeeded">> => float()
 %% }
 -type deployment_overview() :: #{binary() => any()}.
+
+%% Example:
+%% deployment_queue() :: #{
+%%   <<"status">> => list(any())
+%% }
+-type deployment_queue() :: #{binary() => any()}.
 
 %% Example:
 %% deployment_ready_option() :: #{
@@ -778,6 +789,13 @@
 %%   <<"message">> => string()
 %% }
 -type deployment_target_list_size_exceeded_exception() :: #{binary() => any()}.
+
+%% Example:
+%% deployment_wait_info() :: #{
+%%   <<"reason">> => list(any()),
+%%   <<"waitingBehindDeploymentId">> => string()
+%% }
+-type deployment_wait_info() :: #{binary() => any()}.
 
 %% Example:
 %% deregister_on_premises_instance_input() :: #{
@@ -1977,6 +1995,7 @@
 %%   <<"blueGreenDeploymentConfiguration">> => blue_green_deployment_configuration(),
 %%   <<"currentDeploymentGroupName">> := string(),
 %%   <<"deploymentConfigName">> => string(),
+%%   <<"deploymentQueue">> => deployment_queue(),
 %%   <<"deploymentStyle">> => deployment_style(),
 %%   <<"ec2DeploymentOptions">> => ec2_deployment_options(),
 %%   <<"ec2TagFilters">> => list(ec2_tag_filter()),
@@ -3281,7 +3300,8 @@ skip_wait_time_for_instance_termination(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"SkipWaitTimeForInstanceTermination">>, Input, Options).
 
-%% @doc Attempts to stop an ongoing deployment.
+%% @doc Attempts to stop an ongoing deployment, or a deployment that is
+%% waiting to start.
 -spec stop_deployment(aws_client:aws_client(), stop_deployment_input()) ->
     {ok, stop_deployment_output(), tuple()} |
     {error, any()} |

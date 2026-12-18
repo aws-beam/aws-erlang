@@ -1995,7 +1995,9 @@
 %% domain_result() :: #{
 %%   <<"Domain">> => string(),
 %%   <<"ServeOn">> => list(any()),
-%%   <<"Status">> => list(any())
+%%   <<"Status">> => list(any()),
+%%   <<"StatusReason">> => string(),
+%%   <<"StatusReasonCode">> => list(any())
 %% }
 -type domain_result() :: #{binary() => any()}.
 

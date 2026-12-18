@@ -1536,6 +1536,8 @@
          modify_reserved_instances/3,
          modify_route_server/2,
          modify_route_server/3,
+         modify_security_group_attribute/2,
+         modify_security_group_attribute/3,
          modify_security_group_rules/2,
          modify_security_group_rules/3,
          modify_snapshot_attribute/2,
@@ -1712,6 +1714,8 @@
          reset_instance_attribute/3,
          reset_network_interface_attribute/2,
          reset_network_interface_attribute/3,
+         reset_security_group_attribute/2,
+         reset_security_group_attribute/3,
          reset_snapshot_attribute/2,
          reset_snapshot_attribute/3,
          restore_address_to_classic/2,
@@ -5758,6 +5762,7 @@
 %%   <<"Description">> := string(),
 %%   <<"DryRun">> => boolean(),
 %%   <<"GroupName">> := string(),
+%%   <<"MaxRules">> => integer(),
 %%   <<"TagSpecifications">> => list(tag_specification()),
 %%   <<"VpcId">> => string()
 %% }
@@ -5766,6 +5771,7 @@
 %% Example:
 %% create_security_group_result() :: #{
 %%   <<"GroupId">> => string(),
+%%   <<"MaxRules">> => integer(),
 %%   <<"SecurityGroupArn">> => string(),
 %%   <<"Tags">> => list(tag())
 %% }
@@ -18548,6 +18554,14 @@
 -type managed_resource_visibility_settings() :: #{binary() => any()}.
 
 %% Example:
+%% max_rules_update() :: #{
+%%   <<"Message">> => string(),
+%%   <<"Status">> => list(any()),
+%%   <<"Value">> => integer()
+%% }
+-type max_rules_update() :: #{binary() => any()}.
+
+%% Example:
 %% media_accelerator_info() :: #{
 %%   <<"Accelerators">> => list(media_device_info()),
 %%   <<"TotalMediaMemoryInMiB">> => integer()
@@ -19493,6 +19507,21 @@
 %%   <<"RouteServer">> => route_server()
 %% }
 -type modify_route_server_result() :: #{binary() => any()}.
+
+%% Example:
+%% modify_security_group_attribute_request() :: #{
+%%   <<"DryRun">> => boolean(),
+%%   <<"GroupId">> := string(),
+%%   <<"MaxRules">> => integer()
+%% }
+-type modify_security_group_attribute_request() :: #{binary() => any()}.
+
+%% Example:
+%% modify_security_group_attribute_result() :: #{
+%%   <<"GroupId">> => string(),
+%%   <<"MaxRulesUpdate">> => max_rules_update()
+%% }
+-type modify_security_group_attribute_result() :: #{binary() => any()}.
 
 %% Example:
 %% modify_security_group_rules_request() :: #{
@@ -22327,6 +22356,21 @@
 -type reset_network_interface_attribute_request() :: #{binary() => any()}.
 
 %% Example:
+%% reset_security_group_attribute_request() :: #{
+%%   <<"Attribute">> := list(any()),
+%%   <<"DryRun">> => boolean(),
+%%   <<"GroupId">> := string()
+%% }
+-type reset_security_group_attribute_request() :: #{binary() => any()}.
+
+%% Example:
+%% reset_security_group_attribute_result() :: #{
+%%   <<"GroupId">> => string(),
+%%   <<"MaxRulesUpdate">> => max_rules_update()
+%% }
+-type reset_security_group_attribute_result() :: #{binary() => any()}.
+
+%% Example:
 %% reset_snapshot_attribute_request() :: #{
 %%   <<"Attribute">> := list(any()),
 %%   <<"DryRun">> => boolean(),
@@ -23319,6 +23363,8 @@
 %%   <<"GroupName">> => string(),
 %%   <<"IpPermissions">> => list(ip_permission()),
 %%   <<"IpPermissionsEgress">> => list(ip_permission()),
+%%   <<"MaxRules">> => integer(),
+%%   <<"MaxRulesUpdate">> => max_rules_update(),
 %%   <<"OwnerId">> => string(),
 %%   <<"SecurityGroupArn">> => string(),
 %%   <<"Tags">> => list(tag()),
@@ -23331,6 +23377,7 @@
 %%   <<"Description">> => string(),
 %%   <<"GroupId">> => string(),
 %%   <<"GroupName">> => string(),
+%%   <<"MaxRules">> => integer(),
 %%   <<"OwnerId">> => string(),
 %%   <<"PrimaryVpcId">> => string(),
 %%   <<"Tags">> => list(tag())
@@ -43960,6 +44007,50 @@ modify_route_server(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"ModifyRouteServer">>, Input, Options).
 
+%% @doc Modifies an attribute of the specified security group.
+%%
+%% To modify the maximum number
+%% of inbound or outbound rules, specify `MaxRules'. If you don't
+%% specify an
+%% attribute, the request fails. Use `MaxRules' to set a limit for one
+%% security
+%% group that differs from your quota for inbound or outbound rules per
+%% security
+%% group. The value applies separately to IPv4 inbound, IPv4 outbound, IPv6
+%% inbound, and
+%% IPv6 outbound rules.
+%%
+%% The update is asynchronous. The operation returns `maxRulesUpdate'
+%% with a
+%% status of `modify-in-progress'. To check the result, use
+%% `DescribeSecurityGroups'. The update fails if the security group has
+%% more rules than the new value, or if a network interface that uses the
+%% security group
+%% would exceed its quota for security group rules per network interface. If
+%% another
+%% update is in progress, the request fails with an `IncorrectState'
+%% error. To
+%% remove `MaxRules', use `ResetSecurityGroupAttribute'.
+%%
+%% For more information about `MaxRules' and security group quotas, see
+%% Amazon
+%% VPC quotas:
+%% https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html#vpc-limits-security-groups
+%% in the Amazon VPC User Guide.
+-spec modify_security_group_attribute(aws_client:aws_client(), modify_security_group_attribute_request()) ->
+    {ok, modify_security_group_attribute_result(), tuple()} |
+    {error, any()}.
+modify_security_group_attribute(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    modify_security_group_attribute(Client, Input, []).
+
+-spec modify_security_group_attribute(aws_client:aws_client(), modify_security_group_attribute_request(), proplists:proplist()) ->
+    {ok, modify_security_group_attribute_result(), tuple()} |
+    {error, any()}.
+modify_security_group_attribute(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"ModifySecurityGroupAttribute">>, Input, Options).
+
 %% @doc Modifies the rules of a security group.
 -spec modify_security_group_rules(aws_client:aws_client(), modify_security_group_rules_request()) ->
     {ok, modify_security_group_rules_result(), tuple()} |
@@ -46234,6 +46325,41 @@ reset_network_interface_attribute(Client, Input)
 reset_network_interface_attribute(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"ResetNetworkInterfaceAttribute">>, Input, Options).
+
+%% @doc Resets an attribute of the specified security group to its default
+%% value.
+%%
+%% To reset
+%% `MaxRules' and use your account-level quota for inbound or outbound
+%% rules
+%% per security group, specify `maxRules' for `Attribute'.
+%%
+%% The reset is asynchronous. To check the result, use
+%% `DescribeSecurityGroups'. The reset fails if the security group has
+%% more rules than that quota, or if a network interface that uses the
+%% security group
+%% would exceed one of its security group quotas. If another update is in
+%% progress, the
+%% request fails with an `IncorrectState' error.
+%%
+%% For more information about `MaxRules' and security group quotas, see
+%% Amazon
+%% VPC quotas:
+%% https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html#vpc-limits-security-groups
+%% in the Amazon VPC User Guide.
+-spec reset_security_group_attribute(aws_client:aws_client(), reset_security_group_attribute_request()) ->
+    {ok, reset_security_group_attribute_result(), tuple()} |
+    {error, any()}.
+reset_security_group_attribute(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    reset_security_group_attribute(Client, Input, []).
+
+-spec reset_security_group_attribute(aws_client:aws_client(), reset_security_group_attribute_request(), proplists:proplist()) ->
+    {ok, reset_security_group_attribute_result(), tuple()} |
+    {error, any()}.
+reset_security_group_attribute(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"ResetSecurityGroupAttribute">>, Input, Options).
 
 %% @doc Resets permission settings for the specified snapshot.
 %%

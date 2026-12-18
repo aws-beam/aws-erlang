@@ -91,6 +91,8 @@
          add_layer_version_permission/5,
          add_permission/3,
          add_permission/4,
+         cancel_durable_execution_job/3,
+         cancel_durable_execution_job/4,
          checkpoint_durable_execution/3,
          checkpoint_durable_execution/4,
          create_alias/3,
@@ -153,6 +155,9 @@
          get_durable_execution_history/2,
          get_durable_execution_history/4,
          get_durable_execution_history/5,
+         get_durable_execution_job/3,
+         get_durable_execution_job/5,
+         get_durable_execution_job/6,
          get_durable_execution_state/3,
          get_durable_execution_state/5,
          get_durable_execution_state/6,
@@ -222,6 +227,9 @@
          list_code_signing_configs/1,
          list_code_signing_configs/3,
          list_code_signing_configs/4,
+         list_durable_execution_jobs/2,
+         list_durable_execution_jobs/4,
+         list_durable_execution_jobs/5,
          list_durable_executions_by_function/2,
          list_durable_executions_by_function/4,
          list_durable_executions_by_function/5,
@@ -294,6 +302,8 @@
          send_durable_execution_callback_success/4,
          stop_durable_execution/3,
          stop_durable_execution/4,
+         stop_durable_executions_by_function/3,
+         stop_durable_executions_by_function/4,
          tag_resource/3,
          tag_resource/4,
          untag_resource/3,
@@ -491,6 +501,22 @@
 
 
 %% Example:
+%% cancel_durable_execution_job_request() :: #{
+%%   <<"JobId">> := string()
+%% }
+-type cancel_durable_execution_job_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% cancel_durable_execution_job_response() :: #{
+%%   <<"JobId">> => string(),
+%%   <<"JobStatus">> => list(any()),
+%%   <<"JobType">> => list(any())
+%% }
+-type cancel_durable_execution_job_response() :: #{binary() => any()}.
+
+
+%% Example:
 %% capacity_provider() :: #{
 %%   <<"CapacityProviderArn">> => string(),
 %%   <<"CapacityProviderScalingConfig">> => capacity_provider_scaling_config(),
@@ -577,6 +603,7 @@
 
 %% Example:
 %% chained_invoke_options() :: #{
+%%   <<"ClientContext">> => string(),
 %%   <<"FunctionName">> => string(),
 %%   <<"TenantId">> => string(),
 %%   <<"XAmznTraceId">> => string()
@@ -1073,6 +1100,19 @@
 %%   <<"Type">> => string()
 %% }
 -type durable_execution_already_started_exception() :: #{binary() => any()}.
+
+
+%% Example:
+%% durable_execution_job() :: #{
+%%   <<"DryRun">> => boolean(),
+%%   <<"EndTimestamp">> => non_neg_integer(),
+%%   <<"JobId">> => string(),
+%%   <<"JobStatus">> => list(any()),
+%%   <<"JobType">> => list(any()),
+%%   <<"Qualifier">> => string(),
+%%   <<"StartTimestamp">> => non_neg_integer()
+%% }
+-type durable_execution_job() :: #{binary() => any()}.
 
 
 %% Example:
@@ -1616,6 +1656,26 @@
 %%   <<"NextMarker">> => string()
 %% }
 -type get_durable_execution_history_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% get_durable_execution_job_request() :: #{
+%%   <<"JobId">> := string()
+%% }
+-type get_durable_execution_job_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% get_durable_execution_job_response() :: #{
+%%   <<"EndTimestamp">> => non_neg_integer(),
+%%   <<"FailureReason">> => string(),
+%%   <<"JobId">> => string(),
+%%   <<"JobStatus">> => list(any()),
+%%   <<"JobType">> => list(any()),
+%%   <<"StartTimestamp">> => non_neg_integer(),
+%%   <<"StopDurableExecutionsByFunctionDetails">> => stop_durable_executions_by_function_details()
+%% }
+-type get_durable_execution_job_response() :: #{binary() => any()}.
 
 
 %% Example:
@@ -2237,6 +2297,26 @@
 %%   <<"NextMarker">> => string()
 %% }
 -type list_code_signing_configs_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_durable_execution_jobs_request() :: #{
+%%   <<"DryRun">> => boolean(),
+%%   <<"JobStatuses">> => list(list(any())()),
+%%   <<"JobType">> => list(any()),
+%%   <<"Marker">> => string(),
+%%   <<"MaxItems">> => integer(),
+%%   <<"Qualifier">> => string()
+%% }
+-type list_durable_execution_jobs_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_durable_execution_jobs_response() :: #{
+%%   <<"Jobs">> => list(durable_execution_job()),
+%%   <<"NextMarker">> => string()
+%% }
+-type list_durable_execution_jobs_response() :: #{binary() => any()}.
 
 
 %% Example:
@@ -3095,6 +3175,40 @@
 
 
 %% Example:
+%% stop_durable_executions_by_function_details() :: #{
+%%   <<"ApproximateExecutionsToStopCount">> => float(),
+%%   <<"DryRun">> => boolean(),
+%%   <<"ExecutionStatuses">> => list(list(any())()),
+%%   <<"Qualifier">> => string(),
+%%   <<"StartedBefore">> => non_neg_integer(),
+%%   <<"StopReason">> => string(),
+%%   <<"StoppedExecutionCount">> => float()
+%% }
+-type stop_durable_executions_by_function_details() :: #{binary() => any()}.
+
+
+%% Example:
+%% stop_durable_executions_by_function_request() :: #{
+%%   <<"DryRun">> => boolean(),
+%%   <<"ExecutionStatuses">> := list(list(any())()),
+%%   <<"Qualifier">> => string(),
+%%   <<"StartedBefore">> => non_neg_integer(),
+%%   <<"StopReason">> => string()
+%% }
+-type stop_durable_executions_by_function_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% stop_durable_executions_by_function_response() :: #{
+%%   <<"JobId">> => string(),
+%%   <<"JobStatus">> => list(any()),
+%%   <<"JobType">> => list(any()),
+%%   <<"StartTimestamp">> => non_neg_integer()
+%% }
+-type stop_durable_executions_by_function_response() :: #{binary() => any()}.
+
+
+%% Example:
 %% subnet_ip_address_limit_reached_exception() :: #{
 %%   <<"Message">> => string(),
 %%   <<"Type">> => string()
@@ -3422,6 +3536,13 @@
     policy_length_exceeded_exception() | 
     invalid_parameter_value_exception().
 
+-type cancel_durable_execution_job_errors() ::
+    too_many_requests_exception() | 
+    service_exception() | 
+    resource_not_found_exception() | 
+    resource_conflict_exception() | 
+    invalid_parameter_value_exception().
+
 -type checkpoint_durable_execution_errors() ::
     too_many_requests_exception() | 
     service_exception() | 
@@ -3621,6 +3742,12 @@
     kms_invalid_state_exception() | 
     kms_disabled_exception() | 
     kms_access_denied_exception() | 
+    invalid_parameter_value_exception().
+
+-type get_durable_execution_job_errors() ::
+    too_many_requests_exception() | 
+    service_exception() | 
+    resource_not_found_exception() | 
     invalid_parameter_value_exception().
 
 -type get_durable_execution_state_errors() ::
@@ -3873,6 +4000,12 @@
     service_exception() | 
     invalid_parameter_value_exception().
 
+-type list_durable_execution_jobs_errors() ::
+    too_many_requests_exception() | 
+    service_exception() | 
+    resource_not_found_exception() | 
+    invalid_parameter_value_exception().
+
 -type list_durable_executions_by_function_errors() ::
     too_many_requests_exception() | 
     service_exception() | 
@@ -3944,6 +4077,7 @@
 
 -type pause_durable_execution_errors() ::
     too_many_requests_exception() | 
+    service_quota_exceeded_exception() | 
     service_exception() | 
     resource_not_found_exception() | 
     resource_conflict_exception() | 
@@ -4095,6 +4229,13 @@
     kms_invalid_state_exception() | 
     kms_disabled_exception() | 
     kms_access_denied_exception() | 
+    invalid_parameter_value_exception().
+
+-type stop_durable_executions_by_function_errors() ::
+    too_many_requests_exception() | 
+    service_exception() | 
+    resource_not_found_exception() | 
+    resource_conflict_exception() | 
     invalid_parameter_value_exception().
 
 -type tag_resource_errors() ::
@@ -4286,6 +4427,54 @@ add_permission(Client, FunctionName, Input0, Options0) ->
 
     QueryMapping = [
                      {<<"Qualifier">>, <<"Qualifier">>}
+                   ],
+    {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Cancels a job.
+%%
+%% The job status changes to `CANCELLING', and then to `CANCELLED'.
+%% If the job finishes before Lambda processes the cancellation, its status
+%% changes to `COMPLETED', `FAILED', or `TIMED_OUT' instead.
+%% Executions that the job already stopped stay stopped.
+%%
+%% If the job status is already `CANCELLING' or `CANCELLED', this
+%% operation returns a successful response with the current status. If the
+%% job already finished with the status `COMPLETED', `FAILED', or
+%% `TIMED_OUT', this operation returns a `ResourceConflictException'.
+%%
+%% For more information, see Cancelling a job:
+%% https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-cancel.
+-spec cancel_durable_execution_job(aws_client:aws_client(), binary() | list(), cancel_durable_execution_job_request()) ->
+    {ok, cancel_durable_execution_job_response(), tuple()} |
+    {error, any()} |
+    {error, cancel_durable_execution_job_errors(), tuple()}.
+cancel_durable_execution_job(Client, FunctionName, Input) ->
+    cancel_durable_execution_job(Client, FunctionName, Input, []).
+
+-spec cancel_durable_execution_job(aws_client:aws_client(), binary() | list(), cancel_durable_execution_job_request(), proplists:proplist()) ->
+    {ok, cancel_durable_execution_job_response(), tuple()} |
+    {error, any()} |
+    {error, cancel_durable_execution_job_errors(), tuple()}.
+cancel_durable_execution_job(Client, FunctionName, Input0, Options0) ->
+    Method = post,
+    Path = ["/2025-12-01/functions/", aws_util:encode_uri(FunctionName), "/durable-execution-jobs/cancel"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    QueryMapping = [
+                     {<<"JobId">>, <<"JobId">>}
                    ],
     {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
@@ -4713,6 +4902,12 @@ create_function_url_config(Client, FunctionName, Input0, Options0) ->
 %% attributes with ABAC authorization:
 %% https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_attribute-based-access-control.html.
 %% To add a version to the layer, use `PublishLayerVersion'.
+%%
+%% If the layer name has versions but no layer resource, those versions
+%% become versions of the new layer. Lambda uses the layer's tags for
+%% ABAC on requests for those versions. The versions and their permissions
+%% don't change. If a layer with this name already exists,
+%% `CreateLayer' returns `ResourceConflictException'.
 %%
 %% The layer's `State' is `Pending' until the layer is ready. Use
 %% `GetLayer' to check when the `State' is `Active'.
@@ -5143,9 +5338,10 @@ delete_function_url_config(Client, FunctionName, Input0, Options0) ->
 %% layer.
 %%
 %% The layer enters the `Deleting' state and might not be deleted
-%% immediately. You can't recover a deleted layer. If the layer name has
-%% versions but no layer resource, `DeleteLayer' returns
-%% `ResourceNotFoundException'.
+%% immediately. You can't recover a deleted layer. After you delete a
+%% layer, it can take several minutes before you can create a layer with the
+%% same name. If the layer name has versions but no layer resource,
+%% `DeleteLayer' returns `ResourceNotFoundException'.
 -spec delete_layer(aws_client:aws_client(), binary() | list(), delete_layer_request()) ->
     {ok, delete_layer_response(), tuple()} |
     {error, any()} |
@@ -5536,6 +5732,54 @@ get_durable_execution_history(Client, DurableExecutionArn, QueryMap, HeadersMap,
         {<<"Marker">>, maps:get(<<"Marker">>, QueryMap, undefined)},
         {<<"MaxItems">>, maps:get(<<"MaxItems">>, QueryMap, undefined)},
         {<<"ReverseOrder">>, maps:get(<<"ReverseOrder">>, QueryMap, undefined)}
+      ],
+    Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Returns details about a job, including its status.
+%%
+%% For a `StopDurableExecutionsByFunction' job, the response also
+%% includes the filters that you specified and how many executions the job
+%% has stopped. Lambda keeps a job for at least 90 days after it finishes.
+%%
+%% For more information, see Tracking jobs:
+%% https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-track.
+-spec get_durable_execution_job(aws_client:aws_client(), binary() | list(), binary() | list()) ->
+    {ok, get_durable_execution_job_response(), tuple()} |
+    {error, any()} |
+    {error, get_durable_execution_job_errors(), tuple()}.
+get_durable_execution_job(Client, FunctionName, JobId)
+  when is_map(Client) ->
+    get_durable_execution_job(Client, FunctionName, JobId, #{}, #{}).
+
+-spec get_durable_execution_job(aws_client:aws_client(), binary() | list(), binary() | list(), map(), map()) ->
+    {ok, get_durable_execution_job_response(), tuple()} |
+    {error, any()} |
+    {error, get_durable_execution_job_errors(), tuple()}.
+get_durable_execution_job(Client, FunctionName, JobId, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    get_durable_execution_job(Client, FunctionName, JobId, QueryMap, HeadersMap, []).
+
+-spec get_durable_execution_job(aws_client:aws_client(), binary() | list(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, get_durable_execution_job_response(), tuple()} |
+    {error, any()} |
+    {error, get_durable_execution_job_errors(), tuple()}.
+get_durable_execution_job(Client, FunctionName, JobId, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/2025-12-01/functions/", aws_util:encode_uri(FunctionName), "/durable-execution-jobs/job"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query0_ =
+      [
+        {<<"JobId">>, JobId}
       ],
     Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
 
@@ -6671,6 +6915,65 @@ list_code_signing_configs(Client, QueryMap, HeadersMap, Options0)
       [
         {<<"Marker">>, maps:get(<<"Marker">>, QueryMap, undefined)},
         {<<"MaxItems">>, maps:get(<<"MaxItems">>, QueryMap, undefined)}
+      ],
+    Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Returns the jobs for a Lambda durable function, newest first.
+%%
+%% You can filter the results by job status, job type, and whether the job is
+%% a dry run.
+%%
+%% If you specify a version in `FunctionName' or `Qualifier', this
+%% operation returns only the jobs that you started for that version, not
+%% jobs that cover all versions. If you don't specify a version, this
+%% operation returns every job for the function. A job that you just started
+%% might not appear right away. To get a job by ID, call
+%% `GetDurableExecutionJob'.
+%%
+%% For more information, see Tracking jobs:
+%% https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-track.
+-spec list_durable_execution_jobs(aws_client:aws_client(), binary() | list()) ->
+    {ok, list_durable_execution_jobs_response(), tuple()} |
+    {error, any()} |
+    {error, list_durable_execution_jobs_errors(), tuple()}.
+list_durable_execution_jobs(Client, FunctionName)
+  when is_map(Client) ->
+    list_durable_execution_jobs(Client, FunctionName, #{}, #{}).
+
+-spec list_durable_execution_jobs(aws_client:aws_client(), binary() | list(), map(), map()) ->
+    {ok, list_durable_execution_jobs_response(), tuple()} |
+    {error, any()} |
+    {error, list_durable_execution_jobs_errors(), tuple()}.
+list_durable_execution_jobs(Client, FunctionName, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    list_durable_execution_jobs(Client, FunctionName, QueryMap, HeadersMap, []).
+
+-spec list_durable_execution_jobs(aws_client:aws_client(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, list_durable_execution_jobs_response(), tuple()} |
+    {error, any()} |
+    {error, list_durable_execution_jobs_errors(), tuple()}.
+list_durable_execution_jobs(Client, FunctionName, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/2025-12-01/functions/", aws_util:encode_uri(FunctionName), "/durable-execution-jobs"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query0_ =
+      [
+        {<<"DryRun">>, maps:get(<<"DryRun">>, QueryMap, undefined)},
+        {<<"JobStatuses">>, maps:get(<<"JobStatuses">>, QueryMap, undefined)},
+        {<<"JobType">>, maps:get(<<"JobType">>, QueryMap, undefined)},
+        {<<"Marker">>, maps:get(<<"Marker">>, QueryMap, undefined)},
+        {<<"MaxItems">>, maps:get(<<"MaxItems">>, QueryMap, undefined)},
+        {<<"Qualifier">>, maps:get(<<"Qualifier">>, QueryMap, undefined)}
       ],
     Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
 
@@ -8015,6 +8318,75 @@ stop_durable_execution(Client, DurableExecutionArn, Input0, Options0) ->
     Query_ = [],
     Input = Input2,
 
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Starts a durable execution job:
+%% https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html
+%% that stops the durable executions of a Lambda durable function that match
+%% the filters.
+%%
+%% Stopped executions change to `STOPPED' and can't be resumed. You
+%% get a job ID back right away. To track the job, call
+%% `GetDurableExecutionJob', and to stop it, call
+%% `CancelDurableExecutionJob'.
+%%
+%% To use this operation, you must also have permission for
+%% `lambda:StopDurableExecution' on the function's durable
+%% executions, because the job stops each execution by calling
+%% `StopDurableExecution' as you. If a stop request is denied or fails
+%% with an error that can't be retried, the job fails, and
+%% `FailureReason' says why. Executions that the job already stopped stay
+%% stopped. For more information, see Permissions for durable execution jobs:
+%% https://docs.aws.amazon.com/lambda/latest/dg/durable-security.html#durable-bulk-job-permissions.
+%%
+%% The job can miss an execution that changes status while the job runs, or
+%% one that started shortly before the job and isn't listed yet. If
+%% matching executions remain after the job finishes, start another job.
+%%
+%% A function version can have one active job (status `IN_PROGRESS' or
+%% `CANCELLING'), and a job that covers all versions blocks every other
+%% job for the function. A conflicting request returns a
+%% `ResourceConflictException'. An account can have up to 5 active jobs
+%% in each Amazon Web Services Region. Beyond that, this operation returns a
+%% `TooManyRequestsException' with the reason
+%% `ConcurrentJobLimitExceeded'. Wait for a job to finish, or cancel one,
+%% before you start another. For more information, see Stop job limits:
+%% https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html#durable-execution-jobs-stop-limits.
+%%
+%% For more information, see Stopping executions in bulk:
+%% https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html.
+-spec stop_durable_executions_by_function(aws_client:aws_client(), binary() | list(), stop_durable_executions_by_function_request()) ->
+    {ok, stop_durable_executions_by_function_response(), tuple()} |
+    {error, any()} |
+    {error, stop_durable_executions_by_function_errors(), tuple()}.
+stop_durable_executions_by_function(Client, FunctionName, Input) ->
+    stop_durable_executions_by_function(Client, FunctionName, Input, []).
+
+-spec stop_durable_executions_by_function(aws_client:aws_client(), binary() | list(), stop_durable_executions_by_function_request(), proplists:proplist()) ->
+    {ok, stop_durable_executions_by_function_response(), tuple()} |
+    {error, any()} |
+    {error, stop_durable_executions_by_function_errors(), tuple()}.
+stop_durable_executions_by_function(Client, FunctionName, Input0, Options0) ->
+    Method = post,
+    Path = ["/2025-12-01/functions/", aws_util:encode_uri(FunctionName), "/durable-executions/stop"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    QueryMapping = [
+                     {<<"Qualifier">>, <<"Qualifier">>}
+                   ],
+    {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
 %% @doc Adds tags: https://docs.aws.amazon.com/lambda/latest/dg/tagging.html

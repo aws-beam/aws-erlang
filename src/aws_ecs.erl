@@ -2637,7 +2637,10 @@
 
 %% Example:
 %% managed_instances_storage_configuration() :: #{
-%%   <<"storageSizeGiB">> => integer()
+%%   <<"iops">> => integer(),
+%%   <<"storageSizeGiB">> => integer(),
+%%   <<"throughputMiBps">> => integer(),
+%%   <<"volumeType">> => string()
 %% }
 -type managed_instances_storage_configuration() :: #{binary() => any()}.
 

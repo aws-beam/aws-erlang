@@ -382,6 +382,13 @@
 -type anomaly_detector() :: #{binary() => any()}.
 
 %% Example:
+%% api_key_authentication() :: #{
+%%   <<"headerName">> => string(),
+%%   <<"secretArn">> => string()
+%% }
+-type api_key_authentication() :: #{binary() => any()}.
+
+%% Example:
 %% associate_kms_key_request() :: #{
 %%   <<"kmsKeyId">> := string(),
 %%   <<"logGroupName">> => string(),
@@ -401,6 +408,12 @@
 %%   <<"identifier">> => string()
 %% }
 -type associate_source_to_s3_table_integration_response() :: #{binary() => any()}.
+
+%% Example:
+%% bearer_token_authentication() :: #{
+%%   <<"secretArn">> => string()
+%% }
+-type bearer_token_authentication() :: #{binary() => any()}.
 
 %% Example:
 %% cancel_export_task_request() :: #{
@@ -1621,6 +1634,13 @@
 -type grouping_identifier() :: #{binary() => any()}.
 
 %% Example:
+%% http_basic_authentication() :: #{
+%%   <<"secretArn">> => string(),
+%%   <<"username">> => string()
+%% }
+-type http_basic_authentication() :: #{binary() => any()}.
+
+%% Example:
 %% import() :: #{
 %%   <<"creationTime">> => float(),
 %%   <<"errorMessage">> => string(),
@@ -2190,6 +2210,17 @@
 -type operation_aborted_exception() :: #{binary() => any()}.
 
 %% Example:
+%% otlp_destination_configuration() :: #{
+%%   <<"authentication">> => list(),
+%%   <<"endpoint">> => string(),
+%%   <<"headers">> => map(),
+%%   <<"logsEndpoint">> => string(),
+%%   <<"maxPayloadSizeInBytes">> => integer(),
+%%   <<"tracesEndpoint">> => string()
+%% }
+-type otlp_destination_configuration() :: #{binary() => any()}.
+
+%% Example:
 %% output_log_event() :: #{
 %%   <<"ingestionTime">> => float(),
 %%   <<"message">> => string(),
@@ -2530,13 +2561,14 @@
 %% Example:
 %% put_subscription_filter_request() :: #{
 %%   <<"applyOnTransformedLogs">> => boolean(),
-%%   <<"destinationArn">> := string(),
+%%   <<"destinationArn">> => string(),
 %%   <<"distribution">> => list(any()),
 %%   <<"emitSystemFields">> => list(string()),
 %%   <<"fieldSelectionCriteria">> => string(),
 %%   <<"filterName">> := string(),
 %%   <<"filterPattern">> := string(),
 %%   <<"logGroupName">> := string(),
+%%   <<"otlpDestination">> => otlp_destination_configuration(),
 %%   <<"roleArn">> => string()
 %% }
 -type put_subscription_filter_request() :: #{binary() => any()}.
@@ -2841,6 +2873,7 @@
 %%   <<"filterName">> => string(),
 %%   <<"filterPattern">> => string(),
 %%   <<"logGroupName">> => string(),
+%%   <<"otlpDestination">> => otlp_destination_configuration(),
 %%   <<"roleArn">> => string()
 %% }
 -type subscription_filter() :: #{binary() => any()}.
@@ -3624,10 +3657,12 @@
     resource_not_found_exception().
 
 -type put_account_policy_errors() ::
+    throttling_exception() | 
     service_unavailable_exception() | 
     operation_aborted_exception() | 
     limit_exceeded_exception() | 
-    invalid_parameter_exception().
+    invalid_parameter_exception() | 
+    access_denied_exception().
 
 -type put_bearer_token_authentication_errors() ::
     service_unavailable_exception() | 
@@ -3740,12 +3775,14 @@
     access_denied_exception().
 
 -type put_subscription_filter_errors() ::
+    throttling_exception() | 
     service_unavailable_exception() | 
     resource_not_found_exception() | 
     operation_aborted_exception() | 
     limit_exceeded_exception() | 
     invalid_parameter_exception() | 
-    invalid_operation_exception().
+    invalid_operation_exception() | 
+    access_denied_exception().
 
 -type put_syslog_configuration_errors() ::
     throttling_exception() | 
@@ -6434,7 +6471,7 @@ list_tags_log_group(Client, Input, Options)
 %%
 %% Subscription filters — Account-level and log-group-level
 %% subscription filters are additive. A log group can have up to 1
-%% account-level and up to 2
+%% account-level and up to 5
 %% log-group-level subscription filters.
 %%
 %% Transformers — A log-group-level transformer overrides the
@@ -6480,7 +6517,13 @@ list_tags_log_group(Client, Input, Options)
 %%
 %% To create a subscription filter policy, you must have the
 %% `logs:PutSubscriptionFilter' and `logs:PutAccountPolicy'
-%% permissions.
+%% permissions. For a policy that delivers to an OpenTelemetry Protocol
+%% (OTLP) endpoint, you
+%% must also have `secretsmanager:GetSecretValue' permission on the
+%% secret that the
+%% policy references. You must also have `kms:Decrypt' permission on its
+%% key. If you can't read
+%% the secret, the request fails with `AccessDeniedException'.
 %%
 %% To create a transformer policy, you must have the
 %% `logs:PutTransformer' and
@@ -6567,13 +6610,15 @@ list_tags_log_group(Client, Input, Options)
 %% Subscription filter policy
 %%
 %% A subscription filter policy sets up a real-time feed of log events from
-%% CloudWatch Logs to other Amazon Web Services services. Account-level
-%% subscription filter policies apply to
-%% both existing log groups and log groups that are created later in this
-%% account. Supported
-%% destinations are Kinesis Data Streams, Firehose, and Lambda. When log
-%% events are sent to the receiving service, they are Base64 encoded and
-%% compressed with the GZIP
+%% CloudWatch Logs to other Amazon Web Services services or to an OTLP
+%% endpoint. Account-level subscription
+%% filter policies apply to both existing log groups and log groups that are
+%% created later in
+%% this account. CloudWatch Logs Base64 encodes log events and compresses
+%% them with the GZIP
+%% format before it sends them to an Amazon Web Services destination. For an
+%% OTLP endpoint,
+%% CloudWatch Logs sends OTLP protobuf payloads compressed with the GZIP
 %% format.
 %%
 %% The following destinations are supported for subscription filters:
@@ -6594,14 +6639,19 @@ list_tags_log_group(Client, Input, Options)
 %% for cross-account delivery. Kinesis Data Streams and Firehose are
 %% supported as logical destinations.
 %%
+%% An HTTPS endpoint that accepts OTLP data, such as a third-party
+%% observability
+%% platform. Specify it with `OtlpDestination' instead of
+%% `DestinationArn'.
+%%
 %% Each account can have one account-level subscription filter policy per
 %% Region. If you are
 %% updating an existing filter, you must specify the correct name in
 %% `PolicyName'. To
 %% perform a `PutAccountPolicy' subscription filter operation for any
 %% destination
-%% except a Lambda function, you must also have the `iam:PassRole'
-%% permission.
+%% except a Lambda function or an OTLP endpoint, you must also have the
+%% `iam:PassRole' permission.
 %%
 %% Transformer policy
 %%
@@ -6631,7 +6681,7 @@ list_tags_log_group(Client, Input, Options)
 %% more information
 %% about the available processors to use in a transformer, see Processors
 %% that you can use:
-%% https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-Processors.
+%% https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html.
 %%
 %% Having log events in standardized format enables visibility across your
 %% applications for
@@ -7825,9 +7875,13 @@ put_storage_tier_policy(Client, Input, Options)
 %% events
 %% ingested through PutLogEvents:
 %% https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutLogEvents.html
-%% and have them delivered to a specific destination. When log events are
-%% sent to the receiving
-%% service, they are Base64 encoded and compressed with the GZIP format.
+%% and have them delivered to a specific destination. CloudWatch Logs Base64
+%% encodes log
+%% events and compresses them with the GZIP format before it sends them to an
+%% Amazon Web Services
+%% destination. For an OpenTelemetry Protocol (OTLP) endpoint, CloudWatch
+%% Logs sends OTLP
+%% protobuf payloads compressed with the GZIP format.
 %%
 %% The following destinations are supported for subscription filters:
 %%
@@ -7848,15 +7902,21 @@ put_storage_tier_policy(Client, Input, Options)
 %% An Lambda function that belongs to the same account as the
 %% subscription filter, for same-account delivery.
 %%
-%% Each log group can have up to two subscription filters associated with it.
-%% If you are
+%% An HTTPS endpoint that accepts OpenTelemetry Protocol (OTLP) data, such as
+%% a
+%% third-party observability platform. Specify it with `otlpDestination'
+%% instead
+%% of `destinationArn'.
+%%
+%% Each log group can have up to five subscription filters associated with
+%% it. If you are
 %% updating an existing filter, you must specify the correct name in
 %% `filterName'.
 %%
 %% Using regular expressions in filter patterns is supported. For these
 %% filters, there is a
-%% quotas of quota of two regular expression patterns within a single filter
-%% pattern. There is
+%% quota of two regular expression patterns within a single filter pattern.
+%% There is
 %% also a quota of five regular expression patterns per log group. For more
 %% information about
 %% using regular expressions in filter patterns, see Filter pattern syntax
@@ -7866,8 +7926,15 @@ put_storage_tier_policy(Client, Input, Options)
 %%
 %% To perform a `PutSubscriptionFilter' operation for any destination
 %% except a
-%% Lambda function, you must also have the `iam:PassRole'
-%% permission.
+%% Lambda function or an OTLP endpoint, you must also have the
+%% `iam:PassRole' permission. For an OTLP endpoint, you don't need
+%% `iam:PassRole'. Instead, you must also have permission to read the
+%% secret
+%% referenced in `otlpDestination': `secretsmanager:GetSecretValue'
+%% on the
+%% secret and `kms:Decrypt' on its key. If you can't read the secret,
+%% the request
+%% fails with `AccessDeniedException'.
 -spec put_subscription_filter(aws_client:aws_client(), put_subscription_filter_request()) ->
     {ok, undefined, tuple()} |
     {error, any()} |
@@ -7935,7 +8002,7 @@ put_syslog_configuration(Client, Input, Options)
 %% information about
 %% the available processors to use in a transformer, see Processors that you
 %% can use:
-%% https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-Processors.
+%% https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html.
 %%
 %% Having log events in standardized format enables visibility across your
 %% applications for

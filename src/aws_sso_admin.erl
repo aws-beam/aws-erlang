@@ -739,6 +739,7 @@
 %% Example:
 %% describe_instance_response() :: #{
 %%   <<"CreatedDate">> => non_neg_integer(),
+%%   <<"DelegatedAdministrators">> => list(string()),
 %%   <<"EncryptionConfigurationDetails">> => encryption_configuration_details(),
 %%   <<"IdentityStoreArn">> => string(),
 %%   <<"IdentityStoreId">> => string(),

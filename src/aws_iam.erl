@@ -5154,9 +5154,11 @@ accept_delegation_request(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"AcceptDelegationRequest">>, Input, Options).
 
-%% @doc Creates an IAM role from the specified role template.
+%% @doc Acquires an IAM role from the specified role template, creating the
+%% role if it
+%% does not already exist in the account.
 %%
-%% The new role takes its
+%% The role takes its
 %% configuration—including its name, path, trust policy, inline and managed
 %% policies,
 %% permissions boundary, tags, and maximum session duration—from the role

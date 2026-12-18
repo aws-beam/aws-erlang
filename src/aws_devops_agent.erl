@@ -1,11 +1,11 @@
 %% WARNING: DO NOT EDIT, AUTO-GENERATED CODE!
 %% See https://github.com/aws-beam/aws-codegen for more details.
 
-%% @doc AWS DevOps Agent is your always-available operations teammate.
+%% @doc AWS Ops Agent is your always-available operations teammate.
 %%
 %% It resolves and proactively prevents incidents, optimizes application
 %% reliability and performance, and handles on-demand SRE tasks across AWS,
-%% multicloud, and on-premises environments. AWS DevOps Agent investigates
+%% multicloud, and on-premises environments. AWS Ops Agent investigates
 %% incidents as an experienced DevOps engineer would. It learns your
 %% applications and their relationships. It works with your observability
 %% tools, runbooks, code repositories, and CI/CD pipelines. The agent
@@ -4664,7 +4664,7 @@ list_services(Client, Input0, Options0) ->
     {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Lists tags for the specified AWS DevOps Agent resource.
+%% @doc Lists tags for the specified AWS Ops Agent resource.
 -spec list_tags_for_resource(aws_client:aws_client(), binary() | list()) ->
     {ok, list_tags_for_resource_response(), tuple()} |
     {error, any()} |
@@ -4847,7 +4847,7 @@ send_message(Client, AgentSpaceId, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Adds or overwrites tags for the specified AWS DevOps Agent resource.
+%% @doc Adds or overwrites tags for the specified AWS Ops Agent resource.
 -spec tag_resource(aws_client:aws_client(), binary() | list(), tag_resource_request()) ->
     {ok, tag_resource_response(), tuple()} |
     {error, any()} |
@@ -4881,7 +4881,7 @@ tag_resource(Client, ResourceArn, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Removes tags from the specified AWS DevOps Agent resource.
+%% @doc Removes tags from the specified AWS Ops Agent resource.
 -spec untag_resource(aws_client:aws_client(), binary() | list(), untag_resource_request()) ->
     {ok, untag_resource_response(), tuple()} |
     {error, any()} |

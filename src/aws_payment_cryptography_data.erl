@@ -656,6 +656,14 @@
 
 
 %% Example:
+%% stored_pin_block_verification() :: #{
+%%   <<"EncryptedPinBlock">> => string(),
+%%   <<"PinBlockFormat">> => list(any())
+%% }
+-type stored_pin_block_verification() :: #{binary() => any()}.
+
+
+%% Example:
 %% symmetric_encryption_attributes() :: #{
 %%   <<"InitializationVector">> => string(),
 %%   <<"Mode">> => list(any()),
@@ -2160,16 +2168,20 @@ verify_mac(Client, Input0, Options0) ->
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
 %% @doc Verifies pin-related data such as PIN and PIN Offset using algorithms
-%% including VISA PVV and IBM3624.
+%% including VISA PVV, IBM3624, and stored PIN block comparison.
 %%
 %% For more information, see Verify PIN data:
 %% https://docs.aws.amazon.com/payment-cryptography/latest/userguide/verify-pin-data.html
 %% in the Amazon Web Services Payment Cryptography User Guide.
 %%
 %% A card holder PIN data is never transmitted in clear to or from Amazon Web
-%% Services Payment Cryptography. This operation uses a PIN Verification Key
-%% (PVK) for PIN or PIN Offset verification and a PIN Encryption Key (PEK) to
-%% decrypt the incoming `EncryptedPinBlock'.
+%% Services Payment Cryptography. For VISA PVV and IBM3624 methods, this
+%% operation uses a PIN Verification Key (PVK) for PIN or PIN Offset
+%% verification and a PIN Encryption Key (PEK) to decrypt the incoming
+%% `EncryptedPinBlock'. For the stored PIN block comparison method, both
+%% keys are PIN Encryption Keys (PEKs), and Amazon Web Services Payment
+%% Cryptography compares the PIN in the incoming `EncryptedPinBlock' with
+%% the PIN in the stored encrypted PIN block.
 %%
 %% For information about valid keys for this operation, see Understanding key
 %% attributes:

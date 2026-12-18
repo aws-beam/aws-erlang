@@ -35,6 +35,8 @@
          create_dedicated_ip_pool/3,
          create_deliverability_test_report/2,
          create_deliverability_test_report/3,
+         create_dns_setup_url/3,
+         create_dns_setup_url/4,
          create_email_identity/2,
          create_email_identity/3,
          create_email_identity_policy/4,
@@ -135,6 +137,9 @@
          get_export_job/2,
          get_export_job/4,
          get_export_job/5,
+         get_health/1,
+         get_health/3,
+         get_health/4,
          get_import_job/2,
          get_import_job/4,
          get_import_job/5,
@@ -144,6 +149,9 @@
          get_multi_region_endpoint/2,
          get_multi_region_endpoint/4,
          get_multi_region_endpoint/5,
+         get_recommendation/2,
+         get_recommendation/4,
+         get_recommendation/5,
          get_reputation_entity/3,
          get_reputation_entity/5,
          get_reputation_entity/6,
@@ -185,6 +193,8 @@
          list_multi_region_endpoints/1,
          list_multi_region_endpoints/3,
          list_multi_region_endpoints/4,
+         list_recommendation_events/3,
+         list_recommendation_events/4,
          list_recommendations/2,
          list_recommendations/3,
          list_reputation_entities/2,
@@ -277,6 +287,8 @@
          update_email_identity_policy/5,
          update_email_template/3,
          update_email_template/4,
+         update_recommendation/3,
+         update_recommendation/4,
          update_reputation_entity_customer_managed_status/4,
          update_reputation_entity_customer_managed_status/5,
          update_reputation_entity_policy/4,
@@ -481,6 +493,14 @@
 
 
 %% Example:
+%% configuration_set_list_management_options() :: #{
+%%   <<"ContactListName">> => string(),
+%%   <<"TopicName">> => string()
+%% }
+-type configuration_set_list_management_options() :: #{binary() => any()}.
+
+
+%% Example:
 %% conflict_exception() :: #{
 %%   <<"message">> => string()
 %% }
@@ -489,6 +509,9 @@
 
 %% Example:
 %% contact() :: #{
+%%   <<"AttributesData">> => string(),
+%%   <<"ContactExpiryTime">> => non_neg_integer(),
+%%   <<"DefaultSubscriptionStatus">> => list(any()),
 %%   <<"EmailAddress">> => string(),
 %%   <<"LastUpdatedTimestamp">> => non_neg_integer(),
 %%   <<"TopicDefaultPreferences">> => list(topic_preference()),
@@ -496,6 +519,74 @@
 %%   <<"UnsubscribeAll">> => boolean()
 %% }
 -type contact() :: #{binary() => any()}.
+
+
+%% Example:
+%% contact_attribute_boolean_expression() :: #{
+%%   <<"AttributeName">> => string(),
+%%   <<"Operator">> => list(any())
+%% }
+-type contact_attribute_boolean_expression() :: #{binary() => any()}.
+
+
+%% Example:
+%% contact_attribute_date_expression() :: #{
+%%   <<"AttributeName">> => string(),
+%%   <<"Operator">> => list(any()),
+%%   <<"Value">> => non_neg_integer()
+%% }
+-type contact_attribute_date_expression() :: #{binary() => any()}.
+
+
+%% Example:
+%% contact_attribute_existence_expression() :: #{
+%%   <<"AttributeName">> => string(),
+%%   <<"Operator">> => list(any())
+%% }
+-type contact_attribute_existence_expression() :: #{binary() => any()}.
+
+
+%% Example:
+%% contact_attribute_filter() :: #{
+%%   <<"FilterGroups">> => list(contact_attribute_filter_group()),
+%%   <<"LogicalOperator">> => list(any())
+%% }
+-type contact_attribute_filter() :: #{binary() => any()}.
+
+
+%% Example:
+%% contact_attribute_filter_group() :: #{
+%%   <<"Expressions">> => list(list()),
+%%   <<"LogicalOperator">> => list(any())
+%% }
+-type contact_attribute_filter_group() :: #{binary() => any()}.
+
+
+%% Example:
+%% contact_attribute_number_expression() :: #{
+%%   <<"AttributeName">> => string(),
+%%   <<"Operator">> => list(any()),
+%%   <<"Value">> => float(),
+%%   <<"Values">> => list(float())
+%% }
+-type contact_attribute_number_expression() :: #{binary() => any()}.
+
+
+%% Example:
+%% contact_attribute_string_expression() :: #{
+%%   <<"AttributeName">> => string(),
+%%   <<"Operator">> => list(any()),
+%%   <<"Values">> => list(string())
+%% }
+-type contact_attribute_string_expression() :: #{binary() => any()}.
+
+
+%% Example:
+%% contact_attributes_schema_detail() :: #{
+%%   <<"Status">> => list(any()),
+%%   <<"Type">> => list(any())
+%% }
+-type contact_attributes_schema_detail() :: #{binary() => any()}.
 
 
 %% Example:
@@ -509,7 +600,8 @@
 %% Example:
 %% contact_list_destination() :: #{
 %%   <<"ContactListImportAction">> => list(any()),
-%%   <<"ContactListName">> => string()
+%%   <<"ContactListName">> => string(),
+%%   <<"EmailAddressValidation">> => email_address_validation()
 %% }
 -type contact_list_destination() :: #{binary() => any()}.
 
@@ -538,6 +630,7 @@
 %% create_configuration_set_request() :: #{
 %%   <<"ArchivingOptions">> => archiving_options(),
 %%   <<"ConfigurationSetName">> := string(),
+%%   <<"ContactListOptions">> => list(),
 %%   <<"DeliveryOptions">> => delivery_options(),
 %%   <<"MessageSecurityOptions">> => message_security_options(),
 %%   <<"ReputationOptions">> => reputation_options(),
@@ -556,6 +649,7 @@
 
 %% Example:
 %% create_contact_list_request() :: #{
+%%   <<"AttributesSchema">> => map(),
 %%   <<"ContactListName">> := string(),
 %%   <<"Description">> => string(),
 %%   <<"Tags">> => list(tag()),
@@ -571,6 +665,7 @@
 %% Example:
 %% create_contact_request() :: #{
 %%   <<"AttributesData">> => string(),
+%%   <<"DefaultSubscriptionStatus">> => list(any()),
 %%   <<"EmailAddress">> := string(),
 %%   <<"TopicPreferences">> => list(topic_preference()),
 %%   <<"UnsubscribeAll">> => boolean()
@@ -628,6 +723,26 @@
 %%   <<"ReportId">> => string()
 %% }
 -type create_deliverability_test_report_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_dns_setup_url_request() :: #{
+%%   <<"Bimi">> => dns_setup_bimi(),
+%%   <<"Dkim">> => dns_setup_dkim(),
+%%   <<"Dmarc">> => dns_setup_dmarc(),
+%%   <<"MailFrom">> => dns_setup_mail_from(),
+%%   <<"Tracking">> => dns_setup_tracking()
+%% }
+-type create_dns_setup_url_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_dns_setup_url_response() :: #{
+%%   <<"DnsProvider">> => string(),
+%%   <<"SetupRecords">> => dns_setup_records(),
+%%   <<"SetupUrl">> => string()
+%% }
+-type create_dns_setup_url_response() :: #{binary() => any()}.
 
 
 %% Example:
@@ -1009,6 +1124,59 @@
 
 
 %% Example:
+%% dns_setup_bimi() :: #{
+%%   <<"CertificateUrl">> => string(),
+%%   <<"LogoUrl">> => string()
+%% }
+-type dns_setup_bimi() :: #{binary() => any()}.
+
+%% Example:
+%% dns_setup_dkim() :: #{}
+-type dns_setup_dkim() :: #{}.
+
+%% Example:
+%% dns_setup_dmarc() :: #{}
+-type dns_setup_dmarc() :: #{}.
+
+%% Example:
+%% dns_setup_mail_from() :: #{}
+-type dns_setup_mail_from() :: #{}.
+
+
+%% Example:
+%% dns_setup_not_supported_exception() :: #{
+%%   <<"message">> => string()
+%% }
+-type dns_setup_not_supported_exception() :: #{binary() => any()}.
+
+
+%% Example:
+%% dns_setup_records() :: #{
+%%   <<"Bimi">> => dns_setup_records_result(),
+%%   <<"Dkim">> => dns_setup_records_result(),
+%%   <<"Dmarc">> => dns_setup_records_result(),
+%%   <<"MailFrom">> => dns_setup_records_result(),
+%%   <<"Tracking">> => dns_setup_records_result()
+%% }
+-type dns_setup_records() :: #{binary() => any()}.
+
+
+%% Example:
+%% dns_setup_records_result() :: #{
+%%   <<"Outcome">> => list(any()),
+%%   <<"Reason">> => list(any())
+%% }
+-type dns_setup_records_result() :: #{binary() => any()}.
+
+
+%% Example:
+%% dns_setup_tracking() :: #{
+%%   <<"SubdomainPrefix">> => string()
+%% }
+-type dns_setup_tracking() :: #{binary() => any()}.
+
+
+%% Example:
 %% domain_deliverability_campaign() :: #{
 %%   <<"CampaignId">> => string(),
 %%   <<"DeleteRate">> => float(),
@@ -1065,6 +1233,14 @@
 %%   <<"ConfidenceVerdict">> => list(any())
 %% }
 -type email_address_insights_verdict() :: #{binary() => any()}.
+
+
+%% Example:
+%% email_address_validation() :: #{
+%%   <<"ConfidenceVerdictThreshold">> => list(any()),
+%%   <<"Status">> => list(any())
+%% }
+-type email_address_validation() :: #{binary() => any()}.
 
 
 %% Example:
@@ -1248,6 +1424,7 @@
 %% get_configuration_set_response() :: #{
 %%   <<"ArchivingOptions">> => archiving_options(),
 %%   <<"ConfigurationSetName">> => string(),
+%%   <<"ContactListOptions">> => list(),
 %%   <<"DeliveryOptions">> => delivery_options(),
 %%   <<"MessageSecurityOptions">> => message_security_options(),
 %%   <<"ReputationOptions">> => reputation_options(),
@@ -1266,6 +1443,7 @@
 
 %% Example:
 %% get_contact_list_response() :: #{
+%%   <<"AttributesSchemaDetails">> => map(),
 %%   <<"ContactListName">> => string(),
 %%   <<"CreatedTimestamp">> => non_neg_integer(),
 %%   <<"Description">> => string(),
@@ -1283,8 +1461,10 @@
 %% Example:
 %% get_contact_response() :: #{
 %%   <<"AttributesData">> => string(),
+%%   <<"ContactExpiryTime">> => non_neg_integer(),
 %%   <<"ContactListName">> => string(),
 %%   <<"CreatedTimestamp">> => non_neg_integer(),
+%%   <<"DefaultSubscriptionStatus">> => list(any()),
 %%   <<"EmailAddress">> => string(),
 %%   <<"LastUpdatedTimestamp">> => non_neg_integer(),
 %%   <<"TopicDefaultPreferences">> => list(topic_preference()),
@@ -1484,6 +1664,20 @@
 -type get_export_job_response() :: #{binary() => any()}.
 
 %% Example:
+%% get_health_request() :: #{}
+-type get_health_request() :: #{}.
+
+
+%% Example:
+%% get_health_response() :: #{
+%%   <<"LastUpdatedTimestamp">> => non_neg_integer(),
+%%   <<"Score">> => integer(),
+%%   <<"Status">> => list(any()),
+%%   <<"Vitals">> => list(health_vital())
+%% }
+-type get_health_response() :: #{binary() => any()}.
+
+%% Example:
 %% get_import_job_request() :: #{}
 -type get_import_job_request() :: #{}.
 
@@ -1534,6 +1728,17 @@
 -type get_multi_region_endpoint_response() :: #{binary() => any()}.
 
 %% Example:
+%% get_recommendation_request() :: #{}
+-type get_recommendation_request() :: #{}.
+
+
+%% Example:
+%% get_recommendation_response() :: #{
+%%   <<"Recommendation">> => recommendation_details()
+%% }
+-type get_recommendation_response() :: #{binary() => any()}.
+
+%% Example:
 %% get_reputation_entity_request() :: #{}
 -type get_reputation_entity_request() :: #{}.
 
@@ -1575,6 +1780,7 @@
 
 %% Example:
 %% guardian_attributes() :: #{
+%%   <<"ActionMode">> => list(any()),
 %%   <<"OptimizedSharedDelivery">> => list(any())
 %% }
 -type guardian_attributes() :: #{binary() => any()}.
@@ -1585,6 +1791,27 @@
 %%   <<"OptimizedSharedDelivery">> => list(any())
 %% }
 -type guardian_options() :: #{binary() => any()}.
+
+
+%% Example:
+%% health_issue() :: #{
+%%   <<"Points">> => integer(),
+%%   <<"RecommendationIds">> => list(string()),
+%%   <<"Title">> => string()
+%% }
+-type health_issue() :: #{binary() => any()}.
+
+
+%% Example:
+%% health_vital() :: #{
+%%   <<"Issues">> => list(health_issue()),
+%%   <<"MaxScore">> => integer(),
+%%   <<"Reason">> => list(any()),
+%%   <<"Score">> => integer(),
+%%   <<"Status">> => list(any()),
+%%   <<"VitalName">> => list(any())
+%% }
+-type health_vital() :: #{binary() => any()}.
 
 
 %% Example:
@@ -1724,6 +1951,7 @@
 
 %% Example:
 %% list_contacts_filter() :: #{
+%%   <<"AttributeFilter">> => contact_attribute_filter(),
 %%   <<"FilteredStatus">> => list(any()),
 %%   <<"TopicFilter">> => topic_filter()
 %% }
@@ -1732,6 +1960,7 @@
 
 %% Example:
 %% list_contacts_request() :: #{
+%%   <<"AttributesToGet">> => list(string()),
 %%   <<"Filter">> => list_contacts_filter(),
 %%   <<"NextToken">> => string(),
 %%   <<"PageSize">> => integer()
@@ -1920,6 +2149,24 @@
 %%   <<"NextToken">> => string()
 %% }
 -type list_multi_region_endpoints_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_recommendation_events_request() :: #{
+%%   <<"NextToken">> => string(),
+%%   <<"PageSize">> => integer(),
+%%   <<"SortOrder">> => list(any()),
+%%   <<"Type">> => list(any())
+%% }
+-type list_recommendation_events_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_recommendation_events_response() :: #{
+%%   <<"Events">> => list(recommendation_event()),
+%%   <<"NextToken">> => string()
+%% }
+-type list_recommendation_events_response() :: #{binary() => any()}.
 
 
 %% Example:
@@ -2179,6 +2426,10 @@
 %%   <<"Status">> => list(any())
 %% }
 -type multi_region_endpoint() :: #{binary() => any()}.
+
+%% Example:
+%% no_contact_list_options() :: #{}
+-type no_contact_list_options() :: #{}.
 
 
 %% Example:
@@ -2535,11 +2786,53 @@
 %%   <<"Description">> => string(),
 %%   <<"Impact">> => list(any()),
 %%   <<"LastUpdatedTimestamp">> => non_neg_integer(),
+%%   <<"RecommendationId">> => string(),
 %%   <<"ResourceArn">> => string(),
 %%   <<"Status">> => list(any()),
-%%   <<"Type">> => list(any())
+%%   <<"Title">> => string(),
+%%   <<"Type">> => list(any()),
+%%   <<"Vital">> => list(any())
 %% }
 -type recommendation() :: #{binary() => any()}.
+
+
+%% Example:
+%% recommendation_action() :: #{
+%%   <<"ActionType">> => list(any()),
+%%   <<"Description">> => string(),
+%%   <<"Reversibility">> => list(any()),
+%%   <<"Status">> => list(any())
+%% }
+-type recommendation_action() :: #{binary() => any()}.
+
+
+%% Example:
+%% recommendation_details() :: #{
+%%   <<"Action">> => recommendation_action(),
+%%   <<"CreatedTimestamp">> => non_neg_integer(),
+%%   <<"Description">> => string(),
+%%   <<"Impact">> => list(any()),
+%%   <<"LastUpdatedTimestamp">> => non_neg_integer(),
+%%   <<"RecommendationId">> => string(),
+%%   <<"ResourceArn">> => string(),
+%%   <<"Status">> => list(any()),
+%%   <<"SuccessCondition">> => string(),
+%%   <<"Title">> => string(),
+%%   <<"Type">> => list(any()),
+%%   <<"Vital">> => list(any())
+%% }
+-type recommendation_details() :: #{binary() => any()}.
+
+
+%% Example:
+%% recommendation_event() :: #{
+%%   <<"Description">> => string(),
+%%   <<"EventId">> => string(),
+%%   <<"Metadata">> => map(),
+%%   <<"Timestamp">> => non_neg_integer(),
+%%   <<"Type">> => list(any())
+%% }
+-type recommendation_event() :: #{binary() => any()}.
 
 
 %% Example:
@@ -2910,6 +3203,7 @@
 %%   <<"DefaultSubscriptionStatus">> => list(any()),
 %%   <<"Description">> => string(),
 %%   <<"DisplayName">> => string(),
+%%   <<"SubscriptionManagement">> => list(any()),
 %%   <<"TopicName">> => string()
 %% }
 -type topic() :: #{binary() => any()}.
@@ -2974,6 +3268,7 @@
 %% Example:
 %% update_configuration_set_request() :: #{
 %%   <<"ConfigurationSetName">> := string(),
+%%   <<"ContactListOptions">> => list(),
 %%   <<"MessageSecurityOptions">> => message_security_options(),
 %%   <<"TrackingOptions">> => tracking_options()
 %% }
@@ -2986,6 +3281,7 @@
 
 %% Example:
 %% update_contact_list_request() :: #{
+%%   <<"AttributesSchema">> => map(),
 %%   <<"Description">> => string(),
 %%   <<"Topics">> => list(topic())
 %% }
@@ -2999,6 +3295,7 @@
 %% Example:
 %% update_contact_request() :: #{
 %%   <<"AttributesData">> => string(),
+%%   <<"DefaultSubscriptionStatus">> => list(any()),
 %%   <<"TopicPreferences">> => list(topic_preference()),
 %%   <<"UnsubscribeAll">> => boolean()
 %% }
@@ -3044,6 +3341,17 @@
 %% Example:
 %% update_email_template_response() :: #{}
 -type update_email_template_response() :: #{}.
+
+
+%% Example:
+%% update_recommendation_request() :: #{
+%%   <<"Status">> => list(any())
+%% }
+-type update_recommendation_request() :: #{binary() => any()}.
+
+%% Example:
+%% update_recommendation_response() :: #{}
+-type update_recommendation_response() :: #{}.
 
 
 %% Example:
@@ -3172,6 +3480,13 @@
     concurrent_modification_exception() | 
     bad_request_exception() | 
     account_suspended_exception().
+
+-type create_dns_setup_url_errors() ::
+    too_many_requests_exception() | 
+    not_found_exception() | 
+    internal_service_error_exception() | 
+    dns_setup_not_supported_exception() | 
+    bad_request_exception().
 
 -type create_email_identity_errors() ::
     too_many_requests_exception() | 
@@ -3391,6 +3706,12 @@
     not_found_exception() | 
     bad_request_exception().
 
+-type get_health_errors() ::
+    too_many_requests_exception() | 
+    not_found_exception() | 
+    internal_service_error_exception() | 
+    bad_request_exception().
+
 -type get_import_job_errors() ::
     too_many_requests_exception() | 
     not_found_exception() | 
@@ -3404,6 +3725,12 @@
 -type get_multi_region_endpoint_errors() ::
     too_many_requests_exception() | 
     not_found_exception() | 
+    bad_request_exception().
+
+-type get_recommendation_errors() ::
+    too_many_requests_exception() | 
+    not_found_exception() | 
+    internal_service_error_exception() | 
     bad_request_exception().
 
 -type get_reputation_entity_errors() ::
@@ -3475,6 +3802,12 @@
 
 -type list_multi_region_endpoints_errors() ::
     too_many_requests_exception() | 
+    bad_request_exception().
+
+-type list_recommendation_events_errors() ::
+    too_many_requests_exception() | 
+    not_found_exception() | 
+    internal_service_error_exception() | 
     bad_request_exception().
 
 -type list_recommendations_errors() ::
@@ -3715,6 +4048,13 @@
 -type update_email_template_errors() ::
     too_many_requests_exception() | 
     not_found_exception() | 
+    bad_request_exception().
+
+-type update_recommendation_errors() ::
+    too_many_requests_exception() | 
+    not_found_exception() | 
+    internal_service_error_exception() | 
+    conflict_exception() | 
     bad_request_exception().
 
 -type update_reputation_entity_customer_managed_status_errors() ::
@@ -4132,6 +4472,100 @@ create_deliverability_test_report(Client, Input) ->
 create_deliverability_test_report(Client, Input0, Options0) ->
     Method = post,
     Path = ["/v2/email/deliverability-dashboard/test"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Returns a DNS setup URL that you open at the DNS provider of a domain
+%% identity to
+%% review and approve the DNS records that Amazon SES recommends.
+%%
+%% Amazon SES doesn't write
+%% any DNS records itself. Your DNS provider publishes them only after you
+%% approve them
+%% there.
+%%
+%% To choose which record sets to request, supply the matching block in the
+%% request. You
+%% can request the following record sets:
+%%
+%% `Dkim' – Easy DKIM.
+%%
+%% `MailFrom' – A custom MAIL FROM domain.
+%%
+%% `Dmarc' – Domain-based Message Authentication,
+%% Reporting, and Conformance (DMARC).
+%%
+%% `Tracking' – Open and click tracking.
+%%
+%% `Bimi' – Brand Indicators for Message Identification
+%% (BIMI).
+%%
+%% You must supply at least one of these blocks. If you don't, the
+%% request returns a
+%% `BadRequestException'.
+%%
+%% For each record set that you request, the `SetupRecords' field in the
+%% response reports whether that set was `INCLUDED' in the URL or
+%% `SKIPPED'. When a set is skipped, the field also reports the reason.
+%%
+%% Amazon SES skips a record set for one of the following reasons:
+%%
+%% The records already exist, and Amazon SES keeps them.
+%%
+%% The records would conflict with records that Amazon SES manages, or
+%% Amazon SES can't resolve the DNS name.
+%%
+%% The identity has nothing to publish for the set.
+%%
+%% The identity doesn't use Easy DKIM for signing.
+%%
+%% The response includes `SetupUrl' only when at least one requested
+%% record set
+%% is `INCLUDED'. When no record set is included, the response
+%% omits `SetupUrl' and reports the outcome for each requested set. For
+%% manual
+%% setup, get the DKIM tokens and MAIL FROM domain from
+%% `GetEmailIdentity'.
+%%
+%% The `EmailIdentity' that you specify must be a domain identity in your
+%% account. If you specify an email address identity, the request returns a
+%% `BadRequestException'. If the domain identity doesn't exist in
+%% your account,
+%% the request returns a `NotFoundException'.
+%%
+%% If the domain's DNS provider doesn't support automatic setup, the
+%% request returns a
+%% `DnsSetupNotSupportedException'.
+-spec create_dns_setup_url(aws_client:aws_client(), binary() | list(), create_dns_setup_url_request()) ->
+    {ok, create_dns_setup_url_response(), tuple()} |
+    {error, any()} |
+    {error, create_dns_setup_url_errors(), tuple()}.
+create_dns_setup_url(Client, EmailIdentity, Input) ->
+    create_dns_setup_url(Client, EmailIdentity, Input, []).
+
+-spec create_dns_setup_url(aws_client:aws_client(), binary() | list(), create_dns_setup_url_request(), proplists:proplist()) ->
+    {ok, create_dns_setup_url_response(), tuple()} |
+    {error, any()} |
+    {error, create_dns_setup_url_errors(), tuple()}.
+create_dns_setup_url(Client, EmailIdentity, Input0, Options0) ->
+    Method = post,
+    Path = ["/v2/email/identities/", aws_util:encode_uri(EmailIdentity), "/dns-setup-url"],
     SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
@@ -4659,6 +5093,9 @@ delete_contact(Client, ContactListName, EmailAddress, Input0, Options0) ->
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
 %% @doc Deletes a contact list and all of the contacts on that list.
+%%
+%% While a configuration set uses the contact list in its
+%% `ContactListOptions', the request fails.
 -spec delete_contact_list(aws_client:aws_client(), binary() | list(), delete_contact_list_request()) ->
     {ok, delete_contact_list_response(), tuple()} |
     {error, any()} |
@@ -5913,6 +6350,48 @@ get_export_job(Client, JobId, QueryMap, HeadersMap, Options0)
 
     request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
 
+%% @doc Retrieves the health of your Amazon SES account in the current Amazon
+%% Web Services Region: a score out of 100, its
+%% status, and the state of each vital.
+%%
+%% For each vital, the response lists the issues that lower its score
+%% and the recommendations that fix them.
+-spec get_health(aws_client:aws_client()) ->
+    {ok, get_health_response(), tuple()} |
+    {error, any()} |
+    {error, get_health_errors(), tuple()}.
+get_health(Client)
+  when is_map(Client) ->
+    get_health(Client, #{}, #{}).
+
+-spec get_health(aws_client:aws_client(), map(), map()) ->
+    {ok, get_health_response(), tuple()} |
+    {error, any()} |
+    {error, get_health_errors(), tuple()}.
+get_health(Client, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    get_health(Client, QueryMap, HeadersMap, []).
+
+-spec get_health(aws_client:aws_client(), map(), map(), proplists:proplist()) ->
+    {ok, get_health_response(), tuple()} |
+    {error, any()} |
+    {error, get_health_errors(), tuple()}.
+get_health(Client, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/v2/email/vdm/health"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query_ = [],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
 %% @doc Provides information about an import job.
 -spec get_import_job(aws_client:aws_client(), binary() | list()) ->
     {ok, get_import_job_response(), tuple()} |
@@ -6020,6 +6499,44 @@ get_multi_region_endpoint(Client, EndpointName, QueryMap, HeadersMap)
 get_multi_region_endpoint(Client, EndpointName, QueryMap, HeadersMap, Options0)
   when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
     Path = ["/v2/email/multi-region-endpoints/", aws_util:encode_uri(EndpointName), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query_ = [],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Retrieves details about a recommendation for your Amazon SES account
+%% in the current Amazon Web Services Region.
+-spec get_recommendation(aws_client:aws_client(), binary() | list()) ->
+    {ok, get_recommendation_response(), tuple()} |
+    {error, any()} |
+    {error, get_recommendation_errors(), tuple()}.
+get_recommendation(Client, RecommendationId)
+  when is_map(Client) ->
+    get_recommendation(Client, RecommendationId, #{}, #{}).
+
+-spec get_recommendation(aws_client:aws_client(), binary() | list(), map(), map()) ->
+    {ok, get_recommendation_response(), tuple()} |
+    {error, any()} |
+    {error, get_recommendation_errors(), tuple()}.
+get_recommendation(Client, RecommendationId, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    get_recommendation(Client, RecommendationId, QueryMap, HeadersMap, []).
+
+-spec get_recommendation(aws_client:aws_client(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, get_recommendation_response(), tuple()} |
+    {error, any()} |
+    {error, get_recommendation_errors(), tuple()}.
+get_recommendation(Client, RecommendationId, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/v2/email/vdm/recommendations/", aws_util:encode_uri(RecommendationId), ""],
     SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
@@ -6737,6 +7254,43 @@ list_multi_region_endpoints(Client, QueryMap, HeadersMap, Options0)
 
     request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
 
+%% @doc Lists the history of a recommendation in your Amazon SES account in
+%% the current Amazon Web Services Region: what Amazon SES
+%% observed, each decision and change, and what Amazon SES observed after a
+%% change.
+-spec list_recommendation_events(aws_client:aws_client(), binary() | list(), list_recommendation_events_request()) ->
+    {ok, list_recommendation_events_response(), tuple()} |
+    {error, any()} |
+    {error, list_recommendation_events_errors(), tuple()}.
+list_recommendation_events(Client, RecommendationId, Input) ->
+    list_recommendation_events(Client, RecommendationId, Input, []).
+
+-spec list_recommendation_events(aws_client:aws_client(), binary() | list(), list_recommendation_events_request(), proplists:proplist()) ->
+    {ok, list_recommendation_events_response(), tuple()} |
+    {error, any()} |
+    {error, list_recommendation_events_errors(), tuple()}.
+list_recommendation_events(Client, RecommendationId, Input0, Options0) ->
+    Method = post,
+    Path = ["/v2/email/vdm/recommendations/", aws_util:encode_uri(RecommendationId), "/events/list"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
 %% @doc Lists the recommendations present in your Amazon SES account in the
 %% current Amazon Web Services Region.
 %%
@@ -7329,11 +7883,12 @@ put_configuration_set_archiving_options(Client, ConfigurationSetName, Input0, Op
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Associate a configuration set with a dedicated IP pool.
+%% @doc Specify the delivery options for a configuration set.
 %%
-%% You can use dedicated IP pools
-%% to create groups of dedicated IP addresses for sending specific types of
-%% email.
+%% You can associate the
+%% configuration set with a dedicated IP pool, and set its TLS policy,
+%% maximum delivery
+%% time, and shared pool delivery mode.
 -spec put_configuration_set_delivery_options(aws_client:aws_client(), binary() | list(), put_configuration_set_delivery_options_request()) ->
     {ok, put_configuration_set_delivery_options_response(), tuple()} |
     {error, any()} |
@@ -8385,7 +8940,17 @@ update_contact(Client, ContactListName, EmailAddress, Input0, Options0) ->
 
 %% @doc Updates contact list metadata.
 %%
-%% This operation does a complete replacement.
+%% The request replaces the description and the topics of
+%% the contact list. If you don't specify `Description' or
+%% `Topics',
+%% Amazon SES API v2 removes it from the contact list. The contact attributes
+%% schema changes only if
+%% you specify `AttributesSchema'.
+%%
+%% The request fails if it removes a topic that a configuration set uses in
+%% its
+%% `ContactListOptions', or if it specifies a different
+%% `SubscriptionManagement' value for an existing topic.
 -spec update_contact_list(aws_client:aws_client(), binary() | list(), update_contact_list_request()) ->
     {ok, update_contact_list_response(), tuple()} |
     {error, any()} |
@@ -8537,6 +9102,65 @@ update_email_template(Client, TemplateName, Input) ->
 update_email_template(Client, TemplateName, Input0, Options0) ->
     Method = put,
     Path = ["/v2/email/templates/", aws_util:encode_uri(TemplateName), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Records your decision on a recommendation in your Amazon SES account
+%% in the current Amazon Web Services Region.
+%%
+%% `ACCEPTED' lets Amazon SES make the change that the
+%% recommendation's action describes.
+%% `REJECTED' declines the change.
+%%
+%% A successful response confirms that your decision is recorded. Action
+%% execution is asynchronous.
+%% Use `GetRecommendation' to check progress. An action status of
+%% `SUCCESS'
+%% means the action completed. A recommendation status of `FIXED' means
+%% the success
+%% condition has been met.
+%%
+%% Retry a failed request with the same decision. Repeating a recorded
+%% decision preserves it.
+%% Retrying `ACCEPTED' can resume action execution.
+%%
+%% `ConflictException' indicates that the decision conflicts with the
+%% recommendation's
+%% current state. `BadRequestException' indicates a request with no
+%% decision to record,
+%% because it omits the optional `Status'.
+%% `NotFoundException' indicates that the recommendation or action is
+%% unavailable.
+-spec update_recommendation(aws_client:aws_client(), binary() | list(), update_recommendation_request()) ->
+    {ok, update_recommendation_response(), tuple()} |
+    {error, any()} |
+    {error, update_recommendation_errors(), tuple()}.
+update_recommendation(Client, RecommendationId, Input) ->
+    update_recommendation(Client, RecommendationId, Input, []).
+
+-spec update_recommendation(aws_client:aws_client(), binary() | list(), update_recommendation_request(), proplists:proplist()) ->
+    {ok, update_recommendation_response(), tuple()} |
+    {error, any()} |
+    {error, update_recommendation_errors(), tuple()}.
+update_recommendation(Client, RecommendationId, Input0, Options0) ->
+    Method = put,
+    Path = ["/v2/email/vdm/recommendations/", aws_util:encode_uri(RecommendationId), ""],
     SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),

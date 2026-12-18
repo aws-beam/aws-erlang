@@ -16,6 +16,15 @@
 %% information, see Connect Customer Cases:
 %% https://docs.aws.amazon.com/connect/latest/adminguide/cases.html in the
 %% Connect Customer Administrator Guide.
+%%
+%% Some operations accept a name in place of an ID. You can use the name of a
+%% field, template, layout, or case rule, or the reference ID of a case.
+%% Cases finds the ID for the name before it checks permissions.
+%%
+%% Cases checks permissions on the resource ID, not on the name. Your IAM
+%% policies and tag conditions apply the same way as when you send the ID.
+%% For example, to use a field by its name, you need permission on that
+%% field's ID.
 -module(aws_connectcases).
 
 -export([batch_create_related_item/2,
@@ -346,7 +355,8 @@
 
 %% Example:
 %% case_rule_identifier() :: #{
-%%   <<"id">> => string()
+%%   <<"id">> => string(),
+%%   <<"name">> => string()
 %% }
 -type case_rule_identifier() :: #{binary() => any()}.
 
@@ -452,10 +462,14 @@
 %% Example:
 %% create_case_request() :: #{
 %%   <<"clientToken">> => [string()],
-%%   <<"fields">> := list(field_value()),
+%%   <<"customerId">> => string(),
+%%   <<"fields">> => list(field_value()),
 %%   <<"performedBy">> => list(),
+%%   <<"status">> => string(),
 %%   <<"tags">> => map(),
-%%   <<"templateId">> := string()
+%%   <<"templateId">> => string(),
+%%   <<"templateName">> => string(),
+%%   <<"title">> => string()
 %% }
 -type create_case_request() :: #{binary() => any()}.
 
@@ -538,6 +552,7 @@
 %% Example:
 %% create_related_item_request() :: #{
 %%   <<"content">> := list(),
+%%   <<"identifierType">> => string(),
 %%   <<"performedBy">> => list(),
 %%   <<"type">> := string()
 %% }
@@ -600,17 +615,23 @@
 %% }
 -type custom_update_content() :: #{binary() => any()}.
 
+
 %% Example:
-%% delete_case_request() :: #{}
--type delete_case_request() :: #{}.
+%% delete_case_request() :: #{
+%%   <<"identifierType">> => string()
+%% }
+-type delete_case_request() :: #{binary() => any()}.
 
 %% Example:
 %% delete_case_response() :: #{}
 -type delete_case_response() :: #{}.
 
+
 %% Example:
-%% delete_case_rule_request() :: #{}
--type delete_case_rule_request() :: #{}.
+%% delete_case_rule_request() :: #{
+%%   <<"identifierType">> => string()
+%% }
+-type delete_case_rule_request() :: #{binary() => any()}.
 
 %% Example:
 %% delete_case_rule_response() :: #{}
@@ -624,33 +645,45 @@
 %% delete_domain_response() :: #{}
 -type delete_domain_response() :: #{}.
 
+
 %% Example:
-%% delete_field_request() :: #{}
--type delete_field_request() :: #{}.
+%% delete_field_request() :: #{
+%%   <<"identifierType">> => string()
+%% }
+-type delete_field_request() :: #{binary() => any()}.
 
 %% Example:
 %% delete_field_response() :: #{}
 -type delete_field_response() :: #{}.
 
+
 %% Example:
-%% delete_layout_request() :: #{}
--type delete_layout_request() :: #{}.
+%% delete_layout_request() :: #{
+%%   <<"identifierType">> => string()
+%% }
+-type delete_layout_request() :: #{binary() => any()}.
 
 %% Example:
 %% delete_layout_response() :: #{}
 -type delete_layout_response() :: #{}.
 
+
 %% Example:
-%% delete_related_item_request() :: #{}
--type delete_related_item_request() :: #{}.
+%% delete_related_item_request() :: #{
+%%   <<"identifierType">> => string()
+%% }
+-type delete_related_item_request() :: #{binary() => any()}.
 
 %% Example:
 %% delete_related_item_response() :: #{}
 -type delete_related_item_response() :: #{}.
 
+
 %% Example:
-%% delete_template_request() :: #{}
--type delete_template_request() :: #{}.
+%% delete_template_request() :: #{
+%%   <<"identifierType">> => string()
+%% }
+-type delete_template_request() :: #{binary() => any()}.
 
 %% Example:
 %% delete_template_response() :: #{}
@@ -709,14 +742,16 @@
 
 %% Example:
 %% field_identifier() :: #{
-%%   <<"id">> => string()
+%%   <<"id">> => string(),
+%%   <<"name">> => string()
 %% }
 -type field_identifier() :: #{binary() => any()}.
 
 
 %% Example:
 %% field_item() :: #{
-%%   <<"id">> => string()
+%%   <<"id">> => string(),
+%%   <<"name">> => string()
 %% }
 -type field_item() :: #{binary() => any()}.
 
@@ -763,6 +798,7 @@
 %% Example:
 %% field_value() :: #{
 %%   <<"id">> => string(),
+%%   <<"name">> => string(),
 %%   <<"value">> => list()
 %% }
 -type field_value() :: #{binary() => any()}.
@@ -827,7 +863,8 @@
 
 %% Example:
 %% get_case_request() :: #{
-%%   <<"fields">> := list(field_identifier()),
+%%   <<"fields">> => list(field_identifier()),
+%%   <<"identifierType">> => string(),
 %%   <<"nextToken">> => string()
 %% }
 -type get_case_request() :: #{binary() => any()}.
@@ -890,9 +927,12 @@
 %% }
 -type get_field_response() :: #{binary() => any()}.
 
+
 %% Example:
-%% get_layout_request() :: #{}
--type get_layout_request() :: #{}.
+%% get_layout_request() :: #{
+%%   <<"identifierType">> => string()
+%% }
+-type get_layout_request() :: #{binary() => any()}.
 
 
 %% Example:
@@ -921,9 +961,12 @@
 %% }
 -type get_merge_cases_status_response() :: #{binary() => any()}.
 
+
 %% Example:
-%% get_template_request() :: #{}
--type get_template_request() :: #{}.
+%% get_template_request() :: #{
+%%   <<"identifierType">> => string()
+%% }
+-type get_template_request() :: #{binary() => any()}.
 
 
 %% Example:
@@ -963,7 +1006,8 @@
 
 %% Example:
 %% layout_configuration() :: #{
-%%   <<"defaultLayout">> => string()
+%%   <<"defaultLayout">> => string(),
+%%   <<"defaultLayoutName">> => string()
 %% }
 -type layout_configuration() :: #{binary() => any()}.
 
@@ -1156,7 +1200,8 @@
 
 %% Example:
 %% required_field() :: #{
-%%   <<"fieldId">> => string()
+%%   <<"fieldId">> => string(),
+%%   <<"name">> => string()
 %% }
 -type required_field() :: #{binary() => any()}.
 
@@ -1243,6 +1288,7 @@
 %% Example:
 %% search_related_items_request() :: #{
 %%   <<"filters">> => list(list()),
+%%   <<"identifierType">> => string(),
 %%   <<"maxResults">> => [integer()],
 %%   <<"nextToken">> => string()
 %% }
@@ -1307,6 +1353,7 @@
 %% Example:
 %% sla_input_configuration() :: #{
 %%   <<"fieldId">> => string(),
+%%   <<"fieldName">> => string(),
 %%   <<"name">> => string(),
 %%   <<"targetFieldValues">> => list(list()),
 %%   <<"targetSlaMinutes">> => float(),
@@ -1409,8 +1456,12 @@
 
 %% Example:
 %% update_case_request() :: #{
-%%   <<"fields">> := list(field_value()),
-%%   <<"performedBy">> => list()
+%%   <<"customerId">> => string(),
+%%   <<"fields">> => list(field_value()),
+%%   <<"identifierType">> => string(),
+%%   <<"performedBy">> => list(),
+%%   <<"status">> => string(),
+%%   <<"title">> => string()
 %% }
 -type update_case_request() :: #{binary() => any()}.
 
@@ -1422,6 +1473,7 @@
 %% Example:
 %% update_case_rule_request() :: #{
 %%   <<"description">> => string(),
+%%   <<"identifierType">> => string(),
 %%   <<"name">> => string(),
 %%   <<"rule">> => list()
 %% }
@@ -1436,6 +1488,7 @@
 %% update_field_request() :: #{
 %%   <<"attributes">> => list(),
 %%   <<"description">> => string(),
+%%   <<"identifierType">> => string(),
 %%   <<"name">> => string()
 %% }
 -type update_field_request() :: #{binary() => any()}.
@@ -1448,6 +1501,7 @@
 %% Example:
 %% update_layout_request() :: #{
 %%   <<"content">> => list(),
+%%   <<"identifierType">> => string(),
 %%   <<"name">> => string()
 %% }
 -type update_layout_request() :: #{binary() => any()}.
@@ -1460,6 +1514,7 @@
 %% Example:
 %% update_related_item_request() :: #{
 %%   <<"content">> := list(),
+%%   <<"identifierType">> => string(),
 %%   <<"performedBy">> => list()
 %% }
 -type update_related_item_request() :: #{binary() => any()}.
@@ -1482,6 +1537,7 @@
 %% Example:
 %% update_template_request() :: #{
 %%   <<"description">> => string(),
+%%   <<"identifierType">> => string(),
 %%   <<"layoutConfiguration">> => layout_configuration(),
 %%   <<"name">> => string(),
 %%   <<"requiredFields">> => list(required_field()),
@@ -2130,12 +2186,18 @@ batch_update_case(Client, Input0, Options0) ->
 %% Creates a case in the specified Cases domain. Case system and custom
 %% fields are taken as an array id/value pairs with a declared data types.
 %%
+%% You can also set the title, status, and customer profile of the case
+%% through the top-level `title', `status', and `customerId'
+%% parameters. Don't set the same value both at the top level and in
+%% `fields'.
+%%
 %% When creating a case from a template that has tag propagation
 %% configurations, the specified tags are automatically applied to the case.
 %%
 %% The following field is always required when creating a case:
 %%
-%% `title'
+%% `title' - Provide it in `fields' or through the top-level
+%% `title' parameter.
 %%
 %% The following field may be required depending on the template
 %% configuration:
@@ -2347,12 +2409,9 @@ create_layout(Client, DomainId, Input0, Options0) ->
 %% @doc Creates a related item (comments, tasks, and contacts) and associates
 %% it with a case.
 %%
-%% There's a quota for the number of fields allowed in a Custom type
-%% related item. See Connect Customer Cases quotas:
-%% https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#cases-quotas.
-%%
-%% There's a quota for the number of SLAs that can be attached to a case.
-%% See Connect Customer Cases quotas:
+%% There are quotas for the number of fields that you can add to a Custom
+%% type related item and for the number of service level agreements (SLAs)
+%% that you can attach to a case. See Connect Customer Cases quotas:
 %% https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#cases-quotas.
 %%
 %% Use cases
@@ -2427,9 +2486,10 @@ create_related_item(Client, CaseId, DomainId, Input0, Options0) ->
     CustomHeaders = [],
     Input2 = Input1,
 
-    Query_ = [],
-    Input = Input2,
-
+    QueryMapping = [
+                     {<<"identifierType">>, <<"identifierType">>}
+                   ],
+    {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
 %% @doc Creates a template in the Cases domain.
@@ -2534,9 +2594,10 @@ delete_case(Client, CaseId, DomainId, Input0, Options0) ->
     CustomHeaders = [],
     Input2 = Input1,
 
-    Query_ = [],
-    Input = Input2,
-
+    QueryMapping = [
+                     {<<"identifierType">>, <<"identifierType">>}
+                   ],
+    {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
 %% @doc Deletes a case rule.
@@ -2573,9 +2634,10 @@ delete_case_rule(Client, CaseRuleId, DomainId, Input0, Options0) ->
     CustomHeaders = [],
     Input2 = Input1,
 
-    Query_ = [],
-    Input = Input2,
-
+    QueryMapping = [
+                     {<<"identifierType">>, <<"identifierType">>}
+                   ],
+    {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
 %% @doc Deletes a Cases domain.
@@ -2685,9 +2747,10 @@ delete_field(Client, DomainId, FieldId, Input0, Options0) ->
     CustomHeaders = [],
     Input2 = Input1,
 
-    Query_ = [],
-    Input = Input2,
-
+    QueryMapping = [
+                     {<<"identifierType">>, <<"identifierType">>}
+                   ],
+    {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
 %% @doc Deletes a layout from a Cases template.
@@ -2730,9 +2793,10 @@ delete_layout(Client, DomainId, LayoutId, Input0, Options0) ->
     CustomHeaders = [],
     Input2 = Input1,
 
-    Query_ = [],
-    Input = Input2,
-
+    QueryMapping = [
+                     {<<"identifierType">>, <<"identifierType">>}
+                   ],
+    {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
 %% @doc Deletes the related item resource under a case.
@@ -2774,9 +2838,10 @@ delete_related_item(Client, CaseId, DomainId, RelatedItemId, Input0, Options0) -
     CustomHeaders = [],
     Input2 = Input1,
 
-    Query_ = [],
-    Input = Input2,
-
+    QueryMapping = [
+                     {<<"identifierType">>, <<"identifierType">>}
+                   ],
+    {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
 %% @doc Deletes a Cases template.
@@ -2820,12 +2885,17 @@ delete_template(Client, DomainId, TemplateId, Input0, Options0) ->
     CustomHeaders = [],
     Input2 = Input1,
 
-    Query_ = [],
-    Input = Input2,
-
+    QueryMapping = [
+                     {<<"identifierType">>, <<"identifierType">>}
+                   ],
+    {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
 %% @doc Returns information about a specific case if it exists.
+%%
+%% To return all fields on the case, omit `fields' or provide an empty
+%% list. For a case with many fields, the response can be large. If you need
+%% only some fields, list them in `fields'.
 -spec get_case(aws_client:aws_client(), binary() | list(), binary() | list(), get_case_request()) ->
     {ok, get_case_response(), tuple()} |
     {error, any()} |
@@ -2854,9 +2924,10 @@ get_case(Client, CaseId, DomainId, Input0, Options0) ->
     CustomHeaders = [],
     Input2 = Input1,
 
-    Query_ = [],
-    Input = Input2,
-
+    QueryMapping = [
+                     {<<"identifierType">>, <<"identifierType">>}
+                   ],
+    {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
 %% @doc Returns the audit history about a specific case if it exists.
@@ -2990,9 +3061,10 @@ get_layout(Client, DomainId, LayoutId, Input0, Options0) ->
     CustomHeaders = [],
     Input2 = Input1,
 
-    Query_ = [],
-    Input = Input2,
-
+    QueryMapping = [
+                     {<<"identifierType">>, <<"identifierType">>}
+                   ],
+    {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
 %% @doc Returns the merge status of a case.
@@ -3090,9 +3162,10 @@ get_template(Client, DomainId, TemplateId, Input0, Options0) ->
     CustomHeaders = [],
     Input2 = Input1,
 
-    Query_ = [],
-    Input = Input2,
-
+    QueryMapping = [
+                     {<<"identifierType">>, <<"identifierType">>}
+                   ],
+    {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
 %% @doc Lists all case rules in a Cases domain.
@@ -3590,9 +3663,10 @@ search_related_items(Client, CaseId, DomainId, Input0, Options0) ->
     CustomHeaders = [],
     Input2 = Input1,
 
-    Query_ = [],
-    Input = Input2,
-
+    QueryMapping = [
+                     {<<"identifierType">>, <<"identifierType">>}
+                   ],
+    {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
 %% @doc Merges a secondary case into a primary case.
@@ -3759,6 +3833,11 @@ untag_resource(Client, Arn, Input0, Options0) ->
 %% Updates the values of fields on a case. Fields to be updated are received
 %% as an array of id/value pairs identical to the `CreateCase' input.
 %%
+%% You can also update the title, status, and customer profile of the case
+%% through the top-level `title', `status', and `customerId'
+%% parameters. Don't set the same value both at the top level and in
+%% `fields'.
+%%
 %% If the case is the secondary case of a merge that is running, the request
 %% fails with a `ConflictException'. For more information, see
 %% StartMergeCases:
@@ -3794,9 +3873,10 @@ update_case(Client, CaseId, DomainId, Input0, Options0) ->
     CustomHeaders = [],
     Input2 = Input1,
 
-    Query_ = [],
-    Input = Input2,
-
+    QueryMapping = [
+                     {<<"identifierType">>, <<"identifierType">>}
+                   ],
+    {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
 %% @doc Updates a case rule.
@@ -3833,9 +3913,10 @@ update_case_rule(Client, CaseRuleId, DomainId, Input0, Options0) ->
     CustomHeaders = [],
     Input2 = Input1,
 
-    Query_ = [],
-    Input = Input2,
-
+    QueryMapping = [
+                     {<<"identifierType">>, <<"identifierType">>}
+                   ],
+    {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
 %% @doc Updates the properties of an existing field.
@@ -3867,9 +3948,10 @@ update_field(Client, DomainId, FieldId, Input0, Options0) ->
     CustomHeaders = [],
     Input2 = Input1,
 
-    Query_ = [],
-    Input = Input2,
-
+    QueryMapping = [
+                     {<<"identifierType">>, <<"identifierType">>}
+                   ],
+    {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
 %% @doc Updates the attributes of an existing layout.
@@ -3910,9 +3992,10 @@ update_layout(Client, DomainId, LayoutId, Input0, Options0) ->
     CustomHeaders = [],
     Input2 = Input1,
 
-    Query_ = [],
-    Input = Input2,
-
+    QueryMapping = [
+                     {<<"identifierType">>, <<"identifierType">>}
+                   ],
+    {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
 %% @doc Updates the content of a related item associated with a case.
@@ -3928,9 +4011,10 @@ update_layout(Client, DomainId, LayoutId, Input0, Options0) ->
 %% https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#cases-quotas.
 %%
 %% Sla - Update the target duration (`targetSlaMinutes') of an SLA. The
-%% new deadline is counted from when the SLA was created. The SLA status is
-%% recalculated against the new deadline: an open SLA becomes Active or
-%% Overdue, and a completed SLA becomes Met or NotMet.
+%% new deadline counts from the SLA's creation time, not from when you
+%% make the update. When you update the SLA, Cases recalculates its status
+%% against the new deadline: an open SLA becomes Active or Overdue, and a
+%% completed SLA becomes Met or NotMet.
 %%
 %% Important things to know
 %%
@@ -3982,9 +4066,10 @@ update_related_item(Client, CaseId, DomainId, RelatedItemId, Input0, Options0) -
     CustomHeaders = [],
     Input2 = Input1,
 
-    Query_ = [],
-    Input = Input2,
-
+    QueryMapping = [
+                     {<<"identifierType">>, <<"identifierType">>}
+                   ],
+    {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
 %% @doc Updates the attributes of an existing template.
@@ -4036,9 +4121,10 @@ update_template(Client, DomainId, TemplateId, Input0, Options0) ->
     CustomHeaders = [],
     Input2 = Input1,
 
-    Query_ = [],
-    Input = Input2,
-
+    QueryMapping = [
+                     {<<"identifierType">>, <<"identifierType">>}
+                   ],
+    {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
 %%====================================================================

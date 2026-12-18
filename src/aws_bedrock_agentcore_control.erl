@@ -1879,7 +1879,8 @@
 %%   <<"onBehalfOfTokenExchangeConfig">> => on_behalf_of_token_exchange_config_type(),
 %%   <<"privateEndpoint">> => list(),
 %%   <<"privateEndpointOverrides">> => list(private_endpoint_override()),
-%%   <<"privateKeyJwtConfig">> => private_key_jwt_config()
+%%   <<"privateKeyJwtConfig">> => private_key_jwt_config(),
+%%   <<"tokenRefreshConfig">> => token_refresh_config_type()
 %% }
 -type custom_oauth2_provider_config_input() :: #{binary() => any()}.
 
@@ -1893,7 +1894,8 @@
 %%   <<"onBehalfOfTokenExchangeConfig">> => on_behalf_of_token_exchange_config_type(),
 %%   <<"privateEndpoint">> => list(),
 %%   <<"privateEndpointOverrides">> => list(private_endpoint_override()),
-%%   <<"privateKeyJwtConfig">> => private_key_jwt_config()
+%%   <<"privateKeyJwtConfig">> => private_key_jwt_config(),
+%%   <<"tokenRefreshConfig">> => token_refresh_config_type()
 %% }
 -type custom_oauth2_provider_config_output() :: #{binary() => any()}.
 
@@ -6439,6 +6441,13 @@
 %%   <<"actorTokenScopes">> => list(string())
 %% }
 -type token_exchange_grant_type_config_type() :: #{binary() => any()}.
+
+
+%% Example:
+%% token_refresh_config_type() :: #{
+%%   <<"refreshBeforeExpirySeconds">> => integer()
+%% }
+-type token_refresh_config_type() :: #{binary() => any()}.
 
 
 %% Example:

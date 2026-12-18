@@ -1020,12 +1020,21 @@
 %%   <<"AIBenchmarkJobArn">> => string(),
 %%   <<"AdapterDetails">> => a_i_recommendation_adapter_details(),
 %%   <<"DeploymentConfiguration">> => a_i_recommendation_deployment_configuration(),
+%%   <<"EstimatedCost">> => a_i_recommendation_estimated_cost(),
 %%   <<"ExpectedPerformance">> => list(a_i_recommendation_performance_metric()),
 %%   <<"ModelDetails">> => a_i_recommendation_model_details(),
 %%   <<"OptimizationDetails">> => list(a_i_recommendation_optimization_detail()),
-%%   <<"RecommendationDescription">> => string()
+%%   <<"RecommendationDescription">> => string(),
+%%   <<"TargetEvaluations">> => list(a_i_recommendation_target_evaluation())
 %% }
 -type a_i_recommendation() :: #{binary() => any()}.
+
+%% Example:
+%% a_i_recommendation_accelerator_limit() :: #{
+%%   <<"MaxAcceleratorDevices">> => integer(),
+%%   <<"Selector">> => a_i_recommendation_node_selector()
+%% }
+-type a_i_recommendation_accelerator_limit() :: #{binary() => any()}.
 
 %% Example:
 %% a_i_recommendation_adapter_details() :: #{
@@ -1037,13 +1046,16 @@
 %% Example:
 %% a_i_recommendation_compute_spec() :: #{
 %%   <<"CapacityReservationConfig">> => a_i_capacity_reservation_config(),
-%%   <<"InstanceTypes">> => list(list(any())())
+%%   <<"InstanceTypes">> => list(list(any())()),
+%%   <<"ResourceLimits">> => a_i_recommendation_resource_limits()
 %% }
 -type a_i_recommendation_compute_spec() :: #{binary() => any()}.
 
 %% Example:
 %% a_i_recommendation_constraint() :: #{
-%%   <<"Metric">> => list(any())
+%%   <<"Metric">> => list(any()),
+%%   <<"Stat">> => list(any()),
+%%   <<"Target">> => float()
 %% }
 -type a_i_recommendation_constraint() :: #{binary() => any()}.
 
@@ -1055,6 +1067,7 @@
 %%   <<"InstanceCount">> => integer(),
 %%   <<"InstanceType">> => list(any()),
 %%   <<"MinCpuMemoryRequiredInMb">> => integer(),
+%%   <<"RoutingConfig">> => a_i_recommendation_routing_config(),
 %%   <<"S3">> => list(a_i_recommendation_deployment_s3_channel())
 %% }
 -type a_i_recommendation_deployment_configuration() :: #{binary() => any()}.
@@ -1065,6 +1078,15 @@
 %%   <<"Uri">> => string()
 %% }
 -type a_i_recommendation_deployment_s3_channel() :: #{binary() => any()}.
+
+%% Example:
+%% a_i_recommendation_estimated_cost() :: #{
+%%   <<"CostPerMillionTokens">> => float(),
+%%   <<"Currency">> => list(any()),
+%%   <<"HourlyPrice">> => float(),
+%%   <<"PriceSource">> => a_i_recommendation_price_source()
+%% }
+-type a_i_recommendation_estimated_cost() :: #{binary() => any()}.
 
 %% Example:
 %% a_i_recommendation_inference_specification() :: #{
@@ -1097,6 +1119,12 @@
 %%   <<"ModelPackageArn">> => string()
 %% }
 -type a_i_recommendation_model_details() :: #{binary() => any()}.
+
+%% Example:
+%% a_i_recommendation_node_selector() :: #{
+%%   <<"InstanceType">> => list(any())
+%% }
+-type a_i_recommendation_node_selector() :: #{binary() => any()}.
 
 %% Example:
 %% a_i_recommendation_optimization_detail() :: #{
@@ -1135,6 +1163,42 @@
 %%   <<"Constraints">> => list(a_i_recommendation_constraint())
 %% }
 -type a_i_recommendation_performance_target() :: #{binary() => any()}.
+
+%% Example:
+%% a_i_recommendation_price_filter() :: #{
+%%   <<"Field">> => string(),
+%%   <<"Value">> => string()
+%% }
+-type a_i_recommendation_price_filter() :: #{binary() => any()}.
+
+%% Example:
+%% a_i_recommendation_price_source() :: #{
+%%   <<"Filters">> => list(a_i_recommendation_price_filter()),
+%%   <<"ServiceCode">> => string()
+%% }
+-type a_i_recommendation_price_source() :: #{binary() => any()}.
+
+%% Example:
+%% a_i_recommendation_resource_limits() :: #{
+%%   <<"AcceleratorLimits">> => list(a_i_recommendation_accelerator_limit())
+%% }
+-type a_i_recommendation_resource_limits() :: #{binary() => any()}.
+
+%% Example:
+%% a_i_recommendation_routing_config() :: #{
+%%   <<"RoutingStrategy">> => list(any())
+%% }
+-type a_i_recommendation_routing_config() :: #{binary() => any()}.
+
+%% Example:
+%% a_i_recommendation_target_evaluation() :: #{
+%%   <<"Metric">> => list(any()),
+%%   <<"Result">> => list(any()),
+%%   <<"Stat">> => list(any()),
+%%   <<"Target">> => float(),
+%%   <<"Value">> => float()
+%% }
+-type a_i_recommendation_target_evaluation() :: #{binary() => any()}.
 
 %% Example:
 %% a_i_workload_config_summary() :: #{

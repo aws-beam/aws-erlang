@@ -3811,7 +3811,7 @@
 %% validation_exception() :: #{
 %%   <<"fieldList">> => list(validation_exception_field()),
 %%   <<"message">> => [string()],
-%%   <<"reason">> => string()
+%%   <<"reason">> => list(any())
 %% }
 -type validation_exception() :: #{binary() => any()}.
 
