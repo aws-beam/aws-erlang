@@ -1044,8 +1044,25 @@
 -type a_i_recommendation_adapter_details() :: #{binary() => any()}.
 
 %% Example:
+%% a_i_recommendation_cluster_config() :: #{
+%%   <<"ClusterArn">> => string(),
+%%   <<"ComputeAllowance">> => a_i_recommendation_compute_allowance(),
+%%   <<"Namespace">> => string(),
+%%   <<"PriorityClassName">> => string(),
+%%   <<"QueueName">> => string()
+%% }
+-type a_i_recommendation_cluster_config() :: #{binary() => any()}.
+
+%% Example:
+%% a_i_recommendation_compute_allowance() :: #{
+%%   <<"NodeLimits">> => list(a_i_recommendation_node_limit())
+%% }
+-type a_i_recommendation_compute_allowance() :: #{binary() => any()}.
+
+%% Example:
 %% a_i_recommendation_compute_spec() :: #{
 %%   <<"CapacityReservationConfig">> => a_i_capacity_reservation_config(),
+%%   <<"ClusterConfig">> => a_i_recommendation_cluster_config(),
 %%   <<"InstanceTypes">> => list(list(any())()),
 %%   <<"ResourceLimits">> => a_i_recommendation_resource_limits()
 %% }
@@ -1119,6 +1136,13 @@
 %%   <<"ModelPackageArn">> => string()
 %% }
 -type a_i_recommendation_model_details() :: #{binary() => any()}.
+
+%% Example:
+%% a_i_recommendation_node_limit() :: #{
+%%   <<"MaxNodes">> => integer(),
+%%   <<"Selector">> => a_i_recommendation_node_selector()
+%% }
+-type a_i_recommendation_node_limit() :: #{binary() => any()}.
 
 %% Example:
 %% a_i_recommendation_node_selector() :: #{
@@ -19734,10 +19758,6 @@ create_model_explainability_job_definition(Client, Input, Options)
 %% The operation runs synchronously and is idempotent. If you retry the
 %% request with the same `ClientToken', you get the result of the
 %% original request.
-%%
-%% This operation is in public preview release for Amazon SageMaker AI and is
-%% subject to change. This feature is not recommended for production
-%% environments.
 -spec create_model_monitor_config(aws_client:aws_client(), create_model_monitor_config_request()) ->
     {ok, create_model_monitor_config_response(), tuple()} |
     {error, any()} |
@@ -21569,10 +21589,6 @@ delete_model_explainability_job_definition(Client, Input, Options)
 %% Deletion is asynchronous: the status of the configuration changes to
 %% `Deleting', and SageMaker AI removes the configuration when deletion
 %% completes. The response is empty.
-%%
-%% This operation is in public preview release for Amazon SageMaker AI and is
-%% subject to change. This feature is not recommended for production
-%% environments.
 -spec delete_model_monitor_config(aws_client:aws_client(), delete_model_monitor_config_request()) ->
     {ok, delete_model_monitor_config_response(), tuple()} |
     {error, any()} |
@@ -23833,10 +23849,6 @@ get_lineage_group_policy(Client, Input, Options)
 %% @doc Returns information about a model monitor configuration.
 %%
 %% You identify the configuration by its name or Amazon Resource Name (ARN).
-%%
-%% This operation is in public preview release for Amazon SageMaker AI and is
-%% subject to change. This feature is not recommended for production
-%% environments.
 -spec get_model_monitor_config(aws_client:aws_client(), get_model_monitor_config_request()) ->
     {ok, get_model_monitor_config_response(), tuple()} |
     {error, any()} |
@@ -23858,10 +23870,6 @@ get_model_monitor_config(Client, Input, Options)
 %%
 %% You identify the execution by the name or Amazon Resource Name (ARN) of
 %% the configuration and the time that the execution was scheduled to run.
-%%
-%% This operation is in public preview release for Amazon SageMaker AI and is
-%% subject to change. This feature is not recommended for production
-%% environments.
 -spec get_model_monitor_execution(aws_client:aws_client(), get_model_monitor_execution_request()) ->
     {ok, get_model_monitor_execution_response(), tuple()} |
     {error, any()} |
@@ -25082,10 +25090,6 @@ list_model_metadata(Client, Input, Options)
 %% To get the next page, use `NextToken'. A target can have more than one
 %% configuration, so the response includes every configuration that is
 %% attached to the target that you specify.
-%%
-%% This operation is in public preview release for Amazon SageMaker AI and is
-%% subject to change. This feature is not recommended for production
-%% environments.
 -spec list_model_monitor_configs(aws_client:aws_client(), list_model_monitor_configs_request()) ->
     {ok, list_model_monitor_configs_response(), tuple()} |
     {error, any()}.
@@ -25103,10 +25107,6 @@ list_model_monitor_configs(Client, Input, Options)
 %% @doc Lists the executions of a model monitor configuration, newest first.
 %%
 %% Results are paginated. To get the next page, use `NextToken'.
-%%
-%% This operation is in public preview release for Amazon SageMaker AI and is
-%% subject to change. This feature is not recommended for production
-%% environments.
 -spec list_model_monitor_executions(aws_client:aws_client(), list_model_monitor_executions_request()) ->
     {ok, list_model_monitor_executions_response(), tuple()} |
     {error, any()}.
@@ -27336,10 +27336,6 @@ update_model_card(Client, Input, Options)
 %% The operation runs synchronously and is idempotent. If you retry the
 %% request with the same `ClientToken', you get the result of the
 %% original request.
-%%
-%% This operation is in public preview release for Amazon SageMaker AI and is
-%% subject to change. This feature is not recommended for production
-%% environments.
 -spec update_model_monitor_config(aws_client:aws_client(), update_model_monitor_config_request()) ->
     {ok, update_model_monitor_config_response(), tuple()} |
     {error, any()} |

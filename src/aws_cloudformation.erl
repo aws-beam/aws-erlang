@@ -2623,6 +2623,7 @@
 
 %% Example:
 %% stack_summary() :: #{
+%%   <<"AliasName">> => string(),
 %%   <<"CreationTime">> => non_neg_integer(),
 %%   <<"DeletionTime">> => non_neg_integer(),
 %%   <<"DriftInformation">> => stack_drift_information_summary(),

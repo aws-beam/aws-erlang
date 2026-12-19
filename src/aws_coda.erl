@@ -204,7 +204,6 @@
 %%   <<"CapabilityGrantArn">> => string(),
 %%   <<"CreatedAt">> => non_neg_integer(),
 %%   <<"DelegationArn">> => string(),
-%%   <<"ExpiresAt">> => non_neg_integer(),
 %%   <<"LinkedAccountArn">> => string(),
 %%   <<"Parameters">> => list(parameter_value()),
 %%   <<"RoleArn">> => string(),
@@ -221,7 +220,6 @@
 %%   <<"CapabilityGrantArn">> => string(),
 %%   <<"CreatedAt">> => non_neg_integer(),
 %%   <<"DelegationArn">> => string(),
-%%   <<"ExpiresAt">> => non_neg_integer(),
 %%   <<"LinkedAccountArn">> => string(),
 %%   <<"Status">> => list(any()),
 %%   <<"Type">> => list(any()),
@@ -309,7 +307,6 @@
 %%   <<"DefaultAccessGroupArn">> := string(),
 %%   <<"Description">> => string(),
 %%   <<"ExpiresAt">> := non_neg_integer(),
-%%   <<"Message">> => string(),
 %%   <<"PackageArn">> := string(),
 %%   <<"RoleTags">> => map(),
 %%   <<"Tags">> => map(),
@@ -328,7 +325,6 @@
 %% create_delegation_renewal_input() :: #{
 %%   <<"ClientToken">> => string(),
 %%   <<"DelegationArn">> := string(),
-%%   <<"Message">> => string(),
 %%   <<"ProposedExpiresAt">> := non_neg_integer()
 %% }
 -type create_delegation_renewal_input() :: #{binary() => any()}.
@@ -385,14 +381,12 @@
 %%   <<"DelegationArn">> => string(),
 %%   <<"Description">> => string(),
 %%   <<"ExpiresAt">> => non_neg_integer(),
-%%   <<"Message">> => string(),
 %%   <<"PackageArn">> => string(),
 %%   <<"ProposedExpiresAt">> => non_neg_integer(),
 %%   <<"RenewalStatus">> => list(any()),
 %%   <<"RevokedAt">> => non_neg_integer(),
 %%   <<"RoleTags">> => map(),
 %%   <<"Status">> => list(any()),
-%%   <<"StatusReason">> => string(),
 %%   <<"Tags">> => map(),
 %%   <<"Target">> => list(),
 %%   <<"TargetAccountId">> => string(),
@@ -419,7 +413,6 @@
 %%   <<"RenewalStatus">> => list(any()),
 %%   <<"RevokedAt">> => non_neg_integer(),
 %%   <<"Status">> => list(any()),
-%%   <<"StatusReason">> => string(),
 %%   <<"Tags">> => map(),
 %%   <<"TargetAccountId">> => string(),
 %%   <<"TargetName">> => string(),
@@ -433,13 +426,11 @@
 %%   <<"AcceptedAt">> => non_neg_integer(),
 %%   <<"CreatedAt">> => non_neg_integer(),
 %%   <<"DelegationArn">> => string(),
-%%   <<"Description">> => string(),
 %%   <<"ExpiresAt">> => non_neg_integer(),
 %%   <<"PackageArn">> => string(),
 %%   <<"RenewalStatus">> => list(any()),
 %%   <<"RevokedAt">> => non_neg_integer(),
 %%   <<"Status">> => list(any()),
-%%   <<"StatusReason">> => string(),
 %%   <<"Target">> => list(),
 %%   <<"TargetAccountId">> => string(),
 %%   <<"UpdatedAt">> => non_neg_integer()
@@ -811,8 +802,7 @@
 %% Example:
 %% reject_delegation_input() :: #{
 %%   <<"ClientToken">> => string(),
-%%   <<"DelegationArn">> := string(),
-%%   <<"StatusReason">> => string()
+%%   <<"DelegationArn">> := string()
 %% }
 -type reject_delegation_input() :: #{binary() => any()}.
 
@@ -825,8 +815,7 @@
 %% Example:
 %% reject_delegation_renewal_input() :: #{
 %%   <<"ClientToken">> => string(),
-%%   <<"DelegationArn">> := string(),
-%%   <<"StatusReason">> => string()
+%%   <<"DelegationArn">> := string()
 %% }
 -type reject_delegation_renewal_input() :: #{binary() => any()}.
 
@@ -854,8 +843,7 @@
 %% Example:
 %% revoke_delegation_input() :: #{
 %%   <<"ClientToken">> => string(),
-%%   <<"DelegationArn">> := string(),
-%%   <<"StatusReason">> => string()
+%%   <<"DelegationArn">> := string()
 %% }
 -type revoke_delegation_input() :: #{binary() => any()}.
 
