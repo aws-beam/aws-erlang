@@ -2078,6 +2078,12 @@
 -type incompatible_applications_exception() :: #{binary() => any()}.
 
 %% Example:
+%% installed_applications_difference() :: #{
+%%   <<"RemovedApplications">> => list(work_space_application_summary())
+%% }
+-type installed_applications_difference() :: #{binary() => any()}.
+
+%% Example:
 %% internal_server_exception() :: #{
 %%   <<"message">> => string()
 %% }
@@ -2527,6 +2533,7 @@
 
 %% Example:
 %% rebuild_request() :: #{
+%%   <<"SelectedSnapshotTimestamp">> => non_neg_integer(),
 %%   <<"WorkspaceId">> => string()
 %% }
 -type rebuild_request() :: #{binary() => any()}.
@@ -2638,6 +2645,7 @@
 
 %% Example:
 %% restore_workspace_request() :: #{
+%%   <<"SelectedSnapshotTimestamp">> => non_neg_integer(),
 %%   <<"WorkspaceId">> := string()
 %% }
 -type restore_workspace_request() :: #{binary() => any()}.
@@ -2699,9 +2707,30 @@
 
 %% Example:
 %% snapshot() :: #{
+%%   <<"ExpirationTime">> => non_neg_integer(),
+%%   <<"SnapshotProperties">> => snapshot_properties(),
 %%   <<"SnapshotTime">> => non_neg_integer()
 %% }
 -type snapshot() :: #{binary() => any()}.
+
+%% Example:
+%% snapshot_properties() :: #{
+%%   <<"PropertyDifferences">> => list(snapshot_property_difference())
+%% }
+-type snapshot_properties() :: #{binary() => any()}.
+
+%% Example:
+%% snapshot_property_difference() :: #{
+%%   <<"Details">> => snapshot_property_difference_details(),
+%%   <<"PropertyName">> => list(any())
+%% }
+-type snapshot_property_difference() :: #{binary() => any()}.
+
+%% Example:
+%% snapshot_property_difference_details() :: #{
+%%   <<"InstalledApplications">> => installed_applications_difference()
+%% }
+-type snapshot_property_difference_details() :: #{binary() => any()}.
 
 %% Example:
 %% standby_workspace() :: #{
@@ -3030,6 +3059,13 @@
 %%   <<"Associations">> => list(workspace_resource_association())
 %% }
 -type work_space_application_deployment() :: #{binary() => any()}.
+
+%% Example:
+%% work_space_application_summary() :: #{
+%%   <<"ApplicationId">> => string(),
+%%   <<"DisplayName">> => string()
+%% }
+-type work_space_application_summary() :: #{binary() => any()}.
 
 %% Example:
 %% workspace() :: #{
@@ -3989,7 +4025,8 @@
     operation_not_supported_exception().
 
 -type rebuild_workspaces_errors() ::
-    operation_not_supported_exception().
+    operation_not_supported_exception() | 
+    access_denied_exception().
 
 -type register_workspace_directory_errors() ::
     workspaces_default_role_not_found_exception() | 

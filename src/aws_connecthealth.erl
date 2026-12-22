@@ -97,6 +97,10 @@
 %% }
 -type activate_subscription_output() :: #{binary() => any()}.
 
+%% Example:
+%% all_base_sections() :: #{}
+-type all_base_sections() :: #{}.
+
 
 %% Example:
 %% artifact_details() :: #{
@@ -227,6 +231,7 @@
 
 %% Example:
 %% custom_template() :: #{
+%%   <<"baseSectionsToInclude">> => list(),
 %%   <<"templateInstructions">> => list(template_section_instruction()),
 %%   <<"templateType">> => list(any())
 %% }

@@ -2522,6 +2522,9 @@ batch_create_firewall_rule(Client, Input, Options)
     request(Client, <<"BatchCreateFirewallRule">>, Input, Options).
 
 %% @doc Deletes multiple DNS Firewall rules from the specified rule group.
+%%
+%% Deleting an AutoAllowlist rule also deletes its managed domain list and
+%% the domains that you allowed.
 -spec batch_delete_firewall_rule(aws_client:aws_client(), batch_delete_firewall_rule_request()) ->
     {ok, batch_delete_firewall_rule_response(), tuple()} |
     {error, any()} |
@@ -2591,8 +2594,7 @@ create_firewall_domain_list(Client, Input, Options)
 %% `FirewallRuleType' — match one of the rule-type variants:
 %% `FirewallAdvancedContentCategory',
 %% `FirewallAdvancedThreatCategory', `DnsThreatProtection',
-%% `PartnerThreatProtection', or `AutoAllowlist'.
-%% `ListFirewallRuleTypes' returns the first four. The
+%% `PartnerThreatProtection', or `AutoAllowlist'. The
 %% `PartnerThreatProtection' variant requires an active Amazon Web
 %% Services Marketplace subscription to the named partner product.
 %%
@@ -2603,10 +2605,11 @@ create_firewall_domain_list(Client, Input, Options)
 %% `PartnerThreatProtection', when the marketplace entitlement is
 %% verified, and for `AutoAllowlist', when DNS Firewall has read the
 %% look-back window of every VPC that uses the rule group, which can take
-%% hours for a rule group that many VPCs use. If provisioning fails,
-%% `Status' becomes `CREATION_FAILED' and `StatusMessage'
-%% contains a human-readable reason; the rule is then immutable and must be
-%% removed with `DeleteFirewallRule'.
+%% days for a rule group that thousands of VPCs use. If provisioning of a
+%% `PartnerThreatProtection' rule fails, `Status' becomes
+%% `CREATION_FAILED' and `StatusMessage' contains a human-readable
+%% reason; the rule is then immutable and must be removed with
+%% `DeleteFirewallRule'.
 -spec create_firewall_rule(aws_client:aws_client(), create_firewall_rule_request()) ->
     {ok, create_firewall_rule_response(), tuple()} |
     {error, any()} |
@@ -2646,10 +2649,12 @@ create_firewall_rule_group(Client, Input, Options)
 
 %% @doc Creates a Route 53 Resolver on an Outpost.
 %%
-%% This operation applies to first-generation Outposts only. On
-%% second-generation Outposts, Resolver
-%% is enabled by default and managed automatically by Amazon Web Services, so
-%% you don't need to create it.
+%% This operation applies to first-generation Outposts only. By default,
+%% Amazon Web Services doesn't set up
+%% Resolver on second-generation Outposts. To use Resolver on a
+%% second-generation Outpost, contact
+%% Amazon Web Services Support. If your second-generation Outpost already has
+%% Resolver, it keeps it.
 -spec create_outpost_resolver(aws_client:aws_client(), create_outpost_resolver_request()) ->
     {ok, create_outpost_resolver_response(), tuple()} |
     {error, any()} |
@@ -2773,6 +2778,10 @@ delete_firewall_domain_list(Client, Input, Options)
 %%
 %% `DeleteFirewallRule' is the only operation that succeeds against a
 %% rule whose `Status' is `CREATION_FAILED'.
+%%
+%% To delete an AutoAllowlist rule, identify it by
+%% `FirewallThreatProtectionId'. Deleting an AutoAllowlist rule also
+%% deletes its managed domain list and the domains that you allowed.
 -spec delete_firewall_rule(aws_client:aws_client(), delete_firewall_rule_request()) ->
     {ok, delete_firewall_rule_response(), tuple()} |
     {error, any()} |
@@ -3498,9 +3507,6 @@ list_firewall_rule_groups(Client, Input, Options)
 %% product that backs it; absence of `SubscriptionInfo' means the variant
 %% is fully managed by Amazon Web Services and requires no separate
 %% subscription.
-%%
-%% This operation doesn't return the `AutoAllowlist' variant.
-%% Configure an AutoAllowlist rule with `AutoAllowlistConfig'.
 -spec list_firewall_rule_types(aws_client:aws_client(), list_firewall_rule_types_request()) ->
     {ok, list_firewall_rule_types_response(), tuple()} |
     {error, any()} |

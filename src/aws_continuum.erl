@@ -463,6 +463,18 @@
 
 
 %% Example:
+%% code_source_repository() :: #{
+%%   <<"branch">> => string(),
+%%   <<"commitSha">> => string(),
+%%   <<"integrationId">> => string(),
+%%   <<"provider">> => list(any()),
+%%   <<"repository">> => string(),
+%%   <<"workspaceName">> => string()
+%% }
+-type code_source_repository() :: #{binary() => any()}.
+
+
+%% Example:
 %% collector_details() :: #{
 %%   <<"collectorDataAccessRoleArn">> => string()
 %% }
@@ -930,6 +942,7 @@
 %%   <<"severity">> => list(any()),
 %%   <<"source">> => string(),
 %%   <<"sourceFindingId">> => string(),
+%%   <<"sourceRepository">> => code_source_repository(),
 %%   <<"status">> => list(any()),
 %%   <<"statusMessage">> => string(),
 %%   <<"statusUpdatedAt">> => [non_neg_integer()],
@@ -1028,6 +1041,7 @@
 %%   <<"severity">> => list(any()),
 %%   <<"source">> => string(),
 %%   <<"sourceFindingId">> => string(),
+%%   <<"sourceRepository">> => code_source_repository(),
 %%   <<"sourceStatus">> => string(),
 %%   <<"sourceStatusId">> => [integer()],
 %%   <<"status">> => list(any()),
@@ -1079,6 +1093,7 @@
 %%   <<"phase">> => list(any()),
 %%   <<"severity">> => list(any()),
 %%   <<"severityReasoning">> => string(),
+%%   <<"sourceRepository">> => code_source_repository(),
 %%   <<"status">> => list(any()),
 %%   <<"statusMessage">> => string(),
 %%   <<"statusReason">> => list(any()),
@@ -1280,6 +1295,7 @@
 
 %% Example:
 %% git_hub_configuration() :: #{
+%%   <<"accessToken">> => string(),
 %%   <<"authorization">> => git_hub_authorization_configuration(),
 %%   <<"organizationName">> => string()
 %% }
@@ -1402,6 +1418,7 @@
 %%   <<"name">> => string(),
 %%   <<"phase">> => list(any()),
 %%   <<"severity">> => list(any()),
+%%   <<"sourceRepository">> => code_source_repository(),
 %%   <<"status">> => list(any()),
 %%   <<"statusMessage">> => string(),
 %%   <<"statusReason">> => list(any()),

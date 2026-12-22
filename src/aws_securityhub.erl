@@ -155,6 +155,10 @@
          create_insight/3,
          create_members/2,
          create_members/3,
+         create_provider_deployment/2,
+         create_provider_deployment/3,
+         create_provider_tenant/2,
+         create_provider_tenant/3,
          create_ticket_v2/2,
          create_ticket_v2/3,
          decline_invitations/2,
@@ -179,6 +183,10 @@
          delete_invitations/3,
          delete_members/2,
          delete_members/3,
+         delete_provider_deployment/3,
+         delete_provider_deployment/4,
+         delete_provider_tenant/3,
+         delete_provider_tenant/4,
          describe_action_targets/2,
          describe_action_targets/3,
          describe_hub/1,
@@ -281,6 +289,12 @@
          get_master_account/4,
          get_members/2,
          get_members/3,
+         get_provider_deployment/2,
+         get_provider_deployment/4,
+         get_provider_deployment/5,
+         get_provider_tenant/2,
+         get_provider_tenant/4,
+         get_provider_tenant/5,
          get_recommended_policy_v2/2,
          get_recommended_policy_v2/4,
          get_recommended_policy_v2/5,
@@ -345,6 +359,12 @@
          list_organization_admin_accounts/1,
          list_organization_admin_accounts/3,
          list_organization_admin_accounts/4,
+         list_provider_deployments/1,
+         list_provider_deployments/3,
+         list_provider_deployments/4,
+         list_provider_tenants/1,
+         list_provider_tenants/3,
+         list_provider_tenants/4,
          list_security_control_definitions/1,
          list_security_control_definitions/3,
          list_security_control_definitions/4,
@@ -354,6 +374,8 @@
          list_tags_for_resource/2,
          list_tags_for_resource/4,
          list_tags_for_resource/5,
+         put_provider_parameters/3,
+         put_provider_parameters/4,
          register_connector_v2/2,
          register_connector_v2/3,
          start_configuration_policy_association/2,
@@ -362,6 +384,8 @@
          start_configuration_policy_disassociation/3,
          start_export_job_v2/2,
          start_export_job_v2/3,
+         start_provider_deployment/3,
+         start_provider_deployment/4,
          tag_resource/3,
          tag_resource/4,
          untag_resource/3,
@@ -386,6 +410,10 @@
          update_insight/4,
          update_organization_configuration/2,
          update_organization_configuration/3,
+         update_provider_deployment/3,
+         update_provider_deployment/4,
+         update_provider_tenant/3,
+         update_provider_tenant/4,
          update_security_control/2,
          update_security_control/3,
          update_security_hub_configuration/2,
@@ -6827,6 +6855,75 @@
 
 
 %% Example:
+%% create_provider_deployment_request() :: #{
+%%   <<"AutoDeploymentMode">> => list(any()),
+%%   <<"CapabilityId">> := string(),
+%%   <<"ClientToken">> => string(),
+%%   <<"CrossAccountRoleArns">> => list(string()),
+%%   <<"DeploymentParameters">> => list(deployment_parameter()),
+%%   <<"DeploymentTargets">> := deployment_targets(),
+%%   <<"InvokerRoleArn">> := string(),
+%%   <<"Tags">> => map(),
+%%   <<"TargetRegions">> := list(string()),
+%%   <<"TenantId">> := string()
+%% }
+-type create_provider_deployment_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_provider_deployment_response() :: #{
+%%   <<"AutoDeploymentMode">> => list(any()),
+%%   <<"CapabilityId">> => string(),
+%%   <<"CapabilityVersion">> => string(),
+%%   <<"CreatedAt">> => non_neg_integer(),
+%%   <<"CrossAccountRoleArns">> => list(string()),
+%%   <<"DeploymentArn">> => string(),
+%%   <<"DeploymentId">> => string(),
+%%   <<"DeploymentParameters">> => list(deployment_parameter()),
+%%   <<"DeploymentRequestToken">> => string(),
+%%   <<"DeploymentResourceArn">> => string(),
+%%   <<"DeploymentStatus">> => list(any()),
+%%   <<"DeploymentStatusReason">> => string(),
+%%   <<"DeploymentTargets">> => deployment_targets(),
+%%   <<"InvokerRoleArn">> => string(),
+%%   <<"ProductId">> => string(),
+%%   <<"StartedAt">> => non_neg_integer(),
+%%   <<"TargetRegions">> => list(string()),
+%%   <<"TenantId">> => string(),
+%%   <<"UpdatedAt">> => non_neg_integer()
+%% }
+-type create_provider_deployment_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_provider_tenant_request() :: #{
+%%   <<"ClientToken">> => string(),
+%%   <<"EncryptionKeyType">> => list(any()),
+%%   <<"KmsEncryptionKeyId">> => string(),
+%%   <<"ProductId">> := string(),
+%%   <<"Tags">> => map(),
+%%   <<"TenantData">> => list(tenant_data_item())
+%% }
+-type create_provider_tenant_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_provider_tenant_response() :: #{
+%%   <<"CreatedAt">> => non_neg_integer(),
+%%   <<"EncryptionKeyType">> => list(any()),
+%%   <<"KmsEncryptionKeyArn">> => string(),
+%%   <<"ProductId">> => string(),
+%%   <<"TenantArn">> => string(),
+%%   <<"TenantData">> => list(tenant_data_item()),
+%%   <<"TenantId">> => string(),
+%%   <<"TenantStatus">> => list(any()),
+%%   <<"TenantStatusReason">> => string(),
+%%   <<"UpdatedAt">> => non_neg_integer()
+%% }
+-type create_provider_tenant_response() :: #{binary() => any()}.
+
+
+%% Example:
 %% create_ticket_v2_request() :: #{
 %%   <<"ClientToken">> => string(),
 %%   <<"ConnectorId">> := string(),
@@ -7056,6 +7153,56 @@
 %%   <<"UnprocessedAccounts">> => list(result())
 %% }
 -type delete_members_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% delete_provider_deployment_request() :: #{
+%%   <<"ClientToken">> => string()
+%% }
+-type delete_provider_deployment_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% delete_provider_deployment_response() :: #{
+%%   <<"DeploymentArn">> => string(),
+%%   <<"DeploymentId">> => string(),
+%%   <<"DeploymentStatus">> => list(any()),
+%%   <<"DeploymentStatusReason">> => string()
+%% }
+-type delete_provider_deployment_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% delete_provider_tenant_request() :: #{
+%%   <<"ClientToken">> => string()
+%% }
+-type delete_provider_tenant_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% delete_provider_tenant_response() :: #{
+%%   <<"TenantArn">> => string(),
+%%   <<"TenantId">> => string(),
+%%   <<"TenantStatus">> => list(any()),
+%%   <<"TenantStatusReason">> => string()
+%% }
+-type delete_provider_tenant_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% deployment_parameter() :: #{
+%%   <<"Key">> => string(),
+%%   <<"Value">> => string()
+%% }
+-type deployment_parameter() :: #{binary() => any()}.
+
+
+%% Example:
+%% deployment_targets() :: #{
+%%   <<"OrganizationalUnitIds">> => list(string()),
+%%   <<"TargetType">> => list(any())
+%% }
+-type deployment_targets() :: #{binary() => any()}.
 
 
 %% Example:
@@ -7964,6 +8111,55 @@
 %% }
 -type get_members_response() :: #{binary() => any()}.
 
+%% Example:
+%% get_provider_deployment_request() :: #{}
+-type get_provider_deployment_request() :: #{}.
+
+
+%% Example:
+%% get_provider_deployment_response() :: #{
+%%   <<"AutoDeploymentMode">> => list(any()),
+%%   <<"CapabilityId">> => string(),
+%%   <<"CapabilityVersion">> => string(),
+%%   <<"CreatedAt">> => non_neg_integer(),
+%%   <<"CrossAccountRoleArns">> => list(string()),
+%%   <<"DeploymentArn">> => string(),
+%%   <<"DeploymentId">> => string(),
+%%   <<"DeploymentParameters">> => list(deployment_parameter()),
+%%   <<"DeploymentRequestToken">> => string(),
+%%   <<"DeploymentResourceArn">> => string(),
+%%   <<"DeploymentStatus">> => list(any()),
+%%   <<"DeploymentStatusReason">> => string(),
+%%   <<"DeploymentTargets">> => deployment_targets(),
+%%   <<"InvokerRoleArn">> => string(),
+%%   <<"ProductId">> => string(),
+%%   <<"StartedAt">> => non_neg_integer(),
+%%   <<"TargetRegions">> => list(string()),
+%%   <<"TenantId">> => string(),
+%%   <<"UpdatedAt">> => non_neg_integer()
+%% }
+-type get_provider_deployment_response() :: #{binary() => any()}.
+
+%% Example:
+%% get_provider_tenant_request() :: #{}
+-type get_provider_tenant_request() :: #{}.
+
+
+%% Example:
+%% get_provider_tenant_response() :: #{
+%%   <<"CreatedAt">> => non_neg_integer(),
+%%   <<"EncryptionKeyType">> => list(any()),
+%%   <<"KmsEncryptionKeyArn">> => string(),
+%%   <<"ProductId">> => string(),
+%%   <<"TenantArn">> => string(),
+%%   <<"TenantData">> => list(tenant_data_item()),
+%%   <<"TenantId">> => string(),
+%%   <<"TenantStatus">> => list(any()),
+%%   <<"TenantStatusReason">> => string(),
+%%   <<"UpdatedAt">> => non_neg_integer()
+%% }
+-type get_provider_tenant_response() :: #{binary() => any()}.
+
 
 %% Example:
 %% get_recommended_policy_v2_request() :: #{
@@ -8639,6 +8835,40 @@
 
 
 %% Example:
+%% list_provider_deployments_request() :: #{
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string(),
+%%   <<"TenantId">> => string()
+%% }
+-type list_provider_deployments_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_provider_deployments_response() :: #{
+%%   <<"NextToken">> => string(),
+%%   <<"ProviderDeployments">> => list(provider_deployment_summary())
+%% }
+-type list_provider_deployments_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_provider_tenants_request() :: #{
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string(),
+%%   <<"ProductId">> => string()
+%% }
+-type list_provider_tenants_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_provider_tenants_response() :: #{
+%%   <<"NextToken">> => string(),
+%%   <<"ProviderTenants">> => list(provider_tenant_summary())
+%% }
+-type list_provider_tenants_response() :: #{binary() => any()}.
+
+
+%% Example:
 %% list_security_control_definitions_request() :: #{
 %%   <<"MaxResults">> => integer(),
 %%   <<"NextToken">> => string(),
@@ -9072,12 +9302,69 @@
 
 
 %% Example:
+%% provider_deployment_summary() :: #{
+%%   <<"AutoDeploymentMode">> => list(any()),
+%%   <<"CapabilityId">> => string(),
+%%   <<"CapabilityVersion">> => string(),
+%%   <<"CreatedAt">> => non_neg_integer(),
+%%   <<"DeploymentArn">> => string(),
+%%   <<"DeploymentId">> => string(),
+%%   <<"DeploymentStatus">> => list(any()),
+%%   <<"ProductId">> => string(),
+%%   <<"StartedAt">> => non_neg_integer(),
+%%   <<"TenantId">> => string(),
+%%   <<"UpdatedAt">> => non_neg_integer()
+%% }
+-type provider_deployment_summary() :: #{binary() => any()}.
+
+
+%% Example:
+%% provider_parameter() :: #{
+%%   <<"Key">> => string(),
+%%   <<"Value">> => string()
+%% }
+-type provider_parameter() :: #{binary() => any()}.
+
+
+%% Example:
 %% provider_summary() :: #{
 %%   <<"ConnectorStatus">> => list(any()),
 %%   <<"ProviderConfiguration">> => list(),
 %%   <<"ProviderName">> => list(any())
 %% }
 -type provider_summary() :: #{binary() => any()}.
+
+
+%% Example:
+%% provider_tenant_summary() :: #{
+%%   <<"CreatedAt">> => non_neg_integer(),
+%%   <<"ProductId">> => string(),
+%%   <<"TenantArn">> => string(),
+%%   <<"TenantId">> => string(),
+%%   <<"TenantStatus">> => list(any()),
+%%   <<"TenantStatusReason">> => string(),
+%%   <<"UpdatedAt">> => non_neg_integer()
+%% }
+-type provider_tenant_summary() :: #{binary() => any()}.
+
+
+%% Example:
+%% put_provider_parameters_request() :: #{
+%%   <<"ClientToken">> => string(),
+%%   <<"CustomerAccountId">> := string(),
+%%   <<"FailedReason">> => string(),
+%%   <<"ProviderParameters">> => list(provider_parameter()),
+%%   <<"ProvisioningStatus">> := list(any())
+%% }
+-type put_provider_parameters_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% put_provider_parameters_response() :: #{
+%%   <<"Error">> => string(),
+%%   <<"MessageId">> => string()
+%% }
+-type put_provider_parameters_response() :: #{binary() => any()}.
 
 
 %% Example:
@@ -10307,6 +10594,38 @@
 
 
 %% Example:
+%% start_provider_deployment_request() :: #{
+%%   <<"ClientToken">> => string()
+%% }
+-type start_provider_deployment_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% start_provider_deployment_response() :: #{
+%%   <<"AutoDeploymentMode">> => list(any()),
+%%   <<"CapabilityId">> => string(),
+%%   <<"CapabilityVersion">> => string(),
+%%   <<"CreatedAt">> => non_neg_integer(),
+%%   <<"CrossAccountRoleArns">> => list(string()),
+%%   <<"DeploymentArn">> => string(),
+%%   <<"DeploymentId">> => string(),
+%%   <<"DeploymentParameters">> => list(deployment_parameter()),
+%%   <<"DeploymentRequestToken">> => string(),
+%%   <<"DeploymentResourceArn">> => string(),
+%%   <<"DeploymentStatus">> => list(any()),
+%%   <<"DeploymentStatusReason">> => string(),
+%%   <<"DeploymentTargets">> => deployment_targets(),
+%%   <<"InvokerRoleArn">> => string(),
+%%   <<"ProductId">> => string(),
+%%   <<"StartedAt">> => non_neg_integer(),
+%%   <<"TargetRegions">> => list(string()),
+%%   <<"TenantId">> => string(),
+%%   <<"UpdatedAt">> => non_neg_integer()
+%% }
+-type start_provider_deployment_response() :: #{binary() => any()}.
+
+
+%% Example:
 %% stateless_custom_action_definition() :: #{
 %%   <<"PublishMetricAction">> => stateless_custom_publish_metric_action()
 %% }
@@ -10371,6 +10690,14 @@
 %% Example:
 %% tag_resource_response() :: #{}
 -type tag_resource_response() :: #{}.
+
+
+%% Example:
+%% tenant_data_item() :: #{
+%%   <<"Key">> => string(),
+%%   <<"Value">> => string()
+%% }
+-type tenant_data_item() :: #{binary() => any()}.
 
 
 %% Example:
@@ -10656,6 +10983,69 @@
 %% Example:
 %% update_organization_configuration_response() :: #{}
 -type update_organization_configuration_response() :: #{}.
+
+
+%% Example:
+%% update_provider_deployment_request() :: #{
+%%   <<"AutoDeploymentMode">> => list(any()),
+%%   <<"ClientToken">> => string(),
+%%   <<"CrossAccountRoleArns">> => list(string()),
+%%   <<"DeploymentParameters">> => list(deployment_parameter()),
+%%   <<"DeploymentTargets">> => deployment_targets(),
+%%   <<"InvokerRoleArn">> => string(),
+%%   <<"TargetRegions">> => list(string())
+%% }
+-type update_provider_deployment_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% update_provider_deployment_response() :: #{
+%%   <<"AutoDeploymentMode">> => list(any()),
+%%   <<"CapabilityId">> => string(),
+%%   <<"CapabilityVersion">> => string(),
+%%   <<"CreatedAt">> => non_neg_integer(),
+%%   <<"CrossAccountRoleArns">> => list(string()),
+%%   <<"DeploymentArn">> => string(),
+%%   <<"DeploymentId">> => string(),
+%%   <<"DeploymentParameters">> => list(deployment_parameter()),
+%%   <<"DeploymentRequestToken">> => string(),
+%%   <<"DeploymentResourceArn">> => string(),
+%%   <<"DeploymentStatus">> => list(any()),
+%%   <<"DeploymentStatusReason">> => string(),
+%%   <<"DeploymentTargets">> => deployment_targets(),
+%%   <<"InvokerRoleArn">> => string(),
+%%   <<"ProductId">> => string(),
+%%   <<"StartedAt">> => non_neg_integer(),
+%%   <<"TargetRegions">> => list(string()),
+%%   <<"TenantId">> => string(),
+%%   <<"UpdatedAt">> => non_neg_integer()
+%% }
+-type update_provider_deployment_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% update_provider_tenant_request() :: #{
+%%   <<"ClientToken">> => string(),
+%%   <<"EncryptionKeyType">> => list(any()),
+%%   <<"KmsEncryptionKeyId">> => string()
+%% }
+-type update_provider_tenant_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% update_provider_tenant_response() :: #{
+%%   <<"CreatedAt">> => non_neg_integer(),
+%%   <<"EncryptionKeyType">> => list(any()),
+%%   <<"KmsEncryptionKeyArn">> => string(),
+%%   <<"ProductId">> => string(),
+%%   <<"TenantArn">> => string(),
+%%   <<"TenantData">> => list(tenant_data_item()),
+%%   <<"TenantId">> => string(),
+%%   <<"TenantStatus">> => list(any()),
+%%   <<"TenantStatusReason">> => string(),
+%%   <<"UpdatedAt">> => non_neg_integer()
+%% }
+-type update_provider_tenant_response() :: #{binary() => any()}.
 
 
 %% Example:
@@ -11011,6 +11401,21 @@
     internal_exception() | 
     access_denied_exception().
 
+-type create_provider_deployment_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type create_provider_tenant_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
 -type create_ticket_v2_errors() ::
     validation_exception() | 
     throttling_exception() | 
@@ -11101,6 +11506,22 @@
     invalid_input_exception() | 
     invalid_access_exception() | 
     internal_exception().
+
+-type delete_provider_deployment_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type delete_provider_tenant_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
 
 -type describe_action_targets_errors() ::
     resource_not_found_exception() | 
@@ -11397,6 +11818,21 @@
     invalid_access_exception() | 
     internal_exception().
 
+-type get_provider_deployment_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type get_provider_tenant_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
 -type get_recommended_policy_v2_errors() ::
     validation_exception() | 
     throttling_exception() | 
@@ -11585,6 +12021,18 @@
     invalid_access_exception() | 
     internal_exception().
 
+-type list_provider_deployments_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type list_provider_tenants_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
 -type list_security_control_definitions_errors() ::
     limit_exceeded_exception() | 
     invalid_input_exception() | 
@@ -11601,6 +12049,13 @@
     resource_not_found_exception() | 
     invalid_input_exception() | 
     internal_exception().
+
+-type put_provider_parameters_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
 
 -type register_connector_v2_errors() ::
     validation_exception() | 
@@ -11632,6 +12087,14 @@
     service_quota_exceeded_exception() | 
     organizational_unit_not_found_exception() | 
     organization_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type start_provider_deployment_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
     internal_server_exception() | 
     conflict_exception() | 
     access_denied_exception().
@@ -11723,6 +12186,22 @@
     invalid_input_exception() | 
     invalid_access_exception() | 
     internal_exception() | 
+    access_denied_exception().
+
+-type update_provider_deployment_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
+-type update_provider_tenant_errors() ::
+    validation_exception() | 
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
     access_denied_exception().
 
 -type update_security_control_errors() ::
@@ -12913,6 +13392,95 @@ create_members(Client, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
+%% @doc Creates a provider deployment.
+%%
+%% A provider deployment is a configuration that you can deploy to the
+%% accounts in your organization. It deploys one capability of an Extended
+%% plan product.
+%%
+%% Only the Security Hub delegated administrator account can call this
+%% operation. For more information, see Deploying Extended plan products with
+%% auto deployment:
+%% https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment.html
+%% in the Security Hub User Guide.
+-spec create_provider_deployment(aws_client:aws_client(), create_provider_deployment_request()) ->
+    {ok, create_provider_deployment_response(), tuple()} |
+    {error, any()} |
+    {error, create_provider_deployment_errors(), tuple()}.
+create_provider_deployment(Client, Input) ->
+    create_provider_deployment(Client, Input, []).
+
+-spec create_provider_deployment(aws_client:aws_client(), create_provider_deployment_request(), proplists:proplist()) ->
+    {ok, create_provider_deployment_response(), tuple()} |
+    {error, any()} |
+    {error, create_provider_deployment_errors(), tuple()}.
+create_provider_deployment(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/providerdeployments"],
+    SuccessStatusCode = 201,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Creates a provider tenant for an Extended plan product.
+%%
+%% A provider tenant registers your organization with the provider of the
+%% product. Security Hub sends the tenant data to the provider, and the
+%% provider provisions your tenant.
+%%
+%% Only the Security Hub delegated administrator account can call this
+%% operation. Your organization can have only one tenant for each product.
+%% For more information, see Deploying Extended plan products with auto
+%% deployment:
+%% https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment.html
+%% in the Security Hub User Guide.
+-spec create_provider_tenant(aws_client:aws_client(), create_provider_tenant_request()) ->
+    {ok, create_provider_tenant_response(), tuple()} |
+    {error, any()} |
+    {error, create_provider_tenant_errors(), tuple()}.
+create_provider_tenant(Client, Input) ->
+    create_provider_tenant(Client, Input, []).
+
+-spec create_provider_tenant(aws_client:aws_client(), create_provider_tenant_request(), proplists:proplist()) ->
+    {ok, create_provider_tenant_response(), tuple()} |
+    {error, any()} |
+    {error, create_provider_tenant_errors(), tuple()}.
+create_provider_tenant(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/providertenants"],
+    SuccessStatusCode = 201,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
 %% @doc Grants permission to create a ticket in the chosen ITSM based on
 %% finding information for the provided finding metadata UID.
 -spec create_ticket_v2(aws_client:aws_client(), create_ticket_v2_request()) ->
@@ -13382,6 +13950,99 @@ delete_members(Client, Input0, Options0) ->
     Query_ = [],
     Input = Input2,
 
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Deletes a provider deployment and the resources that it deployed to
+%% the accounts in your organization.
+%%
+%% The deletion runs asynchronously. To check the progress, call
+%% `GetProviderDeployment'.
+%%
+%% Only the Security Hub delegated administrator account can call this
+%% operation. You can't delete a deployment if its status is
+%% `DEPLOYING' or `DELETING'. If you started the deployment before,
+%% you also can't delete it if its status is
+%% `CAPABILITY_PROVISIONING_IN_PROGRESS'. For more information, see
+%% Deleting a deployment:
+%% https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-delete.html#securityhub-v2-extended-plan-deployment-delete-deployment
+%% in the Security Hub User Guide.
+-spec delete_provider_deployment(aws_client:aws_client(), binary() | list(), delete_provider_deployment_request()) ->
+    {ok, delete_provider_deployment_response(), tuple()} |
+    {error, any()} |
+    {error, delete_provider_deployment_errors(), tuple()}.
+delete_provider_deployment(Client, DeploymentId, Input) ->
+    delete_provider_deployment(Client, DeploymentId, Input, []).
+
+-spec delete_provider_deployment(aws_client:aws_client(), binary() | list(), delete_provider_deployment_request(), proplists:proplist()) ->
+    {ok, delete_provider_deployment_response(), tuple()} |
+    {error, any()} |
+    {error, delete_provider_deployment_errors(), tuple()}.
+delete_provider_deployment(Client, DeploymentId, Input0, Options0) ->
+    Method = delete,
+    Path = ["/providerdeployments/", aws_util:encode_uri(DeploymentId), ""],
+    SuccessStatusCode = 202,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    QueryMapping = [
+                     {<<"ClientToken">>, <<"ClientToken">>}
+                   ],
+    {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Deletes a provider tenant.
+%%
+%% Security Hub tells the provider to remove your sign-up. Delete all
+%% provider deployments of the tenant before you delete the tenant.
+%%
+%% Only the Security Hub delegated administrator account can call this
+%% operation. You can't delete a tenant if its status is
+%% `PROVIDER_PROVISIONING_IN_PROGRESS'. For more information, see
+%% Deleting a tenant:
+%% https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-delete.html#securityhub-v2-extended-plan-deployment-delete-tenant
+%% in the Security Hub User Guide.
+-spec delete_provider_tenant(aws_client:aws_client(), binary() | list(), delete_provider_tenant_request()) ->
+    {ok, delete_provider_tenant_response(), tuple()} |
+    {error, any()} |
+    {error, delete_provider_tenant_errors(), tuple()}.
+delete_provider_tenant(Client, TenantId, Input) ->
+    delete_provider_tenant(Client, TenantId, Input, []).
+
+-spec delete_provider_tenant(aws_client:aws_client(), binary() | list(), delete_provider_tenant_request(), proplists:proplist()) ->
+    {ok, delete_provider_tenant_response(), tuple()} |
+    {error, any()} |
+    {error, delete_provider_tenant_errors(), tuple()}.
+delete_provider_tenant(Client, TenantId, Input0, Options0) ->
+    Method = delete,
+    Path = ["/providertenants/", aws_util:encode_uri(TenantId), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    QueryMapping = [
+                     {<<"ClientToken">>, <<"ClientToken">>}
+                   ],
+    {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
 %% @doc Returns a list of the custom action targets in Security Hub CSPM in
@@ -15163,6 +15824,99 @@ get_members(Client, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
+%% @doc Returns the details of a provider deployment, including its status.
+%%
+%% Only the Security Hub delegated administrator account that owns the
+%% deployment can call this operation. For the meaning of each status, see
+%% Deployment statuses:
+%% https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-status
+%% in the Security Hub User Guide.
+-spec get_provider_deployment(aws_client:aws_client(), binary() | list()) ->
+    {ok, get_provider_deployment_response(), tuple()} |
+    {error, any()} |
+    {error, get_provider_deployment_errors(), tuple()}.
+get_provider_deployment(Client, DeploymentId)
+  when is_map(Client) ->
+    get_provider_deployment(Client, DeploymentId, #{}, #{}).
+
+-spec get_provider_deployment(aws_client:aws_client(), binary() | list(), map(), map()) ->
+    {ok, get_provider_deployment_response(), tuple()} |
+    {error, any()} |
+    {error, get_provider_deployment_errors(), tuple()}.
+get_provider_deployment(Client, DeploymentId, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    get_provider_deployment(Client, DeploymentId, QueryMap, HeadersMap, []).
+
+-spec get_provider_deployment(aws_client:aws_client(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, get_provider_deployment_response(), tuple()} |
+    {error, any()} |
+    {error, get_provider_deployment_errors(), tuple()}.
+get_provider_deployment(Client, DeploymentId, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/providerdeployments/", aws_util:encode_uri(DeploymentId), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query_ = [],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Returns the details of a provider tenant, including the tenant data.
+%%
+%% The Security Hub delegated administrator account that owns the tenant can
+%% call this operation. The provider of the product can also call it through
+%% the tenant access role. For more information, see Prerequisites for auto
+%% deployment of Extended plan products:
+%% https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-prereqs.html
+%% in the Security Hub User Guide.
+%%
+%% If the customer managed key that encrypts the tenant data is disabled,
+%% scheduled for deletion, or deleted, this operation returns a
+%% `ConflictException'. For how to restore access, see Key availability:
+%% https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-key-policy.html#securityhub-v2-extended-plan-deployment-key-policy-availability
+%% in the Security Hub User Guide.
+-spec get_provider_tenant(aws_client:aws_client(), binary() | list()) ->
+    {ok, get_provider_tenant_response(), tuple()} |
+    {error, any()} |
+    {error, get_provider_tenant_errors(), tuple()}.
+get_provider_tenant(Client, TenantId)
+  when is_map(Client) ->
+    get_provider_tenant(Client, TenantId, #{}, #{}).
+
+-spec get_provider_tenant(aws_client:aws_client(), binary() | list(), map(), map()) ->
+    {ok, get_provider_tenant_response(), tuple()} |
+    {error, any()} |
+    {error, get_provider_tenant_errors(), tuple()}.
+get_provider_tenant(Client, TenantId, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    get_provider_tenant(Client, TenantId, QueryMap, HeadersMap, []).
+
+-spec get_provider_tenant(aws_client:aws_client(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, get_provider_tenant_response(), tuple()} |
+    {error, any()} |
+    {error, get_provider_tenant_errors(), tuple()}.
+get_provider_tenant(Client, TenantId, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/providertenants/", aws_util:encode_uri(TenantId), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query_ = [],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
 %% @doc Retrieves the recommended policy to remediate a Security Hub finding.
 %%
 %% `GetRecommendedPolicyV2' only supports findings for unused
@@ -16363,6 +17117,98 @@ list_organization_admin_accounts(Client, QueryMap, HeadersMap, Options0)
 
     request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
 
+%% @doc Returns a list of the provider deployments in your account.
+%%
+%% The results don't include deleted deployments. Only the Security Hub
+%% delegated administrator account can call this operation.
+-spec list_provider_deployments(aws_client:aws_client()) ->
+    {ok, list_provider_deployments_response(), tuple()} |
+    {error, any()} |
+    {error, list_provider_deployments_errors(), tuple()}.
+list_provider_deployments(Client)
+  when is_map(Client) ->
+    list_provider_deployments(Client, #{}, #{}).
+
+-spec list_provider_deployments(aws_client:aws_client(), map(), map()) ->
+    {ok, list_provider_deployments_response(), tuple()} |
+    {error, any()} |
+    {error, list_provider_deployments_errors(), tuple()}.
+list_provider_deployments(Client, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    list_provider_deployments(Client, QueryMap, HeadersMap, []).
+
+-spec list_provider_deployments(aws_client:aws_client(), map(), map(), proplists:proplist()) ->
+    {ok, list_provider_deployments_response(), tuple()} |
+    {error, any()} |
+    {error, list_provider_deployments_errors(), tuple()}.
+list_provider_deployments(Client, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/providerdeployments"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query0_ =
+      [
+        {<<"MaxResults">>, maps:get(<<"MaxResults">>, QueryMap, undefined)},
+        {<<"NextToken">>, maps:get(<<"NextToken">>, QueryMap, undefined)},
+        {<<"TenantId">>, maps:get(<<"TenantId">>, QueryMap, undefined)}
+      ],
+    Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Returns a list of the provider tenants in your account.
+%%
+%% The results don't include deleted tenants. Only the Security Hub
+%% delegated administrator account can call this operation.
+-spec list_provider_tenants(aws_client:aws_client()) ->
+    {ok, list_provider_tenants_response(), tuple()} |
+    {error, any()} |
+    {error, list_provider_tenants_errors(), tuple()}.
+list_provider_tenants(Client)
+  when is_map(Client) ->
+    list_provider_tenants(Client, #{}, #{}).
+
+-spec list_provider_tenants(aws_client:aws_client(), map(), map()) ->
+    {ok, list_provider_tenants_response(), tuple()} |
+    {error, any()} |
+    {error, list_provider_tenants_errors(), tuple()}.
+list_provider_tenants(Client, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    list_provider_tenants(Client, QueryMap, HeadersMap, []).
+
+-spec list_provider_tenants(aws_client:aws_client(), map(), map(), proplists:proplist()) ->
+    {ok, list_provider_tenants_response(), tuple()} |
+    {error, any()} |
+    {error, list_provider_tenants_errors(), tuple()}.
+list_provider_tenants(Client, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/providertenants"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query0_ =
+      [
+        {<<"MaxResults">>, maps:get(<<"MaxResults">>, QueryMap, undefined)},
+        {<<"NextToken">>, maps:get(<<"NextToken">>, QueryMap, undefined)},
+        {<<"ProductId">>, maps:get(<<"ProductId">>, QueryMap, undefined)}
+      ],
+    Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
 %% @doc
 %% Lists all of the security controls that apply to a specified standard.
 -spec list_security_control_definitions(aws_client:aws_client()) ->
@@ -16493,6 +17339,47 @@ list_tags_for_resource(Client, ResourceArn, QueryMap, HeadersMap, Options0)
     Query_ = [],
 
     request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Reports the status of a provisioning request to Security Hub, and
+%% sends the provider parameters.
+%%
+%% Security Hub sends a provisioning request to the provider for a provider
+%% tenant or a provider deployment. Call this operation to respond to it.
+%%
+%% Only the provider of an Extended plan product can call this operation,
+%% from its registered Amazon Web Services account.
+-spec put_provider_parameters(aws_client:aws_client(), binary() | list(), put_provider_parameters_request()) ->
+    {ok, put_provider_parameters_response(), tuple()} |
+    {error, any()} |
+    {error, put_provider_parameters_errors(), tuple()}.
+put_provider_parameters(Client, MessageId, Input) ->
+    put_provider_parameters(Client, MessageId, Input, []).
+
+-spec put_provider_parameters(aws_client:aws_client(), binary() | list(), put_provider_parameters_request(), proplists:proplist()) ->
+    {ok, put_provider_parameters_response(), tuple()} |
+    {error, any()} |
+    {error, put_provider_parameters_errors(), tuple()}.
+put_provider_parameters(Client, MessageId, Input0, Options0) ->
+    Method = post,
+    Path = ["/providerparameters/", aws_util:encode_uri(MessageId), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
 %% @doc Grants permission to complete the authorization based on input
 %% parameters.
@@ -16667,6 +17554,54 @@ start_export_job_v2(Client, Input) ->
 start_export_job_v2(Client, Input0, Options0) ->
     Method = post,
     Path = ["/exportjobsv2"],
+    SuccessStatusCode = 202,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Starts a provider deployment.
+%%
+%% Security Hub assumes the deployment invoker role, and then creates or
+%% updates an CloudFormation stack from the template of the provider. The
+%% deployment runs asynchronously. Use `GetProviderDeployment' to monitor
+%% the status.
+%%
+%% Only the Security Hub delegated administrator account can call this
+%% operation. You can start a deployment if its status is
+%% `PENDING_DEPLOYMENT', `DEPLOYED', or `DEPLOY_FAILED'. Start a
+%% deployment that is `DEPLOYED' to run it again with the current
+%% provider parameters. For more information, see Deploying Extended plan
+%% products with auto deployment:
+%% https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment.html
+%% in the Security Hub User Guide.
+-spec start_provider_deployment(aws_client:aws_client(), binary() | list(), start_provider_deployment_request()) ->
+    {ok, start_provider_deployment_response(), tuple()} |
+    {error, any()} |
+    {error, start_provider_deployment_errors(), tuple()}.
+start_provider_deployment(Client, DeploymentId, Input) ->
+    start_provider_deployment(Client, DeploymentId, Input, []).
+
+-spec start_provider_deployment(aws_client:aws_client(), binary() | list(), start_provider_deployment_request(), proplists:proplist()) ->
+    {ok, start_provider_deployment_response(), tuple()} |
+    {error, any()} |
+    {error, start_provider_deployment_errors(), tuple()}.
+start_provider_deployment(Client, DeploymentId, Input0, Options0) ->
+    Method = post,
+    Path = ["/providerdeployments/", aws_util:encode_uri(DeploymentId), "/start"],
     SuccessStatusCode = 202,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
@@ -17115,6 +18050,106 @@ update_organization_configuration(Client, Input) ->
 update_organization_configuration(Client, Input0, Options0) ->
     Method = post,
     Path = ["/organization/configuration"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Updates a provider deployment.
+%%
+%% Specify only the parameters that you want to change. The update
+%% doesn't change the resources in your accounts. The changes apply the
+%% next time the deployment starts, when you call
+%% `StartProviderDeployment' or when Security Hub starts it
+%% automatically.
+%%
+%% Only the Security Hub delegated administrator account can call this
+%% operation. You can't update a deployment if its status is
+%% `CAPABILITY_PROVISIONING_IN_PROGRESS', `DEPLOYING',
+%% `DELETING', or `DELETE_FAILED'. For more information, see Updating
+%% a deployment:
+%% https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-update.html#securityhub-v2-extended-plan-deployment-setup-update
+%% in the Security Hub User Guide.
+-spec update_provider_deployment(aws_client:aws_client(), binary() | list(), update_provider_deployment_request()) ->
+    {ok, update_provider_deployment_response(), tuple()} |
+    {error, any()} |
+    {error, update_provider_deployment_errors(), tuple()}.
+update_provider_deployment(Client, DeploymentId, Input) ->
+    update_provider_deployment(Client, DeploymentId, Input, []).
+
+-spec update_provider_deployment(aws_client:aws_client(), binary() | list(), update_provider_deployment_request(), proplists:proplist()) ->
+    {ok, update_provider_deployment_response(), tuple()} |
+    {error, any()} |
+    {error, update_provider_deployment_errors(), tuple()}.
+update_provider_deployment(Client, DeploymentId, Input0, Options0) ->
+    Method = patch,
+    Path = ["/providerdeployments/", aws_util:encode_uri(DeploymentId), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Updates a provider tenant.
+%%
+%% Use this operation to change the key that Security Hub uses to encrypt
+%% your tenant data, or to try again after the tenant status is
+%% `PROVIDER_PROVISIONING_FAILED'. You can't change the tenant data.
+%%
+%% Only the Security Hub delegated administrator account can call this
+%% operation. You can update a tenant only if its status is
+%% `PROVIDER_PROVISIONING_COMPLETED' or
+%% `PROVIDER_PROVISIONING_FAILED'. For more information, see Encryption
+%% at rest for Extended plan tenant data:
+%% https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-key-policy.html
+%% in the Security Hub User Guide.
+%%
+%% If the customer managed key that currently encrypts the tenant data is
+%% disabled, scheduled for deletion, or deleted, this operation returns a
+%% `ConflictException'. For how to restore access, see Key availability:
+%% https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-key-policy.html#securityhub-v2-extended-plan-deployment-key-policy-availability
+%% in the Security Hub User Guide.
+-spec update_provider_tenant(aws_client:aws_client(), binary() | list(), update_provider_tenant_request()) ->
+    {ok, update_provider_tenant_response(), tuple()} |
+    {error, any()} |
+    {error, update_provider_tenant_errors(), tuple()}.
+update_provider_tenant(Client, TenantId, Input) ->
+    update_provider_tenant(Client, TenantId, Input, []).
+
+-spec update_provider_tenant(aws_client:aws_client(), binary() | list(), update_provider_tenant_request(), proplists:proplist()) ->
+    {ok, update_provider_tenant_response(), tuple()} |
+    {error, any()} |
+    {error, update_provider_tenant_errors(), tuple()}.
+update_provider_tenant(Client, TenantId, Input0, Options0) ->
+    Method = patch,
+    Path = ["/providertenants/", aws_util:encode_uri(TenantId), ""],
     SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
