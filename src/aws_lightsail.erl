@@ -1776,6 +1776,7 @@
 %%   <<"fromDiskName">> => string(),
 %%   <<"fromInstanceArn">> => string(),
 %%   <<"fromInstanceName">> => string(),
+%%   <<"fullSnapshotSizeInBytes">> => float(),
 %%   <<"isFromAutoSnapshot">> => boolean(),
 %%   <<"location">> => resource_location(),
 %%   <<"name">> => string(),
@@ -3036,6 +3037,7 @@
 %%   <<"fromBundleId">> => string(),
 %%   <<"fromInstanceArn">> => string(),
 %%   <<"fromInstanceName">> => string(),
+%%   <<"fullSnapshotSizeInBytes">> => float(),
 %%   <<"isFromAutoSnapshot">> => boolean(),
 %%   <<"location">> => resource_location(),
 %%   <<"name">> => string(),
@@ -6240,6 +6242,18 @@ create_container_service(Client, Input, Options)
 %% https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-creating-container-images
 %% in the
 %% Amazon Lightsail Developer Guide.
+%%
+%% Amazon Lightsail container services run on the `x86_64' architecture.
+%% The
+%% container images you deploy must be built for the `linux/amd64'
+%% platform. This
+%% matters most if you build on an `arm64' machine, such as a Mac with
+%% Apple silicon
+%% or a Graviton instance. Add the `--platform linux/amd64' option to
+%% your
+%% `docker build' command. Containers built for another platform fail to
+%% start, and
+%% the deployment fails.
 -spec create_container_service_deployment(aws_client:aws_client(), create_container_service_deployment_request()) ->
     {ok, create_container_service_deployment_result(), tuple()} |
     {error, any()} |
@@ -9239,6 +9253,16 @@ reboot_relational_database(Client, Input, Options)
 %% Lightsail container services:
 %% https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-pushing-container-images
 %% in the Amazon Lightsail Developer Guide.
+%%
+%% Amazon Lightsail container services run on the `x86_64' architecture.
+%% You
+%% must build a `linux/amd64' image. This matters most if you build on
+%% an `arm64' machine, such as a Mac with Apple silicon or a Graviton
+%% instance. Add
+%% the `--platform linux/amd64' option to your `docker build'
+%% command.
+%% Containers built for another platform fail to start, and the deployment
+%% fails.
 -spec register_container_image(aws_client:aws_client(), register_container_image_request()) ->
     {ok, register_container_image_result(), tuple()} |
     {error, any()} |

@@ -105,6 +105,10 @@
          complete_attached_file_upload/5,
          create_agent_status/3,
          create_agent_status/4,
+         create_analytics_dashboard/3,
+         create_analytics_dashboard/4,
+         create_analytics_widget/3,
+         create_analytics_widget/4,
          create_attached_file/3,
          create_attached_file/4,
          create_auth_code/3,
@@ -191,6 +195,10 @@
          deactivate_evaluation_form/5,
          delete_all_entity_sessions/2,
          delete_all_entity_sessions/3,
+         delete_analytics_dashboard/4,
+         delete_analytics_dashboard/5,
+         delete_analytics_widget/4,
+         delete_analytics_widget/5,
          delete_attached_file/4,
          delete_attached_file/5,
          delete_contact_data/4,
@@ -276,6 +284,12 @@
          describe_agent_status/3,
          describe_agent_status/5,
          describe_agent_status/6,
+         describe_analytics_dashboard/3,
+         describe_analytics_dashboard/5,
+         describe_analytics_dashboard/6,
+         describe_analytics_widget/3,
+         describe_analytics_widget/5,
+         describe_analytics_widget/6,
          describe_attached_files_configuration/3,
          describe_attached_files_configuration/5,
          describe_attached_files_configuration/6,
@@ -474,12 +488,18 @@
          list_agent_statuses/2,
          list_agent_statuses/4,
          list_agent_statuses/5,
+         list_analytics_dashboards/2,
+         list_analytics_dashboards/4,
+         list_analytics_dashboards/5,
          list_analytics_data_associations/2,
          list_analytics_data_associations/4,
          list_analytics_data_associations/5,
          list_analytics_data_lake_data_sets/2,
          list_analytics_data_lake_data_sets/4,
          list_analytics_data_lake_data_sets/5,
+         list_analytics_widgets/2,
+         list_analytics_widgets/4,
+         list_analytics_widgets/5,
          list_approved_origins/2,
          list_approved_origins/4,
          list_approved_origins/5,
@@ -705,6 +725,10 @@
          resume_contact_recording/3,
          search_agent_statuses/2,
          search_agent_statuses/3,
+         search_analytics_dashboards/2,
+         search_analytics_dashboards/3,
+         search_analytics_widgets/2,
+         search_analytics_widgets/3,
          search_available_phone_numbers/2,
          search_available_phone_numbers/3,
          search_contact_evaluations/2,
@@ -825,6 +849,14 @@
          untag_resource/4,
          update_agent_status/4,
          update_agent_status/5,
+         update_analytics_dashboard_content/4,
+         update_analytics_dashboard_content/5,
+         update_analytics_dashboard_metadata/4,
+         update_analytics_dashboard_metadata/5,
+         update_analytics_widget_content/4,
+         update_analytics_widget_content/5,
+         update_analytics_widget_metadata/4,
+         update_analytics_widget_metadata/5,
          update_attached_files_configuration/4,
          update_attached_files_configuration/5,
          update_authentication_profile/4,
@@ -1232,6 +1264,14 @@
 
 
 %% Example:
+%% analytics_boolean_filter_condition() :: #{
+%%   <<"Comparison">> => list(any()),
+%%   <<"Key">> => string()
+%% }
+-type analytics_boolean_filter_condition() :: #{binary() => any()}.
+
+
+%% Example:
 %% analytics_configuration() :: #{
 %%   <<"LanguageConfiguration">> => language_configuration(),
 %%   <<"RedactionConfiguration">> => redaction_configuration(),
@@ -1240,6 +1280,90 @@
 %%   <<"SummaryConfiguration">> => summary_configuration()
 %% }
 -type analytics_configuration() :: #{binary() => any()}.
+
+
+%% Example:
+%% analytics_dashboard_definition() :: #{
+%%   <<"Arn">> => string(),
+%%   <<"CreatedTime">> => non_neg_integer(),
+%%   <<"CreatedUser">> => list(),
+%%   <<"DataSegments">> => list(analytics_data_segment()),
+%%   <<"Description">> => string(),
+%%   <<"FilterOptions">> => list(analytics_filter_option()),
+%%   <<"Filters">> => analytics_filter_search_criteria(),
+%%   <<"Id">> => string(),
+%%   <<"LastModifiedRegion">> => string(),
+%%   <<"LastModifiedTime">> => non_neg_integer(),
+%%   <<"LastModifiedUser">> => list(),
+%%   <<"Name">> => string(),
+%%   <<"OwnerId">> => string(),
+%%   <<"Status">> => list(any()),
+%%   <<"Tags">> => map(),
+%%   <<"TemplateType">> => string(),
+%%   <<"TemplateVersion">> => integer(),
+%%   <<"Type">> => list(any()),
+%%   <<"Widgets">> => list(analytics_dashboard_widget())
+%% }
+-type analytics_dashboard_definition() :: #{binary() => any()}.
+
+
+%% Example:
+%% analytics_dashboard_metric_configuration() :: #{
+%%   <<"DataSegments">> => list(analytics_data_segment()),
+%%   <<"DefaultResourceType">> => string(),
+%%   <<"Filters">> => analytics_filter_search_criteria(),
+%%   <<"Groupings">> => list(analytics_widget_grouping()),
+%%   <<"Metrics">> => list(analytics_widget_metric()),
+%%   <<"Overrides">> => analytics_metric_configuration_overrides(),
+%%   <<"SortOrder">> => analytics_widget_sort_order()
+%% }
+-type analytics_dashboard_metric_configuration() :: #{binary() => any()}.
+
+
+%% Example:
+%% analytics_dashboard_search_criteria() :: #{
+%%   <<"AndConditions">> => list(analytics_dashboard_search_criteria()),
+%%   <<"DateTimeCondition">> => date_time_condition(),
+%%   <<"OrConditions">> => list(analytics_dashboard_search_criteria()),
+%%   <<"StringCondition">> => string_condition()
+%% }
+-type analytics_dashboard_search_criteria() :: #{binary() => any()}.
+
+
+%% Example:
+%% analytics_dashboard_search_filter() :: #{
+%%   <<"TagFilter">> => control_plane_tag_filter()
+%% }
+-type analytics_dashboard_search_filter() :: #{binary() => any()}.
+
+
+%% Example:
+%% analytics_dashboard_summary() :: #{
+%%   <<"Arn">> => string(),
+%%   <<"Id">> => string(),
+%%   <<"LastModifiedRegion">> => string(),
+%%   <<"LastModifiedTime">> => non_neg_integer(),
+%%   <<"Name">> => string(),
+%%   <<"Status">> => list(any()),
+%%   <<"Type">> => list(any())
+%% }
+-type analytics_dashboard_summary() :: #{binary() => any()}.
+
+
+%% Example:
+%% analytics_dashboard_widget() :: #{
+%%   <<"Description">> => string(),
+%%   <<"FilterOptions">> => list(analytics_filter_option()),
+%%   <<"Id">> => string(),
+%%   <<"MetricConfiguration">> => analytics_dashboard_metric_configuration(),
+%%   <<"Name">> => string(),
+%%   <<"Overrides">> => string(),
+%%   <<"Presentation">> => string(),
+%%   <<"RefId">> => string(),
+%%   <<"TemplateType">> => string(),
+%%   <<"TemplateVersion">> => integer()
+%% }
+-type analytics_dashboard_widget() :: #{binary() => any()}.
 
 
 %% Example:
@@ -1254,11 +1378,226 @@
 
 
 %% Example:
+%% analytics_data_segment() :: #{
+%%   <<"Filters">> => analytics_filter_search_criteria(),
+%%   <<"Id">> => string(),
+%%   <<"TimeRange">> => analytics_time_range_segment()
+%% }
+-type analytics_data_segment() :: #{binary() => any()}.
+
+
+%% Example:
 %% analytics_data_sets_result() :: #{
 %%   <<"DataSetId">> => string(),
 %%   <<"DataSetName">> => string()
 %% }
 -type analytics_data_sets_result() :: #{binary() => any()}.
+
+
+%% Example:
+%% analytics_filter_option() :: #{
+%%   <<"Id">> => string()
+%% }
+-type analytics_filter_option() :: #{binary() => any()}.
+
+
+%% Example:
+%% analytics_filter_search_criteria() :: #{
+%%   <<"AndConditions">> => list(analytics_filter_search_criteria()),
+%%   <<"BooleanCondition">> => analytics_boolean_filter_condition(),
+%%   <<"MetricCondition">> => analytics_metric_filter_condition(),
+%%   <<"NumberCondition">> => analytics_number_filter_condition(),
+%%   <<"OrConditions">> => list(analytics_filter_search_criteria()),
+%%   <<"StringCondition">> => analytics_string_filter_condition(),
+%%   <<"TagCondition">> => analytics_tag_filter_condition()
+%% }
+-type analytics_filter_search_criteria() :: #{binary() => any()}.
+
+
+%% Example:
+%% analytics_metric_configuration_overrides() :: #{
+%%   <<"Filters">> => analytics_filter_search_criteria(),
+%%   <<"SortOrder">> => analytics_widget_sort_order()
+%% }
+-type analytics_metric_configuration_overrides() :: #{binary() => any()}.
+
+
+%% Example:
+%% analytics_metric_definition() :: #{
+%%   <<"Alias">> => string(),
+%%   <<"MetricExpression">> => string(),
+%%   <<"MetricExpressionComponents">> => list(analytics_metric_expression_component()),
+%%   <<"MetricFilters">> => list(metric_filter_v2()),
+%%   <<"MetricId">> => string(),
+%%   <<"SegmentId">> => string(),
+%%   <<"Thresholds">> => list(metric_threshold())
+%% }
+-type analytics_metric_definition() :: #{binary() => any()}.
+
+
+%% Example:
+%% analytics_metric_expression_component() :: #{
+%%   <<"Alias">> => string(),
+%%   <<"DropLastGrouping">> => boolean(),
+%%   <<"MetricFilters">> => list(metric_filter_v2()),
+%%   <<"MetricId">> => string(),
+%%   <<"SegmentId">> => string(),
+%%   <<"Thresholds">> => list(metric_threshold())
+%% }
+-type analytics_metric_expression_component() :: #{binary() => any()}.
+
+
+%% Example:
+%% analytics_metric_filter_condition() :: #{
+%%   <<"Comparison">> => list(any()),
+%%   <<"MetricAlias">> => string(),
+%%   <<"Values">> => list(float())
+%% }
+-type analytics_metric_filter_condition() :: #{binary() => any()}.
+
+
+%% Example:
+%% analytics_number_filter_condition() :: #{
+%%   <<"Comparison">> => list(any()),
+%%   <<"FilterKeyType">> => string(),
+%%   <<"Key">> => string(),
+%%   <<"Unit">> => list(any()),
+%%   <<"Values">> => list(float())
+%% }
+-type analytics_number_filter_condition() :: #{binary() => any()}.
+
+
+%% Example:
+%% analytics_string_filter_condition() :: #{
+%%   <<"Comparison">> => list(any()),
+%%   <<"FilterKeyType">> => string(),
+%%   <<"Key">> => string(),
+%%   <<"Values">> => list(string())
+%% }
+-type analytics_string_filter_condition() :: #{binary() => any()}.
+
+
+%% Example:
+%% analytics_tag_filter_condition() :: #{
+%%   <<"ResourceType">> => string(),
+%%   <<"Values">> => list(analytics_tag_filter_value())
+%% }
+-type analytics_tag_filter_condition() :: #{binary() => any()}.
+
+
+%% Example:
+%% analytics_tag_filter_value() :: #{
+%%   <<"Key">> => string(),
+%%   <<"Value">> => string()
+%% }
+-type analytics_tag_filter_value() :: #{binary() => any()}.
+
+
+%% Example:
+%% analytics_time_range_segment() :: #{
+%%   <<"End">> => string(),
+%%   <<"Start">> => string(),
+%%   <<"Timezone">> => string()
+%% }
+-type analytics_time_range_segment() :: #{binary() => any()}.
+
+
+%% Example:
+%% analytics_widget_definition() :: #{
+%%   <<"Arn">> => string(),
+%%   <<"Category">> => string(),
+%%   <<"CreatedTime">> => non_neg_integer(),
+%%   <<"CreatedUser">> => list(),
+%%   <<"Description">> => string(),
+%%   <<"Id">> => string(),
+%%   <<"LastModifiedRegion">> => string(),
+%%   <<"LastModifiedTime">> => non_neg_integer(),
+%%   <<"LastModifiedUser">> => list(),
+%%   <<"MetricConfiguration">> => analytics_widget_metric_configuration(),
+%%   <<"Name">> => string(),
+%%   <<"Presentation">> => string(),
+%%   <<"Status">> => list(any()),
+%%   <<"Tags">> => map(),
+%%   <<"TemplateType">> => string(),
+%%   <<"TemplateVersion">> => integer(),
+%%   <<"Type">> => list(any())
+%% }
+-type analytics_widget_definition() :: #{binary() => any()}.
+
+
+%% Example:
+%% analytics_widget_grouping() :: #{
+%%   <<"DisplayProperties">> => string(),
+%%   <<"Id">> => string()
+%% }
+-type analytics_widget_grouping() :: #{binary() => any()}.
+
+
+%% Example:
+%% analytics_widget_metric() :: #{
+%%   <<"DisplayProperties">> => string(),
+%%   <<"MetricDefinition">> => analytics_metric_definition(),
+%%   <<"Overrides">> => analytics_widget_metric_overrides(),
+%%   <<"Visibility">> => string()
+%% }
+-type analytics_widget_metric() :: #{binary() => any()}.
+
+
+%% Example:
+%% analytics_widget_metric_configuration() :: #{
+%%   <<"DataSegments">> => list(analytics_data_segment()),
+%%   <<"DefaultResourceType">> => string(),
+%%   <<"Filters">> => analytics_filter_search_criteria(),
+%%   <<"Groupings">> => list(analytics_widget_grouping()),
+%%   <<"Metrics">> => list(analytics_widget_metric()),
+%%   <<"SortOrder">> => analytics_widget_sort_order()
+%% }
+-type analytics_widget_metric_configuration() :: #{binary() => any()}.
+
+
+%% Example:
+%% analytics_widget_metric_overrides() :: #{
+%%   <<"Name">> => string()
+%% }
+-type analytics_widget_metric_overrides() :: #{binary() => any()}.
+
+
+%% Example:
+%% analytics_widget_search_criteria() :: #{
+%%   <<"AndConditions">> => list(analytics_widget_search_criteria()),
+%%   <<"DateTimeCondition">> => date_time_condition(),
+%%   <<"OrConditions">> => list(analytics_widget_search_criteria()),
+%%   <<"StringCondition">> => string_condition()
+%% }
+-type analytics_widget_search_criteria() :: #{binary() => any()}.
+
+
+%% Example:
+%% analytics_widget_search_filter() :: #{
+%%   <<"TagFilter">> => control_plane_tag_filter()
+%% }
+-type analytics_widget_search_filter() :: #{binary() => any()}.
+
+
+%% Example:
+%% analytics_widget_sort_order() :: #{
+%%   <<"Direction">> => list(any()),
+%%   <<"MetricAlias">> => string()
+%% }
+-type analytics_widget_sort_order() :: #{binary() => any()}.
+
+
+%% Example:
+%% analytics_widget_summary() :: #{
+%%   <<"Arn">> => string(),
+%%   <<"Id">> => string(),
+%%   <<"LastModifiedRegion">> => string(),
+%%   <<"LastModifiedTime">> => non_neg_integer(),
+%%   <<"Name">> => string(),
+%%   <<"Status">> => list(any()),
+%%   <<"Type">> => list(any())
+%% }
+-type analytics_widget_summary() :: #{binary() => any()}.
 
 
 %% Example:
@@ -2759,6 +3098,55 @@
 
 
 %% Example:
+%% create_analytics_dashboard_request() :: #{
+%%   <<"ClientToken">> => string(),
+%%   <<"DataSegments">> => list(analytics_data_segment()),
+%%   <<"Description">> => string(),
+%%   <<"FilterOptions">> => list(analytics_filter_option()),
+%%   <<"Filters">> => analytics_filter_search_criteria(),
+%%   <<"Name">> := string(),
+%%   <<"OwnerId">> => string(),
+%%   <<"Status">> := list(any()),
+%%   <<"Tags">> => map(),
+%%   <<"TemplateType">> => string(),
+%%   <<"TemplateVersion">> => integer(),
+%%   <<"Widgets">> => list(analytics_dashboard_widget())
+%% }
+-type create_analytics_dashboard_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_analytics_dashboard_response() :: #{
+%%   <<"DashboardArn">> => string(),
+%%   <<"DashboardId">> => string()
+%% }
+-type create_analytics_dashboard_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_analytics_widget_request() :: #{
+%%   <<"ClientToken">> => string(),
+%%   <<"Description">> => string(),
+%%   <<"MetricConfiguration">> := analytics_widget_metric_configuration(),
+%%   <<"Name">> := string(),
+%%   <<"Presentation">> := string(),
+%%   <<"Status">> := list(any()),
+%%   <<"Tags">> => map(),
+%%   <<"TemplateType">> => string(),
+%%   <<"TemplateVersion">> => integer()
+%% }
+-type create_analytics_widget_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_analytics_widget_response() :: #{
+%%   <<"WidgetArn">> => string(),
+%%   <<"WidgetId">> => string()
+%% }
+-type create_analytics_widget_response() :: #{binary() => any()}.
+
+
+%% Example:
 %% create_attached_file_request() :: #{
 %%   <<"AssociatedResourceArn">> := string(),
 %%   <<"ClientToken">> => string(),
@@ -3883,6 +4271,22 @@
 %% delete_all_entity_sessions_response() :: #{}
 -type delete_all_entity_sessions_response() :: #{}.
 
+%% Example:
+%% delete_analytics_dashboard_request() :: #{}
+-type delete_analytics_dashboard_request() :: #{}.
+
+%% Example:
+%% delete_analytics_dashboard_response() :: #{}
+-type delete_analytics_dashboard_response() :: #{}.
+
+%% Example:
+%% delete_analytics_widget_request() :: #{}
+-type delete_analytics_widget_request() :: #{}.
+
+%% Example:
+%% delete_analytics_widget_response() :: #{}
+-type delete_analytics_widget_response() :: #{}.
+
 
 %% Example:
 %% delete_attached_file_request() :: #{
@@ -4183,6 +4587,28 @@
 %%   <<"AgentStatus">> => agent_status()
 %% }
 -type describe_agent_status_response() :: #{binary() => any()}.
+
+%% Example:
+%% describe_analytics_dashboard_request() :: #{}
+-type describe_analytics_dashboard_request() :: #{}.
+
+
+%% Example:
+%% describe_analytics_dashboard_response() :: #{
+%%   <<"Dashboard">> => analytics_dashboard_definition()
+%% }
+-type describe_analytics_dashboard_response() :: #{binary() => any()}.
+
+%% Example:
+%% describe_analytics_widget_request() :: #{}
+-type describe_analytics_widget_request() :: #{}.
+
+
+%% Example:
+%% describe_analytics_widget_response() :: #{
+%%   <<"Widget">> => analytics_widget_definition()
+%% }
+-type describe_analytics_widget_response() :: #{binary() => any()}.
 
 %% Example:
 %% describe_attached_files_configuration_request() :: #{}
@@ -6726,6 +7152,23 @@
 
 
 %% Example:
+%% list_analytics_dashboards_request() :: #{
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string(),
+%%   <<"Type">> => list(any())
+%% }
+-type list_analytics_dashboards_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_analytics_dashboards_response() :: #{
+%%   <<"DashboardSummaryList">> => list(analytics_dashboard_summary()),
+%%   <<"NextToken">> => string()
+%% }
+-type list_analytics_dashboards_response() :: #{binary() => any()}.
+
+
+%% Example:
 %% list_analytics_data_associations_request() :: #{
 %%   <<"DataSetId">> => string(),
 %%   <<"MaxResults">> => integer(),
@@ -6756,6 +7199,23 @@
 %%   <<"Results">> => list(analytics_data_sets_result())
 %% }
 -type list_analytics_data_lake_data_sets_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_analytics_widgets_request() :: #{
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string(),
+%%   <<"Type">> => list(any())
+%% }
+-type list_analytics_widgets_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% list_analytics_widgets_response() :: #{
+%%   <<"NextToken">> => string(),
+%%   <<"WidgetSummaryList">> => list(analytics_widget_summary())
+%% }
+-type list_analytics_widgets_response() :: #{binary() => any()}.
 
 
 %% Example:
@@ -8190,6 +8650,15 @@
 %%   <<"Type">> => list(any())
 %% }
 -type metric_summary() :: #{binary() => any()}.
+
+
+%% Example:
+%% metric_threshold() :: #{
+%%   <<"Comparison">> => list(any()),
+%%   <<"ThresholdValue">> => float(),
+%%   <<"Unit">> => list(any())
+%% }
+-type metric_threshold() :: #{binary() => any()}.
 
 
 %% Example:
@@ -9648,6 +10117,46 @@
 %%   <<"NextToken">> => string()
 %% }
 -type search_agent_statuses_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% search_analytics_dashboards_request() :: #{
+%%   <<"InstanceId">> := string(),
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string(),
+%%   <<"SearchCriteria">> => analytics_dashboard_search_criteria(),
+%%   <<"SearchFilter">> => analytics_dashboard_search_filter()
+%% }
+-type search_analytics_dashboards_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% search_analytics_dashboards_response() :: #{
+%%   <<"ApproximateTotalCount">> => float(),
+%%   <<"Dashboards">> => list(analytics_dashboard_definition()),
+%%   <<"NextToken">> => string()
+%% }
+-type search_analytics_dashboards_response() :: #{binary() => any()}.
+
+
+%% Example:
+%% search_analytics_widgets_request() :: #{
+%%   <<"InstanceId">> := string(),
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string(),
+%%   <<"SearchCriteria">> => analytics_widget_search_criteria(),
+%%   <<"SearchFilter">> => analytics_widget_search_filter()
+%% }
+-type search_analytics_widgets_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% search_analytics_widgets_response() :: #{
+%%   <<"ApproximateTotalCount">> => float(),
+%%   <<"NextToken">> => string(),
+%%   <<"Widgets">> => list(analytics_widget_definition())
+%% }
+-type search_analytics_widgets_response() :: #{binary() => any()}.
 
 
 %% Example:
@@ -11439,6 +11948,63 @@
 
 
 %% Example:
+%% update_analytics_dashboard_content_request() :: #{
+%%   <<"DataSegments">> => list(analytics_data_segment()),
+%%   <<"FilterOptions">> => list(analytics_filter_option()),
+%%   <<"Filters">> => analytics_filter_search_criteria(),
+%%   <<"TemplateType">> => string(),
+%%   <<"TemplateVersion">> => integer(),
+%%   <<"Widgets">> => list(analytics_dashboard_widget())
+%% }
+-type update_analytics_dashboard_content_request() :: #{binary() => any()}.
+
+%% Example:
+%% update_analytics_dashboard_content_response() :: #{}
+-type update_analytics_dashboard_content_response() :: #{}.
+
+
+%% Example:
+%% update_analytics_dashboard_metadata_request() :: #{
+%%   <<"Description">> => string(),
+%%   <<"Name">> => string(),
+%%   <<"OwnerId">> => string(),
+%%   <<"Status">> => list(any())
+%% }
+-type update_analytics_dashboard_metadata_request() :: #{binary() => any()}.
+
+%% Example:
+%% update_analytics_dashboard_metadata_response() :: #{}
+-type update_analytics_dashboard_metadata_response() :: #{}.
+
+
+%% Example:
+%% update_analytics_widget_content_request() :: #{
+%%   <<"MetricConfiguration">> => analytics_widget_metric_configuration(),
+%%   <<"Presentation">> => string(),
+%%   <<"TemplateType">> => string(),
+%%   <<"TemplateVersion">> => integer()
+%% }
+-type update_analytics_widget_content_request() :: #{binary() => any()}.
+
+%% Example:
+%% update_analytics_widget_content_response() :: #{}
+-type update_analytics_widget_content_response() :: #{}.
+
+
+%% Example:
+%% update_analytics_widget_metadata_request() :: #{
+%%   <<"Description">> => string(),
+%%   <<"Name">> => string(),
+%%   <<"Status">> => list(any())
+%% }
+-type update_analytics_widget_metadata_request() :: #{binary() => any()}.
+
+%% Example:
+%% update_analytics_widget_metadata_response() :: #{}
+-type update_analytics_widget_metadata_response() :: #{}.
+
+
+%% Example:
 %% update_attached_files_configuration_request() :: #{
 %%   <<"ExtensionConfiguration">> => extension_configuration(),
 %%   <<"MaximumSizeLimitInBytes">> => float()
@@ -13176,6 +13742,25 @@
     internal_service_exception() | 
     duplicate_resource_exception().
 
+-type create_analytics_dashboard_errors() ::
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    resource_conflict_exception() | 
+    limit_exceeded_exception() | 
+    invalid_request_exception() | 
+    invalid_parameter_exception() | 
+    internal_service_exception() | 
+    access_denied_exception().
+
+-type create_analytics_widget_errors() ::
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    resource_conflict_exception() | 
+    limit_exceeded_exception() | 
+    invalid_request_exception() | 
+    internal_service_exception() | 
+    access_denied_exception().
+
 -type create_attached_file_errors() ::
     throttling_exception() | 
     service_quota_exceeded_exception() | 
@@ -13576,6 +14161,23 @@
     internal_service_exception() | 
     access_denied_exception().
 
+-type delete_analytics_dashboard_errors() ::
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    resource_conflict_exception() | 
+    invalid_request_exception() | 
+    invalid_parameter_exception() | 
+    internal_service_exception() | 
+    access_denied_exception().
+
+-type delete_analytics_widget_errors() ::
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    resource_in_use_exception() | 
+    invalid_request_exception() | 
+    internal_service_exception() | 
+    access_denied_exception().
+
 -type delete_attached_file_errors() ::
     throttling_exception() | 
     resource_not_found_exception() | 
@@ -13897,6 +14499,20 @@
     invalid_request_exception() | 
     invalid_parameter_exception() | 
     internal_service_exception().
+
+-type describe_analytics_dashboard_errors() ::
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    invalid_request_exception() | 
+    internal_service_exception() | 
+    access_denied_exception().
+
+-type describe_analytics_widget_errors() ::
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    invalid_request_exception() | 
+    internal_service_exception() | 
+    access_denied_exception().
 
 -type describe_attached_files_configuration_errors() ::
     throttling_exception() | 
@@ -14444,6 +15060,14 @@
     invalid_parameter_exception() | 
     internal_service_exception().
 
+-type list_analytics_dashboards_errors() ::
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    invalid_request_exception() | 
+    invalid_parameter_exception() | 
+    internal_service_exception() | 
+    access_denied_exception().
+
 -type list_analytics_data_associations_errors() ::
     throttling_exception() | 
     resource_not_found_exception() | 
@@ -14457,6 +15081,13 @@
     invalid_request_exception() | 
     invalid_parameter_exception() | 
     internal_service_exception().
+
+-type list_analytics_widgets_errors() ::
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    invalid_request_exception() | 
+    internal_service_exception() | 
+    access_denied_exception().
 
 -type list_approved_origins_errors() ::
     throttling_exception() | 
@@ -15041,6 +15672,20 @@
     invalid_parameter_exception() | 
     internal_service_exception().
 
+-type search_analytics_dashboards_errors() ::
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    invalid_request_exception() | 
+    internal_service_exception() | 
+    access_denied_exception().
+
+-type search_analytics_widgets_errors() ::
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    invalid_request_exception() | 
+    internal_service_exception() | 
+    access_denied_exception().
+
 -type search_available_phone_numbers_errors() ::
     throttling_exception() | 
     invalid_parameter_exception() | 
@@ -15496,6 +16141,40 @@
     invalid_parameter_exception() | 
     internal_service_exception() | 
     duplicate_resource_exception().
+
+-type update_analytics_dashboard_content_errors() ::
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    resource_conflict_exception() | 
+    invalid_request_exception() | 
+    invalid_parameter_exception() | 
+    internal_service_exception() | 
+    access_denied_exception().
+
+-type update_analytics_dashboard_metadata_errors() ::
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    invalid_request_exception() | 
+    invalid_parameter_exception() | 
+    internal_service_exception() | 
+    duplicate_resource_exception() | 
+    access_denied_exception().
+
+-type update_analytics_widget_content_errors() ::
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    resource_conflict_exception() | 
+    invalid_request_exception() | 
+    internal_service_exception() | 
+    access_denied_exception().
+
+-type update_analytics_widget_metadata_errors() ::
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    invalid_request_exception() | 
+    internal_service_exception() | 
+    duplicate_resource_exception() | 
+    access_denied_exception().
 
 -type update_attached_files_configuration_errors() ::
     throttling_exception() | 
@@ -16145,7 +16824,7 @@ associate_analytics_data_set(Client, InstanceId, Input0, Options0) ->
 %% @doc This API is in preview release for Connect Customer and is subject to
 %% change.
 %%
-%% Associates an approved origin to an Connect Customer instance.
+%% Associates an approved origin to a Connect Customer instance.
 -spec associate_approved_origin(aws_client:aws_client(), binary() | list(), associate_approved_origin_request()) ->
     {ok, undefined, tuple()} |
     {error, any()} |
@@ -16334,8 +17013,8 @@ associate_default_vocabulary(Client, InstanceId, LanguageCode, Input0, Options0)
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Associates an email address alias with an existing email address in
-%% an Connect Customer instance.
+%% @doc Associates an email address alias with an existing email address in a
+%% Connect Customer instance.
 %%
 %% This creates
 %% a forwarding relationship where emails sent to the alias email address are
@@ -16392,7 +17071,7 @@ associate_default_vocabulary(Client, InstanceId, LanguageCode, Input0, Options0)
 %%
 %% DisassociateEmailAddressAlias:
 %% https://docs.aws.amazon.com/connect/latest/APIReference/API_DisassociateEmailAddressAlias.html:
-%% Removes the alias association between two email addresses in an Connect
+%% Removes the alias association between two email addresses in a Connect
 %% Customer instance.
 %%
 %% DescribeEmailAddress:
@@ -17512,6 +18191,84 @@ create_agent_status(Client, InstanceId, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
+%% @doc Creates an analytics dashboard for the specified Connect Customer
+%% instance.
+%%
+%% A dashboard contains data segments, optional filters and filter options,
+%% and a list of widgets. Each widget is either a link to a saved analytics
+%% widget or an inline widget that is defined in the dashboard itself.
+-spec create_analytics_dashboard(aws_client:aws_client(), binary() | list(), create_analytics_dashboard_request()) ->
+    {ok, create_analytics_dashboard_response(), tuple()} |
+    {error, any()} |
+    {error, create_analytics_dashboard_errors(), tuple()}.
+create_analytics_dashboard(Client, InstanceId, Input) ->
+    create_analytics_dashboard(Client, InstanceId, Input, []).
+
+-spec create_analytics_dashboard(aws_client:aws_client(), binary() | list(), create_analytics_dashboard_request(), proplists:proplist()) ->
+    {ok, create_analytics_dashboard_response(), tuple()} |
+    {error, any()} |
+    {error, create_analytics_dashboard_errors(), tuple()}.
+create_analytics_dashboard(Client, InstanceId, Input0, Options0) ->
+    Method = put,
+    Path = ["/analytics-dashboards/", aws_util:encode_uri(InstanceId), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Creates an analytics widget for the specified Connect Customer
+%% instance.
+%%
+%% A widget defines the metrics, groupings, data segments, filters, and
+%% presentation of a visualization. You can link a saved widget from one or
+%% more dashboards.
+-spec create_analytics_widget(aws_client:aws_client(), binary() | list(), create_analytics_widget_request()) ->
+    {ok, create_analytics_widget_response(), tuple()} |
+    {error, any()} |
+    {error, create_analytics_widget_errors(), tuple()}.
+create_analytics_widget(Client, InstanceId, Input) ->
+    create_analytics_widget(Client, InstanceId, Input, []).
+
+-spec create_analytics_widget(aws_client:aws_client(), binary() | list(), create_analytics_widget_request(), proplists:proplist()) ->
+    {ok, create_analytics_widget_response(), tuple()} |
+    {error, any()} |
+    {error, create_analytics_widget_errors(), tuple()}.
+create_analytics_widget(Client, InstanceId, Input0, Options0) ->
+    Method = put,
+    Path = ["/analytics-widgets/", aws_util:encode_uri(InstanceId), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
 %% @doc Creates an attached file for a completed voice contact by copying a
 %% recording from a source S3 URI into
 %% Connect Customer managed storage.
@@ -18112,8 +18869,8 @@ create_hours_of_operation(Client, InstanceId, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Creates an hours of operation override in an Connect Customer hours
-%% of operation resource.
+%% @doc Creates an hours of operation override in a Connect Customer hours of
+%% operation resource.
 -spec create_hours_of_operation_override(aws_client:aws_client(), binary() | list(), binary() | list(), create_hours_of_operation_override_request()) ->
     {ok, create_hours_of_operation_override_response(), tuple()} |
     {error, any()} |
@@ -18150,13 +18907,13 @@ create_hours_of_operation_override(Client, HoursOfOperationId, InstanceId, Input
 %% @doc This API is in preview release for Connect Customer and is subject to
 %% change.
 %%
-%% Initiates an Connect Customer instance with all the supported channels
+%% Initiates a Connect Customer instance with all the supported channels
 %% enabled. It does not attach any
 %% storage, such as Amazon Simple Storage Service (Amazon S3) or Amazon
 %% Kinesis. It also does not allow for any
 %% configurations on features, such as Contact Lens for Connect Customer.
 %%
-%% For more information, see Create an Connect Customer instance:
+%% For more information, see Create a Connect Customer instance:
 %% https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-instances.html
 %% in the
 %% Connect Customer Administrator Guide.
@@ -18201,7 +18958,7 @@ create_instance(Client, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Creates an Amazon Web Services resource association with an Connect
+%% @doc Creates an Amazon Web Services resource association with a Connect
 %% Customer instance.
 -spec create_integration_association(aws_client:aws_client(), binary() | list(), create_integration_association_request()) ->
     {ok, create_integration_association_response(), tuple()} |
@@ -18822,7 +19579,7 @@ create_test_case(Client, InstanceId, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Creates a traffic distribution group given an Connect Customer
+%% @doc Creates a traffic distribution group given a Connect Customer
 %% instance that has been replicated.
 %%
 %% The `SignInConfig' distribution is available only on a
@@ -19268,6 +20025,79 @@ delete_all_entity_sessions(Client, Input) ->
 delete_all_entity_sessions(Client, Input0, Options0) ->
     Method = post,
     Path = ["/auth/sessions/delete-all-entity-sessions"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Deletes an analytics dashboard from the specified Connect Customer
+%% instance.
+-spec delete_analytics_dashboard(aws_client:aws_client(), binary() | list(), binary() | list(), delete_analytics_dashboard_request()) ->
+    {ok, delete_analytics_dashboard_response(), tuple()} |
+    {error, any()} |
+    {error, delete_analytics_dashboard_errors(), tuple()}.
+delete_analytics_dashboard(Client, DashboardId, InstanceId, Input) ->
+    delete_analytics_dashboard(Client, DashboardId, InstanceId, Input, []).
+
+-spec delete_analytics_dashboard(aws_client:aws_client(), binary() | list(), binary() | list(), delete_analytics_dashboard_request(), proplists:proplist()) ->
+    {ok, delete_analytics_dashboard_response(), tuple()} |
+    {error, any()} |
+    {error, delete_analytics_dashboard_errors(), tuple()}.
+delete_analytics_dashboard(Client, DashboardId, InstanceId, Input0, Options0) ->
+    Method = delete,
+    Path = ["/analytics-dashboards/", aws_util:encode_uri(InstanceId), "/", aws_util:encode_uri(DashboardId), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Deletes an analytics widget from the specified Connect Customer
+%% instance.
+%%
+%% This operation fails with `ResourceInUseException' if the widget is
+%% linked from a dashboard.
+-spec delete_analytics_widget(aws_client:aws_client(), binary() | list(), binary() | list(), delete_analytics_widget_request()) ->
+    {ok, delete_analytics_widget_response(), tuple()} |
+    {error, any()} |
+    {error, delete_analytics_widget_errors(), tuple()}.
+delete_analytics_widget(Client, InstanceId, WidgetId, Input) ->
+    delete_analytics_widget(Client, InstanceId, WidgetId, Input, []).
+
+-spec delete_analytics_widget(aws_client:aws_client(), binary() | list(), binary() | list(), delete_analytics_widget_request(), proplists:proplist()) ->
+    {ok, delete_analytics_widget_response(), tuple()} |
+    {error, any()} |
+    {error, delete_analytics_widget_errors(), tuple()}.
+delete_analytics_widget(Client, InstanceId, WidgetId, Input0, Options0) ->
+    Method = delete,
+    Path = ["/analytics-widgets/", aws_util:encode_uri(InstanceId), "/", aws_util:encode_uri(WidgetId), ""],
     SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
@@ -19839,8 +20669,8 @@ delete_hours_of_operation(Client, HoursOfOperationId, InstanceId, Input0, Option
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Deletes an hours of operation override in an Connect Customer hours
-%% of operation resource.
+%% @doc Deletes an hours of operation override in a Connect Customer hours of
+%% operation resource.
 -spec delete_hours_of_operation_override(aws_client:aws_client(), binary() | list(), binary() | list(), binary() | list(), delete_hours_of_operation_override_request()) ->
     {ok, undefined, tuple()} |
     {error, any()} |
@@ -19924,7 +20754,7 @@ delete_instance(Client, InstanceId, Input0, Options0) ->
     {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Deletes an Amazon Web Services resource association from an Connect
+%% @doc Deletes an Amazon Web Services resource association from a Connect
 %% Customer instance.
 %%
 %% The association must not
@@ -20835,6 +21665,82 @@ describe_agent_status(Client, AgentStatusId, InstanceId, QueryMap, HeadersMap)
 describe_agent_status(Client, AgentStatusId, InstanceId, QueryMap, HeadersMap, Options0)
   when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
     Path = ["/agent-status/", aws_util:encode_uri(InstanceId), "/", aws_util:encode_uri(AgentStatusId), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query_ = [],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Retrieves the full definition of an analytics dashboard in the
+%% specified Connect Customer instance.
+-spec describe_analytics_dashboard(aws_client:aws_client(), binary() | list(), binary() | list()) ->
+    {ok, describe_analytics_dashboard_response(), tuple()} |
+    {error, any()} |
+    {error, describe_analytics_dashboard_errors(), tuple()}.
+describe_analytics_dashboard(Client, DashboardId, InstanceId)
+  when is_map(Client) ->
+    describe_analytics_dashboard(Client, DashboardId, InstanceId, #{}, #{}).
+
+-spec describe_analytics_dashboard(aws_client:aws_client(), binary() | list(), binary() | list(), map(), map()) ->
+    {ok, describe_analytics_dashboard_response(), tuple()} |
+    {error, any()} |
+    {error, describe_analytics_dashboard_errors(), tuple()}.
+describe_analytics_dashboard(Client, DashboardId, InstanceId, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    describe_analytics_dashboard(Client, DashboardId, InstanceId, QueryMap, HeadersMap, []).
+
+-spec describe_analytics_dashboard(aws_client:aws_client(), binary() | list(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, describe_analytics_dashboard_response(), tuple()} |
+    {error, any()} |
+    {error, describe_analytics_dashboard_errors(), tuple()}.
+describe_analytics_dashboard(Client, DashboardId, InstanceId, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/analytics-dashboards/", aws_util:encode_uri(InstanceId), "/", aws_util:encode_uri(DashboardId), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query_ = [],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Retrieves the full definition of an analytics widget in the specified
+%% Connect Customer instance.
+-spec describe_analytics_widget(aws_client:aws_client(), binary() | list(), binary() | list()) ->
+    {ok, describe_analytics_widget_response(), tuple()} |
+    {error, any()} |
+    {error, describe_analytics_widget_errors(), tuple()}.
+describe_analytics_widget(Client, InstanceId, WidgetId)
+  when is_map(Client) ->
+    describe_analytics_widget(Client, InstanceId, WidgetId, #{}, #{}).
+
+-spec describe_analytics_widget(aws_client:aws_client(), binary() | list(), binary() | list(), map(), map()) ->
+    {ok, describe_analytics_widget_response(), tuple()} |
+    {error, any()} |
+    {error, describe_analytics_widget_errors(), tuple()}.
+describe_analytics_widget(Client, InstanceId, WidgetId, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    describe_analytics_widget(Client, InstanceId, WidgetId, QueryMap, HeadersMap, []).
+
+-spec describe_analytics_widget(aws_client:aws_client(), binary() | list(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, describe_analytics_widget_response(), tuple()} |
+    {error, any()} |
+    {error, describe_analytics_widget_errors(), tuple()}.
+describe_analytics_widget(Client, InstanceId, WidgetId, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/analytics-widgets/", aws_util:encode_uri(InstanceId), "/", aws_util:encode_uri(WidgetId), ""],
     SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
@@ -22267,8 +23173,8 @@ describe_user_hierarchy_structure(Client, InstanceId, QueryMap, HeadersMap, Opti
 %%
 %% The view identifier can contain an optional qualifier, for example,
 %% `:$SAVED', which
-%% is either an actual version number or an Connect Customer managed
-%% qualifier `$SAVED | $LATEST'. If it is
+%% is either an actual version number or a Connect Customer managed qualifier
+%% `$SAVED | $LATEST'. If it is
 %% not supplied, then `$LATEST' is assumed for customer managed views and
 %% an error is returned if there is no
 %% published content available. Version 1 is assumed for Amazon Web Services
@@ -22496,7 +23402,7 @@ disassociate_bot(Client, InstanceId, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Removes the alias association between two email addresses in an
+%% @doc Removes the alias association between two email addresses in a
 %% Connect Customer instance.
 %%
 %% After
@@ -22552,7 +23458,7 @@ disassociate_bot(Client, InstanceId, Input0, Options0) ->
 %%
 %% AssociateEmailAddressAlias:
 %% https://docs.aws.amazon.com/connect/latest/APIReference/API_AssociateEmailAddressAlias.html:
-%% Associates an email address alias with an existing email address in an
+%% Associates an email address alias with an existing email address in a
 %% Connect Customer instance.
 %%
 %% DescribeEmailAddress:
@@ -23994,7 +24900,7 @@ get_traffic_distribution(Client, Id, QueryMap, HeadersMap, Options0)
     request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
 
 %% @doc Imports a claimed phone number from an external service, such as
-%% Amazon Web Services End User Messaging, into an
+%% Amazon Web Services End User Messaging, into a
 %% Connect Customer instance.
 %%
 %% You can call this API only in the same Amazon Web Services Region where
@@ -24134,6 +25040,53 @@ list_agent_statuses(Client, InstanceId, QueryMap, HeadersMap, Options0)
 
     request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
 
+%% @doc Retrieves a paginated list of analytics dashboard summaries for the
+%% specified Connect Customer instance.
+%%
+%% Use pagination to ensure that the operation returns quickly and
+%% successfully.
+-spec list_analytics_dashboards(aws_client:aws_client(), binary() | list()) ->
+    {ok, list_analytics_dashboards_response(), tuple()} |
+    {error, any()} |
+    {error, list_analytics_dashboards_errors(), tuple()}.
+list_analytics_dashboards(Client, InstanceId)
+  when is_map(Client) ->
+    list_analytics_dashboards(Client, InstanceId, #{}, #{}).
+
+-spec list_analytics_dashboards(aws_client:aws_client(), binary() | list(), map(), map()) ->
+    {ok, list_analytics_dashboards_response(), tuple()} |
+    {error, any()} |
+    {error, list_analytics_dashboards_errors(), tuple()}.
+list_analytics_dashboards(Client, InstanceId, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    list_analytics_dashboards(Client, InstanceId, QueryMap, HeadersMap, []).
+
+-spec list_analytics_dashboards(aws_client:aws_client(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, list_analytics_dashboards_response(), tuple()} |
+    {error, any()} |
+    {error, list_analytics_dashboards_errors(), tuple()}.
+list_analytics_dashboards(Client, InstanceId, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/analytics-dashboards/", aws_util:encode_uri(InstanceId), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query0_ =
+      [
+        {<<"maxResults">>, maps:get(<<"maxResults">>, QueryMap, undefined)},
+        {<<"nextToken">>, maps:get(<<"nextToken">>, QueryMap, undefined)},
+        {<<"type">>, maps:get(<<"type">>, QueryMap, undefined)}
+      ],
+    Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
 %% @doc Lists the association status of requested dataset ID for a given
 %% Connect Customer instance.
 -spec list_analytics_data_associations(aws_client:aws_client(), binary() | list()) ->
@@ -24216,6 +25169,53 @@ list_analytics_data_lake_data_sets(Client, InstanceId, QueryMap, HeadersMap, Opt
       [
         {<<"maxResults">>, maps:get(<<"maxResults">>, QueryMap, undefined)},
         {<<"nextToken">>, maps:get(<<"nextToken">>, QueryMap, undefined)}
+      ],
+    Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
+
+    request(Client, get, Path, Query_, Headers, undefined, Options, SuccessStatusCode).
+
+%% @doc Retrieves a paginated list of analytics widget summaries for the
+%% specified Connect Customer instance.
+%%
+%% Use pagination to ensure that the operation returns quickly and
+%% successfully.
+-spec list_analytics_widgets(aws_client:aws_client(), binary() | list()) ->
+    {ok, list_analytics_widgets_response(), tuple()} |
+    {error, any()} |
+    {error, list_analytics_widgets_errors(), tuple()}.
+list_analytics_widgets(Client, InstanceId)
+  when is_map(Client) ->
+    list_analytics_widgets(Client, InstanceId, #{}, #{}).
+
+-spec list_analytics_widgets(aws_client:aws_client(), binary() | list(), map(), map()) ->
+    {ok, list_analytics_widgets_response(), tuple()} |
+    {error, any()} |
+    {error, list_analytics_widgets_errors(), tuple()}.
+list_analytics_widgets(Client, InstanceId, QueryMap, HeadersMap)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap) ->
+    list_analytics_widgets(Client, InstanceId, QueryMap, HeadersMap, []).
+
+-spec list_analytics_widgets(aws_client:aws_client(), binary() | list(), map(), map(), proplists:proplist()) ->
+    {ok, list_analytics_widgets_response(), tuple()} |
+    {error, any()} |
+    {error, list_analytics_widgets_errors(), tuple()}.
+list_analytics_widgets(Client, InstanceId, QueryMap, HeadersMap, Options0)
+  when is_map(Client), is_map(QueryMap), is_map(HeadersMap), is_list(Options0) ->
+    Path = ["/analytics-widgets/", aws_util:encode_uri(InstanceId), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary}
+               | Options2],
+
+    Headers = [],
+
+    Query0_ =
+      [
+        {<<"maxResults">>, maps:get(<<"maxResults">>, QueryMap, undefined)},
+        {<<"nextToken">>, maps:get(<<"nextToken">>, QueryMap, undefined)},
+        {<<"type">>, maps:get(<<"type">>, QueryMap, undefined)}
       ],
     Query_ = [H || {_, V} = H <- Query0_, V =/= undefined],
 
@@ -27640,7 +28640,7 @@ put_user_status(Client, InstanceId, UserId, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Releases a phone number previously claimed to an Connect Customer
+%% @doc Releases a phone number previously claimed to a Connect Customer
 %% instance or traffic distribution group.
 %%
 %% You can call this API
@@ -27712,12 +28712,12 @@ release_phone_number(Client, PhoneNumberId, Input0, Options0) ->
     {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Replicates an Connect Customer instance in the specified Amazon Web
+%% @doc Replicates a Connect Customer instance in the specified Amazon Web
 %% Services Region and copies configuration
 %% information for Connect Customer resources across Amazon Web Services
 %% Regions.
 %%
-%% For more information about replicating an Connect Customer instance, see
+%% For more information about replicating a Connect Customer instance, see
 %% Create a replica of your existing Connect Customer
 %% instance:
 %% https://docs.aws.amazon.com/connect/latest/adminguide/create-replica-connect-instance.html
@@ -27831,7 +28831,7 @@ resume_contact_recording(Client, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Searches AgentStatuses in an Connect Customer instance, with optional
+%% @doc Searches AgentStatuses in a Connect Customer instance, with optional
 %% filtering.
 -spec search_agent_statuses(aws_client:aws_client(), search_agent_statuses_request()) ->
     {ok, search_agent_statuses_response(), tuple()} |
@@ -27847,6 +28847,82 @@ search_agent_statuses(Client, Input) ->
 search_agent_statuses(Client, Input0, Options0) ->
     Method = post,
     Path = ["/search-agent-statuses"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Searches for analytics dashboards in the specified Connect Customer
+%% instance using search criteria and optional tag-based filters.
+%%
+%% Use pagination to ensure that the operation returns quickly and
+%% successfully.
+-spec search_analytics_dashboards(aws_client:aws_client(), search_analytics_dashboards_request()) ->
+    {ok, search_analytics_dashboards_response(), tuple()} |
+    {error, any()} |
+    {error, search_analytics_dashboards_errors(), tuple()}.
+search_analytics_dashboards(Client, Input) ->
+    search_analytics_dashboards(Client, Input, []).
+
+-spec search_analytics_dashboards(aws_client:aws_client(), search_analytics_dashboards_request(), proplists:proplist()) ->
+    {ok, search_analytics_dashboards_response(), tuple()} |
+    {error, any()} |
+    {error, search_analytics_dashboards_errors(), tuple()}.
+search_analytics_dashboards(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/search-analytics-dashboards"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Searches for analytics widgets in the specified Connect Customer
+%% instance using search criteria and optional tag-based filters.
+%%
+%% Use pagination to ensure that the operation returns quickly and
+%% successfully.
+-spec search_analytics_widgets(aws_client:aws_client(), search_analytics_widgets_request()) ->
+    {ok, search_analytics_widgets_response(), tuple()} |
+    {error, any()} |
+    {error, search_analytics_widgets_errors(), tuple()}.
+search_analytics_widgets(Client, Input) ->
+    search_analytics_widgets(Client, Input, []).
+
+-spec search_analytics_widgets(aws_client:aws_client(), search_analytics_widgets_request(), proplists:proplist()) ->
+    {ok, search_analytics_widgets_response(), tuple()} |
+    {error, any()} |
+    {error, search_analytics_widgets_errors(), tuple()}.
+search_analytics_widgets(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/search-analytics-widgets"],
     SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
@@ -27906,7 +28982,7 @@ search_available_phone_numbers(Client, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Searches contact evaluations in an Connect Customer instance, with
+%% @doc Searches contact evaluations in a Connect Customer instance, with
 %% optional filtering.
 %%
 %% Use cases
@@ -27960,7 +29036,7 @@ search_contact_evaluations(Client, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Searches the flow modules in an Connect Customer instance, with
+%% @doc Searches the flow modules in a Connect Customer instance, with
 %% optional filtering.
 -spec search_contact_flow_modules(aws_client:aws_client(), search_contact_flow_modules_request()) ->
     {ok, search_contact_flow_modules_response(), tuple()} |
@@ -27995,7 +29071,7 @@ search_contact_flow_modules(Client, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Searches the flows in an Connect Customer instance, with optional
+%% @doc Searches the flows in a Connect Customer instance, with optional
 %% filtering.
 -spec search_contact_flows(aws_client:aws_client(), search_contact_flows_request()) ->
     {ok, search_contact_flows_response(), tuple()} |
@@ -28030,7 +29106,7 @@ search_contact_flows(Client, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Searches contacts in an Connect Customer instance.
+%% @doc Searches contacts in a Connect Customer instance.
 -spec search_contacts(aws_client:aws_client(), search_contacts_request()) ->
     {ok, search_contacts_response(), tuple()} |
     {error, any()} |
@@ -28138,7 +29214,7 @@ search_email_addresses(Client, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Searches evaluation forms in an Connect Customer instance, with
+%% @doc Searches evaluation forms in a Connect Customer instance, with
 %% optional filtering.
 %%
 %% Use cases
@@ -28229,7 +29305,7 @@ search_hours_of_operation_overrides(Client, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Searches the hours of operation in an Connect Customer instance, with
+%% @doc Searches the hours of operation in a Connect Customer instance, with
 %% optional filtering.
 -spec search_hours_of_operations(aws_client:aws_client(), search_hours_of_operations_request()) ->
     {ok, search_hours_of_operations_response(), tuple()} |
@@ -28397,7 +29473,7 @@ search_predefined_attributes(Client, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Searches prompts in an Connect Customer instance, with optional
+%% @doc Searches prompts in a Connect Customer instance, with optional
 %% filtering.
 -spec search_prompts(aws_client:aws_client(), search_prompts_request()) ->
     {ok, search_prompts_response(), tuple()} |
@@ -28432,7 +29508,7 @@ search_prompts(Client, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Searches queues in an Connect Customer instance, with optional
+%% @doc Searches queues in a Connect Customer instance, with optional
 %% filtering.
 -spec search_queues(aws_client:aws_client(), search_queues_request()) ->
     {ok, search_queues_response(), tuple()} |
@@ -28467,8 +29543,8 @@ search_queues(Client, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Searches quick connects in an Connect Customer instance, with
-%% optional filtering.
+%% @doc Searches quick connects in a Connect Customer instance, with optional
+%% filtering.
 -spec search_quick_connects(aws_client:aws_client(), search_quick_connects_request()) ->
     {ok, search_quick_connects_response(), tuple()} |
     {error, any()} |
@@ -28502,7 +29578,7 @@ search_quick_connects(Client, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Searches tags used in an Connect Customer instance using optional
+%% @doc Searches tags used in a Connect Customer instance using optional
 %% search criteria.
 -spec search_resource_tags(aws_client:aws_client(), search_resource_tags_request()) ->
     {ok, search_resource_tags_response(), tuple()} |
@@ -28537,7 +29613,7 @@ search_resource_tags(Client, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Searches routing profiles in an Connect Customer instance, with
+%% @doc Searches routing profiles in a Connect Customer instance, with
 %% optional filtering.
 %%
 %% `SearchRoutingProfiles' does not populate LastModifiedRegion,
@@ -28579,7 +29655,7 @@ search_routing_profiles(Client, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Searches rules in an Connect Customer instance, with optional
+%% @doc Searches rules in a Connect Customer instance, with optional
 %% filtering.
 -spec search_rules(aws_client:aws_client(), search_rules_request()) ->
     {ok, search_rules_response(), tuple()} |
@@ -28614,7 +29690,7 @@ search_rules(Client, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Searches security profiles in an Connect Customer instance, with
+%% @doc Searches security profiles in a Connect Customer instance, with
 %% optional filtering.
 %%
 %% For information about security profiles, see Security Profiles:
@@ -28692,7 +29768,7 @@ search_test_cases(Client, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Searches UserHierarchyGroups in an Connect Customer instance, with
+%% @doc Searches UserHierarchyGroups in a Connect Customer instance, with
 %% optional filtering.
 %%
 %% The UserHierarchyGroup with `&quot;LevelId&quot;: &quot;0&quot;' is
@@ -28731,7 +29807,7 @@ search_user_hierarchy_groups(Client, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Searches users in an Connect Customer instance, with optional
+%% @doc Searches users in a Connect Customer instance, with optional
 %% filtering.
 %%
 %% `AfterContactWorkTimeLimit' is returned in milliseconds.
@@ -29923,8 +30999,17 @@ start_web_r_t_c_contact(Client, Input0, Options0) ->
 %%
 %% MONITOR
 %%
-%% Chat and task contacts can be terminated in any state, regardless of
-%% initiation method.
+%% For voice contacts that use these initiation methods, `StopContact'
+%% returns
+%% `InvalidRequestException'. If the contact has already disconnected,
+%% `StopContact' may
+%% result in receiving its contact record more than once. For more
+%% information, see
+%% Important things to know in Data model for contact records:
+%% https://docs.aws.amazon.com/connect/latest/adminguide/ctr-data-model.html.
+%%
+%% You can end chat and task contacts in any state, regardless of initiation
+%% method.
 -spec stop_contact(aws_client:aws_client(), stop_contact_request()) ->
     {ok, stop_contact_response(), tuple()} |
     {error, any()} |
@@ -30437,6 +31522,159 @@ update_agent_status(Client, AgentStatusId, InstanceId, Input) ->
 update_agent_status(Client, AgentStatusId, InstanceId, Input0, Options0) ->
     Method = post,
     Path = ["/agent-status/", aws_util:encode_uri(InstanceId), "/", aws_util:encode_uri(AgentStatusId), ""],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Updates the content of an analytics dashboard in the specified
+%% Connect Customer instance: its data segments, filters, filter options,
+%% template, and widgets.
+%%
+%% To update the name, description, status, or owner, use
+%% `UpdateAnalyticsDashboardMetadata'.
+-spec update_analytics_dashboard_content(aws_client:aws_client(), binary() | list(), binary() | list(), update_analytics_dashboard_content_request()) ->
+    {ok, update_analytics_dashboard_content_response(), tuple()} |
+    {error, any()} |
+    {error, update_analytics_dashboard_content_errors(), tuple()}.
+update_analytics_dashboard_content(Client, DashboardId, InstanceId, Input) ->
+    update_analytics_dashboard_content(Client, DashboardId, InstanceId, Input, []).
+
+-spec update_analytics_dashboard_content(aws_client:aws_client(), binary() | list(), binary() | list(), update_analytics_dashboard_content_request(), proplists:proplist()) ->
+    {ok, update_analytics_dashboard_content_response(), tuple()} |
+    {error, any()} |
+    {error, update_analytics_dashboard_content_errors(), tuple()}.
+update_analytics_dashboard_content(Client, DashboardId, InstanceId, Input0, Options0) ->
+    Method = post,
+    Path = ["/analytics-dashboards/", aws_util:encode_uri(InstanceId), "/", aws_util:encode_uri(DashboardId), "/content"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Updates the name, description, status, and owner of an analytics
+%% dashboard in the specified Connect Customer instance.
+%%
+%% To update the widgets, filters, or data segments, use
+%% `UpdateAnalyticsDashboardContent'.
+-spec update_analytics_dashboard_metadata(aws_client:aws_client(), binary() | list(), binary() | list(), update_analytics_dashboard_metadata_request()) ->
+    {ok, update_analytics_dashboard_metadata_response(), tuple()} |
+    {error, any()} |
+    {error, update_analytics_dashboard_metadata_errors(), tuple()}.
+update_analytics_dashboard_metadata(Client, DashboardId, InstanceId, Input) ->
+    update_analytics_dashboard_metadata(Client, DashboardId, InstanceId, Input, []).
+
+-spec update_analytics_dashboard_metadata(aws_client:aws_client(), binary() | list(), binary() | list(), update_analytics_dashboard_metadata_request(), proplists:proplist()) ->
+    {ok, update_analytics_dashboard_metadata_response(), tuple()} |
+    {error, any()} |
+    {error, update_analytics_dashboard_metadata_errors(), tuple()}.
+update_analytics_dashboard_metadata(Client, DashboardId, InstanceId, Input0, Options0) ->
+    Method = post,
+    Path = ["/analytics-dashboards/", aws_util:encode_uri(InstanceId), "/", aws_util:encode_uri(DashboardId), "/metadata"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Updates the presentation and metric configuration of an analytics
+%% widget in the specified Connect Customer instance.
+%%
+%% To update the name, description, or status, use
+%% `UpdateAnalyticsWidgetMetadata'.
+-spec update_analytics_widget_content(aws_client:aws_client(), binary() | list(), binary() | list(), update_analytics_widget_content_request()) ->
+    {ok, update_analytics_widget_content_response(), tuple()} |
+    {error, any()} |
+    {error, update_analytics_widget_content_errors(), tuple()}.
+update_analytics_widget_content(Client, InstanceId, WidgetId, Input) ->
+    update_analytics_widget_content(Client, InstanceId, WidgetId, Input, []).
+
+-spec update_analytics_widget_content(aws_client:aws_client(), binary() | list(), binary() | list(), update_analytics_widget_content_request(), proplists:proplist()) ->
+    {ok, update_analytics_widget_content_response(), tuple()} |
+    {error, any()} |
+    {error, update_analytics_widget_content_errors(), tuple()}.
+update_analytics_widget_content(Client, InstanceId, WidgetId, Input0, Options0) ->
+    Method = post,
+    Path = ["/analytics-widgets/", aws_util:encode_uri(InstanceId), "/", aws_util:encode_uri(WidgetId), "/content"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Updates the name, description, and status of an analytics widget in
+%% the specified Connect Customer instance.
+%%
+%% To update the presentation or the metrics, use
+%% `UpdateAnalyticsWidgetContent'.
+-spec update_analytics_widget_metadata(aws_client:aws_client(), binary() | list(), binary() | list(), update_analytics_widget_metadata_request()) ->
+    {ok, update_analytics_widget_metadata_response(), tuple()} |
+    {error, any()} |
+    {error, update_analytics_widget_metadata_errors(), tuple()}.
+update_analytics_widget_metadata(Client, InstanceId, WidgetId, Input) ->
+    update_analytics_widget_metadata(Client, InstanceId, WidgetId, Input, []).
+
+-spec update_analytics_widget_metadata(aws_client:aws_client(), binary() | list(), binary() | list(), update_analytics_widget_metadata_request(), proplists:proplist()) ->
+    {ok, update_analytics_widget_metadata_response(), tuple()} |
+    {error, any()} |
+    {error, update_analytics_widget_metadata_errors(), tuple()}.
+update_analytics_widget_metadata(Client, InstanceId, WidgetId, Input0, Options0) ->
+    Method = post,
+    Path = ["/analytics-widgets/", aws_util:encode_uri(InstanceId), "/", aws_util:encode_uri(WidgetId), "/metadata"],
     SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),

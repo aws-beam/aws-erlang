@@ -319,6 +319,17 @@
 
 
 %% Example:
+%% attributed_resource() :: #{
+%%   <<"awsRegion">> => string(),
+%%   <<"identifier">> => [string()],
+%%   <<"name">> => [string()],
+%%   <<"queryCount">> => [float()],
+%%   <<"resourceType">> => [string()]
+%% }
+-type attributed_resource() :: #{binary() => any()}.
+
+
+%% Example:
 %% availability_slo() :: #{
 %%   <<"target">> => [float()]
 %% }
@@ -760,6 +771,7 @@
 
 %% Example:
 %% dependency_summary() :: #{
+%%   <<"attributedResourceCount">> => [integer()],
 %%   <<"comment">> => [string()],
 %%   <<"criticality">> => list(any()),
 %%   <<"dependencyId">> => string(),
@@ -770,7 +782,8 @@
 %%   <<"provider">> => [string()],
 %%   <<"queryRange">> => query_range(),
 %%   <<"serviceArn">> => string(),
-%%   <<"sourceRegions">> => list(string())
+%%   <<"sourceRegions">> => list(string()),
+%%   <<"topAttributedResources">> => list(attributed_resource())
 %% }
 -type dependency_summary() :: #{binary() => any()}.
 
@@ -1921,6 +1934,7 @@
 
 %% Example:
 %% query_data_point() :: #{
+%%   <<"attributedResourceCount">> => [integer()],
 %%   <<"queryCount">> => [float()],
 %%   <<"timestamp">> => [non_neg_integer()]
 %% }

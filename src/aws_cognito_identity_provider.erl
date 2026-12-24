@@ -124,8 +124,12 @@
          admin_update_user_attributes/3,
          admin_user_global_sign_out/2,
          admin_user_global_sign_out/3,
+         associate_managed_login_branding/2,
+         associate_managed_login_branding/3,
          associate_software_token/2,
          associate_software_token/3,
+         associate_terms/2,
+         associate_terms/3,
          cancel_point_in_time_recovery/2,
          cancel_point_in_time_recovery/3,
          change_password/2,
@@ -214,6 +218,10 @@
          describe_user_pool_client/3,
          describe_user_pool_domain/2,
          describe_user_pool_domain/3,
+         disassociate_managed_login_branding/2,
+         disassociate_managed_login_branding/3,
+         disassociate_terms/2,
+         disassociate_terms/3,
          forget_device/2,
          forget_device/3,
          forgot_password/2,
@@ -268,6 +276,10 @@
          list_groups/3,
          list_identity_providers/2,
          list_identity_providers/3,
+         list_managed_login_branding_associations/2,
+         list_managed_login_branding_associations/3,
+         list_managed_login_brandings/2,
+         list_managed_login_brandings/3,
          list_point_in_time_recoveries/2,
          list_point_in_time_recoveries/3,
          list_resource_servers/2,
@@ -276,6 +288,8 @@
          list_tags_for_resource/3,
          list_terms/2,
          list_terms/3,
+         list_terms_associations/2,
+         list_terms_associations/3,
          list_user_import_jobs/2,
          list_user_import_jobs/3,
          list_user_pool_client_secrets/2,
@@ -733,6 +747,7 @@
 %% Example:
 %% admin_reset_user_password_request() :: #{
 %%   <<"ClientMetadata">> => map(),
+%%   <<"MessageAction">> => list(any()),
 %%   <<"UserPoolId">> := string(),
 %%   <<"Username">> := string()
 %% }
@@ -925,6 +940,20 @@
 -type asset_type() :: #{binary() => any()}.
 
 %% Example:
+%% associate_managed_login_branding_request() :: #{
+%%   <<"ClientId">> := string(),
+%%   <<"ManagedLoginBrandingId">> := string(),
+%%   <<"UserPoolId">> := string()
+%% }
+-type associate_managed_login_branding_request() :: #{binary() => any()}.
+
+%% Example:
+%% associate_managed_login_branding_response() :: #{
+%%   <<"ManagedLoginBrandingAssociation">> => managed_login_branding_association_type()
+%% }
+-type associate_managed_login_branding_response() :: #{binary() => any()}.
+
+%% Example:
 %% associate_software_token_request() :: #{
 %%   <<"AccessToken">> => string(),
 %%   <<"Session">> => string()
@@ -937,6 +966,20 @@
 %%   <<"Session">> => string()
 %% }
 -type associate_software_token_response() :: #{binary() => any()}.
+
+%% Example:
+%% associate_terms_request() :: #{
+%%   <<"ClientId">> := string(),
+%%   <<"TermsId">> := string(),
+%%   <<"UserPoolId">> := string()
+%% }
+-type associate_terms_request() :: #{binary() => any()}.
+
+%% Example:
+%% associate_terms_response() :: #{
+%%   <<"TermsAssociation">> => terms_association_type()
+%% }
+-type associate_terms_response() :: #{binary() => any()}.
 
 %% Example:
 %% attribute_type() :: #{
@@ -1238,7 +1281,8 @@
 %% Example:
 %% create_managed_login_branding_request() :: #{
 %%   <<"Assets">> => list(asset_type()),
-%%   <<"ClientId">> := string(),
+%%   <<"ClientId">> => string(),
+%%   <<"ManagedLoginBrandingName">> => string(),
 %%   <<"Settings">> => any(),
 %%   <<"UseCognitoProvidedValues">> => boolean(),
 %%   <<"UserPoolId">> := string()
@@ -1268,7 +1312,7 @@
 
 %% Example:
 %% create_terms_request() :: #{
-%%   <<"ClientId">> := string(),
+%%   <<"ClientId">> => string(),
 %%   <<"Enforcement">> := list(any()),
 %%   <<"Links">> => map(),
 %%   <<"TermsName">> := string(),
@@ -1768,6 +1812,34 @@
 %%   <<"DeviceLastModifiedDate">> => non_neg_integer()
 %% }
 -type device_type() :: #{binary() => any()}.
+
+%% Example:
+%% disassociate_managed_login_branding_request() :: #{
+%%   <<"ClientId">> := string(),
+%%   <<"ManagedLoginBrandingId">> := string(),
+%%   <<"UserPoolId">> := string()
+%% }
+-type disassociate_managed_login_branding_request() :: #{binary() => any()}.
+
+%% Example:
+%% disassociate_managed_login_branding_response() :: #{
+
+%% }
+-type disassociate_managed_login_branding_response() :: #{binary() => any()}.
+
+%% Example:
+%% disassociate_terms_request() :: #{
+%%   <<"ClientId">> := string(),
+%%   <<"TermsId">> := string(),
+%%   <<"UserPoolId">> := string()
+%% }
+-type disassociate_terms_request() :: #{binary() => any()}.
+
+%% Example:
+%% disassociate_terms_response() :: #{
+
+%% }
+-type disassociate_terms_response() :: #{binary() => any()}.
 
 %% Example:
 %% domain_description_type() :: #{
@@ -2447,6 +2519,37 @@
 -type list_identity_providers_response() :: #{binary() => any()}.
 
 %% Example:
+%% list_managed_login_branding_associations_request() :: #{
+%%   <<"ManagedLoginBrandingId">> := string(),
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string(),
+%%   <<"UserPoolId">> := string()
+%% }
+-type list_managed_login_branding_associations_request() :: #{binary() => any()}.
+
+%% Example:
+%% list_managed_login_branding_associations_response() :: #{
+%%   <<"ManagedLoginBrandingAssociations">> => list(managed_login_branding_association_type()),
+%%   <<"NextToken">> => string()
+%% }
+-type list_managed_login_branding_associations_response() :: #{binary() => any()}.
+
+%% Example:
+%% list_managed_login_brandings_request() :: #{
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string(),
+%%   <<"UserPoolId">> := string()
+%% }
+-type list_managed_login_brandings_request() :: #{binary() => any()}.
+
+%% Example:
+%% list_managed_login_brandings_response() :: #{
+%%   <<"ManagedLoginBrandings">> => list(managed_login_brandings_description_type()),
+%%   <<"NextToken">> => string()
+%% }
+-type list_managed_login_brandings_response() :: #{binary() => any()}.
+
+%% Example:
 %% list_point_in_time_recoveries_request() :: #{
 %%   <<"MaxResults">> => integer(),
 %%   <<"NextToken">> => string(),
@@ -2487,6 +2590,22 @@
 %%   <<"Tags">> => map()
 %% }
 -type list_tags_for_resource_response() :: #{binary() => any()}.
+
+%% Example:
+%% list_terms_associations_request() :: #{
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string(),
+%%   <<"TermsId">> := string(),
+%%   <<"UserPoolId">> := string()
+%% }
+-type list_terms_associations_request() :: #{binary() => any()}.
+
+%% Example:
+%% list_terms_associations_response() :: #{
+%%   <<"NextToken">> => string(),
+%%   <<"TermsAssociations">> => list(terms_association_type())
+%% }
+-type list_terms_associations_response() :: #{binary() => any()}.
 
 %% Example:
 %% list_terms_request() :: #{
@@ -2657,6 +2776,15 @@
 -type log_delivery_configuration_type() :: #{binary() => any()}.
 
 %% Example:
+%% managed_login_branding_association_type() :: #{
+%%   <<"ClientId">> => string(),
+%%   <<"CreationDate">> => non_neg_integer(),
+%%   <<"ManagedLoginBrandingId">> => string(),
+%%   <<"UserPoolId">> => string()
+%% }
+-type managed_login_branding_association_type() :: #{binary() => any()}.
+
+%% Example:
 %% managed_login_branding_exists_exception() :: #{
 %%   <<"message">> => string()
 %% }
@@ -2668,11 +2796,23 @@
 %%   <<"CreationDate">> => non_neg_integer(),
 %%   <<"LastModifiedDate">> => non_neg_integer(),
 %%   <<"ManagedLoginBrandingId">> => string(),
+%%   <<"ManagedLoginBrandingName">> => string(),
 %%   <<"Settings">> => any(),
 %%   <<"UseCognitoProvidedValues">> => boolean(),
 %%   <<"UserPoolId">> => string()
 %% }
 -type managed_login_branding_type() :: #{binary() => any()}.
+
+%% Example:
+%% managed_login_brandings_description_type() :: #{
+%%   <<"CreationDate">> => non_neg_integer(),
+%%   <<"LastModifiedDate">> => non_neg_integer(),
+%%   <<"ManagedLoginBrandingId">> => string(),
+%%   <<"ManagedLoginBrandingName">> => string(),
+%%   <<"UseCognitoProvidedValues">> => boolean(),
+%%   <<"UserPoolId">> => string()
+%% }
+-type managed_login_brandings_description_type() :: #{binary() => any()}.
 
 %% Example:
 %% message_template_type() :: #{
@@ -3277,6 +3417,15 @@
 -type tag_resource_response() :: #{binary() => any()}.
 
 %% Example:
+%% terms_association_type() :: #{
+%%   <<"ClientId">> => string(),
+%%   <<"CreationDate">> => non_neg_integer(),
+%%   <<"TermsId">> => string(),
+%%   <<"UserPoolId">> => string()
+%% }
+-type terms_association_type() :: #{binary() => any()}.
+
+%% Example:
 %% terms_description_type() :: #{
 %%   <<"CreationDate">> => non_neg_integer(),
 %%   <<"Enforcement">> => list(any()),
@@ -3492,6 +3641,7 @@
 %% update_managed_login_branding_request() :: #{
 %%   <<"Assets">> => list(asset_type()),
 %%   <<"ManagedLoginBrandingId">> => string(),
+%%   <<"ManagedLoginBrandingName">> => string(),
 %%   <<"Settings">> => any(),
 %%   <<"UseCognitoProvidedValues">> => boolean(),
 %%   <<"UserPoolId">> => string()
@@ -4345,6 +4495,15 @@
     invalid_parameter_exception() | 
     internal_error_exception().
 
+-type associate_managed_login_branding_errors() ::
+    too_many_requests_exception() | 
+    resource_not_found_exception() | 
+    operation_not_enabled_exception() | 
+    not_authorized_exception() | 
+    invalid_parameter_exception() | 
+    internal_error_exception() | 
+    concurrent_modification_exception().
+
 -type associate_software_token_errors() ::
     software_token_mfa_not_found_exception() | 
     resource_not_found_exception() | 
@@ -4353,6 +4512,15 @@
     invalid_parameter_exception() | 
     internal_error_exception() | 
     forbidden_exception() | 
+    concurrent_modification_exception().
+
+-type associate_terms_errors() ::
+    too_many_requests_exception() | 
+    resource_not_found_exception() | 
+    operation_not_enabled_exception() | 
+    not_authorized_exception() | 
+    invalid_parameter_exception() | 
+    internal_error_exception() | 
     concurrent_modification_exception().
 
 -type cancel_point_in_time_recovery_errors() ::
@@ -4800,6 +4968,24 @@
     invalid_parameter_exception() | 
     internal_error_exception().
 
+-type disassociate_managed_login_branding_errors() ::
+    too_many_requests_exception() | 
+    resource_not_found_exception() | 
+    operation_not_enabled_exception() | 
+    not_authorized_exception() | 
+    invalid_parameter_exception() | 
+    internal_error_exception() | 
+    concurrent_modification_exception().
+
+-type disassociate_terms_errors() ::
+    too_many_requests_exception() | 
+    resource_not_found_exception() | 
+    operation_not_enabled_exception() | 
+    not_authorized_exception() | 
+    invalid_parameter_exception() | 
+    internal_error_exception() | 
+    concurrent_modification_exception().
+
 -type forget_device_errors() ::
     user_not_found_exception() | 
     user_not_confirmed_exception() | 
@@ -5083,6 +5269,22 @@
     invalid_parameter_exception() | 
     internal_error_exception().
 
+-type list_managed_login_branding_associations_errors() ::
+    too_many_requests_exception() | 
+    resource_not_found_exception() | 
+    operation_not_enabled_exception() | 
+    not_authorized_exception() | 
+    invalid_parameter_exception() | 
+    internal_error_exception().
+
+-type list_managed_login_brandings_errors() ::
+    too_many_requests_exception() | 
+    resource_not_found_exception() | 
+    operation_not_enabled_exception() | 
+    not_authorized_exception() | 
+    invalid_parameter_exception() | 
+    internal_error_exception().
+
 -type list_point_in_time_recoveries_errors() ::
     too_many_requests_exception() | 
     resource_not_found_exception() | 
@@ -5109,6 +5311,14 @@
     internal_error_exception().
 
 -type list_terms_errors() ::
+    too_many_requests_exception() | 
+    resource_not_found_exception() | 
+    operation_not_enabled_exception() | 
+    not_authorized_exception() | 
+    invalid_parameter_exception() | 
+    internal_error_exception().
+
+-type list_terms_associations_errors() ::
     too_many_requests_exception() | 
     resource_not_found_exception() | 
     operation_not_enabled_exception() | 
@@ -5654,6 +5864,9 @@ add_custom_attributes(Client, Input, Options)
 %%
 %% Supports up to 2 active secrets per app client for zero-downtime
 %% credential rotation workflows.
+%%
+%% `DescribeUserPoolClient' and `UpdateUserPoolClient' don't
+%% return secrets that you add with this operation.
 -spec add_user_pool_client_secret(aws_client:aws_client(), add_user_pool_client_secret_request()) ->
     {ok, add_user_pool_client_secret_response(), tuple()} |
     {error, any()} |
@@ -7102,6 +7315,60 @@ admin_user_global_sign_out(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"AdminUserGlobalSignOut">>, Input, Options).
 
+%% @doc Assigns an Amazon Cognito managed login branding style to an app
+%% client.
+%%
+%% The app client then
+%% displays that style in managed login. You can assign one style to multiple
+%% app clients
+%% and reuse a single style across your user pool.
+%%
+%% When the app client currently displays another style, this operation moves
+%% it to the
+%% requested style in one step, so that managed login is never without a
+%% style. The style
+%% that the app client left remains in your user pool, even when it has no
+%% other app
+%% clients. You can assign it to app clients again, or delete it.
+%%
+%% When the app client already displays the requested style, this operation
+%% changes
+%% nothing and returns the existing assignment.
+%%
+%% You can assign a style to a maximum of 100 app clients. For more
+%% information about
+%% quotas, see Quotas in Amazon Cognito:
+%% https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html.
+%%
+%% Amazon Cognito evaluates Identity and Access Management (IAM) policies in
+%% requests for this API operation. For
+%% this operation, you must use IAM credentials to authorize requests, and
+%% you must
+%% grant yourself the corresponding IAM permission in a policy.
+%%
+%% == Learn more ==
+%%
+%% Signing Amazon Web Services API Requests:
+%% https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html
+%%
+%% Using the Amazon Cognito user pools API and user pool endpoints:
+%% https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html
+-spec associate_managed_login_branding(aws_client:aws_client(), associate_managed_login_branding_request()) ->
+    {ok, associate_managed_login_branding_response(), tuple()} |
+    {error, any()} |
+    {error, associate_managed_login_branding_errors(), tuple()}.
+associate_managed_login_branding(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    associate_managed_login_branding(Client, Input, []).
+
+-spec associate_managed_login_branding(aws_client:aws_client(), associate_managed_login_branding_request(), proplists:proplist()) ->
+    {ok, associate_managed_login_branding_response(), tuple()} |
+    {error, any()} |
+    {error, associate_managed_login_branding_errors(), tuple()}.
+associate_managed_login_branding(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"AssociateManagedLoginBranding">>, Input, Options).
+
 %% @doc Begins setup of time-based one-time password (TOTP) multi-factor
 %% authentication (MFA)
 %% for a user, with a unique private key that Amazon Cognito generates and
@@ -7140,6 +7407,70 @@ associate_software_token(Client, Input)
 associate_software_token(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"AssociateSoftwareToken">>, Input, Options).
+
+%% @doc Assigns a set of Amazon Cognito terms documents to an app client.
+%%
+%% The app client then displays
+%% links to those documents in the sign-up page of managed login. You can
+%% assign one set of
+%% terms documents to multiple app clients and reuse a single set across your
+%% user
+%% pool.
+%%
+%% An app client displays one set of terms documents for each
+%% `TermsName', for
+%% example one `terms-of-use' document and one `privacy-policy'
+%% document. When the app client is already assigned another set with the
+%% same
+%% `TermsName', this operation moves it to the requested set in one step.
+%% The set that the app client left remains in your user pool, even when it
+%% has no other
+%% app clients. You can assign it to app clients again, or delete it.
+%%
+%% When the `TermsName' differs, the app client keeps its existing
+%% assignment
+%% and gains an additional one.
+%%
+%% When the app client is already assigned the requested terms documents,
+%% this operation
+%% changes nothing and returns the existing assignment.
+%%
+%% You can assign a set of terms documents to a maximum of 100 app clients.
+%% For more
+%% information about quotas, see Quotas in Amazon Cognito:
+%% https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html.
+%%
+%% For more information, see Terms documents:
+%% https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents.
+%%
+%% Amazon Cognito evaluates Identity and Access Management (IAM) policies in
+%% requests for this API operation. For
+%% this operation, you must use IAM credentials to authorize requests, and
+%% you must
+%% grant yourself the corresponding IAM permission in a policy.
+%%
+%% == Learn more ==
+%%
+%% Signing Amazon Web Services API Requests:
+%% https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html
+%%
+%% Using the Amazon Cognito user pools API and user pool endpoints:
+%% https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html
+-spec associate_terms(aws_client:aws_client(), associate_terms_request()) ->
+    {ok, associate_terms_response(), tuple()} |
+    {error, any()} |
+    {error, associate_terms_errors(), tuple()}.
+associate_terms(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    associate_terms(Client, Input, []).
+
+-spec associate_terms(aws_client:aws_client(), associate_terms_request(), proplists:proplist()) ->
+    {ok, associate_terms_response(), tuple()} |
+    {error, any()} |
+    {error, associate_terms_errors(), tuple()}.
+associate_terms(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"AssociateTerms">>, Input, Options).
 
 %% @doc Cancels a point-in-time recovery of a user pool before Amazon Cognito
 %% applies any changes.
@@ -7350,11 +7681,11 @@ confirm_sign_up(Client, Input, Options)
 %% @doc Creates a Client ID Metadata Document (CIMD) policy for an app
 %% client.
 %%
-%% A CIMD policy
-%% lets OAuth clients identify themselves to your user pool with an HTTPS URL
-%% as their
-%% client ID. Amazon Cognito retrieves the client metadata document from that
-%% URL and
+%% With a CIMD
+%% policy, OAuth clients can identify themselves to your user pool with an
+%% HTTPS URL as
+%% their client ID. Amazon Cognito retrieves the client metadata document
+%% from that URL and
 %% accepts the client only when the URL matches one of the URL patterns in
 %% the
 %% policy.
@@ -7461,13 +7792,15 @@ create_identity_provider(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"CreateIdentityProvider">>, Input, Options).
 
-%% @doc Creates a new set of branding settings for a user pool style and
-%% associates it with an
-%% app client.
+%% @doc Creates a new set of branding settings for a user pool style in
+%% Amazon Cognito.
 %%
-%% This operation is the programmatic option for the creation of a new style
-%% in
-%% the branding editor.
+%% This operation
+%% programmatically creates a new style in the branding editor.
+%%
+%% To assign the new style to an app client immediately, provide a
+%% `ClientId'. To create a style that you want to assign to app clients
+%% later, omit `ClientId' and then assign the style with .
 %%
 %% Provides values for UI customization in a `Settings' JSON object and
 %% image
@@ -7556,12 +7889,16 @@ create_resource_server(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"CreateResourceServer">>, Input, Options).
 
-%% @doc Creates terms documents for the requested app client.
+%% @doc Creates terms documents in an Amazon Cognito user pool.
 %%
-%% When Terms and conditions and
-%% Privacy policy documents are configured, the app client displays links to
-%% them in the
-%% sign-up page of managed login for the app client.
+%% When Terms and conditions and Privacy
+%% policy documents are configured, an app client that is assigned them
+%% displays links to
+%% them in the sign-up page of managed login for the app client.
+%%
+%% To assign the new terms documents to an app client immediately, provide a
+%% `ClientId'. To create terms documents that you want to assign to app
+%% clients later, omit `ClientId' and then assign them with .
 %%
 %% You can provide URLs for terms documents in the languages that are
 %% supported by managed login localization:
@@ -7961,6 +8298,11 @@ delete_identity_provider(Client, Input, Options)
 %% until you
 %% create a new style or switch the domain branding version.
 %%
+%% You can't delete a style that more than one app client displays.
+%% Remove the
+%% additional assignments with
+%% before you delete the style.
+%%
 %% Amazon Cognito evaluates Identity and Access Management (IAM) policies in
 %% requests for this API operation. For
 %% this operation, you must use IAM credentials to authorize requests, and
@@ -8033,6 +8375,11 @@ delete_resource_server(Client, Input, Options)
 
 %% @doc Deletes the terms documents with the requested ID from your app
 %% client.
+%%
+%% You can't delete terms documents that more than one app client
+%% displays.
+%% Remove the additional assignments with before
+%% you delete the documents.
 %%
 %% Amazon Cognito evaluates Identity and Access Management (IAM) policies in
 %% requests for this API operation. For
@@ -8169,6 +8516,12 @@ delete_user_pool(Client, Input, Options)
 %%
 %% After you delete an app client, users can no longer
 %% sign in to the associated application.
+%%
+%% Deleting an app client doesn't delete the managed login branding style
+%% or the
+%% terms documents that the app client displayed. Those resources remain in
+%% your user
+%% pool, and you can assign them to other app clients or delete them.
 -spec delete_user_pool_client(aws_client:aws_client(), delete_user_pool_client_request()) ->
     {ok, undefined, tuple()} |
     {error, any()} |
@@ -8188,6 +8541,10 @@ delete_user_pool_client(Client, Input, Options)
 %% @doc Deletes a specific client secret from a user pool app client.
 %%
 %% You cannot delete the last remaining secret for an app client.
+%%
+%% When you delete the secret that the app client had when you created it,
+%% `DescribeUserPoolClient' and `UpdateUserPoolClient' no longer
+%% return `ClientSecret' for the app client.
 -spec delete_user_pool_client_secret(aws_client:aws_client(), delete_user_pool_client_secret_request()) ->
     {ok, delete_user_pool_client_secret_response(), tuple()} |
     {error, any()} |
@@ -8611,6 +8968,17 @@ describe_user_pool(Client, Input, Options)
 %% clients, see App clients:
 %% https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-client-apps.html.
 %%
+%% The response includes `ClientSecret' only when Amazon Cognito
+%% generated the app
+%% client's original secret and you haven't deleted it. The response
+%% doesn't
+%% include custom secrets that you provided, or secrets that you added with
+%% `AddUserPoolClientSecret'. After you delete the original secret with
+%% `DeleteUserPoolClientSecret', the response doesn't include
+%% `ClientSecret'. To get the IDs and creation dates of all of an app
+%% client's secrets without their values, use
+%% `ListUserPoolClientSecrets'.
+%%
 %% Amazon Cognito evaluates Identity and Access Management (IAM) policies in
 %% requests for this API operation. For
 %% this operation, you must use IAM credentials to authorize requests, and
@@ -8679,6 +9047,101 @@ describe_user_pool_domain(Client, Input)
 describe_user_pool_domain(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"DescribeUserPoolDomain">>, Input, Options).
+
+%% @doc Removes the assignment of a managed login branding style from an app
+%% client.
+%%
+%% The app
+%% client then displays the default Amazon Cognito style in managed login.
+%%
+%% The branding style remains in your user pool, even when the requested app
+%% client was
+%% its last one. You can assign it to app clients again, or delete it with .
+%%
+%% When the requested app client doesn't display the requested style,
+%% this operation
+%% changes nothing and succeeds. When the requested style doesn't exist,
+%% this operation
+%% returns a `ResourceNotFoundException' error.
+%%
+%% Amazon Cognito evaluates Identity and Access Management (IAM) policies in
+%% requests for this API operation. For
+%% this operation, you must use IAM credentials to authorize requests, and
+%% you must
+%% grant yourself the corresponding IAM permission in a policy.
+%%
+%% == Learn more ==
+%%
+%% Signing Amazon Web Services API Requests:
+%% https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html
+%%
+%% Using the Amazon Cognito user pools API and user pool endpoints:
+%% https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html
+-spec disassociate_managed_login_branding(aws_client:aws_client(), disassociate_managed_login_branding_request()) ->
+    {ok, disassociate_managed_login_branding_response(), tuple()} |
+    {error, any()} |
+    {error, disassociate_managed_login_branding_errors(), tuple()}.
+disassociate_managed_login_branding(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    disassociate_managed_login_branding(Client, Input, []).
+
+-spec disassociate_managed_login_branding(aws_client:aws_client(), disassociate_managed_login_branding_request(), proplists:proplist()) ->
+    {ok, disassociate_managed_login_branding_response(), tuple()} |
+    {error, any()} |
+    {error, disassociate_managed_login_branding_errors(), tuple()}.
+disassociate_managed_login_branding(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DisassociateManagedLoginBranding">>, Input, Options).
+
+%% @doc Removes the assignment of a set of terms documents from an app
+%% client.
+%%
+%% The sign-up
+%% page of managed login for the app client stops displaying links to those
+%% documents.
+%%
+%% The terms documents remain in your user pool, even when the requested app
+%% client was
+%% their last one. You can assign them to app clients again, or delete them
+%% with .
+%%
+%% When the requested app client isn't assigned the requested terms
+%% documents, this
+%% operation changes nothing and succeeds. When the requested terms documents
+%% don't exist,
+%% this operation returns a `ResourceNotFoundException' error.
+%%
+%% For more information, see Terms documents:
+%% https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents.
+%%
+%% Amazon Cognito evaluates Identity and Access Management (IAM) policies in
+%% requests for this API operation. For
+%% this operation, you must use IAM credentials to authorize requests, and
+%% you must
+%% grant yourself the corresponding IAM permission in a policy.
+%%
+%% == Learn more ==
+%%
+%% Signing Amazon Web Services API Requests:
+%% https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html
+%%
+%% Using the Amazon Cognito user pools API and user pool endpoints:
+%% https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html
+-spec disassociate_terms(aws_client:aws_client(), disassociate_terms_request()) ->
+    {ok, disassociate_terms_response(), tuple()} |
+    {error, any()} |
+    {error, disassociate_terms_errors(), tuple()}.
+disassociate_terms(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    disassociate_terms(Client, Input, []).
+
+-spec disassociate_terms(aws_client:aws_client(), disassociate_terms_request(), proplists:proplist()) ->
+    {ok, disassociate_terms_response(), tuple()} |
+    {error, any()} |
+    {error, disassociate_terms_errors(), tuple()}.
+disassociate_terms(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"DisassociateTerms">>, Input, Options).
 
 %% @doc Given a device key, deletes a remembered device as the currently
 %% signed-in user.
@@ -9860,6 +10323,88 @@ list_identity_providers(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"ListIdentityProviders">>, Input, Options).
 
+%% @doc Returns the app clients that display a managed login branding style.
+%%
+%% Results are
+%% paginated. To retrieve additional results, present the pagination token
+%% from the
+%% response in a new request with the same parameters.
+%%
+%% A pagination token is bound to the user pool and the branding style that
+%% you requested
+%% it with. To list the app clients of another style, start a new request
+%% without a
+%% pagination token.
+%%
+%% When the requested style doesn't exist in the requested user pool,
+%% this operation
+%% returns a `ResourceNotFoundException' error.
+%%
+%% Amazon Cognito evaluates Identity and Access Management (IAM) policies in
+%% requests for this API operation. For
+%% this operation, you must use IAM credentials to authorize requests, and
+%% you must
+%% grant yourself the corresponding IAM permission in a policy.
+%%
+%% == Learn more ==
+%%
+%% Signing Amazon Web Services API Requests:
+%% https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html
+%%
+%% Using the Amazon Cognito user pools API and user pool endpoints:
+%% https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html
+-spec list_managed_login_branding_associations(aws_client:aws_client(), list_managed_login_branding_associations_request()) ->
+    {ok, list_managed_login_branding_associations_response(), tuple()} |
+    {error, any()} |
+    {error, list_managed_login_branding_associations_errors(), tuple()}.
+list_managed_login_branding_associations(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    list_managed_login_branding_associations(Client, Input, []).
+
+-spec list_managed_login_branding_associations(aws_client:aws_client(), list_managed_login_branding_associations_request(), proplists:proplist()) ->
+    {ok, list_managed_login_branding_associations_response(), tuple()} |
+    {error, any()} |
+    {error, list_managed_login_branding_associations_errors(), tuple()}.
+list_managed_login_branding_associations(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"ListManagedLoginBrandingAssociations">>, Input, Options).
+
+%% @doc Returns the managed login branding styles in a user pool, with a
+%% summary of each.
+%%
+%% Results are paginated. To retrieve additional results, present the
+%% pagination token from
+%% the response in a new request with the same parameters.
+%%
+%% Amazon Cognito evaluates Identity and Access Management (IAM) policies in
+%% requests for this API operation. For
+%% this operation, you must use IAM credentials to authorize requests, and
+%% you must
+%% grant yourself the corresponding IAM permission in a policy.
+%%
+%% == Learn more ==
+%%
+%% Signing Amazon Web Services API Requests:
+%% https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html
+%%
+%% Using the Amazon Cognito user pools API and user pool endpoints:
+%% https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html
+-spec list_managed_login_brandings(aws_client:aws_client(), list_managed_login_brandings_request()) ->
+    {ok, list_managed_login_brandings_response(), tuple()} |
+    {error, any()} |
+    {error, list_managed_login_brandings_errors(), tuple()}.
+list_managed_login_brandings(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    list_managed_login_brandings(Client, Input, []).
+
+-spec list_managed_login_brandings(aws_client:aws_client(), list_managed_login_brandings_request(), proplists:proplist()) ->
+    {ok, list_managed_login_brandings_response(), tuple()} |
+    {error, any()} |
+    {error, list_managed_login_brandings_errors(), tuple()}.
+list_managed_login_brandings(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"ListManagedLoginBrandings">>, Input, Options).
+
 %% @doc Lists the point-in-time recoveries of a user pool, including the
 %% active recovery
 %% and past recoveries.
@@ -9986,6 +10531,55 @@ list_terms(Client, Input)
 list_terms(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"ListTerms">>, Input, Options).
+
+%% @doc Returns the app clients that display a set of terms documents.
+%%
+%% Results are paginated.
+%% To retrieve additional results, present the pagination token from the
+%% response in a new
+%% request with the same parameters.
+%%
+%% A pagination token is bound to the user pool and the terms documents that
+%% you requested
+%% it with. To list the app clients of another set of terms documents, start
+%% a new request
+%% without a pagination token.
+%%
+%% When the requested terms documents don't exist in the requested user
+%% pool, this
+%% operation returns a `ResourceNotFoundException' error.
+%%
+%% For more information, see Terms documents:
+%% https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents.
+%%
+%% Amazon Cognito evaluates Identity and Access Management (IAM) policies in
+%% requests for this API operation. For
+%% this operation, you must use IAM credentials to authorize requests, and
+%% you must
+%% grant yourself the corresponding IAM permission in a policy.
+%%
+%% == Learn more ==
+%%
+%% Signing Amazon Web Services API Requests:
+%% https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html
+%%
+%% Using the Amazon Cognito user pools API and user pool endpoints:
+%% https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html
+-spec list_terms_associations(aws_client:aws_client(), list_terms_associations_request()) ->
+    {ok, list_terms_associations_response(), tuple()} |
+    {error, any()} |
+    {error, list_terms_associations_errors(), tuple()}.
+list_terms_associations(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    list_terms_associations(Client, Input, []).
+
+-spec list_terms_associations(aws_client:aws_client(), list_terms_associations_request(), proplists:proplist()) ->
+    {ok, list_terms_associations_response(), tuple()} |
+    {error, any()} |
+    {error, list_terms_associations_errors(), tuple()}.
+list_terms_associations(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"ListTermsAssociations">>, Input, Options).
 
 %% @doc Given a user pool ID, returns user import jobs and their details.
 %%
@@ -11119,8 +11713,8 @@ update_c_i_m_d_policy(Client, Input, Options)
     request(Client, <<"UpdateCIMDPolicy">>, Input, Options).
 
 %% @doc Changes the cache state of a client metadata document URL for a
-%% client ID metadata
-%% document (CIMD) policy.
+%% Client ID Metadata
+%% Document (CIMD) policy.
 %%
 %% Refresh a URL to make Amazon Cognito retrieve the client
 %% metadata document again, or invalidate it to remove the cached document.
@@ -11327,9 +11921,11 @@ update_managed_login_branding(Client, Input, Options)
 %% The value must be between the
 %% default limit and your account-level maximum limit in Service Quotas.
 %%
-%% Managed login user pools don't support adjustments to the
-%% `UserAuthentication' or `UserFederation' categories. To
-%% increase these limits, submit a Service Quotas increase request.
+%% If you use managed login user pools, submit an Amazon Web Services Support
+%% case and receive Amazon Cognito
+%% approval before you adjust the `UserAuthentication' or
+%% `UserFederation' categories. Without approval, adjustments succeed but
+%% don't apply to managed login.
 %%
 %% Amazon Cognito evaluates Identity and Access Management (IAM) policies in
 %% requests for this API operation. For
@@ -11425,6 +12021,13 @@ update_resource_server(Client, Input, Options)
 %%
 %% For more information, see Terms documents:
 %% https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents.
+%%
+%% You can't rename terms documents that more than one app client
+%% displays. To
+%% give an app client terms documents with a different name, assign it
+%% another set of
+%% documents with . To change where the current
+%% documents point, update `Links'.
 %%
 %% Amazon Cognito evaluates Identity and Access Management (IAM) policies in
 %% requests for this API operation. For

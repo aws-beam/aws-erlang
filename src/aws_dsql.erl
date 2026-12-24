@@ -104,13 +104,16 @@
 %%   <<"bypassPolicyLockoutSafetyCheck">> => boolean(),
 %%   <<"clientToken">> => string(),
 %%   <<"deletionProtectionEnabled">> => boolean(),
+%%   <<"earlyAccess">> => list(string()),
+%%   <<"ephemeral">> => string(),
 %%   <<"kmsEncryptionKey">> => string(),
 %%   <<"metricGroups">> => list(metric_group_request()),
 %%   <<"multiRegionProperties">> => multi_region_properties(),
 %%   <<"policy">> => string(),
 %%   <<"recoveryPeriodInDays">> => integer(),
 %%   <<"source">> => list(),
-%%   <<"tags">> => map()
+%%   <<"tags">> => map(),
+%%   <<"versions">> => list(create_cluster_version_entry())
 %% }
 -type create_cluster_input() :: #{binary() => any()}.
 
@@ -120,16 +123,26 @@
 %%   <<"arn">> => string(),
 %%   <<"creationTime">> => non_neg_integer(),
 %%   <<"deletionProtectionEnabled">> => boolean(),
+%%   <<"earlyAccess">> => list(string()),
 %%   <<"encryptionDetails">> => encryption_details(),
 %%   <<"endpoint">> => string(),
+%%   <<"ephemeral">> => ephemeral_details(),
 %%   <<"identifier">> => string(),
 %%   <<"metricGroups">> => list(metric_group_response()),
 %%   <<"multiRegionProperties">> => multi_region_properties(),
 %%   <<"recoveryDetails">> => recovery_details(),
 %%   <<"source">> => list(),
-%%   <<"status">> => list(any())
+%%   <<"status">> => list(any()),
+%%   <<"versions">> => list(version_entry_response())
 %% }
 -type create_cluster_output() :: #{binary() => any()}.
+
+
+%% Example:
+%% create_cluster_version_entry() :: #{
+%%   <<"version">> => string()
+%% }
+-type create_cluster_version_entry() :: #{binary() => any()}.
 
 
 %% Example:
@@ -216,6 +229,13 @@
 
 
 %% Example:
+%% ephemeral_details() :: #{
+%%   <<"clusterWillBeDeletedAt">> => [non_neg_integer()]
+%% }
+-type ephemeral_details() :: #{binary() => any()}.
+
+
+%% Example:
 %% get_cluster_input() :: #{
 %%   <<"includeDeleted">> => boolean()
 %% }
@@ -229,8 +249,10 @@
 %%   <<"creationTime">> => non_neg_integer(),
 %%   <<"deletionProtectionEnabled">> => boolean(),
 %%   <<"deletionTime">> => non_neg_integer(),
+%%   <<"earlyAccess">> => list(string()),
 %%   <<"encryptionDetails">> => encryption_details(),
 %%   <<"endpoint">> => string(),
+%%   <<"ephemeral">> => ephemeral_details(),
 %%   <<"identifier">> => string(),
 %%   <<"metricGroups">> => list(metric_group_response()),
 %%   <<"multiRegionProperties">> => multi_region_properties(),
@@ -238,7 +260,8 @@
 %%   <<"source">> => list(),
 %%   <<"status">> => list(any()),
 %%   <<"statusReason">> => cluster_status_reason(),
-%%   <<"tags">> => map()
+%%   <<"tags">> => map(),
+%%   <<"versions">> => list(version_entry_response())
 %% }
 -type get_cluster_output() :: #{binary() => any()}.
 
@@ -520,6 +543,16 @@
 %% }
 -type validation_exception_field() :: #{binary() => any()}.
 
+
+%% Example:
+%% version_entry_response() :: #{
+%%   <<"action">> => list(any()),
+%%   <<"status">> => list(any()),
+%%   <<"statusReason">> => [string()],
+%%   <<"version">> => string()
+%% }
+-type version_entry_response() :: #{binary() => any()}.
+
 -type create_cluster_errors() ::
     validation_exception() | 
     service_quota_exceeded_exception() | 
@@ -594,9 +627,9 @@
 %% @doc The CreateCluster API allows you to create both single-Region
 %% clusters and multi-Region clusters.
 %%
-%% Use the multiRegionProperties parameter to create a cluster that is part
-%% of a multi-Region cluster. A multi-Region cluster has either two peer
-%% Regions and a witness Region, or three peer Regions and no witness Region.
+%% Use the multiRegionProperties parameter to create a multi-Region cluster.
+%% A multi-Region cluster has either two peer Regions and a witness Region,
+%% or three peer Regions and no witness Region.
 %%
 %% Creating multi-Region clusters requires additional IAM permissions beyond
 %% those needed for single-Region clusters, as detailed in the Required

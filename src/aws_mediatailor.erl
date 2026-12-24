@@ -582,6 +582,16 @@
 
 
 %% Example:
+%% dash_node_processor_configuration() :: #{
+%%   <<"NodeFilter">> => list(list(any())()),
+%%   <<"Output">> => map(),
+%%   <<"RunCondition">> => string(),
+%%   <<"Runtime">> => list(any())
+%% }
+-type dash_node_processor_configuration() :: #{binary() => any()}.
+
+
+%% Example:
 %% dash_playlist_settings() :: #{
 %%   <<"ManifestWindowSeconds">> => integer(),
 %%   <<"MinBufferTimeSeconds">> => integer(),
@@ -819,6 +829,7 @@
 %%   <<"AwsServiceRequestConfiguration">> => aws_service_request_configuration(),
 %%   <<"ConcurrentExecutorConfiguration">> => concurrent_executor_configuration(),
 %%   <<"CustomOutputConfiguration">> => custom_output_configuration(),
+%%   <<"DashNodeProcessorConfiguration">> => dash_node_processor_configuration(),
 %%   <<"Description">> => string(),
 %%   <<"FunctionId">> => string(),
 %%   <<"FunctionType">> => list(any()),
@@ -1174,6 +1185,7 @@
 %%   <<"AwsServiceRequestConfiguration">> => aws_service_request_configuration(),
 %%   <<"ConcurrentExecutorConfiguration">> => concurrent_executor_configuration(),
 %%   <<"CustomOutputConfiguration">> => custom_output_configuration(),
+%%   <<"DashNodeProcessorConfiguration">> => dash_node_processor_configuration(),
 %%   <<"Description">> => string(),
 %%   <<"FunctionId">> => string(),
 %%   <<"FunctionType">> => list(any()),
@@ -1295,6 +1307,7 @@
 %%   <<"AwsServiceRequestConfiguration">> => aws_service_request_configuration(),
 %%   <<"ConcurrentExecutorConfiguration">> => concurrent_executor_configuration(),
 %%   <<"CustomOutputConfiguration">> => custom_output_configuration(),
+%%   <<"DashNodeProcessorConfiguration">> => dash_node_processor_configuration(),
 %%   <<"Description">> => string(),
 %%   <<"FunctionType">> := list(any()),
 %%   <<"HlsTagProcessorConfiguration">> => hls_tag_processor_configuration(),
@@ -1312,6 +1325,7 @@
 %%   <<"AwsServiceRequestConfiguration">> => aws_service_request_configuration(),
 %%   <<"ConcurrentExecutorConfiguration">> => concurrent_executor_configuration(),
 %%   <<"CustomOutputConfiguration">> => custom_output_configuration(),
+%%   <<"DashNodeProcessorConfiguration">> => dash_node_processor_configuration(),
 %%   <<"Description">> => string(),
 %%   <<"FunctionId">> => string(),
 %%   <<"FunctionType">> => list(any()),

@@ -169,6 +169,13 @@
 
 
 %% Example:
+%% deletion_failure_detail() :: #{
+%%   <<"ServiceName">> => string()
+%% }
+-type deletion_failure_detail() :: #{binary() => any()}.
+
+
+%% Example:
 %% filter() :: #{
 %%   <<"FieldName">> => list(any()),
 %%   <<"Operator">> => list(any()),
@@ -187,6 +194,7 @@
 %%   <<"Approvers">> => list(get_approval_team_response_approver()),
 %%   <<"Arn">> => string(),
 %%   <<"CreationTime">> => non_neg_integer(),
+%%   <<"DeletionFailureDetails">> => list(deletion_failure_detail()),
 %%   <<"Description">> => string(),
 %%   <<"LastUpdateTime">> => non_neg_integer(),
 %%   <<"Name">> => string(),

@@ -1,13 +1,27 @@
 %% WARNING: DO NOT EDIT, AUTO-GENERATED CODE!
 %% See https://github.com/aws-beam/aws-codegen for more details.
 
-%% @doc Operations for Amazon Web Services Account Management
+%% @doc Amazon Web Services Account Management provides operations to view
+%% and modify the settings of an Amazon Web Services account.
+%%
+%% You can manage the account name and the primary contact information, and
+%% verify the contact phone number. You can also set the alternate contacts
+%% for billing, operations, and security. You can update the primary email
+%% address and control the Amazon Web Services Regions available to the
+%% account.
+%%
+%% By default, an operation applies to the account that calls it. If you are
+%% in an Organizations management account or a delegated administrator
+%% account, you can specify the account ID of a member account in the same
+%% organization.
 -module(aws_account).
 
 -export([accept_primary_email_update/2,
          accept_primary_email_update/3,
          delete_alternate_contact/2,
          delete_alternate_contact/3,
+         delete_mpa_configuration/2,
+         delete_mpa_configuration/3,
          disable_region/2,
          disable_region/3,
          enable_region/2,
@@ -20,6 +34,8 @@
          get_contact_information/3,
          get_gov_cloud_account_information/2,
          get_gov_cloud_account_information/3,
+         get_mpa_configuration/2,
+         get_mpa_configuration/3,
          get_primary_email/2,
          get_primary_email/3,
          get_primary_email_update_status/2,
@@ -34,6 +50,8 @@
          put_alternate_contact/3,
          put_contact_information/2,
          put_contact_information/3,
+         put_mpa_configuration/2,
+         put_mpa_configuration/3,
          send_phone_number_verification/2,
          send_phone_number_verification/3,
          start_primary_email_update/2,
@@ -50,15 +68,17 @@
 
 %% Example:
 %% accept_primary_email_update_request() :: #{
-%%   <<"AccountId">> := string(),
+%%   <<"AccountId">> => string(),
 %%   <<"Otp">> := string(),
-%%   <<"PrimaryEmail">> := string()
+%%   <<"PrimaryEmail">> := string(),
+%%   <<"RequesterComment">> => string()
 %% }
 -type accept_primary_email_update_request() :: #{binary() => any()}.
 
 
 %% Example:
 %% accept_primary_email_update_response() :: #{
+%%   <<"MpaSessionArn">> => string(),
 %%   <<"Status">> => string()
 %% }
 -type accept_primary_email_update_response() :: #{binary() => any()}.
@@ -81,6 +101,20 @@
 %%   <<"Title">> => string()
 %% }
 -type alternate_contact() :: #{binary() => any()}.
+
+
+%% Example:
+%% configuration_request_details() :: #{
+%%   <<"CompletedAt">> => non_neg_integer(),
+%%   <<"CurrentTeamSessionArn">> => string(),
+%%   <<"NewTeamSessionArn">> => string(),
+%%   <<"Operation">> => string(),
+%%   <<"RequestedProtectedActionsVersion">> => string(),
+%%   <<"RequestedTeamArn">> => string(),
+%%   <<"StartedAt">> => non_neg_integer(),
+%%   <<"Status">> => string()
+%% }
+-type configuration_request_details() :: #{binary() => any()}.
 
 
 %% Example:
@@ -115,6 +149,21 @@
 %%   <<"AlternateContactType">> := string()
 %% }
 -type delete_alternate_contact_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% delete_mpa_configuration_request() :: #{
+%%   <<"ClientToken">> => [string()],
+%%   <<"RequesterComment">> => string()
+%% }
+-type delete_mpa_configuration_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% delete_mpa_configuration_response() :: #{
+%%   <<"MpaSessionArn">> => string()
+%% }
+-type delete_mpa_configuration_response() :: #{binary() => any()}.
 
 
 %% Example:
@@ -194,10 +243,23 @@
 %% }
 -type get_gov_cloud_account_information_response() :: #{binary() => any()}.
 
+%% Example:
+%% get_mpa_configuration_request() :: #{}
+-type get_mpa_configuration_request() :: #{}.
+
+
+%% Example:
+%% get_mpa_configuration_response() :: #{
+%%   <<"ConfigurationRequest">> => configuration_request_details(),
+%%   <<"MpaApprovalTeamArn">> => string(),
+%%   <<"ProtectedActionsVersion">> => string()
+%% }
+-type get_mpa_configuration_response() :: #{binary() => any()}.
+
 
 %% Example:
 %% get_primary_email_request() :: #{
-%%   <<"AccountId">> := string()
+%%   <<"AccountId">> => string()
 %% }
 -type get_primary_email_request() :: #{binary() => any()}.
 
@@ -218,6 +280,7 @@
 
 %% Example:
 %% get_primary_email_update_status_response() :: #{
+%%   <<"MpaStatus">> => primary_email_mpa_status(),
 %%   <<"Status">> => string(),
 %%   <<"UpdatedAt">> => [non_neg_integer()]
 %% }
@@ -267,6 +330,14 @@
 
 
 %% Example:
+%% primary_email_mpa_status() :: #{
+%%   <<"SessionArn">> => string(),
+%%   <<"Status">> => string()
+%% }
+-type primary_email_mpa_status() :: #{binary() => any()}.
+
+
+%% Example:
 %% put_account_name_request() :: #{
 %%   <<"AccountId">> => string(),
 %%   <<"AccountName">> := string()
@@ -292,6 +363,24 @@
 %%   <<"ContactInformation">> := contact_information()
 %% }
 -type put_contact_information_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% put_mpa_configuration_request() :: #{
+%%   <<"ClientToken">> => [string()],
+%%   <<"MpaApprovalTeamArn">> := string(),
+%%   <<"ProtectedActionsVersion">> := string(),
+%%   <<"RequesterComment">> => string()
+%% }
+-type put_mpa_configuration_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% put_mpa_configuration_response() :: #{
+%%   <<"CurrentTeamSessionArn">> => string(),
+%%   <<"NewTeamSessionArn">> => string()
+%% }
+-type put_mpa_configuration_response() :: #{binary() => any()}.
 
 
 %% Example:
@@ -334,7 +423,7 @@
 
 %% Example:
 %% start_primary_email_update_request() :: #{
-%%   <<"AccountId">> := string(),
+%%   <<"AccountId">> => string(),
 %%   <<"PrimaryEmail">> := string()
 %% }
 -type start_primary_email_update_request() :: #{binary() => any()}.
@@ -401,6 +490,13 @@
     internal_server_exception() | 
     access_denied_exception().
 
+-type delete_mpa_configuration_errors() ::
+    validation_exception() | 
+    too_many_requests_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
+    access_denied_exception().
+
 -type disable_region_errors() ::
     validation_exception() | 
     too_many_requests_exception() | 
@@ -440,6 +536,11 @@
     too_many_requests_exception() | 
     resource_unavailable_exception() | 
     resource_not_found_exception() | 
+    internal_server_exception() | 
+    access_denied_exception().
+
+-type get_mpa_configuration_errors() ::
+    too_many_requests_exception() | 
     internal_server_exception() | 
     access_denied_exception().
 
@@ -485,6 +586,13 @@
     validation_exception() | 
     too_many_requests_exception() | 
     internal_server_exception() | 
+    access_denied_exception().
+
+-type put_mpa_configuration_errors() ::
+    validation_exception() | 
+    too_many_requests_exception() | 
+    internal_server_exception() | 
+    conflict_exception() | 
     access_denied_exception().
 
 -type send_phone_number_verification_errors() ::
@@ -579,6 +687,44 @@ delete_alternate_contact(Client, Input0, Options0) ->
     Method = post,
     Path = ["/deleteAlternateContact"],
     SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Removes multi-party approval from the calling management account.
+%%
+%% This operation starts an approval session for the currently associated
+%% team and returns an HTTP 202 response. Multi-party approval stays in
+%% effect for your account until the team approves the session.
+-spec delete_mpa_configuration(aws_client:aws_client(), delete_mpa_configuration_request()) ->
+    {ok, delete_mpa_configuration_response(), tuple()} |
+    {error, any()} |
+    {error, delete_mpa_configuration_errors(), tuple()}.
+delete_mpa_configuration(Client, Input) ->
+    delete_mpa_configuration(Client, Input, []).
+
+-spec delete_mpa_configuration(aws_client:aws_client(), delete_mpa_configuration_request(), proplists:proplist()) ->
+    {ok, delete_mpa_configuration_response(), tuple()} |
+    {error, any()} |
+    {error, delete_mpa_configuration_errors(), tuple()}.
+delete_mpa_configuration(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/deleteMpaConfiguration"],
+    SuccessStatusCode = 202,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
     Options = [{send_body_as_binary, SendBodyAsBinary},
@@ -831,6 +977,43 @@ get_gov_cloud_account_information(Client, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
+%% @doc Returns the multi-party approval configuration of the calling
+%% account, which must be the management account of an organization.
+%%
+%% A call from any other account returns an `AccessDeniedException'.
+-spec get_mpa_configuration(aws_client:aws_client(), get_mpa_configuration_request()) ->
+    {ok, get_mpa_configuration_response(), tuple()} |
+    {error, any()} |
+    {error, get_mpa_configuration_errors(), tuple()}.
+get_mpa_configuration(Client, Input) ->
+    get_mpa_configuration(Client, Input, []).
+
+-spec get_mpa_configuration(aws_client:aws_client(), get_mpa_configuration_request(), proplists:proplist()) ->
+    {ok, get_mpa_configuration_response(), tuple()} |
+    {error, any()} |
+    {error, get_mpa_configuration_errors(), tuple()}.
+get_mpa_configuration(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/getMpaConfiguration"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
 %% @doc Retrieves the primary email address for the specified account.
 -spec get_primary_email(aws_client:aws_client(), get_primary_email_request()) ->
     {ok, get_primary_email_response(), tuple()} |
@@ -868,8 +1051,8 @@ get_primary_email(Client, Input0, Options0) ->
 %% @doc Retrieves the status of the most recent primary email update for the
 %% specified account.
 %%
-%% For complete details about how to update the primary email address, see
-%% Update the primary email address for your AWS account:
+%% For more information about updating the primary email address, see Update
+%% the primary email address for your AWS account:
 %% https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-root-user-email.html.
 -spec get_primary_email_update_status(aws_client:aws_client(), get_primary_email_update_status_request()) ->
     {ok, get_primary_email_update_status_response(), tuple()} |
@@ -1062,6 +1245,9 @@ put_alternate_contact(Client, Input0, Options0) ->
 %% @doc Updates the primary contact information of an Amazon Web Services
 %% account.
 %%
+%% Changing the phone number doesn't send a verification code. To verify
+%% the new phone number, call `SendPhoneNumberVerification'.
+%%
 %% For complete details about how to use the primary contact operations, see
 %% Update the primary contact for your Amazon Web Services account:
 %% https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-contact-primary.html.
@@ -1098,11 +1284,64 @@ put_contact_information(Client, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Sends a one-time passcode to the phone number in the primary contact
-%% information of an Amazon Web Services account.
+%% @doc Enables multi-party approval for the calling management account, or
+%% changes its approval team.
 %%
-%% Use `VerifyPhoneNumber' to submit the passcode and complete the
-%% verification.
+%% The operation starts the required approval sessions and returns an HTTP
+%% 202 response. The change takes effect only after every session is
+%% approved.
+%%
+%% To enable multi-party approval, the new team must approve. To change the
+%% team, both the new team and the currently associated team must approve.
+%%
+%% Each approval session lasts 24 hours. If a session is rejected or expires,
+%% the configuration doesn't change. The account can have only one
+%% pending configuration request at a time.
+%%
+%% When multi-party approval isn't yet enabled, the request must come
+%% from the root user of the management account.
+-spec put_mpa_configuration(aws_client:aws_client(), put_mpa_configuration_request()) ->
+    {ok, put_mpa_configuration_response(), tuple()} |
+    {error, any()} |
+    {error, put_mpa_configuration_errors(), tuple()}.
+put_mpa_configuration(Client, Input) ->
+    put_mpa_configuration(Client, Input, []).
+
+-spec put_mpa_configuration(aws_client:aws_client(), put_mpa_configuration_request(), proplists:proplist()) ->
+    {ok, put_mpa_configuration_response(), tuple()} |
+    {error, any()} |
+    {error, put_mpa_configuration_errors(), tuple()}.
+put_mpa_configuration(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/putMpaConfiguration"],
+    SuccessStatusCode = 202,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Sends a one-time passcode (OTP) by SMS to the primary contact phone
+%% number that is currently associated with the specified Amazon Web Services
+%% account, to begin verifying that phone number.
+%%
+%% You do not supply a phone number in the request; the operation uses the
+%% number currently on file for the account. To use this operation, you must
+%% have the `account:SendPhoneNumberVerification' IAM permission. After
+%% the code is delivered, call `VerifyPhoneNumber' with that code to
+%% complete verification.
 %%
 %% For complete details about how to use the primary contact operations, see
 %% Update the primary contact for your Amazon Web Services account:
@@ -1175,9 +1414,19 @@ start_primary_email_update(Client, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Verifies the phone number in the primary contact information of an
-%% Amazon Web Services account by submitting the one-time passcode that
-%% `SendPhoneNumberVerification' sent to that phone number.
+%% @doc Completes verification of the primary contact phone number for the
+%% specified Amazon Web Services account by submitting the one-time passcode
+%% (OTP) that was delivered by `SendPhoneNumberVerification'.
+%%
+%% You do not supply a phone number in the request; the operation verifies
+%% the number that the code was sent to. To use this operation, you must have
+%% the `account:VerifyPhoneNumber' IAM permission.
+%%
+%% If the primary contact phone number changes after you call
+%% `SendPhoneNumberVerification', this operation returns a
+%% `ConflictException'. Call `SendPhoneNumberVerification' again to
+%% send a code to the current phone number. If the code is incorrect or has
+%% expired, request a new code and try again.
 %%
 %% For complete details about how to use the primary contact operations, see
 %% Update the primary contact for your Amazon Web Services account:

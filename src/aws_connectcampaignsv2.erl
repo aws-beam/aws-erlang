@@ -177,6 +177,7 @@
 %% channel_subtype_config() :: #{
 %%   <<"email">> => email_channel_subtype_config(),
 %%   <<"sms">> => sms_channel_subtype_config(),
+%%   <<"task">> => task_channel_subtype_config(),
 %%   <<"telephony">> => telephony_channel_subtype_config(),
 %%   <<"whatsApp">> => whats_app_channel_subtype_config()
 %% }
@@ -746,6 +747,15 @@
 
 
 %% Example:
+%% segment_attribute_value() :: #{
+%%   <<"valueInteger">> => [integer()],
+%%   <<"valueMap">> => map(),
+%%   <<"valueString">> => [string()]
+%% }
+-type segment_attribute_value() :: #{binary() => any()}.
+
+
+%% Example:
 %% service_quota_exceeded_exception() :: #{
 %%   <<"message">> => [string()],
 %%   <<"xAmzErrorType">> => string()
@@ -831,6 +841,49 @@
 %%   <<"tags">> := map()
 %% }
 -type tag_resource_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% task_channel_subtype_config() :: #{
+%%   <<"capacity">> => float(),
+%%   <<"connectQueueId">> => string(),
+%%   <<"defaultOutboundConfig">> => task_outbound_config(),
+%%   <<"outboundMode">> => list()
+%% }
+-type task_channel_subtype_config() :: #{binary() => any()}.
+
+
+%% Example:
+%% task_channel_subtype_parameters() :: #{
+%%   <<"attributes">> => map(),
+%%   <<"contactFlowId">> => string(),
+%%   <<"previousContactId">> => string(),
+%%   <<"quickConnectId">> => string(),
+%%   <<"references">> => map(),
+%%   <<"relatedContactId">> => string(),
+%%   <<"scheduledTime">> => non_neg_integer(),
+%%   <<"segmentAttributes">> => map(),
+%%   <<"taskDescription">> => string(),
+%%   <<"taskName">> => string(),
+%%   <<"taskTemplateId">> => string()
+%% }
+-type task_channel_subtype_parameters() :: #{binary() => any()}.
+
+
+%% Example:
+%% task_outbound_config() :: #{
+%%   <<"contactFlowId">> => string(),
+%%   <<"taskTemplateId">> => string()
+%% }
+-type task_outbound_config() :: #{binary() => any()}.
+
+
+%% Example:
+%% task_reference() :: #{
+%%   <<"type">> => string(),
+%%   <<"value">> => string()
+%% }
+-type task_reference() :: #{binary() => any()}.
 
 
 %% Example:
