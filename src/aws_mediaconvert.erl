@@ -587,6 +587,7 @@
 %%   <<"Destination">> => string(),
 %%   <<"DestinationSettings">> => destination_settings(),
 %%   <<"Encryption">> => cmaf_encryption_settings(),
+%%   <<"FinalSegmentFill">> => list(any()),
 %%   <<"FragmentLength">> => integer(),
 %%   <<"ImageBasedTrickPlay">> => list(any()),
 %%   <<"ImageBasedTrickPlaySettings">> => cmaf_image_based_trick_play_settings(),
@@ -881,6 +882,7 @@
 %%   <<"Destination">> => string(),
 %%   <<"DestinationSettings">> => destination_settings(),
 %%   <<"Encryption">> => dash_iso_encryption_settings(),
+%%   <<"FinalSegmentFill">> => list(any()),
 %%   <<"FragmentLength">> => integer(),
 %%   <<"HbbtvCompliance">> => list(any()),
 %%   <<"ImageBasedTrickPlay">> => list(any()),
@@ -1143,6 +1145,7 @@
 
 %% Example:
 %% dynamic_multiview_settings() :: #{
+%%   <<"BorderWidth">> => integer(),
 %%   <<"Enabled">> => list(any()),
 %%   <<"Regions">> => list(rectangle())
 %% }
@@ -1654,6 +1657,7 @@
 %%   <<"DestinationSettings">> => destination_settings(),
 %%   <<"DirectoryStructure">> => list(any()),
 %%   <<"Encryption">> => hls_encryption_settings(),
+%%   <<"FinalSegmentFill">> => list(any()),
 %%   <<"ImageBasedTrickPlay">> => list(any()),
 %%   <<"ImageBasedTrickPlaySettings">> => hls_image_based_trick_play_settings(),
 %%   <<"ImageBasedTrickPlayVariants">> => list(hls_image_based_trick_play_variant()),
@@ -2262,6 +2266,8 @@
 
 %% Example:
 %% motion_image_inserter() :: #{
+%%   <<"Duration">> => integer(),
+%%   <<"EndTime">> => string(),
 %%   <<"Framerate">> => motion_image_insertion_framerate(),
 %%   <<"Input">> => string(),
 %%   <<"InsertionMode">> => list(any()),
@@ -2442,8 +2448,16 @@
 
 
 %% Example:
+%% mxf_as10_profile_settings() :: #{
+%%   <<"ShimName">> => list(any())
+%% }
+-type mxf_as10_profile_settings() :: #{binary() => any()}.
+
+
+%% Example:
 %% mxf_settings() :: #{
 %%   <<"AfdSignaling">> => list(any()),
+%%   <<"As10ProfileSettings">> => mxf_as10_profile_settings(),
 %%   <<"Profile">> => list(any()),
 %%   <<"UncompressedAudioWrapping">> => list(any()),
 %%   <<"XavcProfileSettings">> => mxf_xavc_profile_settings()

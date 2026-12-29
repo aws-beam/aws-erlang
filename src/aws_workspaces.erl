@@ -247,6 +247,8 @@
          modify_workspace_access_properties/3,
          modify_workspace_creation_properties/2,
          modify_workspace_creation_properties/3,
+         modify_workspace_iam_properties/2,
+         modify_workspace_iam_properties/3,
          modify_workspace_properties/2,
          modify_workspace_properties/3,
          modify_workspace_state/2,
@@ -1985,6 +1987,12 @@
 -type global_accelerator_for_work_space() :: #{binary() => any()}.
 
 %% Example:
+%% iam_properties() :: #{
+%%   <<"WorkspaceIamRoleArn">> => string()
+%% }
+-type iam_properties() :: #{binary() => any()}.
+
+%% Example:
 %% id_c_config() :: #{
 %%   <<"ApplicationArn">> => string(),
 %%   <<"InstanceArn">> => string()
@@ -2438,6 +2446,20 @@
 
 %% }
 -type modify_workspace_creation_properties_result() :: #{binary() => any()}.
+
+%% Example:
+%% modify_workspace_iam_properties_request() :: #{
+%%   <<"PropertiesToDelete">> => list(list(any())()),
+%%   <<"ResourceId">> := string(),
+%%   <<"WorkspaceIamRoleArn">> => string()
+%% }
+-type modify_workspace_iam_properties_request() :: #{binary() => any()}.
+
+%% Example:
+%% modify_workspace_iam_properties_result() :: #{
+
+%% }
+-type modify_workspace_iam_properties_result() :: #{binary() => any()}.
 
 %% Example:
 %% modify_workspace_properties_request() :: #{
@@ -3075,6 +3097,7 @@
 %%   <<"DirectoryId">> => string(),
 %%   <<"ErrorCode">> => string(),
 %%   <<"ErrorMessage">> => string(),
+%%   <<"IamProperties">> => iam_properties(),
 %%   <<"IpAddress">> => string(),
 %%   <<"Ipv6Address">> => string(),
 %%   <<"ModificationStates">> => list(modification_state()),
@@ -3182,6 +3205,7 @@
 %%   <<"EndpointEncryptionMode">> => list(any()),
 %%   <<"ErrorMessage">> => string(),
 %%   <<"IDCConfig">> => id_c_config(),
+%%   <<"IamProperties">> => iam_properties(),
 %%   <<"IamRoleId">> => string(),
 %%   <<"MicrosoftEntraConfig">> => microsoft_entra_config(),
 %%   <<"RegistrationCode">> => string(),
@@ -3290,6 +3314,7 @@
 %%   <<"AgenticPersonaConfigurationId">> => string(),
 %%   <<"BundleId">> => string(),
 %%   <<"DirectoryId">> => string(),
+%%   <<"IamProperties">> => iam_properties(),
 %%   <<"Ipv6Address">> => string(),
 %%   <<"RootVolumeEncryptionEnabled">> => boolean(),
 %%   <<"Tags">> => list(tag()),
@@ -4002,6 +4027,13 @@
 
 -type modify_workspace_creation_properties_errors() ::
     resource_not_found_exception() | 
+    operation_not_supported_exception() | 
+    invalid_parameter_values_exception() | 
+    access_denied_exception().
+
+-type modify_workspace_iam_properties_errors() ::
+    resource_not_found_exception() | 
+    resource_limit_exceeded_exception() | 
     operation_not_supported_exception() | 
     invalid_parameter_values_exception() | 
     access_denied_exception().
@@ -6470,6 +6502,48 @@ modify_workspace_creation_properties(Client, Input)
 modify_workspace_creation_properties(Client, Input, Options)
   when is_map(Client), is_map(Input), is_list(Options) ->
     request(Client, <<"ModifyWorkspaceCreationProperties">>, Input, Options).
+
+%% @doc Modifies the IAM role associated with a WorkSpace or with a WorkSpace
+%% directory.
+%%
+%% Specify the identifier of a WorkSpace to set the role for that WorkSpace,
+%% or the
+%% identifier of a directory to set the default role for the WorkSpaces in
+%% that directory.
+%% WorkSpaces that have a role of their own keep it; a WorkSpace that has no
+%% role of its own
+%% uses the default role of its directory.
+%%
+%% To remove a role instead of replacing it, specify
+%% `WORKSPACE_IAM_ROLE_ARN' in
+%% `PropertiesToDelete'.
+%%
+%% Removing or replacing a role does not revoke credentials that a WorkSpace
+%% already
+%% obtained for it. Those credentials remain valid until they expire. To end
+%% them sooner,
+%% revoke the active sessions for the role in IAM.
+%%
+%% Revoking sessions affects every use of the role, not only the WorkSpaces
+%% that you
+%% changed. A WorkSpace that still uses the role obtains new credentials the
+%% next time it
+%% requests them.
+-spec modify_workspace_iam_properties(aws_client:aws_client(), modify_workspace_iam_properties_request()) ->
+    {ok, modify_workspace_iam_properties_result(), tuple()} |
+    {error, any()} |
+    {error, modify_workspace_iam_properties_errors(), tuple()}.
+modify_workspace_iam_properties(Client, Input)
+  when is_map(Client), is_map(Input) ->
+    modify_workspace_iam_properties(Client, Input, []).
+
+-spec modify_workspace_iam_properties(aws_client:aws_client(), modify_workspace_iam_properties_request(), proplists:proplist()) ->
+    {ok, modify_workspace_iam_properties_result(), tuple()} |
+    {error, any()} |
+    {error, modify_workspace_iam_properties_errors(), tuple()}.
+modify_workspace_iam_properties(Client, Input, Options)
+  when is_map(Client), is_map(Input), is_list(Options) ->
+    request(Client, <<"ModifyWorkspaceIamProperties">>, Input, Options).
 
 %% @doc Modifies the specified WorkSpace properties.
 %%

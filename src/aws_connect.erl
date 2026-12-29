@@ -1053,6 +1053,7 @@
 
 %% Example:
 %% after_contact_work_config() :: #{
+%%   <<"AfterContactWorkMode">> => list(any()),
 %%   <<"AfterContactWorkTimeLimit">> => integer()
 %% }
 -type after_contact_work_config() :: #{binary() => any()}.
@@ -1072,6 +1073,13 @@
 %%   <<"Distributions">> => list(distribution())
 %% }
 -type agent_config() :: #{binary() => any()}.
+
+
+%% Example:
+%% agent_contact_handling_config() :: #{
+%%   <<"AfterContactWorkHandling">> => list(any())
+%% }
+-type agent_contact_handling_config() :: #{binary() => any()}.
 
 
 %% Example:
@@ -2530,6 +2538,7 @@
 %% Example:
 %% contact() :: #{
 %%   <<"AdditionalEmailRecipients">> => additional_email_recipients(),
+%%   <<"AgentContactHandlingConfig">> => agent_contact_handling_config(),
 %%   <<"AgentInfo">> => agent_info(),
 %%   <<"AnsweringMachineDetectionStatus">> => list(any()),
 %%   <<"Arn">> => string(),
@@ -12163,6 +12172,7 @@
 %% Example:
 %% update_contact_request() :: #{
 %%   <<"AdditionalRecipients">> => nullable_additional_recipients(),
+%%   <<"AgentContactHandlingConfig">> => agent_contact_handling_config(),
 %%   <<"CustomerEndpoint">> => endpoint(),
 %%   <<"Description">> => string(),
 %%   <<"Name">> => string(),

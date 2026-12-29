@@ -357,6 +357,42 @@
 %% }
 -type ac3_settings() :: #{binary() => any()}.
 
+
+%% Example:
+%% ac4_bed() :: #{
+%%   <<"BitstreamMode">> => list(any()),
+%%   <<"CodingMode">> => list(any())
+%% }
+-type ac4_bed() :: #{binary() => any()}.
+
+
+%% Example:
+%% ac4_presentation() :: #{
+%%   <<"Bed">> => ac4_bed(),
+%%   <<"Name">> => string()
+%% }
+-type ac4_presentation() :: #{binary() => any()}.
+
+
+%% Example:
+%% ac4_settings() :: #{
+%%   <<"Bitrate">> => float(),
+%%   <<"DialogueEnhancementMaxGain">> => float(),
+%%   <<"DynamicRangeCompressionFlatPanelTv">> => list(any()),
+%%   <<"DynamicRangeCompressionHomeTheater">> => list(any()),
+%%   <<"DynamicRangeCompressionPortableHeadphones">> => list(any()),
+%%   <<"DynamicRangeCompressionPortableSpeakers">> => list(any()),
+%%   <<"HeightDownmixGain">> => list(any()),
+%%   <<"HeightDownmixTarget">> => list(any()),
+%%   <<"LoRoCenterMixLevel">> => list(any()),
+%%   <<"LoRoSurroundMixLevel">> => list(any()),
+%%   <<"LtRtCenterMixLevel">> => list(any()),
+%%   <<"LtRtSurroundMixLevel">> => list(any()),
+%%   <<"Presentations">> => list(ac4_presentation()),
+%%   <<"StereoDownmix">> => list(any())
+%% }
+-type ac4_settings() :: #{binary() => any()}.
+
 %% Example:
 %% accept_input_device_transfer_request() :: #{}
 -type accept_input_device_transfer_request() :: #{}.
@@ -455,6 +491,7 @@
 %% audio_codec_settings() :: #{
 %%   <<"AacSettings">> => aac_settings(),
 %%   <<"Ac3Settings">> => ac3_settings(),
+%%   <<"Ac4Settings">> => ac4_settings(),
 %%   <<"Eac3AtmosSettings">> => eac3_atmos_settings(),
 %%   <<"Eac3Settings">> => eac3_settings(),
 %%   <<"Mp2Settings">> => mp2_settings(),
@@ -1192,7 +1229,8 @@
 
 %% Example:
 %% cmaf_ingest_output_settings() :: #{
-%%   <<"NameModifier">> => string()
+%%   <<"NameModifier">> => string(),
+%%   <<"SwitchingSetId">> => string()
 %% }
 -type cmaf_ingest_output_settings() :: #{binary() => any()}.
 
