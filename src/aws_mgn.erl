@@ -2248,6 +2248,7 @@
 %%   <<"logicalID">> => string(),
 %%   <<"name">> => string(),
 %%   <<"properties">> => map(),
+%%   <<"resourceConfiguration">> => resource_configuration(),
 %%   <<"updatedAt">> => [non_neg_integer()]
 %% }
 -type network_migration_mapper_segment_construct() :: #{binary() => any()}.
@@ -2502,6 +2503,13 @@
 %%   <<"useFipsEndpoint">> => [boolean()]
 %% }
 -type replication_configuration_template() :: #{binary() => any()}.
+
+
+%% Example:
+%% resource_configuration() :: #{
+%%   <<"subnet">> => subnet_configuration()
+%% }
+-type resource_configuration() :: #{binary() => any()}.
 
 
 %% Example:
@@ -2962,6 +2970,13 @@
 %%   <<"storageType">> => string()
 %% }
 -type storage_configuration() :: #{binary() => any()}.
+
+
+%% Example:
+%% subnet_configuration() :: #{
+%%   <<"availabilityZoneID">> => string()
+%% }
+-type subnet_configuration() :: #{binary() => any()}.
 
 
 %% Example:

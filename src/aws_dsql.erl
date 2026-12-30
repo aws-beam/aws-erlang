@@ -512,7 +512,8 @@
 %%   <<"kmsEncryptionKey">> => string(),
 %%   <<"metricGroups">> => list(metric_group_request()),
 %%   <<"multiRegionProperties">> => multi_region_properties(),
-%%   <<"recoveryPeriodInDays">> => integer()
+%%   <<"recoveryPeriodInDays">> => integer(),
+%%   <<"versions">> => list(version_entry_request())
 %% }
 -type update_cluster_input() :: #{binary() => any()}.
 
@@ -542,6 +543,14 @@
 %%   <<"name">> => [string()]
 %% }
 -type validation_exception_field() :: #{binary() => any()}.
+
+
+%% Example:
+%% version_entry_request() :: #{
+%%   <<"action">> => list(any()),
+%%   <<"version">> => string()
+%% }
+-type version_entry_request() :: #{binary() => any()}.
 
 
 %% Example:
@@ -1263,12 +1272,13 @@ untag_resource(Client, ResourceArn, Input0, Options0) ->
     {Query_, Input} = aws_request:build_headers(QueryMapping, Input2),
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc The UpdateCluster API allows you to modify both single-Region and
+%% @doc With the UpdateCluster API, you can modify both single-Region and
 %% multi-Region cluster configurations.
 %%
 %% Use the multiRegionProperties parameter to set the peer clusters of a
 %% multi-Region cluster. For a cluster that has a witness Region, you can
-%% also set the witness Region.
+%% also set the witness Region. Use the versions parameter to start and
+%% manage a major version upgrade.
 %%
 %% UpdateCluster accepts multiRegionProperties when a multi-Region cluster is
 %% in the `PENDING_SETUP' state. After peering completes, UpdateCluster
@@ -1289,6 +1299,12 @@ untag_resource(Client, ResourceArn, Input0, Options0) ->
 %% dsql:UpdateClusterRecoveryConfiguration With this permission, you can set
 %% the cluster's recovery period. You need this permission when you
 %% specify `recoveryPeriodInDays'.
+%%
+%% Resources: `arn:aws:dsql:region:account-id:cluster/cluster-id '
+%%
+%% dsql:UpdateClusterVersions To specify `versions' in UpdateCluster, you
+%% must have the `dsql:UpdateClusterVersions' permission. You specify
+%% `versions' to start and manage a major version upgrade of the cluster.
 %%
 %% Resources: `arn:aws:dsql:region:account-id:cluster/cluster-id '
 %%

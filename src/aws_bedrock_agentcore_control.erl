@@ -5002,6 +5002,7 @@
 %% Example:
 %% mcp_lambda_target_configuration() :: #{
 %%   <<"lambdaArn">> => string(),
+%%   <<"propagatedHeadersEncoding">> => list(any()),
 %%   <<"toolSchema">> => list()
 %% }
 -type mcp_lambda_target_configuration() :: #{binary() => any()}.

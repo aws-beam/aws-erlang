@@ -686,6 +686,7 @@
 
 %% Example:
 %% complete_resource_token_auth_request() :: #{
+%%   <<"completionCode">> => string(),
 %%   <<"sessionUri">> := string(),
 %%   <<"userIdentifier">> := list()
 %% }

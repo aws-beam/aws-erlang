@@ -157,7 +157,7 @@
 
 %% Example:
 %% create_graph_input() :: #{
-%%   <<"computeConfiguration">> => list(),
+%%   <<"computeConfiguration">> := list(),
 %%   <<"deletionProtection">> => [boolean()],
 %%   <<"graphName">> := string(),
 %%   <<"kmsKeyIdentifier">> => string(),
@@ -827,7 +827,7 @@
 
 %% Example:
 %% restore_graph_from_snapshot_input() :: #{
-%%   <<"computeConfiguration">> => list(),
+%%   <<"computeConfiguration">> := list(),
 %%   <<"deletionProtection">> => [boolean()],
 %%   <<"graphName">> := string(),
 %%   <<"provisionedMemory">> => integer(),
@@ -1022,7 +1022,8 @@
 %%   <<"computeConfiguration">> => list(),
 %%   <<"deletionProtection">> => [boolean()],
 %%   <<"provisionedMemory">> => integer(),
-%%   <<"publicConnectivity">> => [boolean()]
+%%   <<"publicConnectivity">> => [boolean()],
+%%   <<"replicaCount">> => integer()
 %% }
 -type update_graph_input() :: #{binary() => any()}.
 

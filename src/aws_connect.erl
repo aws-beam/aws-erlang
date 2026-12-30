@@ -1217,6 +1217,13 @@
 
 
 %% Example:
+%% aggregate_reduction() :: #{
+%%   <<"Aggregates">> => list(event_aggregate())
+%% }
+-type aggregate_reduction() :: #{binary() => any()}.
+
+
+%% Example:
 %% ai_agent_info() :: #{
 %%   <<"AiAgentEscalated">> => boolean(),
 %%   <<"AiAgentVersionId">> => string(),
@@ -3535,6 +3542,8 @@
 %%   <<"MetricCalculation">> := metric_calculation(),
 %%   <<"Name">> := string(),
 %%   <<"PositiveTrendIndicator">> => list(any()),
+%%   <<"PrimaryEventSource">> => string(),
+%%   <<"RelatedEventSources">> => list(related_event_source()),
 %%   <<"Status">> => list(any()),
 %%   <<"Tags">> => map(),
 %%   <<"Unit">> := list(any())
@@ -6123,6 +6132,15 @@
 
 
 %% Example:
+%% event_aggregate() :: #{
+%%   <<"Alias">> => string(),
+%%   <<"MetricName">> => string(),
+%%   <<"Stat">> => string()
+%% }
+-type event_aggregate() :: #{binary() => any()}.
+
+
+%% Example:
 %% event_bridge_action_definition() :: #{
 %%   <<"Name">> => string()
 %% }
@@ -6517,7 +6535,7 @@
 
 %% Example:
 %% get_metric_data_v2_request() :: #{
-%%   <<"EndTime">> := non_neg_integer(),
+%%   <<"EndTime">> => non_neg_integer(),
 %%   <<"Filters">> := list(filter_v2()),
 %%   <<"Groupings">> => list(string()),
 %%   <<"Interval">> => interval_details(),
@@ -6525,7 +6543,8 @@
 %%   <<"Metrics">> := list(metric_v2()),
 %%   <<"NextToken">> => string(),
 %%   <<"ResourceArn">> := string(),
-%%   <<"StartTime">> := non_neg_integer()
+%%   <<"SnapshotTimes">> => list(non_neg_integer()),
+%%   <<"StartTime">> => non_neg_integer()
 %% }
 -type get_metric_data_v2_request() :: #{binary() => any()}.
 
@@ -8559,6 +8578,7 @@
 %%   <<"PrimaryEventSource">> => string(),
 %%   <<"PrimaryEventSourceEffectiveTimestampType">> => string(),
 %%   <<"RefreshRate">> => float(),
+%%   <<"RelatedEventSources">> => list(related_event_source()),
 %%   <<"Status">> => list(any()),
 %%   <<"SupportedStats">> => list(string()),
 %%   <<"SupportsCustomCalculation">> => boolean(),
@@ -8626,7 +8646,8 @@
 %% metric_result_v2() :: #{
 %%   <<"Collections">> => list(metric_data_v2()),
 %%   <<"Dimensions">> => map(),
-%%   <<"MetricInterval">> => metric_interval()
+%%   <<"MetricInterval">> => metric_interval(),
+%%   <<"MetricResultType">> => list(any())
 %% }
 -type metric_result_v2() :: #{binary() => any()}.
 
@@ -8635,6 +8656,7 @@
 %% metric_search_criteria() :: #{
 %%   <<"AndConditions">> => list(metric_search_criteria()),
 %%   <<"BooleanCondition">> => boolean_condition(),
+%%   <<"DateTimeCondition">> => date_time_condition(),
 %%   <<"OrConditions">> => list(metric_search_criteria()),
 %%   <<"StringCondition">> => string_condition()
 %% }
@@ -9686,6 +9708,26 @@
 %%   <<"Policy">> => list(any())
 %% }
 -type redaction_configuration() :: #{binary() => any()}.
+
+
+%% Example:
+%% related_event_source() :: #{
+%%   <<"Alias">> => string(),
+%%   <<"Conditions">> => list(related_event_source_condition()),
+%%   <<"ParentAlias">> => string(),
+%%   <<"Relationship">> => string(),
+%%   <<"RelationshipCardinality">> => list(any()),
+%%   <<"RelationshipCardinalityReduction">> => list()
+%% }
+-type related_event_source() :: #{binary() => any()}.
+
+
+%% Example:
+%% related_event_source_condition() :: #{
+%%   <<"Attribute">> => string(),
+%%   <<"Condition">> => list()
+%% }
+-type related_event_source_condition() :: #{binary() => any()}.
 
 
 %% Example:
@@ -11005,6 +11047,14 @@
 %%   <<"Region">> => string()
 %% }
 -type sign_in_distribution() :: #{binary() => any()}.
+
+
+%% Example:
+%% single_event_selection() :: #{
+%%   <<"PositionAttribute">> => string(),
+%%   <<"SelectedPosition">> => list(any())
+%% }
+-type single_event_selection() :: #{binary() => any()}.
 
 
 %% Example:
@@ -12394,6 +12444,8 @@
 %% update_metric_content_request() :: #{
 %%   <<"MetricCalculation">> => metric_calculation(),
 %%   <<"PositiveTrendIndicator">> => list(any()),
+%%   <<"PrimaryEventSource">> => string(),
+%%   <<"RelatedEventSources">> => list(related_event_source()),
 %%   <<"Unit">> => list(any())
 %% }
 -type update_metric_content_request() :: #{binary() => any()}.

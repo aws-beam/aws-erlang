@@ -1082,6 +1082,7 @@
 %%   <<"Scte">> => scte(),
 %%   <<"SegmentDurationSeconds">> => [integer()],
 %%   <<"SegmentName">> => [string()],
+%%   <<"TsId3Configuration">> => ts_id3_configuration(),
 %%   <<"TsIncludeDvbSubtitles">> => [boolean()],
 %%   <<"TsUseAudioRenditionGroup">> => [boolean()]
 %% }
@@ -1129,6 +1130,13 @@
 %%   <<"Message">> => [string()]
 %% }
 -type throttling_exception() :: #{binary() => any()}.
+
+
+%% Example:
+%% ts_id3_configuration() :: #{
+%%   <<"SampleAesAudioSetupInformationTag">> => list(any())
+%% }
+-type ts_id3_configuration() :: #{binary() => any()}.
 
 
 %% Example:
