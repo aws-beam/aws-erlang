@@ -769,6 +769,8 @@
          search_rules/3,
          search_security_profiles/2,
          search_security_profiles/3,
+         search_task_templates/2,
+         search_task_templates/3,
          search_test_cases/2,
          search_test_cases/3,
          search_user_hierarchy_groups/2,
@@ -3782,7 +3784,8 @@
 %%   <<"Fields">> := list(task_template_field()),
 %%   <<"Name">> := string(),
 %%   <<"SelfAssignFlowId">> => string(),
-%%   <<"Status">> => list(any())
+%%   <<"Status">> => list(any()),
+%%   <<"Tags">> => map()
 %% }
 -type create_task_template_request() :: #{binary() => any()}.
 
@@ -10664,6 +10667,26 @@
 
 
 %% Example:
+%% search_task_templates_request() :: #{
+%%   <<"InstanceId">> := string(),
+%%   <<"MaxResults">> => integer(),
+%%   <<"NextToken">> => string(),
+%%   <<"SearchCriteria">> => task_template_search_criteria(),
+%%   <<"SearchFilter">> => task_template_search_filter()
+%% }
+-type search_task_templates_request() :: #{binary() => any()}.
+
+
+%% Example:
+%% search_task_templates_response() :: #{
+%%   <<"ApproximateTotalCount">> => float(),
+%%   <<"NextToken">> => string(),
+%%   <<"TaskTemplates">> => list(task_template_search_summary())
+%% }
+-type search_task_templates_response() :: #{binary() => any()}.
+
+
+%% Example:
 %% search_test_cases_request() :: #{
 %%   <<"InstanceId">> := string(),
 %%   <<"MaxResults">> => integer(),
@@ -11716,6 +11739,22 @@
 
 
 %% Example:
+%% task_template_attribute_and_condition() :: #{
+%%   <<"TagConditions">> => list(tag_condition())
+%% }
+-type task_template_attribute_and_condition() :: #{binary() => any()}.
+
+
+%% Example:
+%% task_template_attribute_filter() :: #{
+%%   <<"AndCondition">> => task_template_attribute_and_condition(),
+%%   <<"OrConditions">> => list(task_template_attribute_and_condition()),
+%%   <<"TagCondition">> => tag_condition()
+%% }
+-type task_template_attribute_filter() :: #{binary() => any()}.
+
+
+%% Example:
 %% task_template_constraints() :: #{
 %%   <<"InvisibleFields">> => list(invisible_field_info()),
 %%   <<"ReadOnlyFields">> => list(read_only_field_info()),
@@ -11782,6 +11821,41 @@
 %%   <<"Status">> => list(any())
 %% }
 -type task_template_metadata() :: #{binary() => any()}.
+
+
+%% Example:
+%% task_template_search_criteria() :: #{
+%%   <<"AndConditions">> => list(task_template_search_criteria()),
+%%   <<"OrConditions">> => list(task_template_search_criteria()),
+%%   <<"StringCondition">> => string_condition()
+%% }
+-type task_template_search_criteria() :: #{binary() => any()}.
+
+
+%% Example:
+%% task_template_search_filter() :: #{
+%%   <<"AttributeFilter">> => control_plane_attribute_filter(),
+%%   <<"TaskTemplateAttributeFilter">> => task_template_attribute_filter()
+%% }
+-type task_template_search_filter() :: #{binary() => any()}.
+
+
+%% Example:
+%% task_template_search_summary() :: #{
+%%   <<"Arn">> => string(),
+%%   <<"ContactFlowId">> => string(),
+%%   <<"CreatedTime">> => non_neg_integer(),
+%%   <<"Description">> => string(),
+%%   <<"Fields">> => list(task_template_field()),
+%%   <<"Id">> => string(),
+%%   <<"InstanceId">> => string(),
+%%   <<"LastModifiedTime">> => non_neg_integer(),
+%%   <<"Name">> => string(),
+%%   <<"SelfAssignFlowId">> => string(),
+%%   <<"Status">> => list(any()),
+%%   <<"Tags">> => map()
+%% }
+-type task_template_search_summary() :: #{binary() => any()}.
 
 
 %% Example:
@@ -15891,6 +15965,14 @@
     invalid_request_exception() | 
     invalid_parameter_exception() | 
     internal_service_exception().
+
+-type search_task_templates_errors() ::
+    throttling_exception() | 
+    resource_not_found_exception() | 
+    invalid_request_exception() | 
+    invalid_parameter_exception() | 
+    internal_service_exception() | 
+    access_denied_exception().
 
 -type search_test_cases_errors() ::
     throttling_exception() | 
@@ -29776,6 +29858,41 @@ search_security_profiles(Client, Input) ->
 search_security_profiles(Client, Input0, Options0) ->
     Method = post,
     Path = ["/search-security-profiles"],
+    SuccessStatusCode = 200,
+    {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
+    {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),
+    Options = [{send_body_as_binary, SendBodyAsBinary},
+               {receive_body_as_binary, ReceiveBodyAsBinary},
+               {append_sha256_content_hash, false}
+               | Options2],
+
+    Headers = [],
+    Input1 = Input0,
+
+    CustomHeaders = [],
+    Input2 = Input1,
+
+    Query_ = [],
+    Input = Input2,
+
+    request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
+
+%% @doc Searches task templates in an Connect Customer instance, with
+%% optional filtering.
+-spec search_task_templates(aws_client:aws_client(), search_task_templates_request()) ->
+    {ok, search_task_templates_response(), tuple()} |
+    {error, any()} |
+    {error, search_task_templates_errors(), tuple()}.
+search_task_templates(Client, Input) ->
+    search_task_templates(Client, Input, []).
+
+-spec search_task_templates(aws_client:aws_client(), search_task_templates_request(), proplists:proplist()) ->
+    {ok, search_task_templates_response(), tuple()} |
+    {error, any()} |
+    {error, search_task_templates_errors(), tuple()}.
+search_task_templates(Client, Input0, Options0) ->
+    Method = post,
+    Path = ["/search-task-templates"],
     SuccessStatusCode = 200,
     {SendBodyAsBinary, Options1} = proplists_take(send_body_as_binary, Options0, false),
     {ReceiveBodyAsBinary, Options2} = proplists_take(receive_body_as_binary, Options1, false),

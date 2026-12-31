@@ -3744,6 +3744,7 @@
 %%   <<"HubName">> := string(),
 %%   <<"HubSearchKeywords">> => list(string()),
 %%   <<"S3StorageConfig">> => hub_s3_storage_config(),
+%%   <<"SecurityConfig">> => hub_security_config(),
 %%   <<"Tags">> => list(tag())
 %% }
 -type create_hub_request() :: #{binary() => any()}.
@@ -6315,7 +6316,8 @@
 %%   <<"HubContentName">> := string(),
 %%   <<"HubContentType">> := list(any()),
 %%   <<"HubContentVersion">> => string(),
-%%   <<"HubName">> := string()
+%%   <<"HubName">> := string(),
+%%   <<"IncludedData">> => list(any())
 %% }
 -type describe_hub_content_request() :: #{binary() => any()}.
 
@@ -6365,7 +6367,8 @@
 %%   <<"HubStatus">> => list(any()),
 %%   <<"LastModifiedBy">> => user_context(),
 %%   <<"LastModifiedTime">> => non_neg_integer(),
-%%   <<"S3StorageConfig">> => hub_s3_storage_config()
+%%   <<"S3StorageConfig">> => hub_s3_storage_config(),
+%%   <<"SecurityConfig">> => hub_security_config()
 %% }
 -type describe_hub_response() :: #{binary() => any()}.
 
@@ -8749,6 +8752,12 @@
 %%   <<"S3OutputPath">> => string()
 %% }
 -type hub_s3_storage_config() :: #{binary() => any()}.
+
+%% Example:
+%% hub_security_config() :: #{
+%%   <<"KmsKeyId">> => string()
+%% }
+-type hub_security_config() :: #{binary() => any()}.
 
 %% Example:
 %% human_loop_activation_conditions_config() :: #{
@@ -22710,6 +22719,12 @@ describe_hub(Client, Input, Options)
     request(Client, <<"DescribeHub">>, Input, Options).
 
 %% @doc Describe the content of a hub.
+%%
+%% To read hub content metadata without `kms:Decrypt' permission on the
+%% hub's customer managed key in KMS, set `IncludedData' to
+%% `MetadataOnly'. The default is `AllData', which returns the full
+%% hub content. If the hub uses a customer managed key, you need
+%% `kms:Decrypt' permission on the key for `AllData'.
 -spec describe_hub_content(aws_client:aws_client(), describe_hub_content_request()) ->
     {ok, describe_hub_content_response(), tuple()} |
     {error, any()} |

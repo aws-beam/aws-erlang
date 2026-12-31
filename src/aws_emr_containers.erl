@@ -685,6 +685,7 @@
 %% Example:
 %% parametric_monitoring_configuration() :: #{
 %%   <<"cloudWatchMonitoringConfiguration">> => parametric_cloud_watch_monitoring_configuration(),
+%%   <<"managedLogs">> => managed_logs(),
 %%   <<"persistentAppUI">> => string(),
 %%   <<"s3MonitoringConfiguration">> => parametric_s3_monitoring_configuration()
 %% }
@@ -693,6 +694,7 @@
 
 %% Example:
 %% parametric_s3_monitoring_configuration() :: #{
+%%   <<"encryptionKeyArn">> => string(),
 %%   <<"logUri">> => string()
 %% }
 -type parametric_s3_monitoring_configuration() :: #{binary() => any()}.

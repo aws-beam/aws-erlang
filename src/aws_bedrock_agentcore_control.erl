@@ -669,7 +669,8 @@
 %% bedrock_evaluator_model_config() :: #{
 %%   <<"additionalModelRequestFields">> => any(),
 %%   <<"inferenceConfig">> => inference_configuration(),
-%%   <<"modelId">> => string()
+%%   <<"modelId">> => string(),
+%%   <<"promptCachingConfig">> => prompt_caching_configuration()
 %% }
 -type bedrock_evaluator_model_config() :: #{binary() => any()}.
 
@@ -5312,6 +5313,7 @@
 %% open_responses_evaluator_model_config() :: #{
 %%   <<"maxOutputTokens">> => [integer()],
 %%   <<"modelId">> => string(),
+%%   <<"promptCachingConfig">> => prompt_caching_configuration(),
 %%   <<"reasoning">> => reasoning_configuration(),
 %%   <<"temperature">> => [float()],
 %%   <<"topP">> => [float()]
@@ -5602,6 +5604,13 @@
 %%   <<"signingAlgorithm">> => list(any())
 %% }
 -type private_key_jwt_config() :: #{binary() => any()}.
+
+
+%% Example:
+%% prompt_caching_configuration() :: #{
+%%   <<"mode">> => list(any())
+%% }
+-type prompt_caching_configuration() :: #{binary() => any()}.
 
 
 %% Example:
@@ -11160,13 +11169,10 @@ delete_workload_identity(Client, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Returns the account's service-defined default Agent Insight
-%% Store.
+%% @doc Gets the default Agent Insight Store for your account.
 %%
-%% The
-%% logical default exists for every enrolled account; its backing state may
-%% be
-%% initialized on first access.
+%% AgentCore provides one Agent Insight Store for each account, so you
+%% don't create it yourself.
 -spec get_agent_insight_store(aws_client:aws_client(), binary() | list()) ->
     {ok, get_agent_insight_store_response(), tuple()} |
     {error, any()} |
@@ -12559,10 +12565,10 @@ get_workload_identity(Client, Input0, Options0) ->
 
     request(Client, Method, Path, Query_, CustomHeaders ++ Headers, Input, Options, SuccessStatusCode).
 
-%% @doc Lists the account's service-defined default Agent Insight Store.
+%% @doc Lists the Agent Insight Stores in your account.
 %%
-%% The
-%% singleton backing state may be initialized on first access.
+%% Each account has one default Agent Insight Store, so the response contains
+%% at most one store.
 -spec list_agent_insight_stores(aws_client:aws_client(), list_agent_insight_stores_request()) ->
     {ok, list_agent_insight_stores_response(), tuple()} |
     {error, any()} |
